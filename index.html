@@ -1029,18 +1029,8 @@ async function renderLastMusic(){let h=$('#lastMusicHome'),m;try{m=JSON.parse(lo
 </script>
 
 <script>
-/* Stardust v22: persistence-safe untimed tasks and cross-batch practice */
+/* Stardust: cross-batch practice */
 (()=>{
- const style=document.createElement('style');style.textContent='#untimedList.hide{display:none!important}#untimedPanel .taskList{min-height:0}';document.head.appendChild(style);
- // The untimed section is intentionally collapsed whenever Home is rendered or revisited.
- function closeUntimed(){let h=document.getElementById('untimedList'),b=document.getElementById('untimedToggle');if(h){h.classList.add('hide');if(b)b.textContent='Развернуть'}}
- const priorShow=window.showPage;
- if(typeof priorShow==='function')window.showPage=function(id){priorShow(id);if(id==='home')closeUntimed();};
- const oldRenderHome=window.renderHome;
- if(typeof oldRenderHome==='function')window.renderHome=function(){oldRenderHome();closeUntimed();};
- // Replace movement logic with a defensive splice-and-save implementation.
- function moveTaskSafe(src,dst){let [s,si]=String(src).split(':');let [d,di,dayArg]=String(dst).split(':');si=Number(si);di=Number(di)||0;let sourceDate=s==='day'?selectedDay:null,destDate=d==='day'?(dayArg||selectedDay):null;let a=s==='untimed'?(data.untimedTasks||(data.untimedTasks=[])):tasksFor(sourceDate);let b=d==='untimed'?(data.untimedTasks||(data.untimedTasks=[])):(data.tasks[destDate]||(data.tasks[destDate]=[]));if(!a||si<0||si>=a.length)return;let t=a.splice(si,1)[0];if(!t)return;if(d==='untimed')b.push(t);else b.splice(Math.min(di,b.length),0,t);if(s==='day'&&!a.length)delete data.tasks[sourceDate];if(s==='day'&&d==='day'&&sourceDate===destDate){/* same-day order only */}save();renderHome();}
- // The original task-drag handlers remain in place; avoid registering duplicate drop listeners.
  // Quick review samples from every batch, regardless of current vocabulary group.
  const originalQuizStart=window.startQuiz||startQuiz;
  function startQuizAll(){let words=(data.words||[]).filter(w=>!w.learned&&w.ru);if(words.length<4){toast('Для теста нужно минимум 4 неизученных слова с переводом.');return}let pool=shuffleArray(words);quiz={pool:pool.slice(0,Math.min(10,pool.length)),idx:0,correct:0,start:Date.now()};$('#quizScreen').classList.add('open');$('#quizResult').classList.add('hide');$('#quizQuestion').classList.remove('hide');$('#quizAnswers').classList.remove('hide');if(quizTimerHandle)clearInterval(quizTimerHandle);quizTimerHandle=setInterval(updateQuizTimer,250);quizNext()}
