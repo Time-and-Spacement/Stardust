@@ -1042,9 +1042,6 @@ async function renderLastMusic(){let h=$('#lastMusicHome'),m;try{m=JSON.parse(lo
  $('#gameBatchCancel').onclick=()=>picker.classList.remove('open');$('#gameBatchStart').onclick=()=>{let chosen=[...picker.querySelectorAll('[data-gamebatch]:checked')].map(x=>+x.dataset.gamebatch);picker.classList.remove('open');if(!chosen.length)return toast('Выбери хотя бы одну группу.');let pool=shuffleArray((data.words||[]).filter(w=>!w.learned&&w.en&&w.ru&&chosen.includes(w.batch||1))).slice(0,10);if(pool.length<2)return toast('В выбранных группах недостаточно слов.');let type=pendingGame,direction=$('#gameDirection').value;if(direction==='random')direction=Math.random()<.5?'en-ru':'ru-en';gameState={type,pool,idx:0,correct:0,direction,matched:new Set(),selected:null};$('#gameScreen').classList.add('open');$('#gameFeedback').textContent='';if(gameTimerHandle)clearInterval(gameTimerHandle);gameTimerHandle=null;renderGame()};
  // Intercept the existing game buttons to present the batch selection first.
  document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>showBatchPicker(b.dataset.game));
- // Collapse on every Home redraw, and expose an explicit user toggle after redraw.
- const renderUntimedOrig=window.renderUntimed;
- document.addEventListener('DOMContentLoaded',closeUntimed);closeUntimed();
 })();
 </script>
 
