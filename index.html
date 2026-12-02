@@ -939,13 +939,26 @@ async function renderLastMusic(){let h=$('#lastMusicHome'),m;try{m=JSON.parse(lo
   else if(k==='tasks'){const m={};for(const day of new Set([...Object.keys(a.tasks||{}),...Object.keys(b.tasks||{})]))m[day]=mergeTaskLists(a.tasks?.[day],b.tasks?.[day]);out.tasks=m;}
   else if(a[k]&&b[k]&&typeof a[k]==='object'&&typeof b[k]==='object')out[k]={...a[k],...b[k]};
  }
- if(useLedger){
+ if(ledgerReady(a)&&ledgerReady(b)){
   out.pointsBase=Math.max(Number(a.pointsBase)||0,Number(b.pointsBase)||0);
   out.pointEvents=mergeArrays(a.pointEvents,b.pointEvents,'pointEvents');
   out.points=out.pointsBase+out.pointEvents.reduce((sum,e)=>sum+(Number(e?.delta)||0),0);
+ }else if(ledgerReady(a)||ledgerReady(b)){
+  // Keep the ledger when syncing with an older client that still stores an absolute balance.
+  // Treat only the difference from the ledger baseline as a legacy-side adjustment.
+  const ledger=ledgerReady(a)?a:b;
+  const legacy=ledgerReady(a)?b:a;
+  out.pointsBase=Number(ledger.pointsBase)||0;
+  out.pointEvents=mergeArrays(ledger.pointEvents,[],'pointEvents');
+  const legacyBalance=legacy.points==null?out.pointsBase:(Number(legacy.points)||0);
+  const legacyDelta=legacyBalance-out.pointsBase;
+  if(legacyDelta!==0){
+   const id='pe_legacy_migration_'+out.pointsBase+'_'+legacyBalance;
+   if(!out.pointEvents.some(e=>String(e?.id)===id))out.pointEvents.push({id,delta:legacyDelta,createdAt:Date.now()});
+  }
+  out.points=out.pointsBase+out.pointEvents.reduce((sum,e)=>sum+(Number(e?.delta)||0),0);
  }else{
-  // During migration from an older client, points are absolute balances, not ledger deltas.
-  // Take the higher current balance once, then start a clean ledger to avoid counting it twice.
+  // During migration from clients without a point ledger, balances are absolute values.
   out.points=legacyPoints;
   out.pointsBase=legacyPoints;
   out.pointEvents=[];
