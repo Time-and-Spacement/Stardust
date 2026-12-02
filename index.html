@@ -295,7 +295,7 @@ function renderUntimed(){
  host.querySelectorAll('[data-utdel]').forEach(b=>b.onclick=()=>{data.untimedTasks.splice(+b.dataset.utdel,1);save();renderUntimed()});host.querySelectorAll('[data-untimed-category],[data-untimed-level]').forEach(b=>b.onclick=()=>openTaskEditor('untimed',+(b.dataset.untimedCategory??b.dataset.untimedLevel)));
 }
 function moveTaskToUntimed(i){
- const t=tasksFor(selectedDay)[i];if(!t||t.done||t.carried)return;
+ const t=tasksFor(selectedDay)[i];if(!t||t.done)return;
  data.untimedTasks.push({id:'ut_'+Date.now()+'_'+Math.random().toString(36).slice(2),name:t.name,category:t.category||'',level:t.level||1,points:t.points||0});
  data.deletedTaskKeys=data.deletedTaskKeys||[];const key=taskDeletionKey(selectedDay,t);
  if(!data.deletedTaskKeys.includes(key))data.deletedTaskKeys.push(key);
