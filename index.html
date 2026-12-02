@@ -304,7 +304,7 @@ function moveTaskToUntimed(i){
  const raw=data.tasks[selectedDay]||[],ri=raw.indexOf(t);if(ri>=0)raw.splice(ri,1);if(!raw.length)delete data.tasks[selectedDay];
  save();renderHome();renderUntimed();toast('Задача перенесена в безвременные.');
 }
-$('#untimedToggle').onclick=()=>{untimedListFolded=!untimedListFolded;$('#untimedList').classList.toggle('collapsed',untimedListFolded);$('#untimedToggle').textContent=untimedListFolded?'Развернуть':'Свернуть'};
+$('#untimedToggle').onclick=()=>{if(untimedListFolded)renderUntimed();untimedListFolded=!untimedListFolded;$('#untimedList').classList.toggle('collapsed',untimedListFolded);$('#untimedToggle').textContent=untimedListFolded?'Развернуть':'Свернуть'};
 $('#untimedDateCancel').onclick=()=>modal('#untimedDateModal',false);
 $('#untimedDateSave').onclick=()=>{
  const day=$('#untimedDate').value;if(!day||untimedMoveIndex===null)return toast('Выбери дату.');
@@ -315,7 +315,7 @@ $('#untimedDateSave').onclick=()=>{
 };
 
 /* Stardust startup render fix */
-try{renderHome();renderWords();renderFocusStats();renderHabits();renderWishes();renderThoughts();renderIdeas();}catch(e){console.error('Stardust startup render:',e)}
+try{renderHome();renderUntimed();renderWords();renderFocusStats();renderHabits();renderWishes();renderThoughts();renderIdeas();}catch(e){console.error('Stardust startup render:',e)}
 </script><style>
 /* Stardust thoughts + compact music rebuild */
 .thoughtCollections{display:flex;gap:7px;overflow-x:auto;padding:5px 0 9px;border-bottom:1px solid #ffffff18;scrollbar-width:thin}.thoughtCollections button{border-radius:18px!important;padding:8px 13px!important}.thoughtCollections button.active{background:linear-gradient(120deg,#62578f,#365a75)!important;color:#fff}
