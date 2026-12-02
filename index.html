@@ -169,7 +169,7 @@ function taskDeletionKey(day,t){return String(day)+'|'+(t?.templateId?'template:
 function tasksFor(day){const deleted=new Set(data.deletedTaskKeys||[]);const raw=data.tasks[day]||[];return raw.filter(t=>!deleted.has(taskDeletionKey(day,t)))}
 function total(){return data.points||0}
 function monthName(d){return d.toLocaleDateString('ru-RU',{month:'long',year:'numeric'})}
-function renderHome(){let dt=new Date(selectedDay+'T12:00:00');$('#todayLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});$('#selectedDayText').textContent=dt.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let ts=tasksFor(selectedDay),done=ts.filter(t=>t.done).length;$('#tasks').innerHTML=ts.map((t,i)=>`<div class="task ${t.done?'done':''} ${t.carried?'task-carried':''}"><input type="checkbox" ${t.done?'checked':''} ${t.carried?'disabled':''} data-task="${i}"><div class="taskText"><div class="taskTitle">${esc(t.name)}</div>${t.category?`<span class="tag">${esc(t.category)}</span>`:''}</div><button class="taskCarry" data-carry="${i}" title="Перенести на следующий день" ${t.done||t.carried?'disabled':''}>⇢</button><button class="taskDel" data-del="${i}" aria-label="Удалить">✕</button></div>`).join('');$('#emptyTasks').classList.toggle('hide',ts.length>0);$('#dayProgress').textContent=`${done} / ${ts.length}`;$('#pointsBox').textContent=`✦ ${total()}`;$('#totalPoints').textContent=total();if($('#shopBalance'))$('#shopBalance').textContent=total();$('#pathSteps').innerHTML=ts.map(()=>'<span class="dot"></span>').join('');let pct=ts.length?done/ts.length:0;$('#walker').style.left=`${pct*100}%`;$('#dayStats').innerHTML=ts.length?`${done} из ${ts.length} выполнено<br>${done===ts.length?'✨ День завершён!':''}`:'Добавь задачи, чтобы начать.';renderCalendar();$$('[data-task]').forEach(el=>el.onchange=()=>toggleTask(+el.dataset.task));$$('[data-del]').forEach(el=>el.onclick=()=>deleteTask(+el.dataset.del));$$('[data-carry]').forEach(el=>el.onclick=()=>carryTask(+el.dataset.carry));bindTaskSwipe();}
+function renderHome(){let dt=new Date(selectedDay+'T12:00:00');$('#todayLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});$('#selectedDayText').textContent=dt.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let ts=tasksFor(selectedDay),done=ts.filter(t=>t.done).length;$('#tasks').innerHTML=ts.map((t,i)=>`<div class="task ${t.done?'done':''} ${t.carried?'task-carried':''}"><input type="checkbox" ${t.done?'checked':''} ${t.carried?'disabled':''} data-task="${i}"><div class="taskText"><div class="taskTitle">${esc(t.name)}</div>${t.category?`<span class="tag">${esc(t.category)}</span>`:''}</div><button class="taskCarry" data-carry="${i}" title="Перенести на следующий день" ${t.done||t.carried?'disabled':''}>⇢</button><button class="taskToUntimed" data-untimed="${i}" type="button" title="Перенести в безвременные задачи" ${t.done||t.carried?'disabled':''}>↓</button><button class="taskDel" data-del="${i}" aria-label="Удалить">✕</button></div>`).join('');$('#emptyTasks').classList.toggle('hide',ts.length>0);$('#dayProgress').textContent=`${done} / ${ts.length}`;$('#pointsBox').textContent=`✦ ${total()}`;$('#totalPoints').textContent=total();if($('#shopBalance'))$('#shopBalance').textContent=total();$('#pathSteps').innerHTML=ts.map(()=>'<span class="dot"></span>').join('');let pct=ts.length?done/ts.length:0;$('#walker').style.left=`${pct*100}%`;$('#dayStats').innerHTML=ts.length?`${done} из ${ts.length} выполнено<br>${done===ts.length?'✨ День завершён!':''}`:'Добавь задачи, чтобы начать.';renderCalendar();$$('[data-task]').forEach(el=>el.onchange=()=>toggleTask(+el.dataset.task));$$('[data-del]').forEach(el=>el.onclick=()=>deleteTask(+el.dataset.del));$('[data-carry]').forEach(el=>el.onclick=()=>carryTask(+el.dataset.carry));$('[data-untimed]').forEach(el=>el.onclick=()=>moveTaskToUntimed(+el.dataset.untimed));bindTaskSwipe();}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function carryTask(i){let ts=tasksFor(selectedDay),t=ts[i];if(!t||t.done||t.carried)return;let d=new Date(selectedDay+'T12:00:00');d.setDate(d.getDate()+1);let next=dateKey(d);let carryId=t.carryId||('carry_'+selectedDay+'_'+i+'_'+Date.now());t.carryId=carryId;t.carried=true;t.carriedTo=next;let dest=data.tasks[next]||(data.tasks[next]=[]);if(!dest.some(x=>x.carryId===carryId))dest.push({id:carryId,carryId,name:t.name,category:t.category||'',done:false,carrySource:selectedDay});save();renderHome();toast('Задача перенесена на следующий день.');}
 function bindTaskSwipe(){let start=null;$$('.task').forEach(el=>{el.addEventListener('touchstart',e=>{if(e.touches.length===1)start={x:e.touches[0].clientX,y:e.touches[0].clientY,idx:Number(el.querySelector('[data-carry]').dataset.carry)}},{passive:true});el.addEventListener('touchend',e=>{if(!start)return;let dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;if(dx>65&&Math.abs(dx)>Math.abs(dy)*1.3)carryTask(start.idx);start=null},{passive:true})})}
@@ -279,6 +279,38 @@ $('#musicShuffle').onclick=async()=>{let arr=(await musicItems()).filter(x=>x.bl
 
 // Reliable thought save/edit handler
 $('#saveThought').onclick=async()=>{let text=$('#thoughtText').value.trim(),title=$('#thoughtTitle').value.trim();if(!text&&!title)return toast('Запись пуста.');let files=[];for(let f of [...$('#thoughtFiles').files]){try{let dataUrl=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)});files.push({name:f.name,type:f.type,data:dataUrl})}catch(e){}}let entry={id:thoughtEditId||('th'+Date.now()),title,text,tags:$('#thoughtTags').value.split(',').map(x=>x.trim()).filter(Boolean),collection:$('#thoughtCollection').value,created:thoughtEditId?(data.thoughts.find(t=>t.id===thoughtEditId)?.created||Date.now()):Date.now(),files};if(thoughtEditId){let i=data.thoughts.findIndex(t=>t.id===thoughtEditId);if(i>=0)data.thoughts[i]=entry;thoughtEditId=null}else{data.thoughts=data.thoughts||[];data.thoughts.unshift(entry)}save();$('#thoughtTitle').value='';$('#thoughtText').value='';$('#thoughtTags').value='';$('#thoughtFiles').value='';renderThoughts();renderGraph();toast('Запись сохранена.');};$('#clearThought').onclick=()=>{ $('#thoughtTitle').value='';$('#thoughtText').value='';$('#thoughtTags').value='';$('#thoughtFiles').value='';thoughtEditId=null;};
+
+// Untimed task list and transfers.
+data.untimedTasks=data.untimedTasks||[];
+let untimedListFolded=true,untimedMoveIndex=null;
+const untimedModalMarkup='<div class="modal" id="untimedDateModal"><div class="panel"><h2>Выбрать день</h2><label for="untimedDate">Дата переноса</label><input class="input" type="date" id="untimedDate"><div class="flex"><button class="btn primary" id="untimedDateSave">Сохранить</button><button class="btn subtle" id="untimedDateCancel">Отмена</button></div></div></div>';
+document.body.insertAdjacentHTML('beforeend',untimedModalMarkup);
+const untimedCss=document.createElement('style');
+untimedCss.textContent='#untimedHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#untimedList{display:grid;gap:8px;margin-top:12px}#untimedList.collapsed{display:none}.untimedItem{display:flex;align-items:flex-start;gap:9px;padding:10px;background:#161e37;border:1px solid #ffffff15;border-radius:12px}.untimedText{flex:1;min-width:0;overflow-wrap:anywhere}.untimedMove{border:0;background:transparent;color:#c5b5ff;font-size:20px;cursor:pointer;padding:0 6px}#untimedDateModal .panel{max-width:340px}#untimedDateModal input{margin:10px 0}.taskCarry+.taskToUntimed{margin-left:8px}';
+document.head.appendChild(untimedCss);
+function renderUntimed(){
+ const host=$('#untimedList');if(!host)return;
+ host.innerHTML=data.untimedTasks.length?data.untimedTasks.map((t,i)=>'<div class="untimedItem"><div class="untimedText"><strong>'+esc(t.name)+'</strong>'+(t.category?'<div class="tag">'+esc(t.category)+'</div>':'')+'</div><button class="untimedMove" type="button" data-utmove="'+i+'" title="Перенести на выбранный день">↑</button><button class="taskDel" type="button" data-utdel="'+i+'" title="Удалить">✕</button></div>').join(''):'<div class="muted">Список пуст.</div>';
+ host.querySelectorAll('[data-utmove]').forEach(b=>b.onclick=()=>{untimedMoveIndex=+b.dataset.utmove;$('#untimedDate').value=selectedDay;modal('#untimedDateModal',true)});
+ host.querySelectorAll('[data-utdel]').forEach(b=>b.onclick=()=>{data.untimedTasks.splice(+b.dataset.utdel,1);save();renderUntimed()});
+}
+function moveTaskToUntimed(i){
+ const t=tasksFor(selectedDay)[i];if(!t||t.done||t.carried)return;
+ data.untimedTasks.push({id:'ut_'+Date.now()+'_'+Math.random().toString(36).slice(2),name:t.name,category:t.category||'',level:t.level||1,points:t.points||0});
+ data.deletedTaskKeys=data.deletedTaskKeys||[];const key=taskDeletionKey(selectedDay,t);
+ if(!data.deletedTaskKeys.includes(key))data.deletedTaskKeys.push(key);
+ if(t.templateId)data.recurringTemplates=(data.recurringTemplates||[]).filter(x=>x.id!==t.templateId);
+ const raw=data.tasks[selectedDay]||[],ri=raw.indexOf(t);if(ri>=0)raw.splice(ri,1);if(!raw.length)delete data.tasks[selectedDay];
+ save();renderHome();renderUntimed();toast('Задача перенесена в безвременные.');
+}
+$('#untimedToggle').onclick=()=>{untimedListFolded=!untimedListFolded;$('#untimedList').classList.toggle('collapsed',untimedListFolded);$('#untimedToggle').textContent=untimedListFolded?'Развернуть':'Свернуть'};
+$('#untimedDateCancel').onclick=()=>modal('#untimedDateModal',false);
+$('#untimedDateSave').onclick=()=>{
+ const day=$('#untimedDate').value;if(!day||untimedMoveIndex===null)return toast('Выбери дату.');
+ const t=data.untimedTasks[untimedMoveIndex];if(!t)return;
+ (data.tasks[day]||(data.tasks[day]=[])).push({...t,done:false,carried:false,templateId:undefined});
+ data.untimedTasks.splice(untimedMoveIndex,1);untimedMoveIndex=null;modal('#untimedDateModal',false);save();renderHome();renderUntimed();toast('Задача перенесена.');
+};
 
 /* Stardust startup render fix */
 try{renderHome();renderWords();renderFocusStats();renderHabits();renderWishes();renderThoughts();renderIdeas();}catch(e){console.error('Stardust startup render:',e)}
@@ -1010,73 +1042,6 @@ async function renderLastMusic(){let h=$('#lastMusicHome'),m;try{m=JSON.parse(lo
   $('#saveTask').onclick=()=>{let name=$('#taskName').value.trim();if(!name)return toast('Напиши название задачи');let category=$('#taskCategory').value.trim(),level=chosenLevel,pts=[0,1,3,5][level],repeat=$('#taskRepeat')?.value||'none';let task={name,category,done:false,level,points:pts};(data.tasks[selectedDay]||(data.tasks[selectedDay]=[])).push(task);if(repeat!=='none'){data.recurringTemplates=data.recurringTemplates||[];data.recurringTemplates.push({id:'rt_'+Date.now(),name,category,level,points:pts,repeat,weekday:$('#repeatWeekday').value,start:selectedDay})}$('#taskName').value=$('#taskCategory').value='';$('#taskRepeat').value='none';$('#repeatWeekday').classList.add('hide');chosenLevel=1;$('#taskLevel').querySelectorAll('[data-lvl]').forEach(x=>x.classList.remove('primary'));modal('#taskModal',false);save();renderHome()};
   data.recurringTemplates=data.recurringTemplates||[];
 
-  // Untimed tasks: this code must live inside the main app scope.
-  data.untimedTasks=data.untimedTasks||[];
-  let untimedFolded=true,untimedPending=null;
-  const untimedHost=$('#untimedList'),untimedToggle=$('#untimedToggle');
-  const untimedStyle=document.createElement('style');
-  untimedStyle.textContent=`
-    #untimedHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-    #untimedList{display:grid;gap:8px;margin-top:12px}
-    #untimedList.collapsed{display:none}
-    .untimedItem{display:flex;align-items:flex-start;gap:9px;padding:10px;background:#161e37;border:1px solid #ffffff15;border-radius:12px}
-    .untimedText{flex:1;min-width:0;overflow-wrap:anywhere}
-    .untimedMove,.taskToUntimed{border:0;background:transparent;color:#c5b5ff;font-size:20px;cursor:pointer;padding:0 6px;flex:0 0 auto}
-    .taskCarry+.taskToUntimed{margin-left:7px}
-    .taskToUntimed:disabled{opacity:.35}
-    #untimedDateModal .panel{max-width:340px}
-    #untimedDateModal input{margin:10px 0}
-  `;
-  document.head.appendChild(untimedStyle);
-  document.body.insertAdjacentHTML('beforeend',`<div class="modal" id="untimedDateModal"><div class="panel"><h2>Выбрать день</h2><label for="untimedDate">Дата переноса</label><input class="input" type="date" id="untimedDate"><div class="flex"><button class="btn primary" id="untimedDateSave">Сохранить</button><button class="btn subtle" id="untimedDateCancel">Отмена</button></div></div></div>`);
-  function renderUntimed(){
-    if(!untimedHost)return;
-    untimedHost.innerHTML=data.untimedTasks.length?data.untimedTasks.map((t,i)=>`<div class="untimedItem"><div class="untimedText"><strong>${esc(t.name)}</strong>${t.category?'<div class="tag">'+esc(t.category)+'</div>':''}</div><button class="untimedMove" data-utmove="${i}" title="Перенести на выбранный день">↑</button><button class="taskDel" data-utdel="${i}" title="Удалить">✕</button></div>`).join(''):'<div class="muted">Список пуст.</div>';
-    untimedHost.querySelectorAll('[data-utmove]').forEach(b=>b.onclick=()=>openUntimedDate(+b.dataset.utmove));
-    untimedHost.querySelectorAll('[data-utdel]').forEach(b=>b.onclick=()=>{data.untimedTasks.splice(+b.dataset.utdel,1);save();renderUntimed()});
-  }
-  function openUntimedDate(i){untimedPending=i;$('#untimedDate').value=today;modal('#untimedDateModal',true)}
-  $('#untimedDateCancel').onclick=()=>modal('#untimedDateModal',false);
-  $('#untimedDateSave').onclick=()=>{
-    const day=$('#untimedDate').value;
-    if(!day||untimedPending===null)return toast('Выбери дату.');
-    const t=data.untimedTasks[untimedPending];if(!t)return;
-    (data.tasks[day]||(data.tasks[day]=[])).push({...t,done:false,carried:false,templateId:undefined});
-    data.untimedTasks.splice(untimedPending,1);untimedPending=null;
-    modal('#untimedDateModal',false);save();renderHome();renderUntimed();toast('Задача перенесена.');
-  };
-  untimedToggle.onclick=()=>{
-    untimedFolded=!untimedFolded;
-    untimedHost.classList.toggle('collapsed',untimedFolded);
-    untimedToggle.textContent=untimedFolded?'Развернуть':'Свернуть';
-  };
-  const renderHomeBeforeUntimed=renderHome;
-  renderHome=function(){
-    renderHomeBeforeUntimed();
-    renderUntimed();
-    document.querySelectorAll('#tasks [data-carry]').forEach(b=>{
-      if(b.parentElement.querySelector('.taskToUntimed'))return;
-      const t=tasksFor(selectedDay)[+b.dataset.carry];if(!t)return;
-      const down=document.createElement('button');
-      down.type='button';down.className='taskToUntimed';down.textContent='↓';
-      down.title='Перенести в безвременные задачи';down.setAttribute('aria-label','Перенести в безвременные задачи');
-      down.disabled=!!t.done||!!t.carried;
-      down.onclick=()=>{
-        if(t.done||t.carried)return;
-        data.untimedTasks.push({id:'ut_'+Date.now()+'_'+Math.random().toString(36).slice(2),name:t.name,category:t.category||'',level:t.level||1,points:t.points||0});
-        data.deletedTaskKeys=data.deletedTaskKeys||[];
-        const key=taskDeletionKey(selectedDay,t);
-        if(!data.deletedTaskKeys.includes(key))data.deletedTaskKeys.push(key);
-        if(t.templateId)data.recurringTemplates=(data.recurringTemplates||[]).filter(x=>x.id!==t.templateId);
-        const raw=data.tasks[selectedDay]||[],rawIndex=raw.indexOf(t);
-        if(rawIndex>=0)raw.splice(rawIndex,1);
-        if(!raw.length)delete data.tasks[selectedDay];
-        save();renderHome();toast('Задача перенесена в безвременные.');
-      };
-      b.insertAdjacentElement('afterend',down);
-    });
-  };
-  window.renderHome=renderHome;
   renderWords();renderHome();
 })();
 
