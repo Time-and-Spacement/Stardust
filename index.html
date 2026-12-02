@@ -1009,6 +1009,74 @@ async function renderLastMusic(){let h=$('#lastMusicHome'),m;try{m=JSON.parse(lo
   const baseRenderHome=renderHome;window.renderHome=renderHome=function(){makeRecurring(selectedDay);baseRenderHome();};
   $('#saveTask').onclick=()=>{let name=$('#taskName').value.trim();if(!name)return toast('Напиши название задачи');let category=$('#taskCategory').value.trim(),level=chosenLevel,pts=[0,1,3,5][level],repeat=$('#taskRepeat')?.value||'none';let task={name,category,done:false,level,points:pts};(data.tasks[selectedDay]||(data.tasks[selectedDay]=[])).push(task);if(repeat!=='none'){data.recurringTemplates=data.recurringTemplates||[];data.recurringTemplates.push({id:'rt_'+Date.now(),name,category,level,points:pts,repeat,weekday:$('#repeatWeekday').value,start:selectedDay})}$('#taskName').value=$('#taskCategory').value='';$('#taskRepeat').value='none';$('#repeatWeekday').classList.add('hide');chosenLevel=1;$('#taskLevel').querySelectorAll('[data-lvl]').forEach(x=>x.classList.remove('primary'));modal('#taskModal',false);save();renderHome()};
   data.recurringTemplates=data.recurringTemplates||[];
+
+  // Untimed tasks: this code must live inside the main app scope.
+  data.untimedTasks=data.untimedTasks||[];
+  let untimedFolded=true,untimedPending=null;
+  const untimedHost=$('#untimedList'),untimedToggle=$('#untimedToggle');
+  const untimedStyle=document.createElement('style');
+  untimedStyle.textContent=`
+    #untimedHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    #untimedList{display:grid;gap:8px;margin-top:12px}
+    #untimedList.collapsed{display:none}
+    .untimedItem{display:flex;align-items:flex-start;gap:9px;padding:10px;background:#161e37;border:1px solid #ffffff15;border-radius:12px}
+    .untimedText{flex:1;min-width:0;overflow-wrap:anywhere}
+    .untimedMove,.taskToUntimed{border:0;background:transparent;color:#c5b5ff;font-size:20px;cursor:pointer;padding:0 6px;flex:0 0 auto}
+    .taskCarry+.taskToUntimed{margin-left:7px}
+    .taskToUntimed:disabled{opacity:.35}
+    #untimedDateModal .panel{max-width:340px}
+    #untimedDateModal input{margin:10px 0}
+  `;
+  document.head.appendChild(untimedStyle);
+  document.body.insertAdjacentHTML('beforeend',`<div class="modal" id="untimedDateModal"><div class="panel"><h2>Выбрать день</h2><label for="untimedDate">Дата переноса</label><input class="input" type="date" id="untimedDate"><div class="flex"><button class="btn primary" id="untimedDateSave">Сохранить</button><button class="btn subtle" id="untimedDateCancel">Отмена</button></div></div></div>`);
+  function renderUntimed(){
+    if(!untimedHost)return;
+    untimedHost.innerHTML=data.untimedTasks.length?data.untimedTasks.map((t,i)=>`<div class="untimedItem"><div class="untimedText"><strong>${esc(t.name)}</strong>${t.category?'<div class="tag">'+esc(t.category)+'</div>':''}</div><button class="untimedMove" data-utmove="${i}" title="Перенести на выбранный день">↑</button><button class="taskDel" data-utdel="${i}" title="Удалить">✕</button></div>`).join(''):'<div class="muted">Список пуст.</div>';
+    untimedHost.querySelectorAll('[data-utmove]').forEach(b=>b.onclick=()=>openUntimedDate(+b.dataset.utmove));
+    untimedHost.querySelectorAll('[data-utdel]').forEach(b=>b.onclick=()=>{data.untimedTasks.splice(+b.dataset.utdel,1);save();renderUntimed()});
+  }
+  function openUntimedDate(i){untimedPending=i;$('#untimedDate').value=today;modal('#untimedDateModal',true)}
+  $('#untimedDateCancel').onclick=()=>modal('#untimedDateModal',false);
+  $('#untimedDateSave').onclick=()=>{
+    const day=$('#untimedDate').value;
+    if(!day||untimedPending===null)return toast('Выбери дату.');
+    const t=data.untimedTasks[untimedPending];if(!t)return;
+    (data.tasks[day]||(data.tasks[day]=[])).push({...t,done:false,carried:false,templateId:undefined});
+    data.untimedTasks.splice(untimedPending,1);untimedPending=null;
+    modal('#untimedDateModal',false);save();renderHome();renderUntimed();toast('Задача перенесена.');
+  };
+  untimedToggle.onclick=()=>{
+    untimedFolded=!untimedFolded;
+    untimedHost.classList.toggle('collapsed',untimedFolded);
+    untimedToggle.textContent=untimedFolded?'Развернуть':'Свернуть';
+  };
+  const renderHomeBeforeUntimed=renderHome;
+  renderHome=function(){
+    renderHomeBeforeUntimed();
+    renderUntimed();
+    document.querySelectorAll('#tasks [data-carry]').forEach(b=>{
+      if(b.parentElement.querySelector('.taskToUntimed'))return;
+      const t=tasksFor(selectedDay)[+b.dataset.carry];if(!t)return;
+      const down=document.createElement('button');
+      down.type='button';down.className='taskToUntimed';down.textContent='↓';
+      down.title='Перенести в безвременные задачи';down.setAttribute('aria-label','Перенести в безвременные задачи');
+      down.disabled=!!t.done||!!t.carried;
+      down.onclick=()=>{
+        if(t.done||t.carried)return;
+        data.untimedTasks.push({id:'ut_'+Date.now()+'_'+Math.random().toString(36).slice(2),name:t.name,category:t.category||'',level:t.level||1,points:t.points||0});
+        data.deletedTaskKeys=data.deletedTaskKeys||[];
+        const key=taskDeletionKey(selectedDay,t);
+        if(!data.deletedTaskKeys.includes(key))data.deletedTaskKeys.push(key);
+        if(t.templateId)data.recurringTemplates=(data.recurringTemplates||[]).filter(x=>x.id!==t.templateId);
+        const raw=data.tasks[selectedDay]||[],rawIndex=raw.indexOf(t);
+        if(rawIndex>=0)raw.splice(rawIndex,1);
+        if(!raw.length)delete data.tasks[selectedDay];
+        save();renderHome();toast('Задача перенесена в безвременные.');
+      };
+      b.insertAdjacentElement('afterend',down);
+    });
+  };
+  window.renderHome=renderHome;
   renderWords();renderHome();
 })();
 
@@ -1078,23 +1146,5 @@ let fileInput=document.getElementById('musicFiles');if(fileInput){let old=fileIn
 </script>
 
 
-<script>
-/* Stardust: simplified untimed-task transfers, staged for website review */
-(()=>{
-  const style=document.createElement('style');style.textContent=`
-  #untimedPanel{margin-top:16px}#untimedHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#untimedList{display:grid;gap:8px;margin-top:12px}#untimedList.collapsed{display:none}.untimedItem{display:flex;align-items:flex-start;gap:9px;padding:10px;background:#161e37;border:1px solid #ffffff15;border-radius:12px}.untimedText{flex:1;min-width:0;overflow-wrap:anywhere}.untimedMove{border:0;background:transparent;color:#c5b5ff;font-size:20px;cursor:pointer;padding:0 5px}.taskToUntimed{border:0;background:transparent;color:#c5b5ff;font-size:20px;padding:0 5px;cursor:pointer;flex:0 0 auto}.taskToUntimed:disabled{opacity:.35}#untimedDateModal .panel{max-width:340px}#untimedDateModal input{margin:10px 0}
-  `;document.head.appendChild(style);
-  data.untimedTasks=data.untimedTasks||[];let folded=true;
-  document.body.insertAdjacentHTML('beforeend',`<div class="modal" id="untimedDateModal"><div class="panel"><h2>Выбрать день</h2><label for="untimedDate">Дата переноса</label><input class="input" type="date" id="untimedDate"><div class="flex"><button class="btn primary" id="untimedDateSave">Сохранить</button><button class="btn subtle" id="untimedDateCancel">Отмена</button></div></div></div>`);
-  const host=document.querySelector('#untimedList'),toggle=document.querySelector('#untimedToggle');
-  function renderUntimed(){if(!host)return;host.innerHTML=data.untimedTasks.length?data.untimedTasks.map((t,i)=>`<div class="untimedItem"><div class="untimedText"><strong>${esc(t.name)}</strong>${t.category?'<div class="tag">'+esc(t.category)+'</div>':''}</div><button class="untimedMove" data-utmove="${i}" title="Перенести на выбранный день">↑</button><button class="taskDel" data-utdel="${i}" title="Удалить">✕</button></div>`).join(''):'<div class="muted">Список пуст.</div>';host.querySelectorAll('[data-utmove]').forEach(b=>b.onclick=()=>openDate(+b.dataset.utmove));host.querySelectorAll('[data-utdel]').forEach(b=>b.onclick=()=>{let i=+b.dataset.utdel;data.untimedTasks.splice(i,1);save();renderUntimed()});}
-  toggle.onclick=()=>{folded=!folded;host.classList.toggle('collapsed',folded);toggle.textContent=folded?'Развернуть':'Свернуть'};
-  let pending=null;function openDate(i){pending=i;document.querySelector('#untimedDate').value=today;modal('#untimedDateModal',true)}
-  document.querySelector('#untimedDateCancel').onclick=()=>modal('#untimedDateModal',false);
-  document.querySelector('#untimedDateSave').onclick=()=>{let day=document.querySelector('#untimedDate').value;if(!day||pending===null)return toast('Выбери дату.');let t=data.untimedTasks[pending];if(!t)return;let arr=data.tasks[day]||(data.tasks[day]=[]);arr.push({...t,done:false,carried:false,templateId:undefined});data.untimedTasks.splice(pending,1);pending=null;modal('#untimedDateModal',false);save();renderHome();renderUntimed();toast('Задача перенесена.')};
-  const oldRenderHome=renderHome;renderHome=function(){oldRenderHome();document.querySelectorAll('#tasks [data-carry]').forEach(b=>{let i=+b.dataset.carry,tasks=tasksFor(selectedDay),t=tasks[i];if(!t)return;let down=document.createElement('button');down.className='taskToUntimed';down.textContent='↓';down.title='Перенести в безвременные задачи';down.setAttribute('aria-label','Перенести в безвременные задачи');down.disabled=!!t.done;down.onclick=()=>{if(!t||t.done)return;data.untimedTasks=data.untimedTasks||[];data.untimedTasks.push({id:'ut_'+Date.now()+'_'+Math.random().toString(36).slice(2),name:t.name,category:t.category||'',level:t.level||1,points:t.points||0});data.deletedTaskKeys=data.deletedTaskKeys||[];let dk=taskDeletionKey(selectedDay,t);if(!data.deletedTaskKeys.includes(dk))data.deletedTaskKeys.push(dk);if(t.templateId)data.recurringTemplates=(data.recurringTemplates||[]).filter(x=>x.id!==t.templateId);let raw=data.tasks[selectedDay]||[],ri=raw.indexOf(t);if(ri>=0)raw.splice(ri,1);if(!raw.length)delete data.tasks[selectedDay];save();renderHome();renderUntimed();toast('Задача перенесена в безвременные.')};b.parentElement.insertBefore(down,b.nextSibling)};};
-  renderUntimed();
-  renderHome();
-})();
-</script>
+
 </body></html>
