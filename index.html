@@ -477,7 +477,7 @@ const habitCSS=document.createElement('style');habitCSS.textContent=`
 .habitTable{min-width:680px!important;width:max-content!important;table-layout:fixed!important}
 .habitTable th:first-child,.habitTable td:first-child{position:sticky!important;left:0!important;z-index:3!important;background:var(--panel)!important;width:150px!important;min-width:150px!important;max-width:150px!important;text-align:left!important;box-shadow:5px 0 12px #0003}
 .habitTable thead th:first-child{z-index:5!important}
-@media(max-width:700px){.habitTable{min-width:680px!important}.habitTable th:first-child,.habitTable td:first-child{width:125px!important;min-width:125px!important;max-width:125px!important}}
+@media(max-width:700px){.projectCard{width:100%;min-width:0;box-sizing:border-box}.projectHead{display:block;width:100%}.projectHead h2{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.projectActions{display:grid;width:100%;grid-template-columns:1fr 1fr;margin-top:9px}.projectActions .btn{width:100%;min-width:0;box-sizing:border-box}.habitTable{min-width:680px!important}.habitTable th:first-child,.habitTable td:first-child{width:125px!important;min-width:125px!important;max-width:125px!important}}
 `;document.head.appendChild(habitCSS);
 // 5. Name the home progress area as the requested personal orbit.
 const orbitTitle=$('#home .pathWrap')?.previousElementSibling?.querySelector('h2');if(orbitTitle)orbitTitle.textContent='Моя орбита';
