@@ -1205,6 +1205,34 @@ let fileInput=document.getElementById('musicFiles');if(fileInput){let old=fileIn
 
 
 
+
+<script>
+(function(){
+  const button=document.getElementById('startQuiz');
+  if(!button)return;
+  button.onclick=null;
+  let lastStart=0;
+  function launch(e){
+    if(e){e.preventDefault();e.stopPropagation();}
+    const now=Date.now();
+    if(now-lastStart<500)return;
+    lastStart=now;
+    const words=(data.words||[]).filter(w=>!w.learned&&w.ru);
+    if(words.length<4){toast('Для теста нужно минимум 4 неизученных слова с переводом.');return;}
+    const pool=shuffleArray(words);
+    quiz={pool:pool.slice(0,Math.min(10,pool.length)),idx:0,correct:0,start:Date.now()};
+    document.getElementById('quizScreen').classList.add('open');
+    document.getElementById('quizResult').classList.add('hide');
+    document.getElementById('quizQuestion').classList.remove('hide');
+    document.getElementById('quizAnswers').classList.remove('hide');
+    if(quizTimerHandle)clearInterval(quizTimerHandle);
+    quizTimerHandle=setInterval(updateQuizTimer,250);
+    quizNext();
+  }
+  button.addEventListener('pointerup',launch);
+  button.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();});
+})();
+</script>
 </body></html>
 
 
@@ -1221,34 +1249,4 @@ let fileInput=document.getElementById('musicFiles');if(fileInput){let old=fileIn
  $('#taskEditCancel').onclick=()=>modal('#taskEditModal',false);
  $('#taskEditSave').onclick=()=>{const t=editKind==='untimed'?data.untimedTasks[editIndex]:tasksFor(selectedDay)[editIndex];if(!t)return;t.category=$('#taskEditCategory').value.trim();t.level=editLevel;t.points=[0,1,3,5][editLevel];t.updatedAt=Date.now();save();modal('#taskEditModal',false);renderHome();renderUntimed();toast('Задача обновлена.')};
 })();
-</script>
-
-
-
-<!-- Reliable vocabulary review button binding -->
-<script>
-function startStardustQuiz(){
-  const words=(data.words||[]).filter(w=>!w.learned&&w.ru);
-  if(words.length<4){
-    toast('Для теста нужно минимум 4 неизученных слова с переводом.');
-    return;
-  }
-  const pool=shuffleArray(words);
-  quiz={pool:pool.slice(0,Math.min(10,pool.length)),idx:0,correct:0,start:Date.now()};
-  const screen=$('#quizScreen');
-  screen.classList.add('open');
-  $('#quizResult').classList.add('hide');
-  $('#quizQuestion').classList.remove('hide');
-  $('#quizAnswers').classList.remove('hide');
-  if(quizTimerHandle)clearInterval(quizTimerHandle);
-  quizTimerHandle=setInterval(updateQuizTimer,250);
-  quizNext();
-}
-document.addEventListener('click',function(e){
-  const button=e.target.closest('#startQuiz');
-  if(!button)return;
-  e.preventDefault();
-  e.stopPropagation();
-  startStardustQuiz();
-},true);
 </script>
