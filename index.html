@@ -905,10 +905,10 @@ async function renderLastMusic(){let h=$('#lastMusicHome'),m;try{m=JSON.parse(lo
  try{paint();cleanStats()}catch(e){console.warn('Stardust visual correction:',e)}
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* Stardust cloud sync: account, JSON data, IndexedDB media and offline music. */
-(()=>{
+(function initCloudAfterLibrary(){
+ function startCloud(){
  'use strict';
  const SUPABASE_URL='https://lwkpogchymuhqmzbwsah.supabase.co';
  const SUPABASE_KEY='sb_publishable_m4NSZX6Bd3rId4hNjpugKg_5sRMRnQp';
@@ -1089,6 +1089,25 @@ async function renderLastMusic(){let h=$('#lastMusicHome'),m;try{m=JSON.parse(lo
  window.addEventListener('online',schedule);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullIfChanged()});
  setInterval(pullIfChanged,12000);
+  }
+  const sources=[
+   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
+   'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'
+  ];
+  const status=document.getElementById('sdCloudStatus');
+  let index=0;
+  function fail(){if(status)status.textContent='Не удалось загрузить модуль облачной синхронизации. Проверь подключение к интернету.';}
+  function loadNext(){
+   if(index>=sources.length){fail();return;}
+   const src=sources[index++],script=document.createElement('script');
+   let finished=false;
+   const timeout=setTimeout(()=>{if(finished)return;finished=true;script.remove();loadNext();},9000);
+   script.src=src;script.async=true;
+   script.onload=()=>{if(finished)return;finished=true;clearTimeout(timeout);if(window.supabase?.createClient)startCloud();else loadNext();};
+   script.onerror=()=>{if(finished)return;finished=true;clearTimeout(timeout);loadNext();};
+   document.head.appendChild(script);
+  }
+  loadNext();
 })();
 </script>
 <script>
