@@ -195,7 +195,7 @@ $('#toggleWordList').onclick=()=>{wordListCollapsed=!wordListCollapsed;renderWor
 $('#flipCard').onclick=()=>$('#flash')?.classList.toggle('flipped');$('#prevCard').onclick=()=>{cardIndex--;renderCard()};$('#nextCard').onclick=()=>{cardIndex++;renderCard()};
 $('#startQuiz').onclick=startQuiz;$('#closeQuiz').onclick=()=>{$('#quizScreen').classList.remove('open');quiz=null;if(quizTimerHandle)clearInterval(quizTimerHandle);quizTimerHandle=null};function startQuiz(){let words=activeWords().filter(w=>w.ru);if(words.length<4){toast('Для теста нужно минимум 4 неизученных слова с переводом.');return}let pool=shuffleArray(words);quiz={pool:pool.slice(0,Math.min(10,pool.length)),idx:0,correct:0,start:Date.now()};$('#quizScreen').classList.add('open');$('#quizResult').classList.add('hide');$('#quizQuestion').classList.remove('hide');$('#quizAnswers').classList.remove('hide');if(quizTimerHandle)clearInterval(quizTimerHandle);quizTimerHandle=setInterval(updateQuizTimer,250);quizNext()}
 function updateQuizTimer(){if(!quiz)return;let elapsed=(Date.now()-quiz.start)/1000;$('#quizMeta').textContent=`Вопрос ${Math.min(quiz.idx+1,quiz.pool.length)} / ${quiz.pool.length} · ${formatTime(elapsed)}`}
-function quizNext(){if(quiz.idx>=quiz.pool.length){quizFinish();return}let w=quiz.pool[quiz.idx],choices=[w.ru];let others=activeWords().filter(x=>x.ru&&x.ru!==w.ru).map(x=>x.ru);choices=choices.concat(shuffleArray(others).slice(0,3));choices=shuffleArray(choices);$('#quizQuestion').textContent=w.en;$('#quizAnswers').innerHTML=choices.map(c=>`<button class="answer">${esc(c)}</button>`).join('');updateQuizTimer();$$('.answer').forEach(b=>b.onclick=()=>{let right=b.textContent===w.ru;b.classList.add(right?'correct':'wrong');$$('.answer').forEach(x=>x.disabled=true);if(right)quiz.correct++;setTimeout(()=>{quiz.idx++;quizNext()},100)})}
+function quizNext(){if(quiz.idx>=quiz.pool.length){quizFinish();return}let w=quiz.pool[quiz.idx],choices=[w.ru];let others=(data.words||[]).filter(x=>!x.learned&&x.ru&&x.ru!==w.ru).map(x=>x.ru);choices=choices.concat(shuffleArray(others).slice(0,3));choices=shuffleArray(choices);$('#quizQuestion').textContent=w.en;$('#quizAnswers').innerHTML=choices.map(c=>`<button class="answer">${esc(c)}</button>`).join('');updateQuizTimer();$$('.answer').forEach(b=>b.onclick=()=>{let right=b.textContent===w.ru;b.classList.add(right?'correct':'wrong');$$('.answer').forEach(x=>x.disabled=true);if(right)quiz.correct++;setTimeout(()=>{quiz.idx++;quizNext()},100)})}
 function quizFinish(){let elapsed=Math.floor((Date.now()-quiz.start)/1000);if(quiz.pool.length===10&&quiz.correct===10){let old=localStorage.getItem('stardust_quiz_best_10');if(old===null||elapsed<Number(old))localStorage.setItem('stardust_quiz_best_10',String(elapsed));}let best=localStorage.getItem('stardust_quiz_best_10');let bestEl=document.getElementById('quizBestTime');if(bestEl)bestEl.textContent=best!==null?'Моё лучшее время (10/10): '+formatTime(Number(best)):'Моё лучшее время (10/10): пока нет';if(quizTimerHandle)clearInterval(quizTimerHandle);quizTimerHandle=null;$('#quizQuestion').classList.add('hide');$('#quizAnswers').classList.add('hide');$('#quizResult').classList.remove('hide');$('#quizResult').innerHTML=`<h2>Тест завершён ✦</h2><div class="stat"><strong>${quiz.correct} / ${quiz.pool.length}</strong><p>Правильных ответов</p><strong>${formatTime(elapsed)}</strong><p>Твоё время</p></div><button class="btn primary" style="margin-top:15px" id="quizDone">Вернуться</button>`;$('#quizDone').onclick=()=>{$('#quizScreen').classList.remove('open');quiz=null}}
 wordListCollapsed=true;$('#vocabPanel').classList.add('vocabCollapsed');$('#toggleWordList').textContent='Развернуть список слов';$('#toggleWordList').setAttribute('aria-expanded','false');$('#toggleWordList').onclick=()=>{wordListCollapsed=!wordListCollapsed;$('#vocabPanel').classList.toggle('vocabCollapsed',wordListCollapsed);$('#toggleWordList').textContent=wordListCollapsed?'Развернуть список слов':'Свернуть список слов';$('#toggleWordList').setAttribute('aria-expanded',String(!wordListCollapsed))};
 $('#textFile').onchange=async e=>{let f=e.target.files[0];if(f){$('#reader').textContent=await f.text();$('#readerTitle').textContent=f.name;e.target.value=''}};$('#pasteTextBtn').onclick=()=>modal('#pasteModal',true);$('#cancelPaste').onclick=()=>modal('#pasteModal',false);$('#confirmPaste').onclick=()=>{$('#reader').textContent=$('#pasteText').value;$('#readerTitle').textContent='Вставленный текст';modal('#pasteModal',false);$('#pasteText').value=''};$('#clearReader').onclick=()=>{$('#reader').textContent='Загрузи текст или вставь его сюда.';$('#readerTitle').textContent=''};
@@ -1207,36 +1207,6 @@ let fileInput=document.getElementById('musicFiles');if(fileInput){let old=fileIn
 
 
 <script>
-(function(){
-  const button=document.getElementById('startQuiz');
-  if(!button)return;
-  button.onclick=null;
-  let lastStart=0;
-  function launch(e){
-    if(e){e.preventDefault();e.stopPropagation();}
-    const now=Date.now();
-    if(now-lastStart<500)return;
-    lastStart=now;
-    const words=(data.words||[]).filter(w=>!w.learned&&w.ru);
-    if(words.length<4){toast('Для теста нужно минимум 4 неизученных слова с переводом.');return;}
-    const pool=shuffleArray(words);
-    quiz={pool:pool.slice(0,Math.min(10,pool.length)),idx:0,correct:0,start:Date.now()};
-    document.getElementById('quizScreen').classList.add('open');
-    document.getElementById('quizResult').classList.add('hide');
-    document.getElementById('quizQuestion').classList.remove('hide');
-    document.getElementById('quizAnswers').classList.remove('hide');
-    if(quizTimerHandle)clearInterval(quizTimerHandle);
-    quizTimerHandle=setInterval(updateQuizTimer,250);
-    quizNext();
-  }
-  button.addEventListener('pointerup',launch);
-  button.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();});
-})();
-</script>
-</body></html>
-
-
-<script>
 /* Task category and level editor */
 (()=>{
  const markup='<div class="modal" id="taskEditModal"><div class="panel"><h2>Изменить задачу</h2><label for="taskEditCategory">Категория</label><input class="input" id="taskEditCategory" placeholder="Например, учёба"><label style="display:block;margin-top:12px">Уровень</label><div id="taskEditLevels" style="display:flex;flex-direction:column-reverse;gap:6px;margin-top:6px"><button type="button" class="btn subtle" data-edit-level="1">LV 1 · Лёгкое · 1 балл</button><button type="button" class="btn subtle" data-edit-level="2">LV 2 · Среднее · 3 балла</button><button type="button" class="btn subtle" data-edit-level="3">LV 3 · Тяжёлое · 5 баллов</button></div><div class="flex" style="margin-top:16px"><button type="button" class="btn primary" id="taskEditSave">Сохранить</button><button type="button" class="btn subtle" id="taskEditCancel">Отмена</button></div></div></div>';
@@ -1250,3 +1220,35 @@ let fileInput=document.getElementById('musicFiles');if(fileInput){let old=fileIn
  $('#taskEditSave').onclick=()=>{const t=editKind==='untimed'?data.untimedTasks[editIndex]:tasksFor(selectedDay)[editIndex];if(!t)return;t.category=$('#taskEditCategory').value.trim();t.level=editLevel;t.points=[0,1,3,5][editLevel];t.updatedAt=Date.now();save();modal('#taskEditModal',false);renderHome();renderUntimed();toast('Задача обновлена.')};
 })();
 </script>
+
+<script>
+/* One delegated click handler: works with touch, mouse and keyboard activation. */
+(function(){
+  let lastStart=0;
+  document.addEventListener('click',function(event){
+    const button=event.target.closest('#startQuiz');
+    if(!button)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const now=Date.now();
+    if(now-lastStart<400)return;
+    lastStart=now;
+    const words=(data.words||[]).filter(w=>!w.learned&&w.en&&w.ru);
+    if(words.length<4){
+      toast('Для теста нужно минимум 4 неизученных слова с переводом.');
+      return;
+    }
+    const pool=shuffleArray(words);
+    quiz={pool:pool.slice(0,Math.min(10,pool.length)),idx:0,correct:0,start:Date.now()};
+    const screen=document.getElementById('quizScreen');
+    screen.classList.add('open');
+    document.getElementById('quizResult').classList.add('hide');
+    document.getElementById('quizQuestion').classList.remove('hide');
+    document.getElementById('quizAnswers').classList.remove('hide');
+    if(quizTimerHandle)clearInterval(quizTimerHandle);
+    quizTimerHandle=setInterval(updateQuizTimer,250);
+    quizNext();
+  },true);
+})();
+</script>
+</body></html>
