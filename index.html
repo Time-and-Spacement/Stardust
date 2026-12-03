@@ -1223,3 +1223,32 @@ let fileInput=document.getElementById('musicFiles');if(fileInput){let old=fileIn
 })();
 </script>
 
+
+
+<!-- Reliable vocabulary review button binding -->
+<script>
+function startStardustQuiz(){
+  const words=(data.words||[]).filter(w=>!w.learned&&w.ru);
+  if(words.length<4){
+    toast('Для теста нужно минимум 4 неизученных слова с переводом.');
+    return;
+  }
+  const pool=shuffleArray(words);
+  quiz={pool:pool.slice(0,Math.min(10,pool.length)),idx:0,correct:0,start:Date.now()};
+  const screen=$('#quizScreen');
+  screen.classList.add('open');
+  $('#quizResult').classList.add('hide');
+  $('#quizQuestion').classList.remove('hide');
+  $('#quizAnswers').classList.remove('hide');
+  if(quizTimerHandle)clearInterval(quizTimerHandle);
+  quizTimerHandle=setInterval(updateQuizTimer,250);
+  quizNext();
+}
+document.addEventListener('click',function(e){
+  const button=e.target.closest('#startQuiz');
+  if(!button)return;
+  e.preventDefault();
+  e.stopPropagation();
+  startStardustQuiz();
+},true);
+</script>
