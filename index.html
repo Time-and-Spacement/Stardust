@@ -240,7 +240,7 @@ function weekStart(d=new Date()){let x=new Date(d);x.setHours(12,0,0,0);let day=
 function shiftDate(key,amount){let x=new Date(key+'T12:00:00');x.setDate(x.getDate()+amount);return dateKey(x)}
 function weekKeys(start){return Array.from({length:7},(_,i)=>shiftDate(start,i))}
 function habitDates(h){h.dates=h.dates||[];h.rewarded=h.rewarded||[];h.rewardedWeeks=h.rewardedWeeks||[];return h.dates}
-function checkHabitRewards(h,start){let keys=weekKeys(start);if(keys.every(d=>habitDates(h).includes(d))&&!h.rewardedWeeks.includes(start)){const awarded=recordPointEvent('habit-reward:'+(h.id||encodeURIComponent(String(h.name||'').trim().toLocaleLowerCase()))+':'+start,5);h.rewardedWeeks.push(start);if(awarded){h.earned=(h.earned||0)+5;toast(`Привычка «${h.name}»: +5 баллов ✦`)}}}
+function checkHabitRewards(h,start){let keys=weekKeys(start);if(keys.every(d=>habitDates(h).includes(d))&&!h.rewardedWeeks.includes(start)){const awarded=recordPointEvent('habit-reward:'+(h.id||encodeURIComponent(String(h.name||'').trim().toLocaleLowerCase()))+':'+start,5);h.rewardedWeeks.push(start);if(awarded){h.earned=(h.earned||0)+5;save();toast(`Привычка «${h.name}»: +5 баллов ✦`)}}}
 function renderHabits(){const host=$('#habitList');const previousHabitScroll=host.querySelector('.habitTableWrap')?.scrollLeft||0;
  // Merge duplicate habit rows by normalized name, preserving dates and reward history.
  const merged=[],seen=new Map();
