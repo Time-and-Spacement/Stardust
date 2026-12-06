@@ -1153,15 +1153,19 @@ renderThoughts();
    const stops=[];
    for(let i=0;i<segments;i++){
     const from=i/segments*360,to=(i+1)/segments*360;
-    const nature=document.documentElement.dataset.stardustTheme?.startsWith('nature');
-    const bright=document.documentElement.dataset.stardustTheme==='nature-bright';
-    stops.push(`${i<done?(nature?(bright?'#6f9c64':'#a9c987'):'#b99aff'):(nature?(bright?'#dce8d5':'#294638'):'#594775')} ${from}deg ${to}deg`);
+    const theme=document.documentElement.dataset.stardustTheme||'cosmic-dark';
+    const nature=theme.startsWith('nature');
+    const bright=theme.endsWith('bright');
+    const cosmicBright=theme==='cosmic-bright';
+    stops.push(`${i<done?(nature?(bright?'#6f9c64':'#a9c987'):(cosmicBright?'#a99be8':'#b99aff')):(nature?(bright?'#dce8d5':'#294638'):(cosmicBright?'#d5def0':'#594775'))} ${from}deg ${to}deg`);
    }
-   const nature=document.documentElement.dataset.stardustTheme?.startsWith('nature');
-   const bright=document.documentElement.dataset.stardustTheme==='nature-bright';
+   const theme=document.documentElement.dataset.stardustTheme||'cosmic-dark';
+   const nature=theme.startsWith('nature');
+   const bright=theme.endsWith('bright');
+   const cosmicBright=theme==='cosmic-bright';
    button.style.setProperty('background',`conic-gradient(from -90deg,${stops.join(',')})`,'important');
-   button.style.setProperty('color',nature?(bright?'#294a30':'#f0f5e9'):'#fff','important');
-   button.style.setProperty('text-shadow',nature?'none':'0 1px 3px #17102c','important');
+   button.style.setProperty('color',nature?(bright?'#294a30':'#f0f5e9'):(cosmicBright?'#263052':'#fff'),'important');
+   button.style.setProperty('text-shadow',nature||cosmicBright?'none':'0 1px 3px #17102c','important');
    button.style.setProperty('border','0','important');
    button.style.setProperty('outline','0','important');
    button.style.setProperty('box-shadow','none','important');
@@ -1642,6 +1646,33 @@ let fileInput=document.getElementById('musicFiles');if(fileInput){let old=fileIn
 .futureListsPanel{min-width:0}.futureListsHead{display:flex;align-items:center;justify-content:space-between;gap:8px}.futureListsHead h2{margin:0}.futureListsRail{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:10px 2px 6px;touch-action:pan-x}.futureListCard{position:relative;flex:0 0 min(78vw,245px);min-height:180px;max-height:225px;overflow:hidden;border:1px solid #ffffff25;border-radius:16px;padding:13px;background:linear-gradient(145deg,#4b3b70,#202b4d);scroll-snap-align:start;background-size:cover;background-position:center}.futureListCard:before{content:"";position:absolute;inset:0;background:#10172d88;pointer-events:none}.futureListCard>*{position:relative}.futureListTitle{font-weight:700;font-size:16px;margin:0 36px 8px 0;overflow-wrap:anywhere}.futureListItems{font-size:13px;line-height:1.55;max-height:112px;overflow:hidden}.futureListItems label{display:flex;gap:7px;align-items:flex-start;margin:3px 0}.futureListItems input,.futureListModalCard input[type=checkbox]{margin-top:3px;accent-color:#b6a2ff}.futureListItems .done,.futureListModalCard .done{text-decoration:line-through;opacity:.65}.futureListExpand{position:absolute!important;right:8px;top:8px;width:32px;height:32px;padding:0;border-radius:9px}.futureListModal{position:fixed;inset:0;z-index:60;background:#050711ed;display:none;align-items:center;justify-content:center;padding:2.5vh 2.5vw}.futureListModal.open{display:flex}.futureListModalCard{width:min(82vw,560px);height:95vh;max-width:560px;background:var(--panel2);border:1px solid #ffffff30;border-radius:20px;padding:16px;display:flex;flex-direction:column;overflow:hidden;background-size:cover;background-position:center;position:relative}.futureListModalCard:before{content:"";position:absolute;inset:0;background:#10172d44;pointer-events:none}.futureListModalCard>*{position:relative}.futureListModalCard .futureListScroll{overflow:auto;min-height:0;flex:1;padding:8px 2px}.futureListModalCard .futureListScroll label{display:flex;gap:10px;padding:9px 4px;border-bottom:1px solid #ffffff18;align-items:flex-start}.futureListModalCard input[type=checkbox]{width:25px;height:25px;min-width:25px;flex:0 0 25px;margin:2px 3px 0 0;accent-color:#b6a2ff;cursor:pointer}.futureListView .futureViewItem{display:flex;gap:14px;align-items:center;padding:12px 6px;border-bottom:1px solid #ffffff24;font-size:17px;line-height:1.5;cursor:pointer}.futureListView .futureViewItem input[type=checkbox]{width:28px;height:28px;min-width:28px;flex:0 0 28px;margin:0 3px 0 0;accent-color:#b6a2ff;cursor:pointer}.futureListEditor{display:grid;gap:8px;position:relative;z-index:3;flex:0 0 auto;pointer-events:auto}.futureListEditor button,.futureThemeRow button{pointer-events:auto;touch-action:manipulation}.futureThemeRow{display:flex;gap:8px;flex-wrap:wrap}.futureTheme{width:42px;height:34px;border-radius:9px;border:2px solid #ffffff55;cursor:pointer}.thoughtControls{display:flex;justify-content:flex-end;gap:8px;margin:8px 0}.thoughtCollections [draggable=true]{cursor:grab}.thoughtCollections [data-dragging=true]{opacity:.45}.thoughtCollections [data-drop-target=true]{outline:2px solid var(--accent2)}.blogEditBtn{margin-right:8px}.reader{white-space:normal!important}.reader .readerDocument{white-space:pre-wrap;overflow-wrap:anywhere}.reader .readerDocument h1,.reader .readerDocument h2,.reader .readerDocument h3{line-height:1.35}.reader .readerWarn{padding:10px;border:1px solid #d5a45a66;border-radius:10px;color:#e8c994;margin-bottom:10px}.reader .readerPageNo{text-align:center;color:var(--muted);font-size:12px;margin:8px 0}
 @media(max-width:600px){.futureListsHead{align-items:flex-start;flex-wrap:wrap}.futureListCard{flex-basis:78vw}.futureListModal{padding:1.5vh 2vw}.futureListModalCard{padding:12px}}
 
+/* Restore native horizontal swiping for the Thoughts category rail. */
+.thoughtCollections{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;max-width:100%;width:100%;touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
+.thoughtCollections>[data-thfilter],.thoughtCollections>#addThoughtTypeBtn{flex:0 0 auto!important;white-space:nowrap}
+.thoughtCollections [data-thfilter]{touch-action:pan-x pan-y!important}
+/* Cosmic headings and bright-theme controls use the same deliberate visual treatment as the forest theme. */
+html[data-stardust-theme^="cosmic"] body .topline h1{color:var(--text);text-shadow:0 2px 16px color-mix(in srgb,var(--accent) 25%,transparent)}
+html[data-stardust-theme^="cosmic"] body .panel h2:after{content:" ✦";color:var(--accent2);text-shadow:0 0 10px color-mix(in srgb,var(--accent) 30%,transparent)}
+html[data-stardust-theme="cosmic-bright"] body .calendar button.selected{background:#d9d2f5!important;color:#30265b!important}
+html[data-stardust-theme="cosmic-bright"] body .calendar button.today{border-color:#6f62bd!important;color:#30265b!important}
+html[data-stardust-theme="cosmic-bright"] body .habitMark{background:#edf1fb!important;color:#394563!important;border-color:#aab8d5!important}
+html[data-stardust-theme="cosmic-bright"] body .habitMark.checked{background:#d7e9e4!important;color:#285d50!important;border-color:#7aab9b!important}
+html[data-stardust-theme="cosmic-bright"] body .historyDot{background:#e8edf8!important;color:#3a4664!important}
+html[data-stardust-theme="cosmic-bright"] body .historyDot.done{background:#d4e9e1!important;color:#285d50!important}
+html[data-stardust-theme="cosmic-bright"] body .taskLevelBadge,html[data-stardust-theme="cosmic-bright"] body .tag{background:#e7e2f8!important;color:#443777!important;border-color:#b9addd!important}
+html[data-stardust-theme="cosmic-bright"] body .thoughtTag{background:#e5eafa!important;color:#34466c!important;border-color:#b8c5e0!important}
+html[data-stardust-theme="cosmic-bright"] body .stat,html[data-stardust-theme="cosmic-bright"] body .answer,html[data-stardust-theme="cosmic-bright"] body .gameTile,html[data-stardust-theme="cosmic-bright"] body .flashface{background:#f1f4fc!important;color:#283452!important;border-color:#bdc9df!important}
+html[data-stardust-theme="cosmic-bright"] body .gameTile.selected,html[data-stardust-theme="cosmic-bright"] body .answer:hover{background:#e0e6f8!important;color:#283452!important;border-color:#8f9ecb!important}
+/* Future-list text contrast can be selected independently of the background image. */
+.futureTextToneRow{display:flex;gap:8px;flex-wrap:wrap}
+.futureTextToneRow button{flex:1 1 130px}
+.futureListCard.futureTextDark:before{background:linear-gradient(180deg,#ffffff65,#ffffff85)!important}
+.futureListCard.futureTextDark,.futureListModalCard.futureTextDark{color:#20283a!important;text-shadow:none!important}
+.futureListCard.futureTextDark .futureListDots,.futureListCard.futureTextDark .futureListCount{color:#303b50!important}
+.futureListModalCard.futureTextDark:before{background:#ffffff78!important}
+.futureListModalCard.futureTextDark .futureListDots{color:#536078!important}
+.futureListModalCard.futureTextDark .futureModalHead h2,.futureListModalCard.futureTextDark .futureViewItem,.futureListModalCard.futureTextDark .futureEditItem{color:#20283a!important}
+
 /* Future lists: compact vertical cards, clear themes, dedicated full-list view */
 .futureListsRail{display:flex;flex-direction:row;align-items:stretch;gap:12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;overscroll-behavior-y:auto;scroll-snap-type:x mandatory;padding:12px 3px 10px;touch-action:pan-x; -webkit-overflow-scrolling:touch}
 .futureListCard{position:relative;box-sizing:border-box;flex:0 0 154px;width:154px;height:218px;min-height:218px;max-height:218px;overflow:hidden;border:1px solid #ffffff45;border-radius:15px;padding:12px 10px 10px;background-size:cover;background-position:center;scroll-snap-align:start;display:flex;flex-direction:column;gap:0}
@@ -1696,31 +1727,33 @@ const futureBg=l=>l.image?"url('"+l.image+"')":(themes.find(t=>t[0]===l.theme)?.
 function renderFutureLists(){
 window.renderFutureLists=renderFutureLists;
 const rail=qSel('#futureListsRail'),empty=qSel('#futureListsEmpty');if(!rail)return;
-rail.innerHTML=data.futureLists.map(l=>'<article class="futureListCard" style="background-image:'+futureBg(l)+'" data-swipe-exclude><button class="btn subtle futureListExpand" data-future-open="'+escH(l.id)+'" aria-label="Развернуть список">⤢</button><button class="btn subtle futureListDelete" data-future-delete="'+escH(l.id)+'" aria-label="Удалить список">×</button><h3 class="futureListTitle">'+escH(l.name||'Список')+'</h3><div class="futureListDots">············</div><div class="futureListItems">'+((l.items||[]).length?(l.items||[]).slice(0,4).map(it=>'<div class="futureListLine"><span class="futureListBullet">'+(it.done?'☑':'□')+'</span><span class="'+(it.done?'done':'')+'">'+escH(it.text)+'</span></div>').join(''):'<span class="muted">Пока пусто</span>')+'</div><div class="futureListCount">'+(l.items||[]).filter(x=>x.done).length+' / '+(l.items||[]).length+'</div></article>').join('');
+rail.innerHTML=data.futureLists.map(l=>'<article class="futureListCard'+(l.textTone==='dark'?' futureTextDark':'')+'" style="background-image:'+futureBg(l)+'" data-swipe-exclude><button class="btn subtle futureListExpand" data-future-open="'+escH(l.id)+'" aria-label="Развернуть список">⤢</button><button class="btn subtle futureListDelete" data-future-delete="'+escH(l.id)+'" aria-label="Удалить список">×</button><h3 class="futureListTitle">'+escH(l.name||'Список')+'</h3><div class="futureListDots">············</div><div class="futureListItems">'+((l.items||[]).length?(l.items||[]).slice(0,4).map(it=>'<div class="futureListLine"><span class="futureListBullet">'+(it.done?'☑':'□')+'</span><span class="'+(it.done?'done':'')+'">'+escH(it.text)+'</span></div>').join(''):'<span class="muted">Пока пусто</span>')+'</div><div class="futureListCount">'+(l.items||[]).filter(x=>x.done).length+' / '+(l.items||[]).length+'</div></article>').join('');
 if(empty)empty.style.display=data.futureLists.length?'none':'block';
 rail.querySelectorAll('[data-future-open]').forEach(b=>b.onclick=()=>openFuture(b.dataset.futureOpen,'view'));
 rail.querySelectorAll('[data-future-delete]').forEach(b=>b.onclick=()=>{const l=futureById(b.dataset.futureDelete);if(l&&confirm('Удалить список «'+(l.name||'Список')+'»?')){markFutureDeleted(l.id);persist();renderFutureLists()}});
 }
 function ensureFutureModal(){
 if(qSel('#futureListModal'))return;
-document.body.insertAdjacentHTML('beforeend','<div class="futureListModal" id="futureListModal" data-swipe-exclude><div class="futureListModalCard" id="futureListModalCard"><div class="futureModalHead"><h2 id="futureListModalTitle">Список</h2><button class="btn subtle fit" id="futureListClose">×</button></div><section id="futureListView" class="futureListView"><div class="futureListDots">··················</div><div class="futureListScroll" id="futureListViewItems"></div><div class="flex futureViewActions"><button class="btn primary" id="futureListEdit">Редактировать</button><button class="btn danger fit" id="futureListViewDelete">Удалить</button></div></section><section id="futureListEditPanel" class="futureListEditPanel"><div class="futureListEditor"><input class="input" id="futureListName" maxlength="60" placeholder="Название списка"><div class="notice">Например: Посмотреть, Почитать, Послушать, Сыграть — или придумай своё название.</div><div class="flex futureItemAddRow"><textarea class="input" id="futureItemInput" rows="2" placeholder="Новый пункт. Можно несколько — каждый с новой строки"></textarea><button class="btn primary fit" id="futureItemAdd" type="button">＋ Добавить пункты</button></div><div class="notice">Оформление фона</div><div class="futureThemeRow" id="futureThemeRow"></div><label class="notice" for="futureImageInput">Или выбрать картинку из галереи</label><input id="futureImageInput" type="file" accept="image/*" class="input"><div class="flex"><button class="btn primary" id="futureListSave">Сохранить</button><button class="btn subtle fit" id="futureListCancelEdit">Назад</button><button class="btn danger fit" id="futureListDelete">Удалить</button></div></div><div class="futureListScroll" id="futureListScroll"></div></section></div></div>');
+document.body.insertAdjacentHTML('beforeend','<div class="futureListModal" id="futureListModal" data-swipe-exclude><div class="futureListModalCard" id="futureListModalCard"><div class="futureModalHead"><h2 id="futureListModalTitle">Список</h2><button class="btn subtle fit" id="futureListClose">×</button></div><section id="futureListView" class="futureListView"><div class="futureListDots">··················</div><div class="futureListScroll" id="futureListViewItems"></div><div class="flex futureViewActions"><button class="btn primary" id="futureListEdit">Редактировать</button><button class="btn danger fit" id="futureListViewDelete">Удалить</button></div></section><section id="futureListEditPanel" class="futureListEditPanel"><div class="futureListEditor"><input class="input" id="futureListName" maxlength="60" placeholder="Название списка"><div class="notice">Например: Посмотреть, Почитать, Послушать, Сыграть — или придумай своё название.</div><div class="flex futureItemAddRow"><textarea class="input" id="futureItemInput" rows="2" placeholder="Новый пункт. Можно несколько — каждый с новой строки"></textarea><button class="btn primary fit" id="futureItemAdd" type="button">＋ Добавить пункты</button></div><div class="notice">Цвет текста</div><div class="futureTextToneRow" id="futureTextToneRow"><button type="button" class="btn subtle" data-future-tone="light">Светлый текст</button><button type="button" class="btn subtle" data-future-tone="dark">Тёмный текст</button></div><div class="notice">Оформление фона</div><div class="futureThemeRow" id="futureThemeRow"></div><label class="notice" for="futureImageInput">Или выбрать картинку из галереи</label><input id="futureImageInput" type="file" accept="image/*" class="input"><div class="flex"><button class="btn primary" id="futureListSave">Сохранить</button><button class="btn subtle fit" id="futureListCancelEdit">Назад</button><button class="btn danger fit" id="futureListDelete">Удалить</button></div></div><div class="futureListScroll" id="futureListScroll"></div></section></div></div>');
 qSel('#futureListClose').onclick=closeFuture;qSel('#futureListModal').onclick=e=>{if(e.target.id==='futureListModal')closeFuture()};
 qSel('#futureItemAdd').onclick=addFutureItem;qSel('#futureItemInput').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();addFutureItem()}};
 qSel('#futureListSave').onclick=saveFuture;qSel('#futureListDelete').onclick=deleteFuture;qSel('#futureListViewDelete').onclick=deleteFuture;
 qSel('#futureListEdit').onclick=()=>showFutureEditor();qSel('#futureListCancelEdit').onclick=cancelFutureEdit;
+qSel('#futureTextToneRow').querySelectorAll('[data-future-tone]').forEach(b=>b.onclick=()=>{const l=futureById(activeFutureId);if(!l)return;l.textTone=b.dataset.futureTone;l.updatedAt=Date.now();persist();qSel('#futureTextToneRow').querySelectorAll('[data-future-tone]').forEach(x=>x.classList.toggle('primary',x===b));qSel('#futureTextToneRow').querySelectorAll('[data-future-tone]').forEach(x=>x.classList.toggle('subtle',x!==b));qSel('#futureListModalCard').classList.toggle('futureTextDark',l.textTone==='dark');renderFutureLists()});
 qSel('#futureImageInput').onchange=readFutureImage;
 }
 function showFutureView(){
 const l=futureById(activeFutureId);if(!l)return;
 qSel('#futureListView').style.display='flex';qSel('#futureListEditPanel').style.display='none';
-qSel('#futureListModalTitle').textContent=l.name||'Список';qSel('#futureListModalCard').style.backgroundImage=futureBg(l);
+qSel('#futureListModalTitle').textContent=l.name||'Список';qSel('#futureListModalCard').style.backgroundImage=futureBg(l);qSel('#futureListModalCard').classList.toggle('futureTextDark',l.textTone==='dark');
 qSel('#futureListViewItems').innerHTML=(l.items||[]).map(it=>'<label class="futureViewItem"><input type="checkbox" data-future-view-check="'+escH(it.id)+'" '+(it.done?'checked':'')+'><span class="'+(it.done?'done':'')+'">'+escH(it.text)+'</span></label>').join('')||'<p class="muted">Список пока пуст.</p>';
 qSel('#futureListViewItems').querySelectorAll('[data-future-view-check]').forEach(b=>b.onchange=()=>{const item=l.items.find(x=>String(x.id)===b.dataset.futureViewCheck);if(!item)return;item.done=b.checked;item.updatedAt=Date.now();l.updatedAt=Date.now();if(persist()){showFutureView();renderFutureLists()}else b.checked=!b.checked});
 }
 function showFutureEditor(){
 const l=futureById(activeFutureId);if(!l)return;
 qSel('#futureListView').style.display='none';qSel('#futureListEditPanel').style.display='flex';
-qSel('#futureListName').value=l.name||'';qSel('#futureListModalTitle').textContent=l.name||'Новый список';qSel('#futureListModalCard').style.backgroundImage=futureBg(l);
+qSel('#futureListName').value=l.name||'';qSel('#futureListModalTitle').textContent=l.name||'Новый список';qSel('#futureListModalCard').style.backgroundImage=futureBg(l);qSel('#futureListModalCard').classList.toggle('futureTextDark',l.textTone==='dark');
+qSel('#futureTextToneRow').querySelectorAll('[data-future-tone]').forEach(b=>{const active=(l.textTone||'light')===b.dataset.futureTone;b.classList.toggle('primary',active);b.classList.toggle('subtle',!active)});
 qSel('#futureThemeRow').innerHTML=themes.map(t=>'<button type="button" class="futureTheme" title="'+t[0]+'" aria-label="'+t[0]+'" data-future-theme="'+t[0]+'" style="background:'+t[1]+';'+(l.theme===t[0]&&!l.image?'outline:3px solid #fff;outline-offset:2px;':'')+'"></button>').join('');
 qSel('#futureThemeRow').querySelectorAll('[data-future-theme]').forEach(b=>b.onclick=()=>{const x=futureById(activeFutureId);if(!x)return;x.theme=b.dataset.futureTheme;x.image='';x.updatedAt=Date.now();qSel('#futureImageInput').value='';qSel('#futureListModalCard').style.backgroundImage=futureBg(x);qSel('#futureThemeRow').querySelectorAll('[data-future-theme]').forEach(btn=>{btn.style.outline=btn===b?'3px solid #fff':'none';btn.style.outlineOffset=btn===b?'2px':'0'});persist();renderFutureLists()});
 renderFutureModal();
@@ -1790,7 +1823,7 @@ if(categories){
  const collapseBtn=qSel('#collapseAllThoughts');
  const setCollapsed=v=>{allCollapsed=v;qSel('#thoughtList')?.classList.toggle('hide',v);collapseBtn.textContent=v?'Развернуть записи':'Свернуть всё'};
  collapseBtn.onclick=()=>setCollapsed(!allCollapsed);setCollapsed(true);
- categories.style.touchAction='pan-y';
+ categories.style.touchAction='pan-x pan-y';categories.style.overflowX='auto';categories.style.webkitOverflowScrolling='touch';
  function saveOrder(){
   const order={};categories.querySelectorAll('[data-thfilter]').forEach((b,i)=>order[b.dataset.thfilter]=i);
   data.thoughtTypeOrder=order;data.thoughtTypeOrderUpdatedAt=Date.now();persist();
@@ -1969,7 +2002,7 @@ const choices=[...document.querySelectorAll('[data-theme-choice]')];
 
 function applyThemeCopy(theme){
  const nature=theme.startsWith('nature');
- const nav={home:['⌂ Главная','⌂ Лесная поляна'],english:['📖 Инопланетный','🌿 Гербарий слов'],focus:['◷ Фокус','◷ Тихая поляна'],habits:['◷ Привычки','🍃 Ритмы природы'],shop:['🛍️ Покупки','🌰 Лесная кладовая'],thoughts:['✎ Мысли','🌱 Лесной дневник'],music:['♫ Звуки космоса','♫ Звуки леса'],stats:['✧ Статистика','🌿 Кольца роста'],projects:['🚀 Проекты','🧭 Лесные маршруты'],settings:['⚙ Настройки','⚙ Настройки']};
+ const nav={home:['⌂ Главная','⌂ Лесная поляна'],english:['📖 Инопланетный','🌿 Язык леса'],focus:['◷ Фокус','◷ Тихая поляна'],habits:['◷ Привычки','🍃 Ритмы природы'],shop:['🛍️ Покупки','🌰 Лесная кладовая'],thoughts:['✎ Мысли','🌱 Лесной дневник'],music:['♫ Звуки космоса','♫ Звуки леса'],stats:['✧ Статистика','🌿 Кольца роста'],projects:['🚀 Проекты','🧭 Лесные маршруты'],settings:['⚙ Настройки','⚙ Настройки']};
  document.querySelectorAll('.navbtn[data-page]').forEach(b=>{const pair=nav[b.dataset.page];if(pair)b.textContent=pair[nature?1:0]});
  const set=(selector,cosmic,forest)=>{const el=document.querySelector(selector);if(el)el.textContent=nature?forest:cosmic};
  set('#home .topline h1','Твоя орбита','Лесная поляна');
@@ -1980,9 +2013,9 @@ function applyThemeCopy(theme){
  if(pathLabels[0])pathLabels[0].textContent=nature?'Росток':'Начало';
  if(pathLabels[1])pathLabels[1].textContent=nature?'Цветок':'Звезда';
  set('#english .topline h1','Английский язык','Лесной словарь');
- set('#english .grid2 .panel:first-child h2','Добавить слова','Собрать гербарий слов');
+ set('#english .grid2 .panel:first-child h2','Добавить слова','Собрать слова');
  set('#english .grid2 .panel:nth-child(2) h2','Карточки','Листочки слов');
- set('#english .vocabPanel h2','Мой словарь','Гербарий слов');
+ set('#english .vocabPanel h2','Мой словарь','Язык леса');
  set('#english .panel:nth-of-type(4) h2','Игры для запоминания','Игры на поляне');
  set('#english .readerPanel h2','Чтение текста','Чтение находок');
  set('#home .mainPanels .panel:nth-child(2) .topline h2','Задачи','Дела на день');
