@@ -1446,7 +1446,7 @@ renderGraph=stableGraph;if(qSel('#graphRefresh'))qSel('#graphRefresh').onclick=s
 /* File reader: TXT, Markdown, PDF, DOCX, EPUB, RTF, HTML/XML */
 const reader=qSel('#reader'),readerTitle=qSel('#readerTitle'),fileInput=qSel('#textFile');
 const fontSlider=qSel('#readerFontSize'),fontValue=qSel('#readerFontSizeValue');
-if(fontSlider){const applyFont=()=>{reader.style.setProperty('--reader-font-size',fontSlider.value+'px');fontValue.textContent=fontSlider.value+' px'};fontSlider.oninput=applyFont;applyFont()}
+if(fontSlider){const readerFontKey='stardustReaderFontSize';const savedReaderFont=localStorage.getItem(readerFontKey);if(savedReaderFont&&Number.isFinite(Number(savedReaderFont))&&Number(savedReaderFont)>=14&&Number(savedReaderFont)<=30)fontSlider.value=String(Number(savedReaderFont));const applyFont=()=>{reader.style.setProperty('--reader-font-size',fontSlider.value+'px');fontValue.textContent=fontSlider.value+' px';try{localStorage.setItem(readerFontKey,String(fontSlider.value))}catch(e){console.warn('Не удалось сохранить размер текста',e)}};fontSlider.oninput=applyFont;applyFont()}
 let readerTranslateToken=0,readerPopup=null,readerSelectedText='',readerTranslateTimer=null,readerGesture=null,readerRange=null,readerLayer=null,readerHandles=[],readerHandleDrag=null;
 function ensureReaderPopup(){
  if(readerPopup)return readerPopup;
