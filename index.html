@@ -1255,7 +1255,7 @@ qSel('#futureListScroll').querySelectorAll('[data-future-remove]').forEach(b=>b.
 function addFutureItem(){const l=futureById(activeFutureId),input=qSel('#futureItemInput'),txt=input?.value.trim();if(!l||!txt)return;l.items.push({id:makeId('item'),text:txt,done:false});input.value='';persist();renderFutureModal();renderFutureLists()}
 function saveFuture(){const l=futureById(activeFutureId);if(!l)return;const name=qSel('#futureListName').value.trim();if(!name){toast('Придумай название списка.');return}l.name=name;l.updatedAt=Date.now();if(persist()){renderFutureLists();qSel('#futureListModalTitle').textContent=name;toast('Список сохранён.')}}
 function deleteFuture(){const l=futureById(activeFutureId);if(!l||!confirm('Удалить список «'+l.name+'»?'))return;data.futureLists=data.futureLists.filter(x=>String(x.id)!==String(l.id));persist();renderFutureLists();closeFuture()}
-function closeFuture(){qSel('#futureListModal')?.classList.remove('open');activeFutureId=null}
+function closeFuture(){const l=futureById(activeFutureId);if(l&&!String(l.name||'').trim()&&!(l.items||[]).length){data.futureLists=data.futureLists.filter(x=>String(x.id)!==String(l.id));persist();renderFutureLists()}qSel('#futureListModal')?.classList.remove('open');activeFutureId=null}
 async function readFutureImage(e){
 const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Выбери изображение.');return}
 try{const url=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(f)}),img=new Image();img.onload=()=>{const max=1100,k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);const l=futureById(activeFutureId);if(l){l.image=c.toDataURL('image/jpeg',.76);qSel('#futureListModalCard').style.backgroundImage=futureBg(l);persist();renderFutureLists();toast('Фон добавлен.')}};img.onerror=()=>toast('Не удалось открыть изображение.');img.src=url}catch(e){toast('Не удалось прочитать изображение.')}
@@ -1284,6 +1284,42 @@ const setCollapsed=v=>{allCollapsed=v;qSel('#thoughtList')?.classList.toggle('hi
 collapseBtn.onclick=()=>setCollapsed(!allCollapsed);
 categories.addEventListener('click',e=>{if(e.target.closest('[data-thfilter]'))setCollapsed(false)});
 function saveOrder(){data.thoughtTypeOrder={};categories.querySelectorAll('[data-thfilter]').forEach((b,i)=>data.thoughtTypeOrder[b.dataset.thfilter]=i);persist()}
+
+/* Touch-friendly long-press reorder and dynamic category handling */
+const touchState={timer:null,from:null,x:0,y:0,active:false,target:null};
+categories.addEventListener('pointerdown',e=>{
+const b=e.target.closest('[data-thfilter]');if(!b||e.pointerType!=='touch')return;
+touchState.from=b.dataset.thfilter;touchState.target=null;touchState.active=false;touchState.x=e.clientX;touchState.y=e.clientY;
+touchState.timer=setTimeout(()=>{touchState.active=true;b.dataset.dragging='true';},420);
+});
+categories.addEventListener('pointermove',e=>{
+if(!touchState.from)return;
+if(!touchState.active&&Math.hypot(e.clientX-touchState.x,e.clientY-touchState.y)>12){clearTimeout(touchState.timer);touchState.from=null;return}
+if(touchState.active){const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-thfilter]');categories.querySelectorAll('[data-drop-target]').forEach(x=>delete x.dataset.dropTarget);if(el){touchState.target=el.dataset.thfilter;el.dataset.dropTarget='true'}}
+});
+function finishTouchOrder(){
+clearTimeout(touchState.timer);
+if(touchState.active&&touchState.from&&touchState.target&&touchState.from!==touchState.target){
+const src=categories.querySelector('[data-thfilter="'+CSS.escape(touchState.from)+'"]'),dst=categories.querySelector('[data-thfilter="'+CSS.escape(touchState.target)+'"]');
+if(src&&dst)categories.insertBefore(src,dst);
+data.thoughtTypeOrder={};categories.querySelectorAll('[data-thfilter]').forEach((b,i)=>data.thoughtTypeOrder[b.dataset.thfilter]=i);persist();
+}
+categories.querySelectorAll('[data-dragging],[data-drop-target]').forEach(x=>{delete x.dataset.dragging;delete x.dataset.dropTarget});
+touchState.from=null;touchState.target=null;touchState.active=false;
+}
+categories.addEventListener('pointerup',finishTouchOrder);categories.addEventListener('pointercancel',finishTouchOrder);
+const categoryObserver=new MutationObserver(()=>{
+categories.querySelectorAll('[data-thfilter]:not([data-order-ready])').forEach(b=>{
+b.dataset.orderReady='1';b.draggable=true;
+b.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',b.dataset.thfilter);b.dataset.dragging='true'});
+b.addEventListener('dragend',()=>{delete b.dataset.dragging;categories.querySelectorAll('[data-drop-target]').forEach(x=>delete x.dataset.dropTarget)});
+b.addEventListener('dragover',e=>{e.preventDefault();b.dataset.dropTarget='true'});
+b.addEventListener('dragleave',()=>delete b.dataset.dropTarget);
+b.addEventListener('drop',e=>{e.preventDefault();const from=e.dataTransfer.getData('text/plain'),src=categories.querySelector('[data-thfilter="'+CSS.escape(from)+'"]');if(src&&src!==b)categories.insertBefore(src,b);categories.querySelectorAll('[data-drop-target],[data-dragging]').forEach(x=>{delete x.dataset.dropTarget;delete x.dataset.dragging});data.thoughtTypeOrder={};categories.querySelectorAll('[data-thfilter]').forEach((x,i)=>data.thoughtTypeOrder[x.dataset.thfilter]=i);persist()});
+});
+});
+categoryObserver.observe(categories,{childList:true});
+
 categories.querySelectorAll('[data-thfilter]').forEach(b=>{
 b.draggable=true;
 b.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',b.dataset.thfilter);e.dataTransfer.effectAllowed='move';b.dataset.dragging='true'});
@@ -1325,7 +1361,7 @@ svg.addEventListener('pointermove',e=>{if(pan){tx=pan.tx+e.clientX-pan.x;ty=pan.
 svg.querySelectorAll('[data-stable-node]').forEach(g=>{const open=()=>{const t=all.find(x=>String(x.id)===g.dataset.stableNode);if(!t)return;qSel('#thoughtGraphModal').classList.remove('open');thoughtFilter=t.collection||'Мысли';qSel('#thoughtSearch').value='';renderThoughts();setTimeout(()=>qSel('#thoughtList')?.scrollIntoView({behavior:'smooth',block:'center'}),30)};g.onclick=open;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
 if(!edges.length){const note=document.createElement('div');note.className='notice';note.textContent='Связей пока нет. Добавляй одинаковые теги к связанным записям или ссылки вида [[Название записи]]. Записи без связей тоже отображаются.';host.appendChild(note)}
 }
-renderGraph=stableGraph;qSel('#graphRefresh')?.addEventListener('click',stableGraph);qSel('#graphSearch')?.addEventListener('input',stableGraph);
+renderGraph=stableGraph;if(qSel('#graphRefresh'))qSel('#graphRefresh').onclick=stableGraph;if(qSel('#graphSearch'))qSel('#graphSearch').oninput=stableGraph;
 /* File reader: TXT, Markdown, PDF, DOCX, EPUB, RTF, HTML/XML */
 const reader=qSel('#reader'),readerTitle=qSel('#readerTitle'),fileInput=qSel('#textFile');
 function loadLib(url,key){return new Promise((res,rej)=>{if(window[key])return res(window[key]);let old=document.querySelector('script[data-stardust-lib="'+key+'"]');if(old){old.addEventListener('load',()=>res(window[key]),{once:true});old.addEventListener('error',rej,{once:true});return}let sc=document.createElement('script');sc.src=url;sc.async=true;sc.dataset.stardustLib=key;sc.onload=()=>window[key]?res(window[key]):rej(Error('Библиотека не загрузилась'));sc.onerror=()=>rej(Error('Не удалось загрузить библиотеку'));document.head.appendChild(sc)})}
@@ -1336,7 +1372,7 @@ async function readPdf(f){const pdf=await loadLib('https://cdnjs.cloudflare.com/
 async function readDocx(f){const mammoth=await loadLib('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js','mammoth');const r=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()});return {html:r.value,warn:r.messages?.length?r.messages.map(x=>x.message).join('; '):'Проверь автоматическое содержание, таблицы и сложную вёрстку: не все элементы DOCX имеют текстовое представление.'}}
 async function readEpub(f){const JSZip=await loadLib('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','JSZip'),zip=await JSZip.loadAsync(await f.arrayBuffer()),c=zip.file('META-INF/container.xml');if(!c)throw Error('В EPUB не найден container.xml');const cd=new DOMParser().parseFromString(await c.async('text'),'application/xml'),opfPath=cd.querySelector('rootfile')?.getAttribute('full-path');if(!opfPath)throw Error('Не найден OPF-файл');const opf=new DOMParser().parseFromString(await zip.file(opfPath).async('text'),'application/xml'),base=opfPath.split('/').slice(0,-1).join('/'),manifest={};opf.querySelectorAll('manifest item').forEach(x=>manifest[x.getAttribute('id')]=x.getAttribute('href'));const out=[];for(const ref of opf.querySelectorAll('spine itemref')){const href=manifest[ref.getAttribute('idref')];if(!href)continue;const entry=zip.file((base?base+'/':'')+decodeURIComponent(href.split('#')[0]));if(!entry)continue;const d=new DOMParser().parseFromString(await entry.async('text'),'text/html');out.push(d.body.innerText||d.body.textContent||'')}return out.join('\n\n')}
 function rtfText(s){return s.replace(/\\par[d]?/g,'\n').replace(/\\tab/g,'\t').replace(/\\'[0-9a-f]{2}/gi,m=>String.fromCharCode(parseInt(m.slice(2),16))).replace(/\\[a-z]+-?\d* ?/gi,'').replace(/[{}]/g,'').replace(/\\([{}\\])/g,'$1')}
-async function importTextFile(f){if(!f)return;const ext=(f.name.split('.').pop()||'').toLowerCase();readerTitle.textContent='Обрабатываю файл…';try{let out='',warn='';if(['txt','text','md','markdown'].includes(ext)){out=await f.text();if(ext==='md'||ext==='markdown')out=out.replace(/^#{1,6}\s+(.*)$/gm,'\n$1\n')}else if(ext==='rtf')out=rtfText(await f.text());else if(['html','htm','xml'].includes(ext)){const d=new DOMParser().parseFromString(await f.text(),'text/html');out=d.body.innerText||d.body.textContent||''}else if(ext==='pdf'){out=await readPdf(f);warn='Текст извлечён постранично. Сложная вёрстка, таблицы, колонки, сканы и декоративное содержание могут распознаться неточно. Сверь результат с оригиналом.'}else if(ext==='docx'){const r=await readDocx(f);reader.innerHTML=(r.warn?'<div class="readerWarn">'+escH(r.warn)+'</div>':'')+'<div class="readerDocument">'+r.html+'</div>';readerTitle.textContent=f.name;return}else if(ext==='epub'){out=await readEpub(f);warn='Главы извлечены в порядке чтения EPUB. Сверь содержание, сноски и специальные элементы с оригиналом.'}else throw Error('Формат .'+ext+' пока не поддерживается. Поддерживаются TXT, PDF, DOCX, EPUB, RTF, HTML, XML и Markdown. Файлы DOC можно предварительно сохранить как DOCX.');showReader(plain(out),f.name,warn)}catch(e){console.error(e);readerTitle.textContent='';toast(e.message||'Не удалось прочитать файл.')}} 
+async function importTextFile(f){if(!f)return;const ext=(f.name.split('.').pop()||'').toLowerCase();readerTitle.textContent='Обрабатываю файл…';try{let out='',warn='';if(['txt','text','md','markdown'].includes(ext)){out=await f.text();if(ext==='md'||ext==='markdown')out=out.replace(/^#{1,6}\s+(.*)$/gm,'\n$1\n')}else if(ext==='rtf')out=rtfText(await f.text());else if(['html','htm','xml'].includes(ext)){const d=new DOMParser().parseFromString(await f.text(),'text/html');out=d.body.innerText||d.body.textContent||''}else if(ext==='pdf'){out=await readPdf(f);warn='Текст извлечён постранично. Сложная вёрстка, таблицы, колонки, сканы и декоративное содержание могут распознаться неточно. Сверь результат с оригиналом.'}else if(ext==='docx'){const r=await readDocx(f);const safeDoc=new DOMParser().parseFromString(r.html,'text/html');safeDoc.querySelectorAll('script,style,iframe,object,embed,form,svg,math').forEach(n=>n.remove());safeDoc.body.querySelectorAll('*').forEach(n=>{Array.from(n.attributes).forEach(a=>{if(a.name!=='href'&&a.name!=='colspan'&&a.name!=='rowspan')n.removeAttribute(a.name);if(a.name==='href'&&!/^https?:|^mailto:/i.test(a.value))n.removeAttribute(a.name)});});reader.innerHTML=(r.warn?'<div class="readerWarn">'+escH(r.warn)+'</div>':'')+'<div class="readerDocument">'+safeDoc.body.innerHTML+'</div>';readerTitle.textContent=f.name;return}else if(ext==='epub'){out=await readEpub(f);warn='Главы извлечены в порядке чтения EPUB. Сверь содержание, сноски и специальные элементы с оригиналом.'}else throw Error('Формат .'+ext+' пока не поддерживается. Поддерживаются TXT, PDF, DOCX, EPUB, RTF, HTML, XML и Markdown. Файлы DOC можно предварительно сохранить как DOCX.');showReader(plain(out),f.name,warn)}catch(e){console.error(e);readerTitle.textContent='';toast(e.message||'Не удалось прочитать файл.')}} 
 if(fileInput)fileInput.onchange=async e=>{const f=e.target.files?.[0];if(f)await importTextFile(f);e.target.value=''};
 })();
 </script>
