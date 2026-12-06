@@ -558,9 +558,10 @@ function updateWalkerCharacter(){
   <path d="M20 16 Q17 25 19 33 L24 29 L24 18 M44 15 Q48 25 45 34 L40 29 L40 17" fill="${hair}"/>
  `;
  const boyHair=`
-  <path d="M20 14 Q15 17 17 27 L20 31 L24 24 L24 15 M44 14 Q49 18 47 27 L44 31 L40 24 L40 15Z" fill="${hair}" stroke="${hair}" stroke-width=".8"/>
-  <path d="M18 22 L15 16 L20 13 L18 8 L25 11 L28 4 L33 9 L39 3 L40 10 L47 8 L44 15 L49 19 L44 25 L41 20 L38 23 L35 18 L31 23 L28 18 L24 24 L21 20Z" fill="${hair}" stroke="${hair}" stroke-width=".9" stroke-linejoin="round"/>
-  <path d="M22 13 L27 9 M30 12 L34 7 M39 12 L43 10 M24 18 L28 15 M32 17 L36 13" fill="none" stroke="${hair}" stroke-width="1" opacity=".75"/>
+  <!-- гладкая естественная форма с объёмом на макушке и мягкой боковой чёлкой -->
+  <path d="M18 23 C16 18 17 12 21 8 C25 4 30 3 35 4 C42 4 47 9 47 16 C48 19 47 22 45 25 C43 22 41 19 38 18 C35 20 31 21 28 20 C25 22 22 23 18 24Z" fill="${hair}" stroke="${hair}" stroke-width=".9" stroke-linejoin="round"/>
+  <path d="M18 18 C16 21 17 27 20 30 L23 27 L24 20 M45 17 C48 21 47 27 44 30 L41 26 L41 19" fill="${hair}" stroke="${hair}" stroke-width=".8" stroke-linejoin="round"/>
+  <path d="M21 12 C26 7 33 6 39 9 M24 16 C29 11 35 11 41 14 M29 18 C33 15 37 15 40 17" fill="none" stroke="${hair}" stroke-width=".8" opacity=".55" stroke-linecap="round"/>
  `;
  if(prefs.gender==='boy'){
   const top=nature?'#526b43':'#aa9bd4',topEdge=nature?'#394d32':'#8173ac';
