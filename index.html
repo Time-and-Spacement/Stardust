@@ -575,6 +575,7 @@ function updateWalkerCharacter(){
 }
 function bindWalkerSettings(){
  const color=$('#walkerHairColor');
+ // There are two gender buttons: querySelectorAll is required here.
  const choices=$('.walker-gender-choice');
  const refresh=()=>{
   const prefs=walkerPrefs();
@@ -583,8 +584,8 @@ function bindWalkerSettings(){
   updateWalkerCharacter();
  };
  choices.forEach(button=>{
-  button.addEventListener('click',function(){
-   const gender=this.dataset.walkerGender;
+  button.addEventListener('click',()=>{
+   const gender=button.dataset.walkerGender;
    if(gender!=='girl'&&gender!=='boy')return;
    localStorage.setItem('stardust_walker_gender',gender);
    refresh();
@@ -592,8 +593,11 @@ function bindWalkerSettings(){
  });
  if(color){
   color.value=walkerPrefs().hair;
-  color.addEventListener('change',()=>localStorage.setItem('stardust_walker_hair',color.value));
-  color.addEventListener('change',updateWalkerCharacter);
+  color.addEventListener('change',()=>{
+   const value=color.value;
+   if(/^#[0-9a-f]{6}$/i.test(value))localStorage.setItem('stardust_walker_hair',value);
+   refresh();
+  });
  }
  refresh();
 }
