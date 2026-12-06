@@ -558,11 +558,11 @@ function updateWalkerCharacter(){
   <path d="M20 16 Q17 25 19 33 L24 29 L24 18 M44 15 Q48 25 45 34 L40 29 L40 17" fill="${hair}"/>
  `;
  const boyHair=`
-  <!-- плотная округлая стрижка: закрытая макушка и приглаженная мягкая чёлка -->
-  <path d="M17 25 C15 21 15 15 17 11 C19 6 24 3 30 3 C37 2 43 5 46 10 C49 15 48 21 45 26 C43 24 41 22 39 21 C36 23 33 23 30 22 C27 24 23 25 20 26Z" fill="${hair}" stroke="${hair}" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M18 20 C17 23 18 27 20 29 L23 27 L24 22 M45 20 C47 23 46 27 44 29 L41 27 L40 22" fill="${hair}" stroke="${hair}" stroke-width=".8" stroke-linejoin="round"/>
-  <!-- приглаженные пряди, направленные вбок, без острых торчащих кончиков -->
-  <path d="M20 13 C25 8 33 7 40 11 M19 18 C25 13 34 12 42 16 M23 21 C28 17 35 17 40 19" fill="none" stroke="${hair}" stroke-width="1.15" opacity=".58" stroke-linecap="round"/>
+  <!-- мягкий растрёпанный объём: округлые пряди разной длины -->
+  <path d="M17 25 C14 22 15 17 17 13 C16 9 20 6 24 6 C26 2 31 2 34 4 C38 2 43 5 44 9 C49 11 49 17 47 21 C48 24 46 27 43 28 C42 25 41 22 39 21 C37 25 34 26 32 23 C29 27 26 27 24 23 C22 26 19 27 17 25Z" fill="${hair}" stroke="${hair}" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M18 18 C16 22 17 27 20 30 L23 27 L24 22 M45 17 C48 21 47 27 44 30 L41 27 L40 21" fill="${hair}" stroke="${hair}" stroke-width=".8" stroke-linejoin="round"/>
+  <!-- отдельные мягкие локоны создают лёгкую небрежность, не торчащие иглы -->
+  <path d="M19 14 C22 9 27 8 31 9 C34 6 39 8 42 12 M20 19 C24 14 28 14 31 16 C34 12 39 14 43 18 M24 22 C27 18 30 18 32 20 C35 17 38 18 40 21" fill="none" stroke="${hair}" stroke-width="1.15" opacity=".62" stroke-linecap="round"/>
  `;
  if(prefs.gender==='boy'){
   const top=nature?'#526b43':'#aa9bd4',topEdge=nature?'#394d32':'#8173ac';
