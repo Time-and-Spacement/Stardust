@@ -1328,7 +1328,7 @@ markFutureDeleted(l.id);persist();renderFutureLists();closeFuture();
 }
 function closeFuture(){
 const l=futureById(activeFutureId);
-if(l&&!String(l.name||'').trim()&&!(l.items||[]).length){data.futureLists=data.futureLists.filter(x=>String(x.id)!==String(l.id));if(!activeFutureIsNew)persist();renderFutureLists()}
+if(l&&!String(l.name||'').trim()&&!(l.items||[]).length){data.futureLists=data.futureLists.filter(x=>String(x.id)!==String(l.id));persist();renderFutureLists()}
 qSel('#futureListModal')?.classList.remove('open');activeFutureId=null;activeFutureIsNew=false;
 }
 async function readFutureImage(e){
