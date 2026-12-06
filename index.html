@@ -2430,6 +2430,7 @@ function applyTheme(name,save=true){
  document.documentElement.dataset.stardustTheme=theme;
  document.body.dataset.stardustTheme=theme;
  applyThemeCopy(theme);
+ if(typeof updateWalkerCharacter==='function')updateWalkerCharacter();
  if(window.paintStardustHomeCalendar)window.paintStardustHomeCalendar();
  if(window.paintStardustFriends)window.paintStardustFriends(theme);
  choices.forEach(button=>{
