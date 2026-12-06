@@ -344,6 +344,37 @@ html[data-stardust-theme="cosmic-bright"]{background-color:#dce8ff}
 html[data-stardust-theme="nature-dark"]{background-color:#071b17}
 html[data-stardust-theme="nature-bright"]{background-color:#edf3e6}
 </style>
+
+<style id="cosmic-bright-scroll-and-calendar-fix">
+/* Keep the bright cosmic backdrop attached to the viewport, not the scrolling document. */
+html[data-stardust-theme="cosmic-bright"]{
+ background-color:#dce8ff!important;
+ background-image:
+  radial-gradient(ellipse at 12% 18%,#77e4f0a8,transparent 34%),
+  radial-gradient(ellipse at 83% 18%,#e59bff9c,transparent 32%),
+  radial-gradient(ellipse at 70% 88%,#7898f0a0,transparent 38%),
+  linear-gradient(135deg,#d9f5ff 0%,#dce1ff 48%,#f6ddf7 100%)!important;
+ background-repeat:no-repeat!important;
+ background-size:cover!important;
+ background-attachment:fixed!important;
+}
+html[data-stardust-theme="cosmic-bright"] body{
+ background:transparent!important;
+}
+html[data-stardust-theme="cosmic-bright"] body:before{
+ position:fixed!important;inset:0!important;
+ width:100vw!important;height:100vh!important;
+ z-index:-1!important;
+ background:transparent!important;
+}
+html[data-stardust-theme="cosmic-bright"] #home #calendar button.dayRing:before{
+ background:#eaf0fb!important;
+}
+html[data-stardust-theme="cosmic-bright"] #home #calendar button[data-date]{
+ color:#263052!important;
+ text-shadow:none!important;
+}
+</style>
 </head>
 <body><div class="stars"></div>
 <div class="theme-scene" aria-hidden="true">
