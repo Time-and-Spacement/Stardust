@@ -553,16 +553,16 @@ function updateWalkerCharacter(){
   <path d="M28 34 L28 38 L36 38 L36 34" fill="${skin}"/>
  `;
  const girlHair=`
-  <path d="M18 19 Q9 26 12 48 L15 65 Q17 71 22 63 L25 37 M46 19 Q55 26 52 48 L49 65 Q47 71 42 63 L39 37" fill="${hair}" stroke="${hair}" stroke-width="1.2"/>
+  <!-- укороченные хвостики: заканчиваются у плеч, не перекрывают руки и одежду -->
+  <path d="M18 19 Q10 25 13 39 L16 47 Q19 50 22 44 L25 34 M46 19 Q54 25 51 39 L48 47 Q45 50 42 44 L39 34" fill="${hair}" stroke="${hair}" stroke-width="1.2" stroke-linejoin="round"/>
   <path d="M19 22 Q14 5 29 4 Q46 1 46 19 Q42 14 37 13 Q29 18 19 22Z" fill="${hair}"/>
   <path d="M20 16 Q17 25 19 33 L24 29 L24 18 M44 15 Q48 25 45 34 L40 29 L40 17" fill="${hair}"/>
  `;
  const boyHair=`
-  <!-- короткие свободные волосы: линия роста высоко, лоб и глаза открыты -->
+  <!-- верх причёски с открытым лбом -->
   <path d="M17 17 C15 13 17 8 21 6 C24 3 28 4 31 5 C35 3 40 5 43 8 C47 11 48 15 45 19 C43 17 42 15 40 14 C38 16 36 17 34 15 C32 13 30 13 28 15 C26 17 24 17 22 15 C20 16 19 17 17 17Z" fill="${hair}" stroke="${hair}" stroke-width="1" stroke-linejoin="round"/>
-  <!-- лёгкие височные пряди, только по краям лица -->
-  <path d="M18 13 C16 17 17 22 20 25 C21 22 21 19 20 16 M45 13 C48 17 47 22 44 25 C43 22 43 19 44 16" fill="${hair}" stroke="${hair}" stroke-width=".8" stroke-linejoin="round"/>
-  <!-- отдельные тонкие пряди на макушке, без чёлки на лбу -->
+  <!-- чуть более длинные волосы у висков и по бокам -->
+  <path d="M18 12 C15 17 15 24 18 29 Q20 31 22 27 L22 19Z M45 12 C48 17 49 24 46 29 Q44 31 42 27 L42 19Z" fill="${hair}" stroke="${hair}" stroke-width=".9" stroke-linejoin="round"/>
   <path d="M20 11 C23 7 27 7 30 9 M29 8 C33 5 38 7 41 11 M23 13 C26 10 29 10 31 11 M34 12 C37 9 40 10 43 13" fill="none" stroke="${hair}" stroke-width="1.05" opacity=".62" stroke-linecap="round"/>
  `;
  if(prefs.gender==='boy'){
