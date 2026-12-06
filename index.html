@@ -10,9 +10,9 @@
 <title>Stardust — личное пространство</title>
 <script>
 /* Apply the saved website theme before the first paint. */
-(()=>{let theme='cosmic-dark';try{const standalone=Boolean((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);if(!standalone){const saved=localStorage.getItem('stardustVisualTheme');if(['cosmic-dark','cosmic-bright','nature-dark','nature-bright'].includes(saved))theme=saved}}catch{}document.documentElement.dataset.stardustTheme=theme;document.documentElement.classList.add('stardust-theme-pending')})();
+(()=>{let theme='cosmic-dark';try{const standalone=Boolean((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);if(!standalone){const saved=localStorage.getItem('stardustVisualTheme');if(['cosmic-dark','cosmic-bright','nature-dark','nature-bright'].includes(saved))theme=saved}}catch{}document.documentElement.dataset.stardustTheme=theme})();
 </script>
-<style>html.stardust-theme-pending body{visibility:hidden!important}</style>
+
 <style>
 :root{--bg:#080b18;--panel:rgba(20,26,49,.88);--panel2:rgba(28,35,62,.92);--text:#e9edff;--muted:#a7b1d0;--accent:#b7a4ff;--accent2:#8ad9e8;--line:#64709a}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable="true"],.reader{ -webkit-user-select:text;user-select:text;-webkit-touch-callout:default}body{margin:0;color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);min-height:100vh}
