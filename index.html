@@ -1649,6 +1649,7 @@ choices.forEach(button=>button.addEventListener('click',()=>applyTheme(button.da
 const stars=document.querySelector('.stars');
 const starsButton=document.querySelector('#starsToggle');
 if(stars&&starsButton){
+ starsButton.onclick=null;
  let enabled=true;
  try{enabled=localStorage.getItem('stardust_stars_enabled')!=='false'}catch{}
  const setStars=value=>{
