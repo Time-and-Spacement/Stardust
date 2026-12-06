@@ -978,7 +978,8 @@ async function renderLastMusic(){let h=$('#lastMusicHome'),m;try{m=JSON.parse(lo
  out.deletedThoughtIds=out.deletedThoughtIds||[];const deletedThoughts=new Set(out.deletedThoughtIds.map(String));
  out.thoughts=(out.thoughts||[]).filter(x=>x&&x.id!=null&&!deletedThoughts.has(String(x.id)));
  out.deletedRecurringTemplateIds=out.deletedRecurringTemplateIds||[];const deletedTemplates=new Set(out.deletedRecurringTemplateIds.map(String));
- out.deletedWishIds=out.deletedWishIds||[];const deletedWishes=new Set(out.deletedWishIds.map(String));out.wishes=(out.wishes||[]).filter(w=>w&&w.id!=null&&!deletedWishes.has(String(w.id)));\n out.deletedHabitIds=[...new Set([...(a.deletedHabitIds||[]),...(b.deletedHabitIds||[])].map(String))];const deletedHabits=new Set(out.deletedHabitIds);out.habits=(out.habits||[]).filter(h=>h&&h.id!=null&&!deletedHabits.has(String(h.id)));
+ out.deletedWishIds=out.deletedWishIds||[];const deletedWishes=new Set(out.deletedWishIds.map(String));out.wishes=(out.wishes||[]).filter(w=>w&&w.id!=null&&!deletedWishes.has(String(w.id)));
+ out.deletedHabitIds=[...new Set([...(a.deletedHabitIds||[]),...(b.deletedHabitIds||[])].map(String))];const deletedHabits=new Set(out.deletedHabitIds);out.habits=(out.habits||[]).filter(h=>h&&h.id!=null&&!deletedHabits.has(String(h.id)));
  out.recurringTemplates=(out.recurringTemplates||[]).filter(x=>x&&x.id!=null&&!deletedTemplates.has(String(x.id)));
  out.words=out.words||[];out.focus=out.focus||[];out.thoughts=out.thoughts||[];out.habits=out.habits||[];out.deletedHabitIds=out.deletedHabitIds||[];out.ideas=out.ideas||[];out.wishes=out.wishes||[];
  return out;
