@@ -2316,7 +2316,7 @@ renderFutureLists();
   }catch(error){console.error('Focus audio save failed',error);toast('Не удалось сохранить файл. Возможно, не хватает места в памяти устройства.')}
  };
  render().catch(error=>console.error('Focus audio list failed',error));
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&activeId)player.pause()});
+ // Playback is not stopped when the user switches tabs or opens another Stardust section.
 })();
 </script>
 </body></html>
