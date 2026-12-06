@@ -465,7 +465,7 @@ function toggleTask(i){let ts=tasksFor(selectedDay),t=ts[i];if(!t||t.carriedOut)
 function deleteTask(i){let ts=tasksFor(selectedDay),t=ts[i];if(!t)return;data.deletedTaskRefs=data.deletedTaskRefs||[];const ref=String(selectedDay)+'|'+String(t.id??'');if(t.id!=null&&!data.deletedTaskRefs.includes(ref))data.deletedTaskRefs.push(ref);if(t.done){const stored=Number(t.pointsAwarded),earned=Number.isFinite(stored)&&stored>=0?stored:pointsFor(t),completionId=t.completionId||('legacy_'+String(t.id||selectedDay)+'_'+String(t.updatedAt||'done'));recordPointEvent('task-revoke:'+t.id+':'+completionId,-earned);}if(t.templateId){data.deletedRecurringTemplateIds=data.deletedRecurringTemplateIds||[];if(!data.deletedRecurringTemplateIds.includes(String(t.templateId)))data.deletedRecurringTemplateIds.push(String(t.templateId));data.recurringTemplates=(data.recurringTemplates||[]).filter(x=>x.id!==t.templateId);}const raw=data.tasks[selectedDay]||[];const rawIndex=raw.indexOf(t);if(rawIndex>=0)raw.splice(rawIndex,1);if(!raw.length)delete data.tasks[selectedDay];/* Earned daily completion bonuses are permanent; deleting a task must not claw them back. */save();renderHome()}
 function renderCalendar(){let y=calendarDate.getFullYear(),m=calendarDate.getMonth();$('#monthTitle').textContent=monthName(calendarDate);let first=new Date(y,m,1).getDay(),shift=(first+6)%7,days=new Date(y,m+1,0).getDate(),rows=Math.ceil((shift+days)/7);let html='<thead><tr>'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';for(let r=0;r<rows;r++){html+='<tr>';for(let c=0;c<7;c++){let n=r*7+c-shift+1;if(n<1||n>days)html+='<td></td>';else{let k=dateKey(new Date(y,m,n)),cls=[];if(k===selectedDay)cls.push('selected');if(k===today)cls.push('today');if(tasksFor(k).length)cls.push('hasTasks');html+=`<td><button class="${cls.join(' ')}" data-date="${k}">${n}</button></td>`}}html+='</tr>'}$('#calendar').innerHTML=html;$$('[data-date]').forEach(b=>b.onclick=()=>{selectedDay=b.dataset.date;renderHome()})}
 function modal(id,open){$(id).classList.toggle('open',open)}
-let lastPage='home';function showPage(id){let target=$('#'+id);if(!target)return;let oldIndex=pageOrder.indexOf(lastPage),newIndex=pageOrder.indexOf(id),direction=newIndex>=oldIndex?'next':'prev';lastPage=id;target.classList.remove('page-arrive-next','page-arrive-prev');target.classList.add('page-arrive-'+direction);$$('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;const pageMain=document.querySelector('main');if(pageMain)pageMain.scrollTop=0;if(id==='english')window.restoreReaderScroll?.();let active=$('.navbtn.active');if(active)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});if(id==='english'){wordListCollapsed=true;$('#vocabPanel')?.classList.add('vocabCollapsed');if($('#toggleWordList')){$('#toggleWordList').textContent='Развернуть список слов';$('#toggleWordList').setAttribute('aria-expanded','false')}}if(id==='thoughts'){renderThoughts();renderIdeas();renderGraph()}if(id==='focus')renderFocusStats();if(id==='habits')renderHabits();if(id==='shop')renderWishes()}$$('.navbtn').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+let lastPage='home';function showPage(id){let target=$('#'+id);if(!target)return;let oldIndex=pageOrder.indexOf(lastPage),newIndex=pageOrder.indexOf(id),direction=newIndex>=oldIndex?'next':'prev';lastPage=id;target.classList.remove('page-arrive-next','page-arrive-prev');target.classList.add('page-arrive-'+direction);$$('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));$('.page').forEach(p=>p.classList.toggle('active',p.id===id));window.updateStardustFriendsPage?.(id);window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;const pageMain=document.querySelector('main');if(pageMain)pageMain.scrollTop=0;if(id==='english')window.restoreReaderScroll?.();let active=$('.navbtn.active');if(active)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});if(id==='english'){wordListCollapsed=true;$('#vocabPanel')?.classList.add('vocabCollapsed');if($('#toggleWordList')){$('#toggleWordList').textContent='Развернуть список слов';$('#toggleWordList').setAttribute('aria-expanded','false')}}if(id==='thoughts'){renderThoughts();renderIdeas();renderGraph()}if(id==='focus')renderFocusStats();if(id==='habits')renderHabits();if(id==='shop')renderWishes()}$$('.navbtn').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 const pageOrder=Array.from(document.querySelectorAll('.navbtn[data-page]'),b=>b.dataset.page);
 const swipeExcluded='input,textarea,select,button,a,[contenteditable=true],.reader,.futureListsRail,.futureListCard,.futureListModal,.futureListScroll,.task,.habitTableWrap,.thoughtCollections,.modal,.searchOverlay,.ideaDrawerPanel,.moodDrawerBody,.quizScreen,.gameScreen,[data-swipe-exclude]';
 let swipeStart=null;
@@ -1205,36 +1205,65 @@ renderThoughts();
  const pick=a=>a[Math.floor(Math.random()*a.length)];
  let currentTheme=document.documentElement.dataset.stardustTheme||'cosmic-dark';
  let enabled=localStorage.getItem('stardustHiddenFriendsEnabled')!=='false';
- let spawnTimer=null, visible=new Set();const maxVisible=3;
+ let spawnTimer=null, visible=new Set();const maxVisible=4;
+ let activePage=document.querySelector('.page.active')?.id||'home';
  function clearArt(){visible.forEach(el=>el.remove());visible.clear();}
+ function syncVisibility(pageId){
+  activePage=pageId||document.querySelector('.page.active')?.id||activePage;
+  visible.forEach(el=>{
+   const show=el.dataset.targetPage===activePage;
+   el.style.visibility=show?'visible':'hidden';
+   el.style.pointerEvents=show?'auto':'none';
+  });
+ }
  function spawnOne(){
   if(!enabled||visible.size>=maxVisible)return;
-  const nature=currentTheme.startsWith('nature'),useFriend=Math.random()<.72;
+  const pages=[...document.querySelectorAll('.page:not(.active)')].filter(p=>p.id);
+  if(!pages.length)return;
+  const page=pick(pages),nature=currentTheme.startsWith('nature'),useFriend=Math.random()<.72;
   const svg=useFriend?pick(nature?forest:cosmic):pick(nature?natureDecor:spaceDecor);
-  const el=document.createElement('button');el.type='button';
+  const el=document.createElement('span');
   el.className='stardust-pop-art '+(useFriend?(nature?'forest-friend':'space-friend'):(nature?'nature-detail':'cosmic-detail'));
-  el.setAttribute('aria-label','Скрытый персонаж или декор. Нажми, чтобы убрать');el.innerHTML=svg;
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');
+  el.setAttribute('aria-label','Скрытый зверёк или декор. Нажми, чтобы убрать');
+  el.dataset.targetPage=page.id;el.innerHTML=svg;
   const vw=Math.max(260,window.innerWidth),vh=Math.max(360,window.innerHeight),size=useFriend?48:76;
-  el.style.left=(12+Math.random()*Math.max(1,vw-size-24))+'px';el.style.top=(18+Math.random()*Math.max(1,vh-size-36))+'px';
+  el.style.left=(12+Math.random()*Math.max(1,vw-size-24))+'px';
+  el.style.top=(18+Math.random()*Math.max(1,vh-size-36))+'px';
   el.style.setProperty('--tilt',(Math.random()*24-12).toFixed(1)+'deg');
-  el.addEventListener('click',()=>{if(el.classList.contains('dissolving'))return;el.classList.add('dissolving');setTimeout(()=>{visible.delete(el);el.remove();},560);});
-  document.body.appendChild(el);visible.add(el);
+  const dismiss=()=>{
+   if(el.classList.contains('dissolving'))return;
+   el.classList.add('dissolving');
+   setTimeout(()=>{visible.delete(el);el.remove();},560);
+  };
+  el.addEventListener('click',e=>{e.preventDefault();dismiss();});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dismiss();}});
+  document.body.appendChild(el);visible.add(el);syncVisibility(activePage);
  }
- function schedule(){clearTimeout(spawnTimer);if(!enabled)return;spawnTimer=setTimeout(()=>{spawnOne();schedule();},visible.size<maxVisible?1200+Math.random()*1800:2600+Math.random()*2200);}
- function setEnabled(value){enabled=!!value;localStorage.setItem('stardustHiddenFriendsEnabled',enabled?'true':'false');if(!enabled){clearTimeout(spawnTimer);clearArt();}else{spawnOne();schedule();}}
+ function schedule(){
+  clearTimeout(spawnTimer);if(!enabled)return;
+  spawnTimer=setTimeout(()=>{spawnOne();schedule();},visible.size<maxVisible?900+Math.random()*1300:1800+Math.random()*1800);
+ }
+ function setEnabled(value){
+  enabled=!!value;localStorage.setItem('stardustHiddenFriendsEnabled',enabled?'true':'false');
+  if(!enabled){clearTimeout(spawnTimer);clearArt();}
+  else{spawnOne();schedule();}
+ }
  function paint(theme){currentTheme=theme||currentTheme;clearArt();if(enabled){spawnOne();schedule();}}
- const style=document.createElement('style');style.textContent=`
- .stardust-pop-art{position:fixed;z-index:90;display:block;width:clamp(38px,6vw,54px);height:auto;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 3px 5px #0005);transform:rotate(var(--tilt,0deg)) scale(.72);opacity:0;animation:stardustPopIn .65s cubic-bezier(.2,.8,.2,1) forwards;touch-action:manipulation}
+ document.head.insertAdjacentHTML('beforeend',`<style>
+ .stardust-pop-art{position:fixed;z-index:90;display:block;width:clamp(38px,6vw,54px);height:auto;padding:0;margin:0;border:0;outline:none!important;box-shadow:none!important;background:transparent!important;cursor:pointer;filter:drop-shadow(0 3px 5px #0005);transform:rotate(var(--tilt,0deg)) scale(.72);opacity:0;animation:stardustPopIn .65s cubic-bezier(.2,.8,.2,1) forwards;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+ .stardust-pop-art:focus,.stardust-pop-art:focus-visible,.stardust-pop-art:active{outline:none!important;box-shadow:none!important;background:transparent!important}
  .stardust-pop-art.cosmic-detail{width:clamp(58px,8vw,82px)}.stardust-pop-art.nature-detail{width:clamp(48px,7vw,72px)}
- .stardust-pop-art svg{display:block;width:100%;height:auto;overflow:visible}
+ .stardust-pop-art svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
  .stardust-pop-art::after{content:"";position:absolute;inset:-12px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle at 30% 42%,#fff 0 7%,transparent 9%),radial-gradient(circle at 65% 30%,#fff 0 10%,transparent 12%),radial-gradient(circle at 55% 67%,#fff 0 13%,transparent 15%),radial-gradient(circle at 25% 72%,#fff 0 8%,transparent 10%);transform:scale(.3)}
  .stardust-pop-art.dissolving{pointer-events:none;animation:stardustDissolve .52s ease-in forwards}.stardust-pop-art.dissolving::after{opacity:.9;animation:stardustPuff .52s ease-out forwards}
  @keyframes stardustPopIn{to{opacity:.96;transform:rotate(var(--tilt,0deg)) scale(1)}}@keyframes stardustDissolve{to{opacity:0;transform:rotate(var(--tilt,0deg)) scale(.25);filter:blur(5px)}}@keyframes stardustPuff{to{opacity:0;transform:scale(1.9);filter:blur(3px)}}
  @media(prefers-reduced-motion:reduce){.stardust-pop-art,.stardust-pop-art.dissolving{animation-duration:.01ms}}
- `;
- document.head.appendChild(style);window.paintStardustFriends=paint;window.setStardustFriendsEnabled=setEnabled;
- const toggle=document.getElementById('stardustFriendsToggle');if(toggle){toggle.checked=enabled;toggle.addEventListener('change',()=>setEnabled(toggle.checked));}
- if(enabled){spawnOne();schedule();}
+ </style>`);
+ window.paintStardustFriends=paint;window.setStardustFriendsEnabled=setEnabled;window.updateStardustFriendsPage=syncVisibility;
+ const toggle=document.getElementById('stardustFriendsToggle');
+ if(toggle){toggle.checked=enabled;toggle.addEventListener('change',()=>setEnabled(toggle.checked));}
+ syncVisibility(activePage);if(enabled){spawnOne();schedule();}
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
