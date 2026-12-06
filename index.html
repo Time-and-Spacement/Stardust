@@ -89,7 +89,7 @@ textarea{resize:vertical}
 .theme-swatch:before{width:24px;height:24px;right:7px;top:7px;background:#ffffff65;box-shadow:0 0 14px #ffffff80}
 .theme-swatch:after{width:45px;height:22px;left:-4px;bottom:-5px;background:#ffffff35;filter:blur(2px)}
 .preview-cosmic-dark{background:radial-gradient(circle at 70% 22%,#8d7bd6,transparent 18%),radial-gradient(circle at 30% 75%,#236b83,transparent 35%),linear-gradient(145deg,#080b20,#25254c)}
-.preview-cosmic-bright{background:radial-gradient(circle at 70% 25%,#fff5b0,transparent 22%),linear-gradient(145deg,#42d8e9,#7771ec 55%,#f17bd5)}
+.preview-cosmic-bright{background:radial-gradient(circle at 70% 25%,#f4e8cf,transparent 22%),radial-gradient(circle at 28% 72%,#aebbdc,transparent 38%),linear-gradient(145deg,#c8d8e4,#c9c8df 55%,#e5d6e0)}
 .preview-nature-dark{background:radial-gradient(circle at 70% 20%,#b4d69a,transparent 15%),linear-gradient(160deg,#102d28,#1c5540 55%,#071712)}
 .preview-nature-bright{background:radial-gradient(circle at 72% 20%,#fff2a8,transparent 20%),linear-gradient(160deg,#b8e3dc,#e4edc8 55%,#6b9b66)}
 .theme-choice-copy{display:grid;gap:3px;min-width:0}
@@ -168,10 +168,91 @@ body[data-stardust-theme="cosmic-bright"] .smallnote{color:#5e6b91}
 @media(max-width:600px){.themePicker{grid-template-columns:1fr}.theme-choice{min-height:72px}.theme-swatch{width:52px;height:52px;flex-basis:52px}}
 
 body.stardust-standalone .themePicker,body.stardust-standalone .theme-intro,body.stardust-standalone .theme-footnote{display:none!important}
+
+/* Revised, softer themes and illustrated woodland scenes — website only */
+body[data-stardust-theme="cosmic-bright"]{
+ --bg:#d9deed;--panel:rgba(244,245,250,.91);--panel2:rgba(235,239,247,.97);
+ --text:#30364f;--muted:#68718a;--accent:#77739d;--accent2:#668995;--line:#8993aa66
+}
+body[data-stardust-theme="cosmic-bright"]:before{
+ background:radial-gradient(ellipse at 14% 20%,#c4d9e1a8,transparent 38%),radial-gradient(ellipse at 84% 18%,#d9c9e2a0,transparent 36%),radial-gradient(ellipse at 60% 90%,#bdc9e0a0,transparent 42%),linear-gradient(145deg,#d9e4e9 0%,#d9dced 52%,#e8dfe8 100%)
+}
+body[data-stardust-theme="cosmic-bright"] .cosmic-decor{opacity:.62}
+body[data-stardust-theme="cosmic-bright"] .cosmic-planet-one{background:radial-gradient(circle at 30% 25%,#f2e7db 0,#c6b6d3 25%,#8889b2 58%,#596987 86%);box-shadow:inset -16px -12px 26px #343b6650,0 0 36px #a3a1c040}
+body[data-stardust-theme="cosmic-bright"] .cosmic-planet-one:after{border-color:#f5f1e8a0;box-shadow:0 0 12px #fff5}
+body[data-stardust-theme="cosmic-bright"] .cosmic-planet-two{background:radial-gradient(circle at 30% 25%,#e7ece9,#a5c1c6 50%,#71849d 85%);box-shadow:0 0 24px #7fabb955}
+body[data-stardust-theme="cosmic-bright"] .stars{opacity:.24}
+body[data-stardust-theme="cosmic-bright"] .theme-choice{background:#edf0f5}
+body[data-stardust-theme="cosmic-bright"] .btn.primary{background:linear-gradient(125deg,#817b9f,#6f9aa4)}
+body[data-stardust-theme="nature-dark"]{
+ --bg:#101b16;--panel:rgba(17,35,27,.88);--panel2:rgba(24,46,34,.95);--text:#e7eadc;--muted:#b3bca7;--accent:#a9bd83;--accent2:#c7ae7d;--line:#9bb28b55
+}
+body[data-stardust-theme="nature-bright"]{
+ --bg:#e5e6d9;--panel:rgba(245,244,231,.88);--panel2:rgba(237,239,222,.96);--text:#303d31;--muted:#687765;--accent:#66835f;--accent2:#a88b62;--line:#8c9c7b66
+}
+body[data-stardust-theme="nature-dark"] .theme-scene,
+body[data-stardust-theme="nature-bright"] .theme-scene{display:block;z-index:-2}
+body[data-stardust-theme="nature-dark"] .theme-scene:before{
+ background:linear-gradient(180deg,rgba(5,17,12,.46) 0%,rgba(6,19,13,.48) 45%,rgba(7,20,13,.72) 100%),url('https://images.unsplash.com/photo-1508265802264-937da5e9cc81?auto=format&fit=crop&w=2400&q=85') center 48%/cover no-repeat
+}
+body[data-stardust-theme="nature-bright"] .theme-scene:before{
+ background:linear-gradient(180deg,rgba(239,241,226,.36) 0%,rgba(236,238,222,.40) 48%,rgba(229,233,211,.62) 100%),url('https://images.unsplash.com/photo-1710682950229-b18071fae1e8?auto=format&fit=crop&w=2400&q=85') center 48%/cover no-repeat
+}
+body[data-stardust-theme="nature-dark"] .theme-scene:after{inset:0;background:linear-gradient(180deg,transparent 54%,rgba(7,20,13,.42) 100%);}
+body[data-stardust-theme="nature-bright"] .theme-scene:after{inset:0;background:linear-gradient(180deg,rgba(245,243,226,.05) 35%,rgba(226,233,211,.35) 100%);}
+.theme-scene .forest-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+body[data-stardust-theme="nature-dark"] .forest-art{opacity:.68;filter:brightness(.72) saturate(.8)}
+body[data-stardust-theme="nature-bright"] .forest-art{opacity:.38;filter:brightness(1.12) saturate(.72)}
+body[data-stardust-theme="nature-dark"] .cosmic-decor,
+body[data-stardust-theme="nature-bright"] .cosmic-decor{display:none}
+body[data-stardust-theme^="nature"] .stars{opacity:.025}
+body[data-stardust-theme="nature-dark"] .sidebar{background:rgba(10,25,18,.84);border-color:#a8bb8b30}
+body[data-stardust-theme="nature-bright"] .sidebar{background:rgba(241,242,226,.82);border-color:#82947755}
+body[data-stardust-theme="nature-dark"] .panel{background:rgba(17,35,27,.89)!important}
+body[data-stardust-theme="nature-bright"] .panel{background:rgba(245,244,231,.9)!important}
+body[data-stardust-theme="nature-dark"] .theme-choice{background:#1b3327}
+body[data-stardust-theme="nature-bright"] .theme-choice{background:#f1f1e4}
+body[data-stardust-theme="nature-dark"] .theme-choice-copy small{color:#bdc8ae}
+body[data-stardust-theme="nature-bright"] .theme-choice-copy small{color:#687765}
+.preview-nature-dark{background:linear-gradient(rgba(7,22,14,.32),rgba(7,22,14,.58)),url('https://images.unsplash.com/photo-1508265802264-937da5e9cc81?auto=format&fit=crop&w=240&q=65') center/cover}
+.preview-nature-bright{background:linear-gradient(rgba(242,242,226,.28),rgba(229,234,213,.38)),url('https://images.unsplash.com/photo-1710682950229-b18071fae1e8?auto=format&fit=crop&w=240&q=65') center/cover}
+.preview-cosmic-bright{background:radial-gradient(circle at 72% 24%,#e9dfcb 0 8%,transparent 9%),radial-gradient(circle at 26% 74%,#b4c3d4 0 13%,transparent 14%),linear-gradient(145deg,#c8d8e2,#c8c9dc 55%,#e3d8e1)}
+@media(max-width:700px){body[data-stardust-theme^="nature"] .theme-scene:before{background-position:center center} .theme-scene .forest-art{opacity:.28}}
 </style>
 </head>
 <body><div class="stars"></div>
-<div class="theme-scene" aria-hidden="true"></div>
+<div class="theme-scene" aria-hidden="true">
+<svg class="forest-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="forestTrunk" x1="0" x2="1"><stop stop-color="#172b20"/><stop offset=".5" stop-color="#39513a"/><stop offset="1" stop-color="#14271e"/></linearGradient>
+  <linearGradient id="fernLeaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b3c98b"/><stop offset="1" stop-color="#456e4a"/></linearGradient>
+ </defs>
+ <g fill="none" stroke="url(#forestTrunk)" stroke-linecap="round">
+  <path d="M75 930 Q95 580 40 -40 M132 930 Q112 550 190 -20 M1365 930 Q1320 560 1395 -30 M1440 920 Q1375 500 1455 40" stroke-width="42" opacity=".72"/>
+  <path d="M55 170 Q220 95 310 -35 M130 120 Q265 165 330 260 M1370 165 Q1210 75 1130 -40 M1400 120 Q1250 205 1190 290" stroke-width="13" opacity=".7"/>
+ </g>
+ <g fill="#73956a" opacity=".48">
+  <ellipse cx="70" cy="85" rx="150" ry="80"/><ellipse cx="255" cy="30" rx="170" ry="70"/>
+  <ellipse cx="1370" cy="80" rx="170" ry="90"/><ellipse cx="1190" cy="12" rx="180" ry="75"/>
+ </g>
+ <g fill="#9bb77c" opacity=".55">
+  <path d="M40 0 Q115 30 130 125 Q55 100 40 0Z M95 35 Q180 10 220 90 Q145 105 95 35Z M205 15 Q280 15 320 90 Q245 105 205 15Z"/>
+  <path d="M1400 0 Q1325 30 1310 125 Q1385 100 1400 0Z M1345 35 Q1260 10 1220 90 Q1295 105 1345 35Z M1235 15 Q1160 15 1120 90 Q1195 105 1235 15Z"/>
+ </g>
+ <g fill="none" stroke="url(#fernLeaf)" stroke-width="5" stroke-linecap="round" opacity=".72">
+  <path d="M0 900 Q105 700 190 535 M0 900 Q35 730 20 625 M0 900 Q90 780 115 660 M1440 900 Q1320 700 1250 530 M1440 900 Q1405 735 1420 620 M1440 900 Q1350 780 1325 660"/>
+  <path d="M10 820 Q65 790 76 730 M35 765 Q90 735 100 680 M65 710 Q120 680 132 625 M1430 820 Q1375 790 1364 730 M1405 765 Q1350 735 1340 680 M1375 710 Q1320 680 1308 625" stroke-width="13"/>
+ </g>
+ <g fill="#8fae73" opacity=".65">
+  <ellipse cx="35" cy="760" rx="15" ry="42" transform="rotate(-35 35 760)"/><ellipse cx="90" cy="700" rx="14" ry="39" transform="rotate(42 90 700)"/>
+  <ellipse cx="1400" cy="760" rx="15" ry="42" transform="rotate(35 1400 760)"/><ellipse cx="1350" cy="700" rx="14" ry="39" transform="rotate(-42 1350 700)"/>
+ </g>
+ <g fill="#c6a9a0" opacity=".72">
+  <circle cx="185" cy="815" r="8"/><circle cx="198" cy="803" r="8"/><circle cx="210" cy="815" r="8"/><circle cx="198" cy="827" r="8"/>
+  <circle cx="1250" cy="830" r="8"/><circle cx="1263" cy="818" r="8"/><circle cx="1275" cy="830" r="8"/><circle cx="1263" cy="842" r="8"/>
+ </g>
+ <g fill="#d7c58d" opacity=".7"><circle cx="198" cy="815" r="5"/><circle cx="1263" cy="830" r="5"/></g>
+</svg></div>
 <div class="cosmic-decor" aria-hidden="true">
   <div class="cosmic-planet cosmic-planet-one"></div>
   <div class="cosmic-planet cosmic-planet-two"></div>
@@ -246,9 +327,9 @@ body.stardust-standalone .themePicker,body.stardust-standalone .theme-intro,body
 <p class="muted theme-intro">Выбери атмосферу Stardust. Каждая тема меняет фон, поверхности, цвета интерфейса и декоративные детали.</p>
 <div class="themePicker" role="group" aria-label="Выбор оформления">
 <button type="button" class="theme-choice" data-theme-choice="cosmic-dark" aria-pressed="false"><span class="theme-swatch preview-cosmic-dark" aria-hidden="true"></span><span class="theme-choice-copy"><strong>Космос · тёмный</strong><small>Глубокая ночь, туманности и звёзды</small></span></button>
-<button type="button" class="theme-choice" data-theme-choice="cosmic-bright" aria-pressed="false"><span class="theme-swatch preview-cosmic-bright" aria-hidden="true"></span><span class="theme-choice-copy"><strong>Космос · яркий</strong><small>Неоновая галактика и светлое стекло</small></span></button>
-<button type="button" class="theme-choice" data-theme-choice="nature-dark" aria-pressed="false"><span class="theme-swatch preview-nature-dark" aria-hidden="true"></span><span class="theme-choice-copy"><strong>Природа · тёмная</strong><small>Ночной лес, мох и северное сияние</small></span></button>
-<button type="button" class="theme-choice" data-theme-choice="nature-bright" aria-pressed="false"><span class="theme-swatch preview-nature-bright" aria-hidden="true"></span><span class="theme-choice-copy"><strong>Природа · светлая</strong><small>Утренний воздух, солнце и зелень</small></span></button>
+<button type="button" class="theme-choice" data-theme-choice="cosmic-bright" aria-pressed="false"><span class="theme-swatch preview-cosmic-bright" aria-hidden="true"></span><span class="theme-choice-copy"><strong>Космос · светлый</strong><small>Пастельная галактика, планеты и звёзды</small></span></button>
+<button type="button" class="theme-choice" data-theme-choice="nature-dark" aria-pressed="false"><span class="theme-swatch preview-nature-dark" aria-hidden="true"></span><span class="theme-choice-copy"><strong>Природа · тёмная</strong><small>Глубокий лес, папоротники и вечерняя дымка</small></span></button>
+<button type="button" class="theme-choice" data-theme-choice="nature-bright" aria-pressed="false"><span class="theme-swatch preview-nature-bright" aria-hidden="true"></span><span class="theme-choice-copy"><strong>Природа · светлая</strong><small>Туманный лес, солнечные поляны и цветы</small></span></button>
 </div>
 <div class="divider"></div>
 <button class="btn subtle" id="starsToggle" type="button">✦ Звёздный фон</button>
