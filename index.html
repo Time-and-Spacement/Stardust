@@ -1550,7 +1550,7 @@ renderThoughts();
  }
  const bonusStateFor=d=>{const state={...(d.bonusDayState||{})};for(const [day,value] of Object.entries(d.bonusDays||{})){if(!state[day]){const latest=(d.tasks?.[day]||[]).reduce((m,t)=>Math.max(m,Number(t?.updatedAt)||0),0);state[day]={value:Math.max(0,Number(value)||0),updatedAt:latest};}}return state;};
  const bonusA=bonusStateFor(a),bonusB=bonusStateFor(b),mergedBonusState={};
- for(const day of new Set([...Object.keys(bonusA),...Object.keys(bonusB)])){const x=bonusA[day],y=bonusB[day],xt=Number(x?.updatedAt)||0,yt=Number(y?.updatedAt)||0;mergedBonusState[day]=xt>yt?x:yt>xt?y:(Number(x?.value)||0)===0?x:(Number(y?.value)||0)===0?y:x;}
+ for(const day of new Set([...Object.keys(bonusA),...Object.keys(bonusB)])){const x=bonusA[day],y=bonusB[day],xt=Number(x?.updatedAt)||0,yt=Number(y?.updatedAt)||0;mergedBonusState[day]=!x?y:!y?x:xt>yt?x:yt>xt?y:(Number(x?.value)||0)===0?x:(Number(y?.value)||0)===0?y:x;}
  out.bonusDayState=mergedBonusState;out.bonusDays={};for(const [day,state] of Object.entries(mergedBonusState))if(Number(state?.value)>0)out.bonusDays[day]=Number(state.value);
  if(ledgerReady(a)&&ledgerReady(b)){
   out.pointsBase=Math.max(Number(a.pointsBase)||0,Number(b.pointsBase)||0);
