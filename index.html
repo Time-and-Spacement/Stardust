@@ -184,7 +184,7 @@ function deleteTask(i){let ts=tasksFor(selectedDay),t=ts[i];if(!t)return;data.de
 function renderCalendar(){let y=calendarDate.getFullYear(),m=calendarDate.getMonth();$('#monthTitle').textContent=monthName(calendarDate);let first=new Date(y,m,1).getDay(),shift=(first+6)%7,days=new Date(y,m+1,0).getDate(),rows=Math.ceil((shift+days)/7);let html='<thead><tr>'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';for(let r=0;r<rows;r++){html+='<tr>';for(let c=0;c<7;c++){let n=r*7+c-shift+1;if(n<1||n>days)html+='<td></td>';else{let k=dateKey(new Date(y,m,n)),cls=[];if(k===selectedDay)cls.push('selected');if(k===today)cls.push('today');if(tasksFor(k).length)cls.push('hasTasks');html+=`<td><button class="${cls.join(' ')}" data-date="${k}">${n}</button></td>`}}html+='</tr>'}$('#calendar').innerHTML=html;$$('[data-date]').forEach(b=>b.onclick=()=>{selectedDay=b.dataset.date;renderHome()})}
 function modal(id,open){$(id).classList.toggle('open',open)}
 let lastPage='home';function showPage(id){let target=$('#'+id);if(!target)return;let oldIndex=pageOrder.indexOf(lastPage),newIndex=pageOrder.indexOf(id),direction=newIndex>=oldIndex?'next':'prev';lastPage=id;target.classList.remove('page-arrive-next','page-arrive-prev');target.classList.add('page-arrive-'+direction);$$('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));let active=$('.navbtn.active');if(active)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});if(id==='english'){wordListCollapsed=true;$('#vocabPanel')?.classList.add('vocabCollapsed');if($('#toggleWordList')){$('#toggleWordList').textContent='Развернуть список слов';$('#toggleWordList').setAttribute('aria-expanded','false')}}if(id==='thoughts'){renderThoughts();renderIdeas();renderGraph()}if(id==='focus')renderFocusStats();if(id==='habits')renderHabits();if(id==='shop')renderWishes()}$$('.navbtn').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-let touchStartX=0,touchStartY=0;const pageOrder=['home','english','focus','habits','shop','thoughts','music'];document.querySelector('main').addEventListener('touchstart',e=>{if(e.touches.length===1){touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY}},{passive:true});document.querySelector('main').addEventListener('touchend',e=>{if(!touchStartX)return;if(e.target.closest('input,textarea,select,button,a,[contenteditable=true],.reader,.task,.habitTableWrap td:not(:first-child),.habitTableWrap th:not(:first-child),[data-swipe-exclude]')){touchStartX=0;return;}let dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;touchStartX=0;if(Math.abs(dx)<75||Math.abs(dx)<Math.abs(dy)*1.25||$('#quizScreen').classList.contains('open')||$('#gameScreen').classList.contains('open'))return;let current=$('.page.active')?.id||'home',i=pageOrder.indexOf(current),next=pageOrder[Math.max(0,Math.min(pageOrder.length-1,i+(dx<0?1:-1)))];if(next!==current)showPage(next)},{passive:true});
+let touchStartX=0,touchStartY=0;const pageOrder=['home','english','focus','habits','shop','thoughts','music'];document.querySelector('main').addEventListener('touchstart',e=>{if(e.touches.length===1){touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY}},{passive:true});document.querySelector('main').addEventListener('touchend',e=>{if(!touchStartX)return;if(e.target.closest('input,textarea,select,button,a,[contenteditable=true],.reader,.futureListsRail,.futureListCard,.futureListModal,.futureListScroll,.task,.habitTableWrap td:not(:first-child),.habitTableWrap th:not(:first-child),[data-swipe-exclude]')){touchStartX=0;return;}let dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;touchStartX=0;if(Math.abs(dx)<75||Math.abs(dx)<Math.abs(dy)*1.25||$('#quizScreen').classList.contains('open')||$('#gameScreen').classList.contains('open'))return;let current=$('.page.active')?.id||'home',i=pageOrder.indexOf(current),next=pageOrder[Math.max(0,Math.min(pageOrder.length-1,i+(dx<0?1:-1)))];if(next!==current)showPage(next)},{passive:true});
 $('#prevMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()};$('#nextMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()};
 $('#addTaskBtn').onclick=()=>modal('#taskModal',true);$('#cancelTask').onclick=()=>modal('#taskModal',false);$('#saveTask').onclick=()=>{let n=$('#taskName').value.trim();if(!n)return toast('Напиши название задачи');(data.tasks[selectedDay]||(data.tasks[selectedDay]=[])).push({id:'task_'+Date.now()+'_'+Math.random().toString(36).slice(2),updatedAt:Date.now(),name:n,category:$('#taskCategory').value.trim(),done:false});$('#taskName').value=$('#taskCategory').value='';modal('#taskModal',false);save();renderHome()};
 $('#addWords').onclick=()=>{let lines=$('#wordInput').value.split(/\n/).map(x=>x.trim()).filter(Boolean),added=0;for(let line of lines){let parts=line.split(/\s*(?:—|–|-|:|\t)\s*/);if(parts.length>=2&&parts[0]&&parts[1]){let a=parts[0].trim(),b=parts.slice(1).join(' - ').trim();if(!data.words.some(w=>w.en.toLowerCase()===a.toLowerCase()&&w.ru.toLowerCase()===b.toLowerCase())){data.words.push({en:a,ru:b});added++}}}$('#wordInput').value='';cardIndex=Math.max(0,data.words.length-1);save();renderWords();toast(`Добавлено: ${added}`)};
@@ -1210,6 +1210,41 @@ let fileInput=document.getElementById('musicFiles');if(fileInput){let old=fileIn
 <style>
 .futureListsPanel{min-width:0}.futureListsHead{display:flex;align-items:center;justify-content:space-between;gap:8px}.futureListsHead h2{margin:0}.futureListsRail{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:10px 2px 6px;touch-action:pan-x}.futureListCard{position:relative;flex:0 0 min(78vw,245px);min-height:180px;max-height:225px;overflow:hidden;border:1px solid #ffffff25;border-radius:16px;padding:13px;background:linear-gradient(145deg,#4b3b70,#202b4d);scroll-snap-align:start;background-size:cover;background-position:center}.futureListCard:before{content:"";position:absolute;inset:0;background:#10172dcc;pointer-events:none}.futureListCard>*{position:relative}.futureListTitle{font-weight:700;font-size:16px;margin:0 36px 8px 0;overflow-wrap:anywhere}.futureListItems{font-size:13px;line-height:1.55;max-height:112px;overflow:hidden}.futureListItems label{display:flex;gap:7px;align-items:flex-start;margin:3px 0}.futureListItems input,.futureListModalCard input[type=checkbox]{margin-top:3px;accent-color:#b6a2ff}.futureListItems .done,.futureListModalCard .done{text-decoration:line-through;opacity:.65}.futureListExpand{position:absolute!important;right:8px;top:8px;width:32px;height:32px;padding:0;border-radius:9px}.futureListModal{position:fixed;inset:0;z-index:60;background:#050711ed;display:none;align-items:center;justify-content:center;padding:2.5vh 2.5vw}.futureListModal.open{display:flex}.futureListModalCard{width:95vw;height:95vh;max-width:1000px;background:var(--panel2);border:1px solid #ffffff30;border-radius:20px;padding:16px;display:flex;flex-direction:column;overflow:hidden;background-size:cover;background-position:center;position:relative}.futureListModalCard:before{content:"";position:absolute;inset:0;background:#10172dcc;pointer-events:none}.futureListModalCard>*{position:relative}.futureListModalCard .futureListScroll{overflow:auto;min-height:0;flex:1;padding:8px 2px}.futureListModalCard .futureListScroll label{display:flex;gap:10px;padding:9px 4px;border-bottom:1px solid #ffffff18;align-items:flex-start}.futureListEditor{display:grid;gap:8px}.futureThemeRow{display:flex;gap:8px;flex-wrap:wrap}.futureTheme{width:42px;height:34px;border-radius:9px;border:2px solid #ffffff55;cursor:pointer}.thoughtControls{display:flex;justify-content:flex-end;gap:8px;margin:8px 0}.thoughtCollections [draggable=true]{cursor:grab}.thoughtCollections [data-dragging=true]{opacity:.45}.thoughtCollections [data-drop-target=true]{outline:2px solid var(--accent2)}.blogEditBtn{margin-right:8px}.reader{white-space:normal!important}.reader .readerDocument{white-space:pre-wrap;overflow-wrap:anywhere}.reader .readerDocument h1,.reader .readerDocument h2,.reader .readerDocument h3{line-height:1.35}.reader .readerWarn{padding:10px;border:1px solid #d5a45a66;border-radius:10px;color:#e8c994;margin-bottom:10px}.reader .readerPageNo{text-align:center;color:var(--muted);font-size:12px;margin:8px 0}
 @media(max-width:600px){.futureListsHead{align-items:flex-start;flex-wrap:wrap}.futureListCard{flex-basis:78vw}.futureListModal{padding:1.5vh 2vw}.futureListModalCard{padding:12px}}
+
+/* Future lists: compact vertical cards, clear themes, dedicated full-list view */
+.futureListsRail{display:flex;flex-direction:row;align-items:stretch;gap:12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;overscroll-behavior-y:auto;scroll-snap-type:x mandatory;padding:12px 3px 10px;touch-action:pan-x; -webkit-overflow-scrolling:touch}
+.futureListCard{position:relative;box-sizing:border-box;flex:0 0 154px;width:154px;height:218px;min-height:218px;max-height:218px;overflow:hidden;border:1px solid #ffffff45;border-radius:15px;padding:12px 10px 10px;background-size:cover;background-position:center;scroll-snap-align:start;display:flex;flex-direction:column;gap:0}
+.futureListCard:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#10172d45,#10172d70);pointer-events:none;border-radius:inherit}
+.futureListCard>*{position:relative}
+.futureListTitle{font-weight:750;font-size:15px;line-height:1.25;margin:1px 42px 3px 0;overflow-wrap:anywhere;min-height:35px}
+.futureListDots{font-size:14px;letter-spacing:2px;line-height:12px;color:#ffffffa8;white-space:nowrap;overflow:hidden;margin:0 0 7px}
+.futureListItems{font-size:12px;line-height:1.45;max-height:124px;overflow:hidden;display:flex;flex-direction:column;gap:5px}
+.futureListLine{display:flex;gap:6px;align-items:flex-start;overflow:hidden}
+.futureListLine>span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.futureListBullet{flex:0 0 auto;opacity:.85}
+.futureListCount{font-size:11px;color:#ffffffbd;margin-top:auto;padding-top:5px}
+.futureListExpand{position:absolute!important;right:7px;top:7px;width:30px;height:30px;padding:0;border-radius:9px;z-index:2}
+.futureListDelete{position:absolute!important;right:42px;top:7px;width:30px;height:30px;padding:0;border-radius:9px;z-index:2}
+.futureListModalCard:before{background:#10172d55}
+.futureModalHead{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
+.futureModalHead h2{margin:0;overflow-wrap:anywhere}
+.futureListView,.futureListEditPanel{display:flex;flex-direction:column;flex:1;min-height:0;position:relative;z-index:1}
+.futureListView .futureListDots{font-size:17px;margin:6px 0 10px}
+.futureListScroll{overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:8px 2px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.futureViewItem,.futureEditItem{display:flex;gap:10px;align-items:flex-start;padding:10px 5px;border-bottom:1px solid #ffffff24;overflow-wrap:anywhere}
+.futureViewItem{font-size:16px;line-height:1.5}
+.futureEditItem{font-size:14px}
+.futureListBullet{flex:0 0 auto}
+.futureViewActions{padding-top:10px;flex-wrap:wrap}
+.futureListEditor{display:grid;gap:8px}
+.futureItemAddRow{align-items:stretch}
+.futureItemAddRow .input{min-width:0;flex:1}
+.futureThemeRow{display:flex;gap:10px;flex-wrap:wrap;padding:5px 3px 8px}
+.futureTheme{width:48px;height:38px;border-radius:9px;border:2px solid #ffffff80;cursor:pointer}
+.futureListModalCard .futureListScroll label{display:flex;gap:10px;padding:9px 4px;border-bottom:1px solid #ffffff18;align-items:flex-start}
+.futureListModalCard .futureListScroll label span{flex:1;min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){.futureListCard{flex-basis:154px}.futureListsRail{touch-action:pan-x}.futureListModal{padding:1.5vh 2vw}.futureListModalCard{padding:12px}}
+
 </style>
 <script>
 (function(){
@@ -1225,42 +1260,73 @@ const futureById=id=>data.futureLists.find(x=>String(x.id)===String(id));
 const futureBg=l=>l.image?'url("'+l.image+'")':(themes.find(t=>t[0]===l.theme)?.[1]||themes[0][1]);
 function renderFutureLists(){
 const rail=qSel('#futureListsRail'),empty=qSel('#futureListsEmpty');if(!rail)return;
-rail.innerHTML=data.futureLists.map(l=>'<article class="futureListCard" style="background-image:'+futureBg(l)+'"><button class="btn subtle futureListExpand" data-future-open="'+escH(l.id)+'" aria-label="Открыть полностью">⤢</button><h3 class="futureListTitle">'+escH(l.name||'Список')+'</h3><div class="futureListItems">'+((l.items||[]).length?(l.items||[]).slice(0,5).map(it=>'<label><input type="checkbox" data-future-check="'+escH(l.id)+'" data-future-item="'+escH(it.id)+'" '+(it.done?'checked':'')+'><span class="'+(it.done?'done':'')+'">'+escH(it.text)+'</span></label>').join(''):'<span class="muted">Пока пусто</span>')+'</div><div class="notice">'+(l.items||[]).filter(x=>x.done).length+' из '+(l.items||[]).length+' выполнено</div></article>').join('');
+rail.innerHTML=data.futureLists.map(l=>'<article class="futureListCard" style="background-image:'+futureBg(l)+'" data-swipe-exclude><button class="btn subtle futureListExpand" data-future-open="'+escH(l.id)+'" aria-label="Развернуть список">⤢</button><button class="btn subtle futureListDelete" data-future-delete="'+escH(l.id)+'" aria-label="Удалить список">×</button><h3 class="futureListTitle">'+escH(l.name||'Список')+'</h3><div class="futureListDots">············</div><div class="futureListItems">'+((l.items||[]).length?(l.items||[]).slice(0,4).map(it=>'<div class="futureListLine"><span class="futureListBullet">□</span><span class="'+(it.done?'done':'')+'">'+escH(it.text)+'</span></div>').join(''):'<span class="muted">Пока пусто</span>')+'</div><div class="futureListCount">'+(l.items||[]).filter(x=>x.done).length+' / '+(l.items||[]).length+'</div></article>').join('');
 if(empty)empty.style.display=data.futureLists.length?'none':'block';
-rail.querySelectorAll('[data-future-open]').forEach(b=>b.onclick=()=>openFuture(b.dataset.futureOpen));
-rail.querySelectorAll('[data-future-check]').forEach(b=>b.onchange=()=>{const l=futureById(b.dataset.futureCheck),it=l?.items?.find(x=>String(x.id)===b.dataset.futureItem);if(it){it.done=b.checked;persist();renderFutureLists();}});
+rail.querySelectorAll('[data-future-open]').forEach(b=>b.onclick=()=>openFuture(b.dataset.futureOpen,'view'));
+rail.querySelectorAll('[data-future-delete]').forEach(b=>b.onclick=()=>{const l=futureById(b.dataset.futureDelete);if(l&&confirm('Удалить список «'+(l.name||'Список')+'»?')){data.futureLists=data.futureLists.filter(x=>String(x.id)!==String(l.id));persist();renderFutureLists()}});
 }
 function ensureFutureModal(){
 if(qSel('#futureListModal'))return;
-document.body.insertAdjacentHTML('beforeend','<div class="futureListModal" id="futureListModal"><div class="futureListModalCard" id="futureListModalCard"><div class="flex" style="justify-content:space-between;align-items:center"><h2 id="futureListModalTitle">Список</h2><button class="btn subtle fit" id="futureListClose">×</button></div><div class="futureListEditor"><input class="input" id="futureListName" maxlength="60" placeholder="Название списка"><div class="notice">Например: Посмотреть, Почитать, Послушать, Сыграть — или придумай своё название.</div><div class="flex"><input class="input" id="futureItemInput" placeholder="Новый пункт"><button class="btn primary fit" id="futureItemAdd">＋ Добавить</button></div><div><div class="notice">Оформление фона</div><div class="futureThemeRow" id="futureThemeRow"></div><label class="notice" for="futureImageInput">Или выбрать картинку из галереи</label><input id="futureImageInput" type="file" accept="image/*" class="input"></div><div class="flex"><button class="btn primary" id="futureListSave">Сохранить</button><button class="btn danger fit" id="futureListDelete">Удалить</button></div></div><div class="futureListScroll" id="futureListScroll"></div></div></div>');
+document.body.insertAdjacentHTML('beforeend','<div class="futureListModal" id="futureListModal" data-swipe-exclude><div class="futureListModalCard" id="futureListModalCard"><div class="futureModalHead"><h2 id="futureListModalTitle">Список</h2><button class="btn subtle fit" id="futureListClose">×</button></div><section id="futureListView" class="futureListView"><div class="futureListDots">··················</div><div class="futureListScroll" id="futureListViewItems"></div><div class="flex futureViewActions"><button class="btn primary" id="futureListEdit">Редактировать</button><button class="btn danger fit" id="futureListViewDelete">Удалить</button></div></section><section id="futureListEditPanel" class="futureListEditPanel"><div class="futureListEditor"><input class="input" id="futureListName" maxlength="60" placeholder="Название списка"><div class="notice">Например: Посмотреть, Почитать, Послушать, Сыграть — или придумай своё название.</div><div class="flex futureItemAddRow"><input class="input" id="futureItemInput" placeholder="Новый пункт" autocomplete="off"><button class="btn primary fit" id="futureItemAdd" type="button">＋ Добавить</button></div><div class="notice">Оформление фона</div><div class="futureThemeRow" id="futureThemeRow"></div><label class="notice" for="futureImageInput">Или выбрать картинку из галереи</label><input id="futureImageInput" type="file" accept="image/*" class="input"><div class="flex"><button class="btn primary" id="futureListSave">Сохранить</button><button class="btn subtle fit" id="futureListCancelEdit">Назад</button><button class="btn danger fit" id="futureListDelete">Удалить</button></div></div><div class="futureListScroll" id="futureListScroll"></div></section></div></div>');
 qSel('#futureListClose').onclick=closeFuture;qSel('#futureListModal').onclick=e=>{if(e.target.id==='futureListModal')closeFuture()};
 qSel('#futureItemAdd').onclick=addFutureItem;qSel('#futureItemInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addFutureItem()}};
-qSel('#futureListSave').onclick=saveFuture;qSel('#futureListDelete').onclick=deleteFuture;qSel('#futureImageInput').onchange=readFutureImage;
+qSel('#futureListSave').onclick=saveFuture;qSel('#futureListDelete').onclick=deleteFuture;qSel('#futureListViewDelete').onclick=deleteFuture;
+qSel('#futureListEdit').onclick=()=>showFutureEditor();qSel('#futureListCancelEdit').onclick=()=>showFutureView();
+qSel('#futureImageInput').onchange=readFutureImage;
 }
-function openFuture(id){
+function showFutureView(){
+const l=futureById(activeFutureId);if(!l)return;
+qSel('#futureListView').style.display='flex';qSel('#futureListEditPanel').style.display='none';
+qSel('#futureListModalTitle').textContent=l.name||'Список';qSel('#futureListModalCard').style.backgroundImage=futureBg(l);
+qSel('#futureListViewItems').innerHTML=(l.items||[]).map(it=>'<div class="futureViewItem"><span class="futureListBullet">'+(it.done?'☑':'□')+'</span><span class="'+(it.done?'done':'')+'">'+escH(it.text)+'</span></div>').join('')||'<p class="muted">Список пока пуст.</p>';
+}
+function showFutureEditor(){
+const l=futureById(activeFutureId);if(!l)return;
+qSel('#futureListView').style.display='none';qSel('#futureListEditPanel').style.display='flex';
+qSel('#futureListName').value=l.name||'';qSel('#futureListModalTitle').textContent=l.name||'Новый список';qSel('#futureListModalCard').style.backgroundImage=futureBg(l);
+qSel('#futureThemeRow').innerHTML=themes.map(t=>'<button type="button" class="futureTheme" title="'+t[0]+'" aria-label="'+t[0]+'" data-future-theme="'+t[0]+'" style="background:'+t[1]+';'+(l.theme===t[0]&&!l.image?'outline:3px solid #fff;outline-offset:2px;':'')+'"></button>').join('');
+qSel('#futureThemeRow').querySelectorAll('[data-future-theme]').forEach(b=>b.onclick=()=>{const x=futureById(activeFutureId);if(x){x.theme=b.dataset.futureTheme;x.image='';qSel('#futureImageInput').value='';showFutureEditor();persist();renderFutureLists()}});
+renderFutureModal();
+}
+function openFuture(id,mode='edit'){
 ensureFutureModal();activeFutureId=id||null;
 let l=id?futureById(id):null;
 if(!l){l={id:makeId('future'),name:'',items:[],theme:themes[0][0],image:''};data.futureLists.push(l);persist();activeFutureId=l.id}
-qSel('#futureListName').value=l.name||'';qSel('#futureListModalTitle').textContent=l.name||'Новый список';
-qSel('#futureThemeRow').innerHTML=themes.map(t=>'<button type="button" class="futureTheme" title="'+t[0]+'" data-future-theme="'+t[0]+'" style="background:'+t[1]+'"></button>').join('');
-qSel('#futureThemeRow').querySelectorAll('[data-future-theme]').forEach(b=>b.onclick=()=>{let x=futureById(activeFutureId);if(x){x.theme=b.dataset.futureTheme;x.image='';qSel('#futureImageInput').value='';qSel('#futureListModalCard').style.backgroundImage=futureBg(x);persist();renderFutureLists()}});
-qSel('#futureListModalCard').style.backgroundImage=futureBg(l);renderFutureModal();qSel('#futureListModal').classList.add('open');
+qSel('#futureListModal').classList.add('open');mode==='view'?showFutureView():showFutureEditor();
 }
 function renderFutureModal(){
-const l=futureById(activeFutureId);if(!l)return;qSel('#futureListName').value=l.name||'';qSel('#futureListModalTitle').textContent=l.name||'Список';qSel('#futureListModalCard').style.backgroundImage=futureBg(l);
-qSel('#futureListScroll').innerHTML=(l.items||[]).map(it=>'<label><input type="checkbox" data-future-modal-check="'+escH(it.id)+'" '+(it.done?'checked':'')+'><span class="'+(it.done?'done':'')+'">'+escH(it.text)+'</span><button class="btn subtle fit" data-future-remove="'+escH(it.id)+'" type="button">×</button></label>').join('');
-qSel('#futureListScroll').querySelectorAll('[data-future-modal-check]').forEach(b=>b.onchange=()=>{let it=l.items.find(x=>String(x.id)===b.dataset.futureModalCheck);if(it){it.done=b.checked;persist();renderFutureModal();renderFutureLists()}});
+const l=futureById(activeFutureId);if(!l)return;
+qSel('#futureListName').value=l.name||'';qSel('#futureListModalTitle').textContent=l.name||'Список';qSel('#futureListModalCard').style.backgroundImage=futureBg(l);
+qSel('#futureListScroll').innerHTML=(l.items||[]).map(it=>'<label class="futureEditItem"><input type="checkbox" data-future-modal-check="'+escH(it.id)+'" '+(it.done?'checked':'')+'><span class="'+(it.done?'done':'')+'">'+escH(it.text)+'</span><button class="btn subtle fit" data-future-remove="'+escH(it.id)+'" type="button" aria-label="Удалить пункт">×</button></label>').join('')||'<p class="muted">Добавь первый пункт выше.</p>';
+qSel('#futureListScroll').querySelectorAll('[data-future-modal-check]').forEach(b=>b.onchange=()=>{const it=l.items.find(x=>String(x.id)===b.dataset.futureModalCheck);if(it){it.done=b.checked;persist();renderFutureModal();renderFutureLists()}});
 qSel('#futureListScroll').querySelectorAll('[data-future-remove]').forEach(b=>b.onclick=()=>{l.items=l.items.filter(x=>String(x.id)!==b.dataset.futureRemove);persist();renderFutureModal();renderFutureLists()});
 }
-function addFutureItem(){const l=futureById(activeFutureId),input=qSel('#futureItemInput'),txt=input?.value.trim();if(!l||!txt)return;l.items.push({id:makeId('item'),text:txt,done:false});input.value='';persist();renderFutureModal();renderFutureLists()}
-function saveFuture(){const l=futureById(activeFutureId);if(!l)return;const name=qSel('#futureListName').value.trim();if(!name){toast('Придумай название списка.');return}l.name=name;l.updatedAt=Date.now();if(persist()){renderFutureLists();qSel('#futureListModalTitle').textContent=name;toast('Список сохранён.')}}
-function deleteFuture(){const l=futureById(activeFutureId);if(!l||!confirm('Удалить список «'+l.name+'»?'))return;data.futureLists=data.futureLists.filter(x=>String(x.id)!==String(l.id));persist();renderFutureLists();closeFuture()}
-function closeFuture(){const l=futureById(activeFutureId);if(l&&!String(l.name||'').trim()&&!(l.items||[]).length){data.futureLists=data.futureLists.filter(x=>String(x.id)!==String(l.id));persist();renderFutureLists()}qSel('#futureListModal')?.classList.remove('open');activeFutureId=null}
+function addFutureItem(){
+const l=futureById(activeFutureId),input=qSel('#futureItemInput'),txt=input?.value.trim();
+if(!l||!txt)return;
+if(!Array.isArray(l.items))l.items=[];
+l.items.push({id:makeId('item'),text:txt,done:false});
+if(!persist()){l.items.pop();return}
+input.value='';renderFutureModal();renderFutureLists();input.focus();
+}
+function saveFuture(){
+const l=futureById(activeFutureId);if(!l)return;
+const name=qSel('#futureListName').value.trim();if(!name){toast('Придумай название списка.');return}
+l.name=name;l.updatedAt=Date.now();if(persist()){renderFutureLists();showFutureView();toast('Список сохранён.')}
+}
+function deleteFuture(){
+const l=futureById(activeFutureId);if(!l||!confirm('Удалить список «'+(l.name||'Список')+'»?'))return;
+data.futureLists=data.futureLists.filter(x=>String(x.id)!==String(l.id));persist();renderFutureLists();closeFuture();
+}
+function closeFuture(){
+const l=futureById(activeFutureId);
+if(l&&!String(l.name||'').trim()&&!(l.items||[]).length){data.futureLists=data.futureLists.filter(x=>String(x.id)!==String(l.id));persist();renderFutureLists()}
+qSel('#futureListModal')?.classList.remove('open');activeFutureId=null;
+}
 async function readFutureImage(e){
 const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Выбери изображение.');return}
 try{const url=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(f)}),img=new Image();img.onload=()=>{const max=1100,k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);const l=futureById(activeFutureId);if(l){l.image=c.toDataURL('image/jpeg',.76);qSel('#futureListModalCard').style.backgroundImage=futureBg(l);persist();renderFutureLists();toast('Фон добавлен.')}};img.onerror=()=>toast('Не удалось открыть изображение.');img.src=url}catch(e){toast('Не удалось прочитать изображение.')}
 }
-qSel('#futureListCreate')?.addEventListener('click',()=>openFuture(null));renderFutureLists();
 /* Blog entry editing; original created timestamp is preserved by existing save routine */
 const blogHead=qSel('#blogDateHead');
 function addBlogEditButton(){
