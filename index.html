@@ -1030,8 +1030,43 @@ renderThoughts();
  function stripCloudFields(payload){const clean={...(payload||{})};const assets=clean.__stardustCloudAssets||[];const prefs=clean.__stardustPrefs||{};delete clean.__stardustCloudAssets;delete clean.__stardustPrefs;return {data:clean,assets,prefs};}
  async function getCloudRow(){const {data,error}=await client.from(TABLE).select('data,updated_at').eq('user_id',session.user.id).maybeSingle();if(error)throw error;return data;}
   async function withCloudLock(fn){if(navigator.locks?.request)return navigator.locks.request('stardust-cloud-sync-'+session.user.id,{mode:'exclusive'},fn);return fn();}
- async function saveCloud(snapshot){let candidate=clone(snapshot);for(let attempt=0;attempt<9;attempt++){const old=await getCloudRow();if(old){const remote=stripCloudFields(old.data||{});if(hasContent(remote.data))candidate=mergeData(candidate,remote.data);}let manifest=old?.data?.__stardustCloudAssets||[];manifest=await gatherAssets(session.user.id,manifest,candidate);const payload=rowPayload(candidate,manifest),signature=stable(payload);if(signature===lastPayloadSignature&&old?.updated_at){lastRemoteAt=Date.parse(old.updated_at)||lastRemoteAt;return candidate;}if(old){const nextUpdatedAt=new Date(Math.max(Date.now(),(Date.parse(old.updated_at)||0)+1)).toISOString();let query=client.from(TABLE).update({data:payload,updated_at:nextUpdatedAt}).eq('user_id',session.user.id);if(old.updated_at)query=query.eq('updated_at',old.updated_at);const {data:rows,error}=await query.select('updated_at');if(error)throw error;if(!rows?.length){await new Promise(resolve=>setTimeout(resolve,Math.min(2400,180*Math.pow(1.7,attempt))));continue;}lastRemoteAt=Date.parse(rows[0].updated_at)||Date.now();lastPayloadSignature=signature;return candidate;}const {data:row,error}=await client.from(TABLE).insert({user_id:session.user.id,data:payload}).select('updated_at').maybeSingle();if(error){if(error.code==='23505'){await new Promise(resolve=>setTimeout(resolve,Math.min(2400,180*Math.pow(1.7,attempt))));continue;}throw error;}lastRemoteAt=Date.parse(row?.updated_at)||Date.now();lastPayloadSignature=signature;return candidate;}throw new Error('Облако продолжает получать параллельные изменения. Данные не перезаписаны; повтори синхронизацию позже.');}
- function refreshViews(){for(const name of ['renderHome','renderUntimed','renderWords','renderReaderDocument','renderFutureLists','renderFocusStats','renderHabits','renderWishes','renderThoughts','renderIdeas','renderProjects','renderStats','renderExtraCal','renderMusic']){try{window[name]?.()}catch(e){console.warn('Stardust redraw '+name,e)}}}
+ async function saveCloud(snapshot){
+   let candidate=clone(snapshot);
+   for(let attempt=0;attempt<4;attempt++){
+    const old=await getCloudRow();
+    if(old){
+     const remote=stripCloudFields(old.data||{});
+     if(hasContent(remote.data))candidate=mergeData(candidate,remote.data);
+    }
+    const manifest=await gatherAssets(session.user.id,old?.data?.__stardustCloudAssets||[],candidate);
+    const payload=rowPayload(candidate,manifest);
+    const signature=stable(payload);
+    if(signature===lastPayloadSignature&&old?.updated_at){
+     lastRemoteAt=Date.parse(old.updated_at)||lastRemoteAt;
+     return candidate;
+    }
+    const nextUpdatedAt=new Date(Math.max(Date.now(),(Date.parse(old?.updated_at)||0)+1)).toISOString();
+    if(old){
+     const {data:rows,error}=await client.from(TABLE).update({data:payload,updated_at:nextUpdatedAt}).eq('user_id',session.user.id).select('data,updated_at');
+     if(error)throw error;
+     if(!rows?.length)throw new Error('Облако не разрешило сохранить данные. Проверь доступ к записи аккаунта.');
+     const saved=rows[0],savedSignature=stable(saved.data||{});
+     lastRemoteAt=Date.parse(saved.updated_at)||Date.now();
+     lastPayloadSignature=savedSignature;
+     candidate=mergeData(candidate,stripCloudFields(saved.data||{}).data);
+     if(savedSignature===signature)return candidate;
+     continue;
+    }
+    const {data:row,error}=await client.from(TABLE).insert({user_id:session.user.id,data:payload,updated_at:nextUpdatedAt}).select('data,updated_at').maybeSingle();
+    if(error){if(error.code==='23505')continue;throw error;}
+    if(!row)throw new Error('Облако не подтвердило сохранение новой записи.');
+    lastRemoteAt=Date.parse(row.updated_at)||Date.now();
+    lastPayloadSignature=stable(row.data||{});
+    return candidate;
+   }
+   throw new Error('Данные продолжают меняться на другом устройстве. Повтори синхронизацию через несколько секунд.');
+  }
+  function refreshViews(){for(const name of ['renderHome','renderUntimed','renderWords','renderReaderDocument','renderFutureLists','renderFocusStats','renderHabits','renderWishes','renderThoughts','renderIdeas','renderProjects','renderStats','renderExtraCal','renderMusic']){try{window[name]?.()}catch(e){console.warn('Stardust redraw '+name,e)}}}
  async function adoptCloudRow(row){const unpacked=stripCloudFields(row.data||{});suppress=true;try{data=unpacked.data;data.tasks=data.tasks||{};data.untimedTasks=data.untimedTasks||[];data.words=data.words||[];data.focus=data.focus||[];data.thoughts=data.thoughts||[];data.ideas=data.ideas||[];data.habits=data.habits||[];data.wishes=data.wishes||[];data.words.forEach(w=>{if(typeof w.learned!=='boolean')w.learned=false});localStorage.setItem(DATA_KEY,JSON.stringify(data));applyPrefs(unpacked.prefs);await restoreAssets(unpacked.assets,session.user.id);lastRemoteAt=Date.parse(row.updated_at)||Date.now();lastPayloadSignature=stable(row.data||{});}finally{suppress=false;}refreshViews();}
  async function initialSync(){if(!session)return;if(initialSyncPromise)return initialSyncPromise;initialSyncPromise=(async()=>{syncing=true;say('Подключаю Stardust к облаку…');try{const row=await getCloudRow(),local=clone(data||{});if(!row){data=await saveCloud(local);suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}finally{suppress=false;}refreshViews();say('Аккаунт подключён. Данные и файлы загружены в облако.');return;}
      const remote=stripCloudFields(row.data||{});if(hasContent(local)&&hasContent(remote.data)){data=mergeData(local,remote.data);suppress=true;localStorage.setItem(DATA_KEY,JSON.stringify(data));suppress=false;await restoreAssets(remote.assets,session.user.id,false);lastRemoteAt=Date.parse(row.updated_at)||0;lastPayloadSignature='';data=await saveCloud(clone(data));suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}finally{suppress=false;}refreshViews();say('Синхронизация завершена. Локальные и облачные данные объединены.');}
