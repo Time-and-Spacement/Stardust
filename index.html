@@ -473,7 +473,7 @@ html.thought-graph-open,html.thought-graph-open body{overscroll-behavior:none}
 <!-- юбка поверх ног, ноги видны только ниже края --> <path class="girl-skirt" d="M21 57 Q32 61 43 57 L47 69 Q32 73 17 69Z" fill="#667ca8" stroke="#405174" stroke-width="1.2"/><path class="girl-skirt-folds" d="M21 60 L18 68 M28 61 L27 71 M36 61 L37 71 M43 60 L46 68" stroke="#aabce0" stroke-width=".8"/><path d="M24 82 L20 89 Q20 92 29 92 L31 89 L29 82 M41 82 L40 89 Q41 92 50 91 L50 88 L44 82" fill="#34324f" stroke="#211e38" stroke-width="1"/><path d="M20 89 Q25 91 30 89 M40 89 Q45 91 50 89" stroke="#b9b1e8" stroke-width="1"/>
 <!-- маленькая звёздная заколка --> <path class="girl-cosmic-clip" d="M43 10 L44 13 L47 14 L44 15 L43 18 L42 15 L39 14 L42 13Z" fill="#f4df9a"/><path class="girl-nature-clip" d="M43 9 Q50 8 48 15 Q43 16 43 9Z M42 14 Q35 12 37 19 Q42 19 42 14Z" fill="#86b978"/>
 </svg></div><div class="starEnd">⭐</div></div><div class="pathLabel"><span>Начало</span><span>Звезда</span></div></div>
-<div class="panel" style="margin-top:18px"><div class="topline"><h2>Задачи</h2><button class="btn primary fit" id="addTaskBtn">＋ Добавить</button></div><div class="muted" id="selectedDayText"></div><div id="tasks" class="taskList"></div><div id="emptyTasks" class="notice">На этот день пока нет задач. Добавь первую!</div></div><div class="panel" id="untimedPanel" style="margin-top:16px"><div id="untimedHead"><h2 style="margin:0">Безвременные задачи</h2><button class="btn subtle fit" id="untimedToggle" aria-expanded="false">Развернуть</button></div><div id="untimedList" hidden></div></div>
+<div class="panel" style="margin-top:18px"><div class="topline"><h2>Задачи</h2><button class="btn primary fit" id="addTaskBtn">＋ Добавить</button></div><div class="muted" id="selectedDayText"></div><div id="tasks" class="taskList"></div><div id="emptyTasks" class="notice">На этот день пока нет задач. Добавь первую!</div></div><div class="panel untimedPanel" id="untimedPanel" style="margin-top:16px"><div id="untimedHead"><div class="untimedHeadCopy"><div class="untimedTitleLine"><h2 style="margin:0">Безвременные задачи</h2><span class="untimedCount" id="untimedCount">0</span></div><div class="muted untimedDescription">Планы без конкретной даты — можно назначить день позже.</div></div><div class="untimedHeadActions"><button class="btn primary fit" id="untimedAddBtn" type="button">＋ Добавить</button><button class="btn subtle fit" id="untimedToggle" type="button" aria-expanded="false">Показать</button></div></div><div id="untimedContent" hidden><div id="untimedList" class="untimedList"></div><div id="untimedEmpty" class="untimedEmpty" hidden>Здесь пока пусто. Добавь задачу без даты или перенеси её из списка на конкретный день.</div></div></div>
 </div><div class="sidePanels">
 <div class="panel"><div class="calendarHead"><button class="btn subtle" id="prevMonth">‹</button><strong id="monthTitle"></strong><button class="btn subtle" id="nextMonth">›</button></div><table class="calendar" id="calendar"></table></div>
 <div class="panel futureListsPanel"><div class="futureListsHead"><h2>На будущее</h2><button class="btn primary fit" id="futureListCreate">＋ Создать список</button></div><div id="futureListsRail" class="futureListsRail"></div><div id="futureListsEmpty" class="notice">Создай список того, что хочешь посмотреть, почитать, послушать или попробовать.</div></div><div class="panel"><h2>Баллы</h2><div class="stat"><strong id="totalPoints">0</strong><div class="muted">всего звёздных баллов</div></div><div class="divider"></div><h2>День</h2><div id="dayStats" class="muted">Добавь задачи, чтобы начать.</div></div>
@@ -543,7 +543,7 @@ html.thought-graph-open,html.thought-graph-open body{overscroll-behavior:none}
 <script>
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const key='stardust_data_v1';
-let data;try{data=JSON.parse(localStorage.getItem(key))||{tasks:{},words:[],focus:[],recentActivities:[],points:0,bonusDays:{}}}catch{data={tasks:{},words:[],focus:[],recentActivities:[],points:0,bonusDays:{}}}data.habits=data.habits||[];data.deletedHabitIds=data.deletedHabitIds||[];data.deletedHabitRecords=data.deletedHabitRecords||[];data.habits.forEach(h=>{if(h&&!h.id)h.id='habit_'+encodeURIComponent(String(h.name||'').trim().toLocaleLowerCase())});data.thoughts=data.thoughts||[];data.ideas=data.ideas||[];data.wishes=data.wishes||[];data.deletedWishIds=data.deletedWishIds||[];data.habitRewards=data.habitRewards||{};data.tasks=data.tasks||{};Object.entries(data.tasks).forEach(([day,list])=>{if(Array.isArray(list))list.forEach((t,i)=>{if(t&&typeof t==='object'&&!t.id)t.id='task_'+day+'_'+i+'_'+encodeURIComponent(String(t.name||'').slice(0,40));});});data.untimedTasks=data.untimedTasks||[];data.untimedTasks.forEach((t,i)=>{if(t&&typeof t==='object'&&!t.id)t.id='untimed_'+i+'_'+encodeURIComponent(String(t.name||'').slice(0,40));});data.bonusDayState=data.bonusDayState||{};Object.keys(data.bonusDays||{}).forEach(day=>{if(!data.bonusDayState[day]){const latest=(data.tasks?.[day]||[]).reduce((m,t)=>Math.max(m,Number(t?.updatedAt)||0),0);data.bonusDayState[day]={value:Math.max(0,Number(data.bonusDays[day])||0),updatedAt:latest};}});data.words=data.words||[];data.focus=data.focus||[];data.words.forEach(w=>{if(typeof w.learned!=='boolean')w.learned=false});
+let data;try{data=JSON.parse(localStorage.getItem(key))||{tasks:{},words:[],focus:[],recentActivities:[],points:0,bonusDays:{}}}catch{data={tasks:{},words:[],focus:[],recentActivities:[],points:0,bonusDays:{}}}data.habits=data.habits||[];data.deletedHabitIds=data.deletedHabitIds||[];data.deletedHabitRecords=data.deletedHabitRecords||[];data.habits.forEach(h=>{if(h&&!h.id)h.id='habit_'+encodeURIComponent(String(h.name||'').trim().toLocaleLowerCase())});data.thoughts=data.thoughts||[];data.ideas=data.ideas||[];data.wishes=data.wishes||[];data.deletedWishIds=data.deletedWishIds||[];data.habitRewards=data.habitRewards||{};data.tasks=data.tasks||{};Object.entries(data.tasks).forEach(([day,list])=>{if(Array.isArray(list))list.forEach((t,i)=>{if(t&&typeof t==='object'&&!t.id)t.id='task_'+day+'_'+i+'_'+encodeURIComponent(String(t.name||'').slice(0,40));});});data.untimedTasks=Array.isArray(data.untimedTasks)?data.untimedTasks:[];data.deletedUntimedTaskIds=Array.isArray(data.deletedUntimedTaskIds)?[...new Set(data.deletedUntimedTaskIds.map(String))]:[];const _deletedUntimedAtBoot=new Set(data.deletedUntimedTaskIds);data.untimedTasks=data.untimedTasks.filter(t=>t&&typeof t==='object'&&(t.id==null||!_deletedUntimedAtBoot.has(String(t.id))));const _untimedSeenAtBoot=new Set();data.untimedTasks.forEach((t,i)=>{if(!t.id)t.id='untimed_'+i+'_'+encodeURIComponent(String(t.name||'').slice(0,40));const base=String(t.id);if(_untimedSeenAtBoot.has(base))t.id=base+'~legacy-'+(i+1);_untimedSeenAtBoot.add(String(t.id));});data.bonusDayState=data.bonusDayState||{};Object.keys(data.bonusDays||{}).forEach(day=>{if(!data.bonusDayState[day]){const latest=(data.tasks?.[day]||[]).reduce((m,t)=>Math.max(m,Number(t?.updatedAt)||0),0);data.bonusDayState[day]={value:Math.max(0,Number(data.bonusDays[day])||0),updatedAt:latest};}});data.words=data.words||[];data.focus=data.focus||[];data.words.forEach(w=>{if(typeof w.learned!=='boolean')w.learned=false});
 const recordPointEvent=(id,delta)=>{if(data.pointsBase==null)data.pointsBase=Number(data.points)||0;data.pointEvents=Array.isArray(data.pointEvents)?data.pointEvents:[];if(data.pointEvents.some(e=>String(e?.id)===String(id)))return false;const current=Number(data.points)||0,next=Math.max(0,current+(Number(delta)||0));data.pointEvents.push({id:String(id),delta:next-current,createdAt:Date.now()});data.points=next;data._lastSavedPoints=next;return next!==current;};
 function syncDailyBonus(day,list=tasksFor(day)){data.bonusDays=data.bonusDays||{};data.bonusDayState=data.bonusDayState||{};const tasks=Array.isArray(list)?list:[],legacyActive=Object.prototype.hasOwnProperty.call(data.bonusDays,day),state=data.bonusDayState[day],active=state?Number(state.value)>0:legacyActive,stored=Math.max(0,Number(state?state.value:data.bonusDays[day])||0),complete=tasks.length>0&&tasks.every(t=>t&&t.done&&!t.carriedOut),signature=tasks.map(t=>[String(t?.id||''),!!t?.done,String(t?.completionId||''),Number(t?.updatedAt)||0]).sort((a,b)=>a[0].localeCompare(b[0])).map(x=>x.join(':')).join('|')||'empty',stamp=Date.now();if(!complete){if(active){if(stored)recordPointEvent('daily-bonus-revoke:'+day+':'+signature,-stored);delete data.bonusDays[day];data.bonusDayState[day]={value:0,updatedAt:stamp};return -stored;}return 0;}const desired=tasks.length;if(!active){recordPointEvent('daily-bonus-award:'+day+':'+signature,desired);data.bonusDays[day]=desired;data.bonusDayState[day]={value:desired,updatedAt:stamp};return desired;}if(stored!==desired){const delta=desired-stored;if(delta)recordPointEvent('daily-bonus-adjust:'+day+':'+signature,delta);data.bonusDays[day]=desired;data.bonusDayState[day]={value:desired,updatedAt:stamp};return delta;}return 0;}
 
@@ -624,7 +624,7 @@ function bindWalkerSettings(){
  refresh();
 }
 
-function renderHome(){let dt=new Date(selectedDay+'T12:00:00');$('#todayLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});$('#selectedDayText').textContent=dt.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let ts=tasksFor(selectedDay),done=ts.filter(t=>t.done).length;$('#tasks').innerHTML=ts.map((t,i)=>`<article class="task ${t.done?'done':''} ${t.carriedOut?'carriedOut':''}"><input class="taskCheck" type="checkbox" ${t.done?'checked':''} ${t.carriedOut?'disabled':''} data-task="${i}" aria-label="Отметить задачу"><div class="taskText"><div class="taskTitle">${esc(t.name)}</div><div class="taskMeta">${t.category?`<button type="button" class="tag taskCategoryBadge" data-category-edit="${i}">${esc(t.category)}</button>`:`<button type="button" class="tag taskCategoryBadge" data-category-edit="${i}">＋ Категория</button>`}<button type="button" class="taskLevelBadge" data-level-edit="${i}">LV ${Math.min(3,Math.max(1,Number(t.level)||1))}</button></div></div><div class="taskActions"><button class="taskAction taskCarry" data-carry="${i}" type="button" title="Перенести на следующий день" aria-label="Перенести на следующий день" ${t.done||t.carriedOut?'disabled':''}>→</button><button class="taskAction taskToUntimed" data-untimed="${i}" type="button" title="Убрать дату" aria-label="Убрать дату" ${t.done||t.carriedOut?'disabled':''}>↧</button><button class="taskAction taskDel" data-del="${i}" type="button" aria-label="Удалить">×</button></div></article>`).join('');$('#emptyTasks').classList.toggle('hide',ts.length>0);$('#dayProgress').textContent=`${done} / ${ts.length}`;$('#pointsAmount').textContent=total();$('#totalPoints').textContent=total();if($('#shopBalance'))$('#shopBalance').textContent=total();$('#pathSteps').innerHTML=ts.map(()=>'<span class="dot"></span>').join('');let pct=ts.length?done/ts.length:0;$('#walker').style.left=`${pct*100}%`;updateWalkerCharacter();$('#dayStats').innerHTML=ts.length?`${done} из ${ts.length} выполнено<br>${done===ts.length?'✨ День завершён!':''}`:'Добавь задачи, чтобы начать.';renderCalendar();$$('[data-task]').forEach(el=>el.onchange=()=>toggleTask(+el.dataset.task));$$('[data-del]').forEach(el=>el.onclick=()=>deleteTask(+el.dataset.del));$$('[data-carry]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();carryTask(+el.dataset.carry)});$$('[data-untimed]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();moveTaskToUntimed(+el.dataset.untimed)});$$('[data-category-edit],[data-level-edit]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();openTaskEditor('day',+(el.dataset.categoryEdit??el.dataset.levelEdit))});bindTaskSwipe();}
+function renderHome(){let dt=new Date(selectedDay+'T12:00:00');$('#todayLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});$('#selectedDayText').textContent=dt.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let ts=tasksFor(selectedDay),done=ts.filter(t=>t.done).length;$('#tasks').innerHTML=ts.map((t,i)=>`<article class="task ${t.done?'done':''} ${t.carriedOut?'carriedOut':''}"><input class="taskCheck" type="checkbox" ${t.done?'checked':''} ${t.carriedOut?'disabled':''} data-task="${i}" aria-label="Отметить задачу"><div class="taskText"><div class="taskTitle">${esc(t.name)}</div><div class="taskMeta">${t.category?`<button type="button" class="tag taskCategoryBadge" data-category-edit="${i}">${esc(t.category)}</button>`:`<button type="button" class="tag taskCategoryBadge" data-category-edit="${i}">＋ Категория</button>`}<button type="button" class="taskLevelBadge" data-level-edit="${i}">LV ${Math.min(3,Math.max(1,Number(t.level)||1))}</button></div></div><div class="taskActions"><button class="taskAction taskCarry" data-carry="${i}" type="button" title="Перенести на следующий день" aria-label="Перенести на следующий день" ${t.done||t.carriedOut?'disabled':''}>→</button><button class="taskAction taskToUntimed" data-untimed="${i}" type="button" title="Перенести в список без даты" aria-label="Перенести в список без даты" ${t.done||t.carriedOut?'disabled':''}>↧</button><button class="taskAction taskDel" data-del="${i}" type="button" aria-label="Удалить">×</button></div></article>`).join('');$('#emptyTasks').classList.toggle('hide',ts.length>0);$('#dayProgress').textContent=`${done} / ${ts.length}`;$('#pointsAmount').textContent=total();$('#totalPoints').textContent=total();if($('#shopBalance'))$('#shopBalance').textContent=total();$('#pathSteps').innerHTML=ts.map(()=>'<span class="dot"></span>').join('');let pct=ts.length?done/ts.length:0;$('#walker').style.left=`${pct*100}%`;updateWalkerCharacter();$('#dayStats').innerHTML=ts.length?`${done} из ${ts.length} выполнено<br>${done===ts.length?'✨ День завершён!':''}`:'Добавь задачи, чтобы начать.';renderCalendar();$$('[data-task]').forEach(el=>el.onchange=()=>toggleTask(+el.dataset.task));$$('[data-del]').forEach(el=>el.onclick=()=>deleteTask(+el.dataset.del));$$('[data-carry]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();carryTask(+el.dataset.carry)});$$('[data-untimed]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();moveTaskToUntimed(+el.dataset.untimed)});$$('[data-category-edit],[data-level-edit]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();openTaskEditor('day',+(el.dataset.categoryEdit??el.dataset.levelEdit))});bindTaskSwipe();}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function carryTask(i){let ts=tasksFor(selectedDay),t=ts[i];if(!t||t.done||t.carriedOut)return;let d=new Date(selectedDay+'T12:00:00');d.setDate(d.getDate()+1);let next=dateKey(d);const now=Date.now();t.carriedOut=true;t.carriedTo=next;t.updatedAt=now;let moved={...t,id:'task_'+now+'_'+Math.random().toString(36).slice(2),done:false,carriedOut:false,carriedTo:undefined,carriedFrom:selectedDay,updatedAt:now};(data.tasks[next]||(data.tasks[next]=[])).push(moved);save();renderHome();toast('Задача отмечена как невыполненная и перенесена на следующий день.');}
 function bindTaskSwipe(){$$('.task').forEach(el=>{let start=null;el.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,select')){start=null;return}start={x:e.clientX,y:e.clientY,idx:Number(el.querySelector('[data-carry]').dataset.carry)}},{passive:true});el.addEventListener('pointerup',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(dx>65&&Math.abs(dx)>Math.abs(dy)*1.3)carryTask(start.idx);start=null},{passive:true});el.addEventListener('pointercancel',()=>{start=null},{passive:true})})}
@@ -763,131 +763,170 @@ $('#musicShuffle').onclick=async()=>{let arr=(await musicItems()).filter(x=>x.bl
 // Reliable thought save/edit handler
 $('#saveThought').onclick=async()=>{let text=$('#thoughtText').value.trim(),title=$('#thoughtTitle').value.trim();if(!text&&!title)return toast('Запись пуста.');let files=[];for(let f of [...$('#thoughtFiles').files]){try{let dataUrl=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)});files.push({name:f.name,type:f.type,data:dataUrl})}catch(e){}}let entry={id:thoughtEditId||('th'+Date.now()+'_'+Math.random().toString(36).slice(2)),title,text,tags:$('#thoughtTags').value.split(',').map(x=>x.trim()).filter(Boolean),collection:$('#thoughtCollection').value,created:thoughtEditId?(data.thoughts.find(t=>t.id===thoughtEditId)?.created||Date.now()):Date.now(),updatedAt:Date.now(),files};if(thoughtEditId){let i=data.thoughts.findIndex(t=>t.id===thoughtEditId);if(i>=0)data.thoughts[i]=entry;thoughtEditId=null}else{data.thoughts=data.thoughts||[];data.thoughts.unshift(entry)}save();$('#thoughtTitle').value='';$('#thoughtText').value='';$('#thoughtTags').value='';$('#thoughtFiles').value='';renderThoughts();renderGraph();toast('Запись сохранена.');};$('#clearThought').onclick=()=>{ $('#thoughtTitle').value='';$('#thoughtText').value='';$('#thoughtTags').value='';$('#thoughtFiles').value='';thoughtEditId=null;};
 
-// Безвременные задачи: отдельный простой список с делегированными событиями.
-data.untimedTasks=Array.isArray(data.untimedTasks)?data.untimedTasks:[];
+// Задачи без даты — отдельный список планов, ещё не привязанных к календарю.
 let untimedMoveId=null;
+let untimedExpanded=false;
+let untimedCreateLevel=1;
 
-const untimedModalMarkup='<div class="modal" id="untimedDateModal"><div class="panel"><h2>Выбрать день</h2><label for="untimedDate">Дата переноса</label><input class="input" type="date" id="untimedDate"><div class="flex"><button class="btn primary" id="untimedDateSave" type="button">Сохранить</button><button class="btn subtle" id="untimedDateCancel" type="button">Отмена</button></div></div></div>';
-if(!$('#untimedDateModal'))document.body.insertAdjacentHTML('beforeend',untimedModalMarkup);
+const untimedCreateMarkup='<div class="modal" id="untimedCreateModal"><div class="panel"><h2>Новая задача без даты</h2><label for="untimedTaskName">Название</label><input class="input" id="untimedTaskName" placeholder="Что хотелось бы сделать?"><label for="untimedTaskCategory" style="display:block;margin-top:12px">Категория</label><input class="input" id="untimedTaskCategory" placeholder="Учёба, творчество…"><label style="display:block;margin-top:12px">Сложность</label><div id="untimedCreateLevels" class="untimedCreateLevels"><button type="button" class="btn primary" data-untimed-level="1">LV 1 · Лёгкое · 1 балл</button><button type="button" class="btn subtle" data-untimed-level="2">LV 2 · Среднее · 3 балла</button><button type="button" class="btn subtle" data-untimed-level="3">LV 3 · Тяжёлое · 5 баллов</button></div><div class="flex" style="margin-top:16px"><button class="btn primary" id="untimedCreateSave" type="button">Сохранить</button><button class="btn subtle" id="untimedCreateCancel" type="button">Отмена</button></div></div></div>';
+const untimedDateMarkup='<div class="modal" id="untimedDateModal"><div class="panel"><h2>Запланировать задачу</h2><label for="untimedDate">На какой день?</label><input class="input" type="date" id="untimedDate"><div class="flex" style="margin-top:14px"><button class="btn primary" id="untimedDateSave" type="button">Запланировать</button><button class="btn subtle" id="untimedDateCancel" type="button">Отмена</button></div></div></div>';
+if(!$('#untimedCreateModal'))document.body.insertAdjacentHTML('beforeend',untimedCreateMarkup);
+if(!$('#untimedDateModal'))document.body.insertAdjacentHTML('beforeend',untimedDateMarkup);
 
-const untimedStyle=document.createElement('style');
-untimedStyle.id='untimed-simple-style';
-untimedStyle.textContent=`
-#untimedHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#untimedList{margin-top:12px}
-#untimedList[hidden]{display:none!important}
-.untimedItem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);min-width:0}
-.untimedMain{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
-.untimedTitle{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.untimedMeta{display:flex;flex-wrap:wrap;gap:6px}
-.untimedActions{display:flex;align-items:center;gap:4px;flex-shrink:0}
-.untimedActions button{position:static!important;transform:none!important;width:32px;height:34px;min-width:32px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:18px}
-.untimedActions button:hover{background:#ffffff10;color:var(--text)}
-#untimedDateModal .panel{max-width:340px}
-#untimedDateModal input{margin:10px 0}
-@media(max-width:420px){.untimedItem{gap:7px}.untimedActions{gap:0}.untimedActions button{width:29px;min-width:29px}}
-`;
-document.getElementById('untimed-simple-style')?.remove();
-document.head.appendChild(untimedStyle);
-
+const untimedLevelButtons=Array.from(document.querySelectorAll('#untimedCreateLevels [data-untimed-level]'));
+function setUntimedCreateLevel(level){
+ untimedCreateLevel=Math.min(3,Math.max(1,Number(level)||1));
+ untimedLevelButtons.forEach(button=>{
+  const active=Number(button.dataset.untimedLevel)===untimedCreateLevel;
+  button.classList.toggle('primary',active);
+  button.classList.toggle('subtle',!active);
+ });
+}
+function setUntimedExpanded(open){
+ untimedExpanded=!!open;
+ const content=$('#untimedContent'),button=$('#untimedToggle');
+ if(content)content.hidden=!untimedExpanded;
+ if(button){
+  button.setAttribute('aria-expanded',String(untimedExpanded));
+  button.textContent=untimedExpanded?'Свернуть':'Показать';
+ }
+}
 function renderUntimed(){
  const host=$('#untimedList');
  if(!host)return;
  data.untimedTasks=Array.isArray(data.untimedTasks)?data.untimedTasks:[];
- if(!data.untimedTasks.length){
-  host.innerHTML='<div class="muted">Пока здесь пусто.</div>';
-  return;
- }
- host.innerHTML=data.untimedTasks.map((task,index)=>`
-  <article class="untimedItem" data-untimed-row="${index}">
-   <div class="untimedMain">
-    <div class="untimedTitle">${esc(task.name||'Без названия')}</div>
-    <div class="untimedMeta">
-     <button type="button" class="taskLevelBadge" data-untimed-edit="${index}">LV ${Math.min(3,Math.max(1,Number(task.level)||1))}</button>
-     <button type="button" class="tag taskCategoryBadge" data-untimed-edit="${index}">${task.category?esc(task.category):'＋ Категория'}</button>
-    </div>
-   </div>
-   <div class="untimedActions">
-    <button type="button" data-untimed-move="${index}" title="Вернуть в задачи на выбранную дату" aria-label="Вернуть в задачи на выбранную дату">↗</button>
-    <button type="button" data-untimed-delete="${index}" title="Удалить" aria-label="Удалить">×</button>
-   </div>
-  </article>`).join('');
+ const deleted=new Set((data.deletedUntimedTaskIds||[]).map(String));
+ const items=data.untimedTasks.filter(task=>task&&task.id!=null&&!deleted.has(String(task.id)));
+ if(items.length!==data.untimedTasks.length)data.untimedTasks=items;
+ $('#untimedCount').textContent=String(items.length);
+ $('#untimedEmpty').hidden=items.length>0;
+ host.innerHTML=items.map((task,index)=>`<article class="untimedItem"><div class="untimedMain"><div class="untimedItemTitle">${esc(task.name||'Без названия')}</div><div class="untimedMeta">${task.category?`<span class="tag">${esc(task.category)}</span>`:''}<span class="taskLevelBadge">LV ${Math.min(3,Math.max(1,Number(task.level)||1))}</span></div></div><div class="untimedActions"><button type="button" class="untimedAction" data-untimed-action="edit" data-untimed-index="${index}" title="Изменить" aria-label="Изменить задачу">✎</button><button type="button" class="untimedAction schedule" data-untimed-action="schedule" data-untimed-index="${index}" title="Назначить день" aria-label="Назначить день">↗</button><button type="button" class="untimedAction delete" data-untimed-action="delete" data-untimed-index="${index}" title="Удалить" aria-label="Удалить задачу">×</button></div></article>`).join('');
+ setUntimedExpanded(untimedExpanded);
 }
+window.renderUntimed=renderUntimed;
 
-const untimedHost=$('#untimedList');
-untimedHost.onclick=event=>{
- const button=event.target.closest('button');
- if(!button||!untimedHost.contains(button))return;
- const index=Number(button.dataset.untimedDelete??button.dataset.untimedMove??button.dataset.untimedEdit);
+$('#untimedToggle').onclick=()=>setUntimedExpanded(!untimedExpanded);
+$('#untimedAddBtn').onclick=()=>{
+ $('#untimedTaskName').value='';
+ $('#untimedTaskCategory').value='';
+ setUntimedCreateLevel(1);
+ setUntimedExpanded(true);
+ modal('#untimedCreateModal',true);
+ setTimeout(()=>$('#untimedTaskName')?.focus(),50);
+};
+untimedLevelButtons.forEach(button=>button.onclick=()=>setUntimedCreateLevel(button.dataset.untimedLevel));
+$('#untimedCreateCancel').onclick=()=>modal('#untimedCreateModal',false);
+$('#untimedCreateSave').onclick=()=>{
+ const name=$('#untimedTaskName').value.trim();
+ if(!name)return toast('Напиши название задачи.');
+ const now=Date.now(),level=untimedCreateLevel;
+ data.untimedTasks=data.untimedTasks||[];
+ data.untimedTasks.push({
+  id:'ut_'+now+'_'+Math.random().toString(36).slice(2),
+  name,
+  category:$('#untimedTaskCategory').value.trim(),
+  level,
+  points:[0,1,3,5][level],
+  createdAt:now,
+  updatedAt:now
+ });
+ modal('#untimedCreateModal',false);
+ setUntimedExpanded(true);
+ save();renderUntimed();
+ toast('Задача добавлена в список без даты.');
+};
+$('#untimedTaskName').onkeydown=event=>{if(event.key==='Enter')$('#untimedCreateSave').click()};
+
+$('#untimedList').onclick=event=>{
+ const button=event.target.closest('button[data-untimed-action]');
+ if(!button||!$('#untimedList').contains(button))return;
+ const index=Number(button.dataset.untimedIndex);
  if(!Number.isInteger(index)||index<0||index>=data.untimedTasks.length)return;
- if(button.hasAttribute('data-untimed-delete')){
-  const task=data.untimedTasks[index];
-  if(task?.id){data.deletedUntimedTaskIds=data.deletedUntimedTaskIds||[];if(!data.deletedUntimedTaskIds.includes(task.id))data.deletedUntimedTaskIds.push(task.id)}
-  data.untimedTasks.splice(index,1);
-  save();renderUntimed();
+ const task=data.untimedTasks[index];
+ if(!task)return;
+ const action=button.dataset.untimedAction;
+ if(action==='edit'){
+  window.openTaskEditor?.('untimed',index);
   return;
  }
- if(button.hasAttribute('data-untimed-move')){
-  untimedMoveId=data.untimedTasks[index].id;
+ if(action==='schedule'){
+  untimedMoveId=String(task.id);
   $('#untimedDate').value=selectedDay;
   modal('#untimedDateModal',true);
   return;
  }
- if(button.hasAttribute('data-untimed-edit'))openTaskEditor('untimed',index);
+ if(action==='delete'){
+  data.deletedUntimedTaskIds=data.deletedUntimedTaskIds||[];
+  const id=String(task.id);
+  if(!data.deletedUntimedTaskIds.map(String).includes(id))data.deletedUntimedTaskIds.push(id);
+  data.untimedTasks.splice(index,1);
+  save();renderUntimed();
+  toast('Задача удалена.');
+ }
 };
 
 function moveTaskToUntimed(index){
  const list=tasksFor(selectedDay),task=list[index];
  if(!task||task.done||task.carriedOut)return;
+ const now=Date.now();
+ if(task.id==null)task.id='task_'+selectedDay+'_'+index+'_'+encodeURIComponent(String(task.name||'').slice(0,40));
+ const sourceId=String(task.id);
+ data.untimedTasks=data.untimedTasks||[];
  data.untimedTasks.push({
-  id:'ut_'+Date.now()+'_'+Math.random().toString(36).slice(2),
-  name:task.name,category:task.category||'',level:task.level||1,points:task.points||0
+  id:'ut_'+now+'_'+Math.random().toString(36).slice(2),
+  name:String(task.name||'Без названия'),
+  category:String(task.category||''),
+  level:Math.min(3,Math.max(1,Number(task.level)||1)),
+  points:pointsFor(task),
+  createdAt:Number(task.createdAt)||now,
+  updatedAt:now
  });
- data.deletedTaskRefs=data.deletedTaskRefs||[];
- const ref=String(selectedDay)+'|'+String(task.id??'');
- if(task.id!=null&&!data.deletedTaskRefs.includes(ref))data.deletedTaskRefs.push(ref);
- if(task.templateId){
-  data.deletedRecurringTemplateIds=data.deletedRecurringTemplateIds||[];
-  if(!data.deletedRecurringTemplateIds.includes(String(task.templateId)))data.deletedRecurringTemplateIds.push(String(task.templateId));
-  data.recurringTemplates=(data.recurringTemplates||[]).filter(item=>item.id!==task.templateId);
- }
- const raw=data.tasks[selectedDay]||[],rawIndex=raw.indexOf(task);
+ data.deletedTaskRefs=Array.isArray(data.deletedTaskRefs)?data.deletedTaskRefs:[];
+ const ref=String(selectedDay)+'|'+sourceId;
+ if(!data.deletedTaskRefs.map(String).includes(ref))data.deletedTaskRefs.push(ref);
+ const raw=data.tasks[selectedDay]||[];
+ const rawIndex=raw.indexOf(task);
  if(rawIndex>=0)raw.splice(rawIndex,1);
  if(!raw.length)delete data.tasks[selectedDay];
- save();renderHome();renderUntimed();toast('Задача перенесена в безвременные.');
+ syncDailyBonus(selectedDay,tasksFor(selectedDay));
+ save();renderHome();renderUntimed();
+ toast('Задача перенесена в список без даты.');
 }
-
-$('#untimedToggle').onclick=()=>{
- const list=$('#untimedList'),button=$('#untimedToggle');
- const opening=list.hidden;
- if(opening)renderUntimed();
- list.hidden=!opening;
- button.setAttribute('aria-expanded',String(opening));
- button.textContent=opening?'Свернуть':'Развернуть';
-};
+window.moveTaskToUntimed=moveTaskToUntimed;
 
 $('#untimedDateCancel').onclick=()=>{
  untimedMoveId=null;
  modal('#untimedDateModal',false);
 };
-
 $('#untimedDateSave').onclick=()=>{
  const day=$('#untimedDate').value;
- if(!day||untimedMoveId===null)return toast('Выбери дату.');
- const index=data.untimedTasks.findIndex(task=>String(task.id)===String(untimedMoveId));
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(day||''))return toast('Выбери корректную дату.');
+ const parsed=new Date(day+'T12:00:00');
+ if(Number.isNaN(parsed.getTime())||dateKey(parsed)!==day)return toast('Выбери корректную дату.');
+ if(untimedMoveId===null)return;
+ const index=data.untimedTasks.findIndex(task=>String(task?.id)===String(untimedMoveId));
  if(index<0){untimedMoveId=null;modal('#untimedDateModal',false);renderUntimed();return}
- const task=data.untimedTasks[index];
+ const source=data.untimedTasks[index],now=Date.now();
  data.deletedUntimedTaskIds=data.deletedUntimedTaskIds||[];
- if(task.id&&!data.deletedUntimedTaskIds.includes(task.id))data.deletedUntimedTaskIds.push(task.id);
- (data.tasks[day]||(data.tasks[day]=[])).push({
-  ...task,id:'task_'+Date.now()+'_'+Math.random().toString(36).slice(2),
-  updatedAt:Date.now(),done:false,carried:false,carriedOut:false,templateId:undefined
- });
+ const sourceId=String(source.id);
+ if(!data.deletedUntimedTaskIds.map(String).includes(sourceId))data.deletedUntimedTaskIds.push(sourceId);
+ const level=Math.min(3,Math.max(1,Number(source.level)||1));
+ const assigned={
+  id:'task_'+now+'_'+Math.random().toString(36).slice(2),
+  updatedAt:now,
+  name:String(source.name||'Без названия'),
+  category:String(source.category||''),
+  level,
+  points:pointsFor(source),
+  done:false
+ };
+ (data.tasks[day]||(data.tasks[day]=[])).push(assigned);
  data.untimedTasks.splice(index,1);
  untimedMoveId=null;
- syncDailyBonus(day);
+ syncDailyBonus(day,tasksFor(day));
  modal('#untimedDateModal',false);
- save();renderHome();renderUntimed();toast('Задача перенесена.');
+ save();renderHome();renderUntimed();
+ toast('Задача добавлена в календарь.');
 };
 
 /* Stardust startup render fix */
@@ -1639,7 +1678,7 @@ renderThoughts();
  const stable=x=>{if(x&&typeof x==='object'){if(Array.isArray(x))return '['+x.map(stable).join(',')+']';return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}';}return JSON.stringify(x)};
  function itemKey(x,kind){if(x&&x.id!=null)return 'id:'+x.id;if(kind==='words')return 'word:'+String(x.en||'').trim().toLowerCase()+'|'+String(x.ru||'').trim().toLowerCase();if(kind==='focus')return 'focus:'+String(x.date)+'|'+String(x.activity)+'|'+String(x.seconds)+'|'+String(x.started||'');return 'v:'+stable(x)}
  function mergeArrays(a,b,kind){const map=new Map();for(const x of [...(Array.isArray(a)?a:[]),...(Array.isArray(b)?b:[])]){if(!x)continue;const k=itemKey(x,kind),old=map.get(k),xt=Number(x.updatedAt)||Number(x.modifiedAt)||0,ot=Number(old?.updatedAt)||Number(old?.modifiedAt)||0;if(!old||xt>ot||(xt===ot&&stable(x)!==stable(old)))map.set(k,x)}return [...map.values()]}
- function normalizeTaskIds(snapshot){if(snapshot.pointsBase==null)snapshot.pointsBase=Number(snapshot.points)||0;snapshot.pointEvents=Array.isArray(snapshot.pointEvents)?snapshot.pointEvents:[];snapshot.tasks=snapshot.tasks||{};for(const [day,list] of Object.entries(snapshot.tasks)){if(!Array.isArray(list))continue;const seen=new Map();list.forEach((t,i)=>{if(!t||typeof t!=='object')return;if(!t.id)t.id='task_'+day+'_'+i+'_'+encodeURIComponent(String(t.name||'').slice(0,40));const base=String(t.id),n=(seen.get(base)||0)+1;seen.set(base,n);if(n>1)t.id=base+'~legacy-'+n;});}snapshot.untimedTasks=snapshot.untimedTasks||[];const seenUntimed=new Map();snapshot.untimedTasks.forEach((t,i)=>{if(!t||typeof t!=='object')return;if(!t.id)t.id='untimed_'+i+'_'+encodeURIComponent(String(t.name||'').slice(0,40));const base=String(t.id),n=(seenUntimed.get(base)||0)+1;seenUntimed.set(base,n);if(n>1)t.id=base+'~legacy-'+n;});snapshot.habits=snapshot.habits||[];snapshot.deletedHabitIds=Array.isArray(snapshot.deletedHabitIds)?snapshot.deletedHabitIds:[];snapshot.deletedHabitRecords=Array.isArray(snapshot.deletedHabitRecords)?snapshot.deletedHabitRecords:[];snapshot.habits.forEach(h=>{if(h&&!h.id)h.id='habit_'+encodeURIComponent(String(h.name||'').trim().toLocaleLowerCase())});return snapshot;}
+ function normalizeTaskIds(snapshot){if(snapshot.pointsBase==null)snapshot.pointsBase=Number(snapshot.points)||0;snapshot.pointEvents=Array.isArray(snapshot.pointEvents)?snapshot.pointEvents:[];snapshot.tasks=snapshot.tasks||{};for(const [day,list] of Object.entries(snapshot.tasks)){if(!Array.isArray(list))continue;const seen=new Map();list.forEach((t,i)=>{if(!t||typeof t!=='object')return;if(!t.id)t.id='task_'+day+'_'+i+'_'+encodeURIComponent(String(t.name||'').slice(0,40));const base=String(t.id),n=(seen.get(base)||0)+1;seen.set(base,n);if(n>1)t.id=base+'~legacy-'+n;});}snapshot.untimedTasks=Array.isArray(snapshot.untimedTasks)?snapshot.untimedTasks:[];const seenUntimed=new Map();snapshot.untimedTasks.forEach((t,i)=>{if(!t||typeof t!=='object')return;if(!t.id)t.id='untimed_'+i+'_'+encodeURIComponent(String(t.name||'').slice(0,40));const base=String(t.id),n=(seenUntimed.get(base)||0)+1;seenUntimed.set(base,n);if(n>1)t.id=base+'~legacy-'+n;});snapshot.deletedUntimedTaskIds=Array.isArray(snapshot.deletedUntimedTaskIds)?snapshot.deletedUntimedTaskIds.map(String):[];snapshot.habits=snapshot.habits||[];snapshot.deletedHabitIds=Array.isArray(snapshot.deletedHabitIds)?snapshot.deletedHabitIds:[];snapshot.deletedHabitRecords=Array.isArray(snapshot.deletedHabitRecords)?snapshot.deletedHabitRecords:[];snapshot.habits.forEach(h=>{if(h&&!h.id)h.id='habit_'+encodeURIComponent(String(h.name||'').trim().toLocaleLowerCase())});return snapshot;}
  function mergeTaskLists(local,remote){const map=new Map();for(const t of (Array.isArray(local)?local:[])){if(!t)continue;const k=t.id!=null?'id:'+t.id:'legacy:'+stable(t),old=map.get(k),xt=Number(t.updatedAt)||0,ot=Number(old?.updatedAt)||0;if(!old||xt>=ot)map.set(k,t);}for(const t of (Array.isArray(remote)?remote:[])){if(!t)continue;const k=t.id!=null?'id:'+t.id:'legacy:'+stable(t),old=map.get(k),xt=Number(t.updatedAt)||0,ot=Number(old?.updatedAt)||0;if(!old||xt>=ot)map.set(k,t);}return [...map.values()];}
  function mergeHabits(local,remote){const map=new Map();for(const h of [...(Array.isArray(local)?local:[]),...(Array.isArray(remote)?remote:[])]){if(!h)continue;const id=String(h.id||('habit_'+encodeURIComponent(String(h.name||'').trim().toLocaleLowerCase()))),old=map.get(id);if(!old){map.set(id,{...h,id});continue;}map.set(id,{...old,...h,id,dates:[...new Set([...(old.dates||[]),...(h.dates||[])])].sort(),rewarded:[...new Set([...(old.rewarded||[]),...(h.rewarded||[])])],rewardedWeeks:[...new Set([...(old.rewardedWeeks||[]),...(h.rewardedWeeks||[])])],earned:Math.max(Number(old.earned)||0,Number(h.earned)||0)});}return [...map.values()];}
  function normalizeProjects(list){return (Array.isArray(list)?list:[]).filter(Boolean).map(p=>{const project={...p,id:String(p.id??('project_'+Date.now()))};const deleted=new Set((project.deletedStageIds||[]).map(String));project.stages=(Array.isArray(project.stages)?project.stages:[]).map((stage,i)=>({...stage,id:String(stage.id??('stage_'+project.id+'_'+i+'_'+encodeURIComponent(String(stage.text||''))))})).filter(stage=>!deleted.has(String(stage.id)));return project;});}
@@ -1693,8 +1732,8 @@ renderThoughts();
  out.tasks=out.tasks||{};out.deletedTaskIds=out.deletedTaskIds||[];
  const deletedTasks=new Set(out.deletedTaskIds.map(String)),deletedRefs=new Set((out.deletedTaskRefs||[]).map(String));
  for(const day of Object.keys(out.tasks))out.tasks[day]=(out.tasks[day]||[]).filter(t=>!t?.id||(!deletedTasks.has(String(t.id))&&!deletedRefs.has(String(day)+'|'+String(t.id))));
- out.deletedUntimedTaskIds=out.deletedUntimedTaskIds||[];const deletedUntimed=new Set(out.deletedUntimedTaskIds.map(String));
- out.untimedTasks=(out.untimedTasks||[]).filter(t=>!t?.id||!deletedUntimed.has(String(t.id)));
+ out.deletedUntimedTaskIds=[...new Set([...(a.deletedUntimedTaskIds||[]),...(b.deletedUntimedTaskIds||[])].map(String))];const deletedUntimed=new Set(out.deletedUntimedTaskIds);
+ out.untimedTasks=(Array.isArray(out.untimedTasks)?out.untimedTasks:[]).filter(t=>t&&t.id!=null&&!deletedUntimed.has(String(t.id)));
  out.deletedIdeaIds=out.deletedIdeaIds||[];const deletedIdeas=new Set(out.deletedIdeaIds.map(String));
  out.ideas=(out.ideas||[]).filter(x=>x&&x.id!=null&&!deletedIdeas.has(String(x.id)));
  out.deletedThoughtIds=out.deletedThoughtIds||[];const deletedThoughts=new Set(out.deletedThoughtIds.map(String));
@@ -1823,7 +1862,7 @@ renderThoughts();
    throw new Error('Данные продолжают меняться на другом устройстве. Повтори синхронизацию через несколько секунд.');
   }
   function refreshViews(){for(const name of ['renderHome','renderUntimed','renderWords','renderReaderDocument','renderFutureLists','renderFocusStats','renderHabits','renderWishes','renderThoughts','renderIdeas','renderProjects','renderStats','renderExtraCal','renderMusic']){try{window[name]?.()}catch(e){console.warn('Stardust redraw '+name,e)}}}
- async function adoptCloudRow(row){const unpacked=stripCloudFields(row.data||{});suppress=true;try{data=unpacked.data;data.tasks=data.tasks||{};data.untimedTasks=data.untimedTasks||[];data.words=data.words||[];data.focus=data.focus||[];data.thoughts=data.thoughts||[];data.ideas=data.ideas||[];data.habits=data.habits||[];data.wishes=data.wishes||[];data.words.forEach(w=>{if(typeof w.learned!=='boolean')w.learned=false});localStorage.setItem(DATA_KEY,JSON.stringify(data));applyPrefs(unpacked.prefs);}finally{suppress=false;}refreshViews();window.__stardustMarkCloudReady?.();await restoreAssets(unpacked.assets,session.user.id);lastRemoteAt=Date.parse(row.updated_at)||Date.now();lastPayloadSignature=stable(row.data||{});refreshViews();}
+ async function adoptCloudRow(row){const unpacked=stripCloudFields(row.data||{});suppress=true;try{data=unpacked.data;data.tasks=data.tasks||{};data.untimedTasks=Array.isArray(data.untimedTasks)?data.untimedTasks:[];data.deletedUntimedTaskIds=Array.isArray(data.deletedUntimedTaskIds)?data.deletedUntimedTaskIds.map(String):[];data.words=data.words||[];data.focus=data.focus||[];data.thoughts=data.thoughts||[];data.ideas=data.ideas||[];data.habits=data.habits||[];data.wishes=data.wishes||[];data.words.forEach(w=>{if(typeof w.learned!=='boolean')w.learned=false});localStorage.setItem(DATA_KEY,JSON.stringify(data));applyPrefs(unpacked.prefs);}finally{suppress=false;}refreshViews();window.__stardustMarkCloudReady?.();await restoreAssets(unpacked.assets,session.user.id);lastRemoteAt=Date.parse(row.updated_at)||Date.now();lastPayloadSignature=stable(row.data||{});refreshViews();}
  async function initialSync(){if(!session)return;if(initialSyncPromise)return initialSyncPromise;initialSyncPromise=(async()=>{syncing=true;say('Подключаю Stardust к облаку…');try{const row=await getCloudRow(),local=clone(data||{});if(!row){data=await saveCloud(local);suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}finally{suppress=false;}refreshViews();say('Аккаунт подключён. Данные и файлы загружены в облако.');return;}
      const remote=stripCloudFields(row.data||{});if(hasContent(local)&&hasContent(remote.data)){data=mergeData(local,remote.data);suppress=true;localStorage.setItem(DATA_KEY,JSON.stringify(data));suppress=false;refreshViews();window.__stardustMarkCloudReady?.();await restoreAssets(remote.assets,session.user.id,false);lastRemoteAt=Date.parse(row.updated_at)||0;lastPayloadSignature='';data=await saveCloud(clone(data));suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}finally{suppress=false;}refreshViews();say('Синхронизация завершена. Локальные и облачные данные объединены.');}
      else if(hasContent(local)&&!hasContent(remote.data)){data=await saveCloud(local);suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}finally{suppress=false;}refreshViews();say('Локальные данные загружены в облако.');}
@@ -1883,7 +1922,7 @@ renderThoughts();
   let modalPanel=$('#taskModal .panel');if(modalPanel&&!$('#taskLevel')){let controls=document.createElement('div');controls.id='taskExtraControls';controls.innerHTML=`<div style="margin-top:12px"><label>Сложность</label><div id="taskLevel" style="display:flex;flex-direction:column-reverse;gap:6px;margin-top:6px"><button type="button" class="btn subtle" data-lvl="1">LV 1 · Лёгкое · 1 балл</button><button type="button" class="btn subtle" data-lvl="2">LV 2 · Среднее · 3 балла</button><button type="button" class="btn subtle" data-lvl="3">LV 3 · Тяжёлое · 5 баллов</button></div><div style="margin-top:12px"><label>Повторение</label><select class="input" id="taskRepeat" style="margin-top:6px"><option value="none">Не повторять</option><option value="daily">Каждый день</option><option value="alternate">Через день</option><option value="weekly">Раз в неделю</option><option value="biweekly">Раз в две недели</option></select><select class="input hide" id="repeatWeekday" style="margin-top:6px"><option value="0">Понедельник</option><option value="1">Вторник</option><option value="2">Среда</option><option value="3">Четверг</option><option value="4">Пятница</option><option value="5">Суббота</option><option value="6">Воскресенье</option></select></div></div>`;modalPanel.insertBefore(controls,modalPanel.querySelector('.flex'));}
   let chosenLevel=1;$('#taskLevel')?.querySelectorAll('[data-lvl]').forEach(b=>b.onclick=()=>{chosenLevel=+b.dataset.lvl;$('#taskLevel').querySelectorAll('[data-lvl]').forEach(x=>x.classList.toggle('primary',x===b))});$('#taskRepeat')?.addEventListener('change',()=>$('#repeatWeekday').classList.toggle('hide',$('#taskRepeat').value!=='weekly'&&$('#taskRepeat').value!=='biweekly'));
   function weekday(date){return (new Date(date+'T12:00:00').getDay()+6)%7}
-  function makeRecurring(date){data.recurringTemplates=data.recurringTemplates||[];let d=new Date(date+'T12:00:00'),created=false;data.recurringTemplates.forEach(t=>{let start=t.start||date;if(date<start)return;let diff=Math.floor((d-new Date(start+'T12:00:00'))/86400000);let due=t.repeat==='daily'||(t.repeat==='alternate'&&diff%2===0)||(t.repeat==='weekly'&&weekday(date)===+t.weekday)||(t.repeat==='biweekly'&&weekday(date)===+t.weekday&&Math.floor(diff/7)%2===0);if(due){let arr=data.tasks[date]||(data.tasks[date]=[]);if(!arr.some(x=>x.templateId===t.id)){arr.push({id:'recurring_'+date+'_'+t.id,updatedAt:Date.now(),name:t.name,category:t.category,done:false,level:t.level||1,points:t.points||[0,1,3,5][t.level||1],templateId:t.id});created=true;}}});if(created){syncDailyBonus(date);save();}}
+  function makeRecurring(date){data.recurringTemplates=data.recurringTemplates||[];let d=new Date(date+'T12:00:00'),created=false;data.recurringTemplates.forEach(t=>{let start=t.start||date;if(date<start)return;let diff=Math.floor((d-new Date(start+'T12:00:00'))/86400000);let due=t.repeat==='daily'||(t.repeat==='alternate'&&diff%2===0)||(t.repeat==='weekly'&&weekday(date)===+t.weekday)||(t.repeat==='biweekly'&&weekday(date)===+t.weekday&&Math.floor(diff/7)%2===0);if(due){let arr=data.tasks[date]||(data.tasks[date]=[]),instanceId='recurring_'+date+'_'+t.id,skipped=new Set((data.deletedTaskRefs||[]).map(String));if(!skipped.has(String(date)+'|'+instanceId)&&!arr.some(x=>x.templateId===t.id)){arr.push({id:instanceId,updatedAt:Date.now(),name:t.name,category:t.category,done:false,level:t.level||1,points:t.points||[0,1,3,5][t.level||1],templateId:t.id});created=true;}}});if(created){syncDailyBonus(date);save();}}
   const baseRenderHome=renderHome;window.renderHome=renderHome=function(){makeRecurring(selectedDay);baseRenderHome();};
   $('#saveTask').onclick=()=>{let name=$('#taskName').value.trim();if(!name)return toast('Напиши название задачи');let category=$('#taskCategory').value.trim(),level=chosenLevel,pts=[0,1,3,5][level],repeat=$('#taskRepeat')?.value||'none';let now=Date.now(),task={id:'task_'+now+'_'+Math.random().toString(36).slice(2),updatedAt:now,name,category,done:false,level,points:pts};(data.tasks[selectedDay]||(data.tasks[selectedDay]=[])).push(task);syncDailyBonus(selectedDay);if(repeat!=='none'){data.recurringTemplates=data.recurringTemplates||[];data.recurringTemplates.push({id:'rt_'+Date.now()+'_'+Math.random().toString(36).slice(2),name,category,level,points:pts,repeat,weekday:$('#repeatWeekday').value,start:selectedDay})}$('#taskName').value=$('#taskCategory').value='';$('#taskRepeat').value='none';$('#repeatWeekday').classList.add('hide');chosenLevel=1;$('#taskLevel').querySelectorAll('[data-lvl]').forEach(x=>{x.classList.toggle('primary',x.dataset.lvl==='1');x.classList.toggle('subtle',x.dataset.lvl!=='1')});modal('#taskModal',false);save();renderHome()};
   data.recurringTemplates=data.recurringTemplates||[];
@@ -2461,8 +2500,43 @@ renderFutureLists();
 #home .mainPanels>.panel:has(#tasks){padding:16px}
 #home #tasks{margin-top:12px;gap:8px}
 #home #emptyTasks{padding:8px 2px}
-#home #untimedPanel{margin-top:12px!important}
-#home #untimedList>.muted{padding:4px 2px}
+</style>
+
+<style id="untimed-task-ui">
+#home #untimedPanel{margin-top:14px!important;padding:16px;min-width:0}
+#untimedHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.untimedHeadCopy{flex:1 1 175px;min-width:0}
+.untimedTitleLine{display:flex;align-items:center;gap:9px;min-width:0}
+#untimedHead h2{font-size:17px;line-height:1.3}
+.untimedCount{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:23px;padding:0 7px;border-radius:20px;background:#8b7cc52a;border:1px solid #a99be64a;color:var(--accent);font-size:12px;font-weight:700}
+.untimedDescription{margin-top:4px;font-size:12px;line-height:1.4;max-width:42ch}
+.untimedHeadActions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.untimedHeadActions .btn{padding:8px 11px;font-size:13px;white-space:nowrap}
+#untimedContent{margin-top:13px;min-width:0}
+#untimedContent[hidden]{display:none!important}
+.untimedList{display:grid;gap:8px;min-width:0}
+.untimedItem{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:11px 12px;border:1px solid #ffffff16;border-radius:13px;background:var(--panel2)}
+.untimedMain{display:flex;flex-direction:column;gap:7px;flex:1;min-width:0}
+.untimedItemTitle{font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.untimedMeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.untimedMeta .tag,.untimedMeta .taskLevelBadge{margin:0}
+.untimedActions{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.untimedAction{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid #ffffff1b;border-radius:10px;background:#ffffff08;color:var(--muted);font:inherit;font-size:17px;line-height:1;cursor:pointer;touch-action:manipulation}
+.untimedAction:hover{background:#ffffff14;color:var(--text)}
+.untimedAction.schedule{border-color:#9c91d34a;background:#8274c91a;color:var(--accent)}
+.untimedAction.delete{color:#e49aaa}
+.untimedEmpty{padding:13px 14px;border:1px dashed #ffffff24;border-radius:12px;background:#ffffff05;color:var(--muted);font-size:13px;line-height:1.5}
+.untimedCreateLevels{display:grid;gap:7px;margin-top:7px}
+#untimedCreateModal .panel,#untimedDateModal .panel{max-width:420px}
+#untimedDateModal input{margin-top:9px}
+@media(max-width:520px){
+ #home #untimedPanel{padding:14px}
+ .untimedHeadActions{width:100%}
+ .untimedHeadActions .btn{flex:1}
+ .untimedItem{gap:8px;padding:10px}
+ .untimedActions{gap:4px}
+ .untimedAction{width:34px;height:36px}
+}
 </style>
 
 
@@ -2470,15 +2544,15 @@ renderFutureLists();
 <script>
 /* Task category and level editor */
 (()=>{
- const markup='<div class="modal" id="taskEditModal"><div class="panel"><h2>Изменить задачу</h2><label for="taskEditCategory">Категория</label><input class="input" id="taskEditCategory" placeholder="Например, учёба"><label style="display:block;margin-top:12px">Уровень</label><div id="taskEditLevels" style="display:flex;flex-direction:column-reverse;gap:6px;margin-top:6px"><button type="button" class="btn subtle" data-edit-level="1">LV 1 · Лёгкое · 1 балл</button><button type="button" class="btn subtle" data-edit-level="2">LV 2 · Среднее · 3 балла</button><button type="button" class="btn subtle" data-edit-level="3">LV 3 · Тяжёлое · 5 баллов</button></div><div class="flex" style="margin-top:16px"><button type="button" class="btn primary" id="taskEditSave">Сохранить</button><button type="button" class="btn subtle" id="taskEditCancel">Отмена</button></div></div></div>';
+ const markup='<div class="modal" id="taskEditModal"><div class="panel"><h2>Изменить задачу</h2><label for="taskEditName">Название</label><input class="input" id="taskEditName" placeholder="Название задачи"><label for="taskEditCategory" style="display:block;margin-top:12px">Категория</label><input class="input" id="taskEditCategory" placeholder="Например, учёба"><label style="display:block;margin-top:12px">Уровень</label><div id="taskEditLevels" style="display:flex;flex-direction:column-reverse;gap:6px;margin-top:6px"><button type="button" class="btn subtle" data-edit-level="1">LV 1 · Лёгкое · 1 балл</button><button type="button" class="btn subtle" data-edit-level="2">LV 2 · Среднее · 3 балла</button><button type="button" class="btn subtle" data-edit-level="3">LV 3 · Тяжёлое · 5 баллов</button></div><div class="flex" style="margin-top:16px"><button type="button" class="btn primary" id="taskEditSave">Сохранить</button><button type="button" class="btn subtle" id="taskEditCancel">Отмена</button></div></div></div>';
  document.body.insertAdjacentHTML('beforeend',markup);
  let editKind=null,editIndex=null,editLevel=1;
  const levels=$$('#taskEditLevels [data-edit-level]');
  function setLevel(v){editLevel=v;levels.forEach(b=>{b.classList.toggle('primary',+b.dataset.editLevel===v);b.classList.toggle('subtle',+b.dataset.editLevel!==v)})}
- window.openTaskEditor=function(kind,index){editKind=kind;editIndex=index;const t=kind==='untimed'?data.untimedTasks[index]:tasksFor(selectedDay)[index];if(!t)return;$('#taskEditCategory').value=t.category||'';setLevel(Math.min(3,Math.max(1,Number(t.level)||1)));modal('#taskEditModal',true)};
+ window.openTaskEditor=function(kind,index){editKind=kind;editIndex=index;const t=kind==='untimed'?data.untimedTasks[index]:tasksFor(selectedDay)[index];if(!t)return;$('#taskEditName').value=t.name||'';$('#taskEditCategory').value=t.category||'';setLevel(Math.min(3,Math.max(1,Number(t.level)||1)));modal('#taskEditModal',true)};
  levels.forEach(b=>b.onclick=()=>setLevel(+b.dataset.editLevel));
  $('#taskEditCancel').onclick=()=>modal('#taskEditModal',false);
- $('#taskEditSave').onclick=()=>{const t=editKind==='untimed'?data.untimedTasks[editIndex]:tasksFor(selectedDay)[editIndex];if(!t)return;t.category=$('#taskEditCategory').value.trim();t.level=editLevel;t.points=[0,1,3,5][editLevel];t.updatedAt=Date.now();save();modal('#taskEditModal',false);renderHome();renderUntimed();toast('Задача обновлена.')};
+ $('#taskEditSave').onclick=()=>{const t=editKind==='untimed'?data.untimedTasks[editIndex]:tasksFor(selectedDay)[editIndex];if(!t)return;const name=$('#taskEditName').value.trim();if(!name)return toast('Название не должно быть пустым.');t.name=name;t.category=$('#taskEditCategory').value.trim();t.level=editLevel;t.points=[0,1,3,5][editLevel];t.updatedAt=Date.now();save();modal('#taskEditModal',false);renderHome();renderUntimed();toast('Задача обновлена.')};
 })();
 </script>
 
