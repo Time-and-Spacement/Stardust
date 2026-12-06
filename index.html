@@ -544,71 +544,37 @@ function walkerPrefs(){return {gender:localStorage.getItem('stardust_walker_gend
 function updateWalkerCharacter(){
  const host=$('#walker');if(!host)return;
  const prefs=walkerPrefs(),svg=host.querySelector('.chibi-svg');if(!svg)return;
- const hair=prefs.hair,nature=(document.documentElement.dataset.stardustTheme||'cosmic-dark').startsWith('nature');
- const skin='#f1c9b6',ink='#493b3b';
- const head=`
-  <ellipse cx="32" cy="21" rx="13" ry="15" fill="${skin}" stroke="#6b5260" stroke-width=".8"/>
-  <circle cx="27" cy="22" r="1.2" fill="#382b3c"/><circle cx="37" cy="22" r="1.2" fill="#382b3c"/>
-  <path d="M30 28 Q32 29.5 34 28" fill="none" stroke="#b8757d" stroke-width="1" stroke-linecap="round"/>
-  <path d="M28 34 L28 38 L36 38 L36 34" fill="${skin}"/>
- `;
- const girlHairBack=`
-  <!-- Два отдельных хвостика: расположены за плечами и не перекрывают руки -->
-  <path d="M19 15 C14 17 10 24 10 32 C10 39 12 45 15 48 Q18 49 20 44 C21 37 21 27 23 21Z" fill="${hair}" stroke="${hair}" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M45 15 C50 17 54 24 54 32 C54 39 52 45 49 48 Q46 49 44 44 C43 37 43 27 41 21Z" fill="${hair}" stroke="${hair}" stroke-width="1.1" stroke-linejoin="round"/>
-  <circle cx="18" cy="17" r="2.2" fill="${nature?'#9dbb78':'#c6b8e9'}"/>
-  <circle cx="46" cy="17" r="2.2" fill="${nature?'#9dbb78':'#c6b8e9'}"/>
- `;
- const girlHair=`
-  <!-- Цельная верхняя часть причёски с аккуратной чёлкой -->
-  <path d="M19 22 Q14 7 25 4 Q38 0 45 10 Q49 16 45 23 Q41 17 37 14 Q29 19 19 22Z" fill="${hair}" stroke="${hair}" stroke-width=".7" stroke-linejoin="round"/>
- `;
- const boyHair=`
-  <!-- свободная короткая стрижка с заметно удлинёнными боковыми прядями -->
-  <path d="M17 17 C15 13 17 8 21 6 C24 3 28 4 31 5 C35 3 40 5 43 8 C47 11 48 15 45 19 C43 17 42 15 40 14 C38 16 36 17 34 15 C32 13 30 13 28 15 C26 17 24 17 22 15 C20 16 19 17 17 17Z" fill="${hair}" stroke="${hair}" stroke-width="1" stroke-linejoin="round"/>
-  <!-- боковые пряди спускаются до середины щёк, не заходя на глаза -->
-  <path d="M18 12 C15 17 15 24 17 30 Q18 33 21 31 C23 28 23 23 22 18 L22 14Z M45 12 C48 17 49 24 47 30 Q46 33 43 31 C41 28 41 23 42 18 L42 14Z" fill="${hair}" stroke="${hair}" stroke-width=".9" stroke-linejoin="round"/>
-  <path d="M20 11 C23 7 27 7 30 9 M29 8 C33 5 38 7 41 11 M23 13 C26 10 29 10 31 11 M34 12 C37 9 40 10 43 13" fill="none" stroke="${hair}" stroke-width="1.05" opacity=".62" stroke-linecap="round"/>
- `;
- if(prefs.gender==='boy'){
-  const top=nature?'#526b43':'#aa9bd4',topEdge=nature?'#394d32':'#8173ac';
-  const pants=nature?'#a9967c':'#8297bd',pantsEdge=nature?'#7b6955':'#64799e';
-  svg.setAttribute('aria-label',nature?'Мальчик идёт по лесной тропе':'Мальчик идёт к звезде');
-  svg.innerHTML=`
-   <defs><linearGradient id="walkerTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${nature?'#71865e': '#c6b8e9'}"/><stop offset="1" stop-color="${top}"/></linearGradient></defs>
-   <!-- брюки нарисованы первыми, без просвета между штанинами -->
-   <path d="M21 57 L43 57 L42 81 Q38 84 34 82 L32 68 L30 82 Q25 84 22 81Z" fill="${pants}" stroke="${pantsEdge}" stroke-width="1.1" stroke-linejoin="round"/>
-   ${nature?`<path d="M22 65 L28 65 L28 74 L22 74Z M36 65 L42 65 L42 74 L36 74Z" fill="none" stroke="${pantsEdge}" stroke-width="1.1"/>`:''}
-   <path d="M22 80 L20 88 Q20 91 29 91 L31 88 L30 81 M42 80 L44 88 Q44 91 51 90 L51 87 L42 81" fill="#34324f" stroke="#211e38" stroke-width="1"/>
-   <path d="M23 41 Q18 45 17 53 L14 61 M41 41 Q46 45 47 53 L50 61" fill="none" stroke="${skin}" stroke-width="4" stroke-linecap="round"/>
-   <!-- худи перекрывает пояс брюк, ткань непрерывно закрывает промежуток -->
-   <path d="M24 37 Q32 34 40 37 Q43 39 44 45 L46 62 Q32 65 18 62 L20 45 Q21 39 24 37Z" fill="url(#walkerTop)" stroke="${topEdge}" stroke-width="1.2" stroke-linejoin="round"/>
-   <path d="M24 39 Q32 43 40 39 M27 39 L29 45 L35 45 L37 39 M32 45 L32 60" fill="none" stroke="${nature?'#aab99a':'#e9e1fa'}" stroke-width="1.1"/>
-   <path d="M18 52 L15 61 M46 52 L49 61" fill="none" stroke="${topEdge}" stroke-width="1"/>
-   ${head}${boyHair}
-  `;
+ const nature=(document.documentElement.dataset.stardustTheme||'cosmic-dark').startsWith('nature');
+ const girl=prefs.gender!=='boy',hair=prefs.hair,skin='#f5cbb7';
+ const face='<ellipse cx="80" cy="79" rx="34" ry="38" fill="#f5cbb7" stroke="#bd8c7d" stroke-width="2.5"/><circle cx="67" cy="82" r="3.5" fill="#352c32"/><circle cx="94" cy="82" r="3.5" fill="#352c32"/><path d="M72 99 Q80 106 88 99" fill="none" stroke="#b87578" stroke-width="3" stroke-linecap="round"/><ellipse cx="56" cy="94" rx="6" ry="3.5" fill="#e99f98" opacity=".3"/><ellipse cx="104" cy="94" rx="6" ry="3.5" fill="#e99f98" opacity=".3"/>';
+ const girlHair='<g fill="'+hair+'" stroke="#40343b" stroke-width="3" stroke-linejoin="round"><path d="M47 64 C27 68 28 102 32 128 Q34 151 15 160 Q43 171 56 139 L62 79Z"/><path d="M113 64 C133 68 132 102 128 128 Q126 151 145 160 Q117 171 104 139 L98 79Z"/><path d="M44 76 Q37 40 65 29 Q93 15 112 43 Q123 57 116 83 Q103 70 96 50 Q79 70 48 81Z"/></g><g fill="none" stroke="#92766d" stroke-width="2.5" opacity=".55"><path d="M43 87 Q34 123 43 148 M117 87 Q126 123 117 148 M57 56 Q72 35 89 39"/></g><g fill="'+(nature?'#a9bd7d':'#b9a5df')+'" stroke="'+(nature?'#6c8054':'#796a9d')+'" stroke-width="2"><circle cx="48" cy="67" r="6"/><circle cx="112" cy="67" r="6"/></g>';
+ const boyHair='<path d="M44 76 Q37 43 66 29 Q91 17 111 42 Q128 58 116 88 Q111 68 99 57 Q87 73 75 60 Q61 77 44 76Z" fill="'+hair+'" stroke="#40343b" stroke-width="3"/><g fill="none" stroke="#92766d" stroke-width="3" stroke-linecap="round" opacity=".65"><path d="M49 58 Q61 36 78 39 M78 39 Q101 28 113 57 M56 67 Q69 51 79 50 M87 49 Q103 43 111 64"/></g><path d="M45 67 Q36 85 48 104 M115 67 Q124 85 112 104" fill="'+hair+'" stroke="#40343b" stroke-width="2.5"/>';
+ const animation='<style>.chibi-svg .step-a{transform-box:fill-box;transform-origin:top center;animation:sdStepA .7s ease-in-out infinite alternate}.chibi-svg .step-b{transform-box:fill-box;transform-origin:top center;animation:sdStepB .7s ease-in-out infinite alternate}.chibi-svg .hair-sway{transform-origin:80px 60px;animation:sdHair .9s ease-in-out infinite alternate}@keyframes sdStepA{to{transform:rotate(5deg) translateY(-2px)}}@keyframes sdStepB{to{transform:rotate(-5deg) translateY(2px)}}@keyframes sdHair{to{transform:translateY(1px)}}@media(prefers-reduced-motion:reduce){.chibi-svg *{animation:none!important}}</style>';
+ let art='';
+ if(girl){
+  const top=nature?'#f6f0df':'#39324f',edge=nature?'#d1c8b7':'#211d34',skirt=nature?'#68794f':'#302a43',skirtEdge=nature?'#485a38':'#1c192c';
+  art=girlHair+
+  '<g><path d="M64 108 L64 124 Q80 134 96 124 L96 108" fill="'+skin+'"/><path d="M53 119 Q80 110 107 119 Q119 128 120 157 L113 178 Q80 186 47 178 L40 157 Q41 128 53 119Z" fill="'+top+'" stroke="'+edge+'" stroke-width="3"/>'+
+  '<path d="M48 128 Q39 130 35 150 L17 199 Q13 211 25 214 Q35 216 40 203 L59 151Z M112 128 Q121 130 125 150 L143 199 Q147 211 135 214 Q125 216 120 203 L101 151Z" fill="'+top+'" stroke="'+edge+'" stroke-width="3"/>'+
+  '<path d="M48 178 Q80 185 112 178 L137 239 Q80 260 23 239Z" fill="'+skirt+'" stroke="'+skirtEdge+'" stroke-width="3"/>'+
+  (nature?'<path d="M50 187 L39 242 M80 185 L80 250 M110 187 L121 242" stroke="#a8b084" stroke-width="2.5" fill="none"/><g fill="none" stroke="#9eaa79" stroke-width="2"><path d="M94 143 c-7 -8 -15 2 -8 8 c8 7 15 -4 8 -8 M86 147 h16 M94 139 v16"/></g>':'<path d="M50 187 L39 242 M80 185 L80 250 M110 187 L121 242" stroke="#706286" stroke-width="2.5" fill="none"/><g fill="#c6b5ec"><path d="M94 143 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z"/><path d="M58 162 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z"/><path d="M105 188 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z"/></g>')+
+  '<g class="step-a"><path d="M48 238 L46 276 L66 276 L68 240Z" fill="'+(nature?'#f4ecdf':'#e7dff0')+'" stroke="'+edge+'" stroke-width="2.5"/><path d="M41 273 Q56 267 69 276 L73 291 Q73 300 47 300 Q33 298 36 287Z" fill="#49443e" stroke="#29252a" stroke-width="3"/><path d="M44 285 Q56 280 68 285" stroke="#eee9dc" stroke-width="4" fill="none"/></g><g class="step-b"><path d="M92 238 L94 276 L114 276 L112 240Z" fill="'+(nature?'#f4ecdf':'#e7dff0')+'" stroke="'+edge+'" stroke-width="2.5"/><path d="M91 276 Q104 268 117 276 L124 288 Q126 299 100 300 Q85 298 86 287Z" fill="#49443e" stroke="#29252a" stroke-width="3"/><path d="M94 285 Q106 280 118 285" stroke="#eee9dc" stroke-width="4" fill="none"/></g></g>'+
+  '<g class="hair-sway">'+face+'</g>';
  }else{
-  const blouse=nature?'#eee8d8':'#aa9bd4',skirt=nature?'#65734d':'#eee9f5',skirtEdge=nature?'#4d5c3a':'#d0c8e0';
-  svg.setAttribute('aria-label',nature?'Девочка идёт по лесной тропе':'Девочка идёт к звезде');
-  svg.innerHTML=`
-   <defs><linearGradient id="walkerBlouse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${nature?'#fff9e9':'#c6b8e9'}"/><stop offset="1" stop-color="${blouse}"/></linearGradient></defs>
-   ${girlHairBack}
-   <!-- Ноги и обувь -->
-   <path d="M27 72 L25 85 M37 72 L39 85" stroke="${skin}" stroke-width="4.5" stroke-linecap="round"/>
-   <path d="M25 83 L21 89 Q20 92 29 92 L31 89 L29 83 M39 83 L40 89 Q41 92 49 91 L49 88 L43 83" fill="#34324f" stroke="#211e38" stroke-width="1" stroke-linejoin="round"/>
-   <!-- Руки остаются открытыми по обе стороны корпуса -->
-   <path d="M24 41 Q20 44 19 51 L17 60 M40 41 Q44 44 45 51 L47 60" fill="none" stroke="${skin}" stroke-width="3.8" stroke-linecap="round"/>
-   <circle cx="17" cy="61" r="2.5" fill="${skin}"/><circle cx="47" cy="61" r="2.5" fill="${skin}"/>
-   <!-- Простая гладкая блузка без складок и лишних объёмов -->
-   <path d="M25 37 Q32 35 39 37 L42 56 Q32 59 22 56Z" fill="url(#walkerBlouse)" stroke="${nature?'#d8d0bc':'#8173ac'}" stroke-width="1" stroke-linejoin="round"/>
-   <path d="M25 39 L22 55 L19 57 L17 53 L20 43 Q21 39 25 38Z M39 39 L42 55 L45 57 L47 53 L44 43 Q43 39 39 38Z" fill="url(#walkerBlouse)" stroke="${nature?'#d8d0bc':'#8173ac'}" stroke-width="1" stroke-linejoin="round"/>
-   <!-- Простая ровная юбка, без выраженных складок -->
-   <path d="M22 55 Q32 58 42 55 L47 80 Q32 84 17 80Z" fill="${skirt}" stroke="${skirtEdge}" stroke-width="1.1" stroke-linejoin="round"/>
-   ${head}
-   ${girlHair}
-  `;
-
+  const top=nature?'#f5efdf':'#37314d',edge=nature?'#d0c6b2':'#211d36',pants=nature?'#77785c':'#292638';
+  art='<g><path d="M64 108 L64 126 Q80 136 96 126 L96 108" fill="'+skin+'"/><path d="M48 119 Q80 109 112 119 Q124 128 125 158 L118 183 Q80 191 42 183 L35 158 Q36 128 48 119Z" fill="'+top+'" stroke="'+edge+'" stroke-width="3"/>'+
+  '<path d="M48 127 Q34 128 29 151 L15 197 Q13 209 25 213 Q35 216 40 202 L58 151Z M112 127 Q126 128 131 151 L145 197 Q147 209 135 213 Q125 216 120 202 L102 151Z" fill="'+top+'" stroke="'+edge+'" stroke-width="3"/>'+
+  '<path d="M57 121 Q80 142 103 121 L113 134 L99 149 L80 161 L61 149 L47 134Z" fill="'+(nature?'#fff9e9':'#49415f')+'" stroke="'+edge+'" stroke-width="3"/><path d="M70 140 L70 174 M90 140 L90 174" stroke="'+(nature?'#c5b99f':'#a99acb')+'" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="176" r="4" fill="'+(nature?'#c5b99f':'#a99acb')+'"/><circle cx="90" cy="176" r="4" fill="'+(nature?'#c5b99f':'#a99acb')+'"/>'+
+  (nature?'<g fill="none" stroke="#9eaa79" stroke-width="2.5"><path d="M101 145 c-7 -8 -15 2 -8 8 c8 7 15 -4 8 -8 M93 149 h16 M101 141 v16"/></g>':'<g fill="#c6b5ec"><path d="M105 151 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z"/><ellipse cx="55" cy="161" rx="12" ry="5" fill="none" stroke="#b9a5df" stroke-width="2" transform="rotate(-25 55 161)"/></g>')+
+  '<path d="M42 181 Q80 188 118 181 L125 247 Q115 264 101 253 L83 258 L79 215 L75 258 Q61 264 48 253Z" fill="'+pants+'" stroke="'+(nature?'#55583f':'#1b192a')+'" stroke-width="3"/><path d="M44 202 L62 204 L59 227 L42 226Z M99 204 L117 202 L120 226 L103 227Z" fill="'+(nature?'#686b51':'#242235')+'" stroke="'+(nature?'#55583f':'#1b192a')+'" stroke-width="2.5"/>'+
+  '<g class="step-a"><path d="M48 247 L44 280 L72 280 L76 250Z" fill="'+pants+'"/><path d="M39 276 Q56 269 73 278 L79 291 Q80 301 47 301 Q31 300 33 288Z" fill="#eee9df" stroke="#bdb6aa" stroke-width="3"/><path d="M42 287 Q57 281 73 287" stroke="#b5a9a0" stroke-width="3" fill="none"/></g><g class="step-b"><path d="M84 250 L85 280 L118 280 L112 247Z" fill="'+pants+'"/><path d="M87 278 Q104 269 121 276 L127 288 Q129 300 96 301 Q80 300 81 289Z" fill="#eee9df" stroke="#bdb6aa" stroke-width="3"/><path d="M90 287 Q105 281 121 287" stroke="#b5a9a0" stroke-width="3" fill="none"/></g></g>'+
+  boyHair+face+
+  (nature?'':'<g fill="#c6b5ec"><path d="M80 143 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z"/><path d="M105 178 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z"/></g>');
  }
+ svg.setAttribute('viewBox','0 0 160 310');
+ svg.setAttribute('preserveAspectRatio','xMidYMax meet');
+ svg.setAttribute('aria-label',(girl?'Девочка':'Мальчик')+(nature?' в лесной одежде идёт по дорожке':' в космической одежде идёт по дорожке'));
+ svg.innerHTML=animation+art;
 }
 function bindWalkerSettings(){
  const color=$('#walkerHairColor');
