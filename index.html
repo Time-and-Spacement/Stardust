@@ -218,10 +218,10 @@ html[data-stardust-theme="nature-bright"] body{
 html[data-stardust-theme="nature-dark"] body .theme-scene,
 html[data-stardust-theme="nature-bright"] body .theme-scene{display:block;z-index:-2}
 html[data-stardust-theme="nature-dark"] body .theme-scene:before{
- background:linear-gradient(180deg,rgba(5,17,12,.46) 0%,rgba(6,19,13,.48) 45%,rgba(7,20,13,.72) 100%),url('https://images.unsplash.com/photo-1508265802264-937da5e9cc81?auto=format&fit=crop&w=2400&q=85') center 48%/cover no-repeat
+ background:radial-gradient(ellipse at 50% 12%,rgba(164,196,126,.25),transparent 30%),radial-gradient(ellipse at 18% 42%,rgba(65,119,82,.24),transparent 36%),radial-gradient(ellipse at 82% 34%,rgba(92,132,88,.18),transparent 34%),linear-gradient(180deg,#142c20 0%,#1b3b2b 48%,#0a1d15 100%)
 }
 html[data-stardust-theme="nature-bright"] body .theme-scene:before{
- background:linear-gradient(180deg,rgba(239,241,226,.36) 0%,rgba(236,238,222,.40) 48%,rgba(229,233,211,.62) 100%),url('https://images.unsplash.com/photo-1710682950229-b18071fae1e8?auto=format&fit=crop&w=2400&q=85') center 48%/cover no-repeat
+ background:radial-gradient(circle at 76% 18%,rgba(255,244,190,.78) 0 4%,rgba(255,244,190,.2) 12%,transparent 25%),radial-gradient(ellipse at 18% 34%,rgba(255,255,255,.55),transparent 35%),radial-gradient(ellipse at 76% 56%,rgba(153,190,143,.26),transparent 34%),linear-gradient(180deg,#d9e8d8 0%,#dce8ca 52%,#a9c59e 100%)
 }
 html[data-stardust-theme="nature-dark"] body .theme-scene:after{inset:0;background:linear-gradient(180deg,transparent 54%,rgba(7,20,13,.42) 100%);}
 html[data-stardust-theme="nature-bright"] body .theme-scene:after{inset:0;background:linear-gradient(180deg,rgba(245,243,226,.05) 35%,rgba(226,233,211,.35) 100%);}
@@ -239,8 +239,8 @@ html[data-stardust-theme="nature-dark"] body .theme-choice{background:#1b3327}
 html[data-stardust-theme="nature-bright"] body .theme-choice{background:#f1f1e4}
 html[data-stardust-theme="nature-dark"] body .theme-choice-copy small{color:#bdc8ae}
 html[data-stardust-theme="nature-bright"] body .theme-choice-copy small{color:#687765}
-.preview-nature-dark{background:linear-gradient(rgba(7,22,14,.32),rgba(7,22,14,.58)),url('https://images.unsplash.com/photo-1508265802264-937da5e9cc81?auto=format&fit=crop&w=240&q=65') center/cover}
-.preview-nature-bright{background:linear-gradient(rgba(242,242,226,.28),rgba(229,234,213,.38)),url('https://images.unsplash.com/photo-1710682950229-b18071fae1e8?auto=format&fit=crop&w=240&q=65') center/cover}
+.preview-nature-dark{background:radial-gradient(circle at 70% 20%,#b4d69a55,transparent 25%),linear-gradient(160deg,#102d28,#1c5540 55%,#071712)}
+.preview-nature-bright{background:radial-gradient(circle at 72% 20%,#fff2a888,transparent 24%),linear-gradient(160deg,#b8e3dc,#e4edc8 55%,#6b9b66)}
 .preview-cosmic-bright{background:radial-gradient(circle at 72% 24%,#e9dfcb 0 8%,transparent 9%),radial-gradient(circle at 26% 74%,#b4c3d4 0 13%,transparent 14%),linear-gradient(145deg,#c8d8e2,#c8c9dc 55%,#e3d8e1)}
 @media(max-width:700px){html[data-stardust-theme^="nature"] body .theme-scene:before{background-position:center center} .theme-scene .forest-art{opacity:.28}}
 
@@ -406,6 +406,32 @@ html.thought-graph-open,html.thought-graph-open body{overscroll-behavior:none}
 .graphRelatedButton{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:8px 9px;margin-top:5px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);text-align:left;cursor:pointer}
 .graphRelatedButton small{font-size:11px;color:var(--muted);margin-top:3px}
 .forestQuizHint{display:block;font-size:11px;font-weight:400;line-height:1.3;color:var(--muted);margin-top:3px}
+
+/* Lightweight atmosphere: CSS-only scenes, no remote background downloads. */
+.cosmic-decor:before{
+ content:"";position:absolute;inset:-12%;pointer-events:none;opacity:.62;
+ background:radial-gradient(ellipse at 26% 34%,#9c7ce52b 0,transparent 28%),radial-gradient(ellipse at 72% 58%,#4bb7d21c 0,transparent 30%),radial-gradient(ellipse at 58% 12%,#e0b6ff16 0,transparent 24%);
+ animation:sdNebulaDrift 34s ease-in-out infinite alternate;
+}
+.cosmic-decor:after{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;
+ background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#b8d7ff 1px,transparent 1.8px);
+ background-size:117px 117px,191px 191px;background-position:21px 17px,76px 88px;
+ animation:sdStarPulse 7s ease-in-out infinite alternate;
+}
+html[data-stardust-theme="nature-dark"] body .theme-scene:before{
+ background:radial-gradient(ellipse at 52% 12%,#c2d99a33,transparent 25%),radial-gradient(ellipse at 28% 42%,#6eaa7850,transparent 34%),radial-gradient(ellipse at 78% 35%,#9ab47c22,transparent 32%),linear-gradient(180deg,#142d20 0%,#193b29 50%,#081b13 100%);
+}
+html[data-stardust-theme="nature-bright"] body .theme-scene:before{
+ background:radial-gradient(circle at 78% 17%,#fff3c9b8 0 4%,#fff3c955 12%,transparent 26%),radial-gradient(ellipse at 18% 40%,#ffffff66,transparent 34%),radial-gradient(ellipse at 72% 60%,#a5c58a55,transparent 34%),linear-gradient(180deg,#d8e9dc 0%,#e2edcf 52%,#b4d0a6 100%);
+}
+html[data-stardust-theme^="nature"] body .forest-art{will-change:filter;transform:translateZ(0)}
+@keyframes sdNebulaDrift{from{transform:translate3d(-1.5%,0,0) scale(1)}to{transform:translate3d(1.5%,1%,0) scale(1.035)}}
+@keyframes sdStarPulse{from{opacity:.2}to{opacity:.52}}
+@media(prefers-reduced-motion:reduce){
+ .cosmic-decor:before,.cosmic-decor:after{animation:none!important}
+ .cosmic-decor:before{opacity:.4}.cosmic-decor:after{opacity:.3}
+}
 </style></head>
 <body><div class="stars"></div>
 <div class="theme-scene" aria-hidden="true">
@@ -2737,22 +2763,20 @@ document.head.appendChild(themeDetailStyle);
 const cleanInteractionStyle=document.createElement('style');
 cleanInteractionStyle.textContent=`
  html,html body,html body *{-webkit-tap-highlight-color:transparent!important;tap-highlight-color:transparent}
- html[data-stardust-theme] body button:focus,
- html[data-stardust-theme] body button:focus-visible,
- html[data-stardust-theme] body a:focus,
- html[data-stardust-theme] body a:focus-visible,
- html[data-stardust-theme] body [role="button"]:focus,
- html[data-stardust-theme] body [role="button"]:focus-visible,
- html[data-stardust-theme] body [tabindex]:not(input):not(textarea):not(select):focus,
- html[data-stardust-theme] body [tabindex]:not(input):not(textarea):not(select):focus-visible,
- html[data-stardust-theme] body input[type="button"]:focus,
- html[data-stardust-theme] body input[type="submit"]:focus,
- html[data-stardust-theme] body input[type="reset"]:focus,
- html[data-stardust-theme] body input[type="checkbox"]:focus,
- html[data-stardust-theme] body input[type="radio"]:focus,
- html[data-stardust-theme] body select:focus{
+ html[data-stardust-theme] body button:focus:not(:focus-visible),
+ html[data-stardust-theme] body a:focus:not(:focus-visible),
+ html[data-stardust-theme] body [role="button"]:focus:not(:focus-visible),
+ html[data-stardust-theme] body [tabindex]:not(input):not(textarea):not(select):focus:not(:focus-visible){
   outline:none!important;
   box-shadow:none!important;
+ }
+ html[data-stardust-theme] body button:focus-visible,
+ html[data-stardust-theme] body a:focus-visible,
+ html[data-stardust-theme] body [role="button"]:focus-visible,
+ html[data-stardust-theme] body [tabindex]:not(input):not(textarea):not(select):focus-visible{
+  outline:2px solid var(--accent)!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)!important;
  }
  html[data-stardust-theme] body button::-moz-focus-inner{border:0!important}
 `;
