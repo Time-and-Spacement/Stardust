@@ -878,6 +878,7 @@ function moveTaskToUntimed(index){
   category:String(task.category||''),
   level:Math.min(3,Math.max(1,Number(task.level)||1)),
   points:pointsFor(task),
+  sourceTemplateId:task.templateId?String(task.templateId):undefined,
   createdAt:Number(task.createdAt)||now,
   updatedAt:now
  });
@@ -911,16 +912,21 @@ $('#untimedDateSave').onclick=()=>{
  const sourceId=String(source.id);
  if(!data.deletedUntimedTaskIds.map(String).includes(sourceId))data.deletedUntimedTaskIds.push(sourceId);
  const level=Math.min(3,Math.max(1,Number(source.level)||1));
- const assigned={
-  id:'task_'+now+'_'+Math.random().toString(36).slice(2),
-  updatedAt:now,
-  name:String(source.name||'Без названия'),
-  category:String(source.category||''),
-  level,
-  points:pointsFor(source),
-  done:false
- };
- (data.tasks[day]||(data.tasks[day]=[])).push(assigned);
+ const template=(data.recurringTemplates||[]).find(item=>String(item.id)===String(source.sourceTemplateId||''));
+ const existingOccurrence=template?tasksFor(day).find(task=>String(task.templateId)===String(template.id)):null;
+ if(!existingOccurrence){
+  const assigned={
+   id:'task_'+now+'_'+Math.random().toString(36).slice(2),
+   updatedAt:now,
+   name:String(source.name||'Без названия'),
+   category:String(source.category||''),
+   level,
+   points:pointsFor(source),
+   done:false
+  };
+  if(template)assigned.templateId=template.id;
+  (data.tasks[day]||(data.tasks[day]=[])).push(assigned);
+ }
  data.untimedTasks.splice(index,1);
  untimedMoveId=null;
  syncDailyBonus(day,tasksFor(day));
