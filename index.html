@@ -316,6 +316,24 @@ html[data-stardust-theme^="nature"] .chibi-svg .girl-nature-clip{display:block}
 html[data-stardust-theme^="cosmic"] .chibi-svg .girl-nature-clip{display:none}
 html[data-stardust-theme^="cosmic"] .chibi-svg .girl-cosmic-clip{display:block}
 </style>
+<style id="stardust-static-background">
+/* Keep decorative background layers at a stable mobile viewport size while browser chrome expands/collapses. */
+@media(max-width:900px){
+ body:before,.stars,.cosmic-decor,.theme-scene{
+  position:fixed!important;inset:0 auto auto 0!important;
+  width:100vw!important;height:100svh!important;
+  min-height:100svh!important;max-height:100svh!important;
+  transform:none!important;
+  background-attachment:fixed!important;
+ }
+ html[data-stardust-theme="nature-dark"] body .theme-scene:before,
+ html[data-stardust-theme="nature-bright"] body .theme-scene:before{
+  background-size:100vw 100svh!important;
+  background-position:center center!important;
+ }
+ .theme-scene .forest-art{height:100svh!important}
+}
+</style>
 </head>
 <body><div class="stars"></div>
 <div class="theme-scene" aria-hidden="true">
