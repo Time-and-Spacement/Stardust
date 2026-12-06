@@ -10,7 +10,7 @@
 <title>Stardust — личное пространство</title>
 <script>
 /* Apply the saved website theme before the first paint. */
-(()=>{let theme='cosmic-dark';try{const standalone=Boolean((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);if(!standalone){const saved=localStorage.getItem('stardustVisualTheme');if(['cosmic-dark','cosmic-bright','nature-dark','nature-bright'].includes(saved))theme=saved}}catch{}document.documentElement.dataset.stardustTheme=theme})();
+(()=>{let theme='cosmic-dark';try{const saved=localStorage.getItem('stardustVisualTheme');if(['cosmic-dark','cosmic-bright','nature-dark','nature-bright'].includes(saved))theme=saved}catch{}document.documentElement.dataset.stardustTheme=theme})();
 </script>
 
 <style>
@@ -173,11 +173,11 @@ html[data-stardust-theme="nature-bright"] body .theme-choice-copy small,html[dat
 html[data-stardust-theme="cosmic-bright"] body .smallnote{color:#5e6b91}
 @media(max-width:600px){.themePicker{grid-template-columns:1fr}.theme-choice{min-height:72px}.theme-swatch{width:52px;height:52px;flex-basis:52px}}
 
-body.stardust-standalone .themePicker,body.stardust-standalone .theme-intro,body.stardust-standalone .theme-footnote{display:none!important}
+body.stardust-standalone .theme-intro,body.stardust-standalone .theme-footnote{display:none!important}
 
 /* Revised, softer themes and illustrated woodland scenes — website only */
 html[data-stardust-theme="cosmic-bright"] body{
- --bg:#d9deed;--panel:rgba(244,245,250,.91);--panel2:rgba(235,239,247,.97);
+ --bg:#d9deed;--panel:rgba(244,245,250,.70);--panel2:rgba(235,239,247,.78);
  --text:#30364f;--muted:#68718a;--accent:#77739d;--accent2:#668995;--line:#8993aa66
 }
 html[data-stardust-theme="cosmic-bright"] body:before{
@@ -194,7 +194,7 @@ html[data-stardust-theme="nature-dark"] body{
  --bg:#101b16;--panel:rgba(17,35,27,.88);--panel2:rgba(24,46,34,.95);--text:#e7eadc;--muted:#b3bca7;--accent:#a9bd83;--accent2:#c7ae7d;--line:#9bb28b55
 }
 html[data-stardust-theme="nature-bright"] body{
- --bg:#e5e6d9;--panel:rgba(245,244,231,.88);--panel2:rgba(237,239,222,.96);--text:#303d31;--muted:#687765;--accent:#66835f;--accent2:#a88b62;--line:#8c9c7b66
+ --bg:#e5e6d9;--panel:rgba(245,244,231,.70);--panel2:rgba(237,239,222,.78);--text:#303d31;--muted:#687765;--accent:#66835f;--accent2:#a88b62;--line:#8c9c7b66
 }
 html[data-stardust-theme="nature-dark"] body .theme-scene,
 html[data-stardust-theme="nature-bright"] body .theme-scene{display:block;z-index:-2}
@@ -213,9 +213,9 @@ html[data-stardust-theme="nature-dark"] body .cosmic-decor,
 html[data-stardust-theme="nature-bright"] body .cosmic-decor{display:none}
 html[data-stardust-theme^="nature"] body .stars{opacity:.025}
 html[data-stardust-theme="nature-dark"] body .sidebar{background:rgba(10,25,18,.84);border-color:#a8bb8b30}
-html[data-stardust-theme="nature-bright"] body .sidebar{background:rgba(241,242,226,.82);border-color:#82947755}
+html[data-stardust-theme="nature-bright"] body .sidebar{background:rgba(241,242,226,.70);border-color:#82947755}
 html[data-stardust-theme="nature-dark"] body .panel{background:rgba(17,35,27,.89)!important}
-html[data-stardust-theme="nature-bright"] body .panel{background:rgba(245,244,231,.9)!important}
+html[data-stardust-theme="nature-bright"] body .panel{background:rgba(245,244,231,.72)!important}
 html[data-stardust-theme="nature-dark"] body .theme-choice{background:#1b3327}
 html[data-stardust-theme="nature-bright"] body .theme-choice{background:#f1f1e4}
 html[data-stardust-theme="nature-dark"] body .theme-choice-copy small{color:#bdc8ae}
@@ -237,7 +237,7 @@ html[data-stardust-theme^="cosmic"] body .starEnd{font-size:26px!important}
 html[data-stardust-theme="cosmic-bright"] body .projectCard,
 html[data-stardust-theme="cosmic-bright"] body .completedProject,
 html[data-stardust-theme="cosmic-bright"] body .searchBox{
- background:rgba(238,240,247,.96)!important;color:var(--text)!important;border-color:var(--line)!important
+ background:rgba(238,240,247,.76)!important;color:var(--text)!important;border-color:var(--line)!important
 }
 html[data-stardust-theme="cosmic-bright"] body .completedProjects{border-color:var(--line)!important}
 html[data-stardust-theme="cosmic-bright"] body .cosbar{background:#d7dce8!important}
@@ -255,7 +255,7 @@ html[data-stardust-theme="nature-dark"] body .projectStage input{accent-color:va
 html[data-stardust-theme="nature-bright"] body .projectCard,
 html[data-stardust-theme="nature-bright"] body .completedProject,
 html[data-stardust-theme="nature-bright"] body .searchBox{
- background:rgba(242,243,229,.96)!important;color:var(--text)!important;border-color:var(--line)!important;box-shadow:0 10px 28px #26332312
+ background:rgba(242,243,229,.76)!important;color:var(--text)!important;border-color:var(--line)!important;box-shadow:0 10px 28px #26332312
 }
 html[data-stardust-theme="nature-bright"] body .completedProjects{border-color:var(--line)!important}
 html[data-stardust-theme="nature-bright"] body .cosbar{background:#d8dfce!important}
@@ -2338,10 +2338,10 @@ function applyTheme(name,save=true){
  if(save){try{localStorage.setItem(key,theme)}catch(error){console.warn('Не удалось сохранить оформление Stardust',error)}}
 }
 let initial='cosmic-dark';
-if(!isStandalone){try{const stored=localStorage.getItem(key);if(allowed.has(stored))initial=stored}catch(error){console.warn('Не удалось прочитать оформление Stardust',error)}}
+try{const stored=localStorage.getItem(key);if(allowed.has(stored))initial=stored}catch(error){console.warn('Не удалось прочитать оформление Stardust',error)}
 applyTheme(initial,false);
 document.documentElement.classList.remove('stardust-theme-pending');
-if(!isStandalone)choices.forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice,true)));
+choices.forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice,true)));
 const stars=document.querySelector('.stars');
 const starsButton=document.querySelector('#starsToggle');
 if(stars&&starsButton){
