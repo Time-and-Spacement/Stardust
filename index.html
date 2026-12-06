@@ -900,6 +900,7 @@ renderThoughts();
  const a=normalizeTaskIds(clone(local)),b=normalizeTaskIds(clone(remote)),out={...a,...b};
  for(const k of new Set([...Object.keys(a),...Object.keys(b)])){
   if(k==='readerDocument'){const x=a[k],y=b[k];out[k]=!x?y:!y?x:(Number(y.updatedAt)||0)>=(Number(x.updatedAt)||0)?y:x;}
+  else if(k==='thoughtTypeOrder'){const ta=Number(a.thoughtTypeOrderUpdatedAt)||0,tb=Number(b.thoughtTypeOrderUpdatedAt)||0;out[k]=ta>=tb?(a[k]||{}):(b[k]||{});out.thoughtTypeOrderUpdatedAt=Math.max(ta,tb);}
   else if(k==='futureLists'){const deleted=new Set([...(a.deletedFutureListIds||[]),...(b.deletedFutureListIds||[])].map(String));out[k]=mergeArrays(a[k],b[k],'futureLists').filter(x=>!deleted.has(String(x.id)));}
   else if(k==='habits')out[k]=mergeHabits(a[k],b[k]);
   else if(Array.isArray(a[k])||Array.isArray(b[k]))out[k]=mergeArrays(a[k],b[k],k);
@@ -1311,61 +1312,63 @@ qSel('#blogModal').classList.remove('open');showPage('thoughts');qSel('#thoughtT
 };
 }
 if(blogHead){new MutationObserver(addBlogEditButton).observe(blogHead,{childList:true,subtree:true});addBlogEditButton()}
-/* Thoughts categories: collapse all and persistent drag ordering */
+/* Thoughts categories: stable ordering, saved locally and merged by revision */
 const categories=qSel('.thoughtCollections');let allCollapsed=true;
 if(categories){
-const controls=document.createElement('div');controls.className='thoughtControls';controls.style.margin='0';controls.style.flex='0 0 auto';controls.style.justifyContent='flex-start';controls.innerHTML='<button class="btn subtle fit" id="collapseAllThoughts">Свернуть всё</button>';const recordsHeading=categories.parentElement.querySelector('h2');if(recordsHeading)recordsHeading.insertAdjacentElement('afterend',controls);else categories.insertAdjacentElement('beforebegin',controls);
-const collapseBtn=qSel('#collapseAllThoughts');
-const setCollapsed=v=>{allCollapsed=v;qSel('#thoughtList')?.classList.toggle('hide',v);collapseBtn.textContent=v?'Развернуть записи':'Свернуть всё'};
-collapseBtn.onclick=()=>setCollapsed(!allCollapsed);
-setCollapsed(true);
-function saveOrder(){data.thoughtTypeOrder={};categories.querySelectorAll('[data-thfilter]').forEach((b,i)=>data.thoughtTypeOrder[b.dataset.thfilter]=i);persist()}
-
-/* Touch-friendly long-press reorder and dynamic category handling */
-const touchState={timer:null,from:null,x:0,y:0,active:false,target:null};
-categories.addEventListener('pointerdown',e=>{
-const b=e.target.closest('[data-thfilter]');if(!b||e.pointerType!=='touch')return;
-touchState.from=b.dataset.thfilter;touchState.target=null;touchState.active=false;touchState.x=e.clientX;touchState.y=e.clientY;
-touchState.timer=setTimeout(()=>{touchState.active=true;b.dataset.dragging='true';},420);
-});
-categories.addEventListener('pointermove',e=>{
-if(!touchState.from)return;
-if(!touchState.active&&Math.hypot(e.clientX-touchState.x,e.clientY-touchState.y)>12){clearTimeout(touchState.timer);touchState.from=null;return}
-if(touchState.active){const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-thfilter]');categories.querySelectorAll('[data-drop-target]').forEach(x=>delete x.dataset.dropTarget);if(el){touchState.target=el.dataset.thfilter;el.dataset.dropTarget='true'}}
-});
-function finishTouchOrder(){
-clearTimeout(touchState.timer);
-if(touchState.active&&touchState.from&&touchState.target&&touchState.from!==touchState.target){
-const src=categories.querySelector('[data-thfilter="'+CSS.escape(touchState.from)+'"]'),dst=categories.querySelector('[data-thfilter="'+CSS.escape(touchState.target)+'"]');
-if(src&&dst)categories.insertBefore(src,dst);
-data.thoughtTypeOrder={};categories.querySelectorAll('[data-thfilter]').forEach((b,i)=>data.thoughtTypeOrder[b.dataset.thfilter]=i);persist();
-}
-categories.querySelectorAll('[data-dragging],[data-drop-target]').forEach(x=>{delete x.dataset.dragging;delete x.dataset.dropTarget});
-touchState.from=null;touchState.target=null;touchState.active=false;
-}
-categories.addEventListener('pointerup',finishTouchOrder);categories.addEventListener('pointercancel',finishTouchOrder);
-const categoryObserver=new MutationObserver(()=>{
-categories.querySelectorAll('[data-thfilter]:not([data-order-ready])').forEach(b=>{
-b.dataset.orderReady='1';b.draggable=true;
-b.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',b.dataset.thfilter);b.dataset.dragging='true'});
-b.addEventListener('dragend',()=>{delete b.dataset.dragging;categories.querySelectorAll('[data-drop-target]').forEach(x=>delete x.dataset.dropTarget)});
-b.addEventListener('dragover',e=>{e.preventDefault();b.dataset.dropTarget='true'});
-b.addEventListener('dragleave',()=>delete b.dataset.dropTarget);
-b.addEventListener('drop',e=>{e.preventDefault();const from=e.dataTransfer.getData('text/plain'),src=categories.querySelector('[data-thfilter="'+CSS.escape(from)+'"]');if(src&&src!==b)categories.insertBefore(src,b);categories.querySelectorAll('[data-drop-target],[data-dragging]').forEach(x=>{delete x.dataset.dropTarget;delete x.dataset.dragging});data.thoughtTypeOrder={};categories.querySelectorAll('[data-thfilter]').forEach((x,i)=>data.thoughtTypeOrder[x.dataset.thfilter]=i);persist()});
-});
-});
-categoryObserver.observe(categories,{childList:true});
-
-categories.querySelectorAll('[data-thfilter]').forEach(b=>{
-b.draggable=true;
-b.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',b.dataset.thfilter);e.dataTransfer.effectAllowed='move';b.dataset.dragging='true'});
-b.addEventListener('dragend',()=>{delete b.dataset.dragging;categories.querySelectorAll('[data-drop-target]').forEach(x=>delete x.dataset.dropTarget)});
-b.addEventListener('dragover',e=>{e.preventDefault();b.dataset.dropTarget='true'});
-b.addEventListener('dragleave',()=>delete b.dataset.dropTarget);
-b.addEventListener('drop',e=>{e.preventDefault();const from=e.dataTransfer.getData('text/plain'),to=b.dataset.thfilter;if(!from||from===to)return;const src=categories.querySelector('[data-thfilter="'+CSS.escape(from)+'"]');if(src)categories.insertBefore(src,b);delete b.dataset.dropTarget;saveOrder()});
-});
-function applyOrder(){const order=data.thoughtTypeOrder||{};Array.from(categories.querySelectorAll('[data-thfilter]')).sort((a,b)=>{const av=Object.prototype.hasOwnProperty.call(order,a.dataset.thfilter)?order[a.dataset.thfilter]:999;const bv=Object.prototype.hasOwnProperty.call(order,b.dataset.thfilter)?order[b.dataset.thfilter]:999;return av-bv}).forEach(b=>categories.appendChild(b))}
-applyOrder();
+ const controls=document.createElement('div');controls.className='thoughtControls';controls.style.margin='0';controls.style.flex='0 0 auto';controls.style.justifyContent='flex-start';controls.innerHTML='<button class="btn subtle fit" id="collapseAllThoughts">Свернуть всё</button>';
+ const recordsHeading=categories.parentElement.querySelector('h2');if(recordsHeading)recordsHeading.insertAdjacentElement('afterend',controls);else categories.insertAdjacentElement('beforebegin',controls);
+ const collapseBtn=qSel('#collapseAllThoughts');
+ const setCollapsed=v=>{allCollapsed=v;qSel('#thoughtList')?.classList.toggle('hide',v);collapseBtn.textContent=v?'Развернуть записи':'Свернуть всё'};
+ collapseBtn.onclick=()=>setCollapsed(!allCollapsed);setCollapsed(true);
+ categories.style.touchAction='pan-y';
+ function saveOrder(){
+  const order={};categories.querySelectorAll('[data-thfilter]').forEach((b,i)=>order[b.dataset.thfilter]=i);
+  data.thoughtTypeOrder=order;data.thoughtTypeOrderUpdatedAt=Date.now();persist();
+ }
+ function moveBefore(from,to){
+  if(!from||!to||from===to)return false;
+  const src=categories.querySelector('[data-thfilter="'+CSS.escape(from)+'"]'),dst=categories.querySelector('[data-thfilter="'+CSS.escape(to)+'"]');
+  if(!src||!dst)return false;
+  categories.insertBefore(src,dst);saveOrder();return true;
+ }
+ // Touch: hold a category briefly, then drag it horizontally.
+ const drag={timer:null,from:null,target:null,x:0,y:0,active:false};
+ categories.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('[data-thfilter]');if(!b||e.pointerType!=='touch')return;
+  clearTimeout(drag.timer);drag.from=b.dataset.thfilter;drag.target=null;drag.active=false;drag.x=e.clientX;drag.y=e.clientY;
+  drag.timer=setTimeout(()=>{drag.active=true;b.dataset.dragging='true';},380);
+ });
+ categories.addEventListener('pointermove',e=>{
+  if(!drag.from)return;
+  if(!drag.active&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>10){clearTimeout(drag.timer);drag.from=null;return;}
+  if(!drag.active)return;
+  e.preventDefault();
+  const over=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-thfilter]');
+  categories.querySelectorAll('[data-drop-target]').forEach(x=>delete x.dataset.dropTarget);
+  if(over&&over.dataset.thfilter!==drag.from){drag.target=over.dataset.thfilter;over.dataset.dropTarget='true';}
+ });
+ function finishPointerOrder(){
+  clearTimeout(drag.timer);
+  if(drag.active&&drag.from&&drag.target)moveBefore(drag.from,drag.target);
+  if(drag.active)categories.dataset.reordered='true';
+  categories.querySelectorAll('[data-dragging],[data-drop-target]').forEach(x=>{delete x.dataset.dragging;delete x.dataset.dropTarget});
+  drag.timer=null;drag.from=null;drag.target=null;drag.active=false;
+ }
+ document.addEventListener('pointerup',finishPointerOrder);document.addEventListener('pointercancel',finishPointerOrder);
+ categories.addEventListener('click',e=>{if(categories.dataset.reordered==='true'){delete categories.dataset.reordered;e.preventDefault();e.stopPropagation();}},true);
+ // Desktop: native drag-and-drop, delegated so it survives category rerenders.
+ let mouseDragFrom=null;
+ categories.addEventListener('dragstart',e=>{
+  const b=e.target.closest('[data-thfilter]');if(!b)return;mouseDragFrom=b.dataset.thfilter;e.dataTransfer.setData('text/plain',mouseDragFrom);e.dataTransfer.effectAllowed='move';b.dataset.dragging='true';
+ });
+ categories.addEventListener('dragover',e=>{if(!e.target.closest('[data-thfilter]'))return;e.preventDefault();});
+ categories.addEventListener('drop',e=>{
+  const target=e.target.closest('[data-thfilter]');if(!target)return;e.preventDefault();
+  const from=e.dataTransfer.getData('text/plain')||mouseDragFrom;
+  moveBefore(from,target.dataset.thfilter);mouseDragFrom=null;
+  categories.querySelectorAll('[data-dragging],[data-drop-target]').forEach(x=>{delete x.dataset.dragging;delete x.dataset.dropTarget});
+ });
+ categories.addEventListener('dragend',()=>{mouseDragFrom=null;categories.querySelectorAll('[data-dragging],[data-drop-target]').forEach(x=>{delete x.dataset.dragging;delete x.dataset.dropTarget})});
 }
 /* Stable graph with explicit links and shared tags; no perpetual force animation */
 function stableGraph(){
