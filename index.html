@@ -1802,6 +1802,10 @@ renderThoughts();
  function startQuizAll(){let words=(data.words||[]).filter(w=>!w.learned&&w.ru);if(words.length<4){toast('Для теста нужно минимум 4 неизученных слова с переводом.');return}let pool=shuffleArray(words);quiz={pool:pool.slice(0,Math.min(10,pool.length)),idx:0,correct:0,start:Date.now()};openQuizScreen();$('#quizResult').classList.add('hide');$('#quizQuestion').classList.remove('hide');$('#quizAnswers').classList.remove('hide');if(quizTimerHandle)clearInterval(quizTimerHandle);quizTimerHandle=setInterval(updateQuizTimer,250);quizNext()}
  $('#startQuiz').onclick=startQuizAll;
  // Group picker for games: choose any vocabulary batches and optionally include learned words.
+ // Keep the game overlay at document level so page/section stacking cannot hide it.
+ const gameScreen=document.getElementById('gameScreen');
+ if(gameScreen&&gameScreen.parentElement!==document.body)document.body.appendChild(gameScreen);
+ if(gameScreen)gameScreen.style.zIndex='10001';
  let picker=document.getElementById('gameBatchPicker');
  if(!picker){
   picker=document.createElement('div');picker.id='gameBatchPicker';picker.className='modal';
@@ -1824,22 +1828,33 @@ renderThoughts();
  }
  $('#gameBatchCancel').onclick=()=>picker.classList.remove('open');
  $('#gameBatchStart').onclick=()=>{
-  const chosen=[...picker.querySelectorAll('[data-gamebatch]:checked')].map(x=>Number(x.dataset.gamebatch));
-  const includeLearned=$('#gameIncludeLearned').checked;
-  const chosenGroups=new Set(chosen.map(String));
-  const pool=shuffleArray((data.words||[]).filter(w=>w&&String(w.en||'').trim()&&String(w.ru||'').trim()&&((!w.learned&&chosenGroups.has(String(w.batch||1)))||(includeLearned&&w.learned)))).slice(0,10);
-  if(pool.length<2){toast('Выбери группы или изученные слова. Для игры нужно минимум 2 слова с переводом.');return}
-  const type=pendingGame;
-  if(!type){toast('Не удалось определить режим игры. Закрой окно и выбери игру ещё раз.');return}
-  let direction=$('#gameDirection').value;
-  if(direction==='random')direction=Math.random()<.5?'en-ru':'ru-en';
-  gameState={type,pool,idx:0,correct:0,direction,matched:new Set(),selected:null};
-  picker.classList.remove('open');
-  $('#gameFeedback').textContent='';
-  if(gameTimerHandle)clearInterval(gameTimerHandle);
-  gameTimerHandle=null;
-  $('#gameScreen').classList.add('open');
-  try{renderGame()}catch(error){console.error('Stardust game start failed',error);$('#gameScreen').classList.remove('open');gameState=null;picker.classList.add('open');toast('Не удалось запустить игру. Попробуй ещё раз.')}
+  try{
+   const chosenGroups=new Set([...picker.querySelectorAll('input[data-gamebatch]:checked')].map(x=>String(x.dataset.gamebatch)));
+   const includeLearned=$('#gameIncludeLearned').checked;
+   const pool=shuffleArray((data.words||[]).filter(w=>{
+    if(!w||!String(w.en||'').trim()||!String(w.ru||'').trim())return false;
+    const batch=String(w.batch||1);
+    return (!w.learned&&chosenGroups.has(batch))||(includeLearned&&Boolean(w.learned));
+   })).slice(0,10);
+   if(pool.length<2){toast('Выбери группы или изученные слова. Для игры нужно минимум 2 слова с переводом.');return}
+   const type=pendingGame;
+   if(!['choice','typing','match'].includes(type)){toast('Не удалось определить режим игры. Закрой окно и выбери игру ещё раз.');return}
+   let direction=$('#gameDirection').value;
+   if(direction==='random')direction=Math.random()<.5?'en-ru':'ru-en';
+   gameState={type,pool,idx:0,correct:0,direction,matched:new Set(),selected:null};
+   picker.classList.remove('open');
+   $('#gameFeedback').textContent='';
+   if(gameTimerHandle)clearInterval(gameTimerHandle);
+   gameTimerHandle=null;
+   gameScreen.classList.add('open');
+   renderGame();
+  }catch(error){
+   console.error('Stardust game start failed',error);
+   gameScreen.classList.remove('open');
+   gameState=null;
+   picker.classList.add('open');
+   toast('Не удалось запустить игру. Попробуй ещё раз.');
+  }
  };
  // Always bind the game launch buttons to the group picker.
  document.querySelectorAll('[data-game]').forEach(b=>{b.onclick=()=>showBatchPicker(b.dataset.game)});
