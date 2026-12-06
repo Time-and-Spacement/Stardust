@@ -78,9 +78,99 @@ textarea{resize:vertical}
 .musicMenu{display:inline-block;position:relative}.musicMenu summary{cursor:pointer;font-size:22px;list-style:none}.musicMenu button{border:0;background:#29314d;color:white;border-radius:8px;padding:7px 12px}.musicMenu[open]{background:#151b30;border-radius:8px;padding:5px}
 /* Make habit marks behave as ordinary tap buttons on mobile. */
 .habitTable .habitMark{touch-action:manipulation!important;pointer-events:auto!important;-webkit-tap-highlight-color:transparent!important;}
+
+/* Stardust theme collection — four deliberately distinct visual systems */
+.themePicker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:16px}
+.theme-choice{display:flex;align-items:center;gap:12px;min-width:0;min-height:84px;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--panel2);color:var(--text);text-align:left;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.theme-choice:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0002}
+.theme-choice[aria-pressed="true"]{border:2px solid var(--accent);padding:10px;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent),0 8px 24px #0002}
+.theme-swatch{display:block;position:relative;flex:0 0 58px;width:58px;height:58px;border-radius:12px;overflow:hidden;border:1px solid #ffffff35;box-shadow:inset 0 0 18px #0002}
+.theme-swatch:before,.theme-swatch:after{content:"";position:absolute;border-radius:50%}
+.theme-swatch:before{width:24px;height:24px;right:7px;top:7px;background:#ffffff65;box-shadow:0 0 14px #ffffff80}
+.theme-swatch:after{width:45px;height:22px;left:-4px;bottom:-5px;background:#ffffff35;filter:blur(2px)}
+.preview-cosmic-dark{background:radial-gradient(circle at 70% 22%,#8d7bd6,transparent 18%),radial-gradient(circle at 30% 75%,#236b83,transparent 35%),linear-gradient(145deg,#080b20,#25254c)}
+.preview-cosmic-bright{background:radial-gradient(circle at 70% 25%,#fff5b0,transparent 22%),linear-gradient(145deg,#42d8e9,#7771ec 55%,#f17bd5)}
+.preview-nature-dark{background:radial-gradient(circle at 70% 20%,#b4d69a,transparent 15%),linear-gradient(160deg,#102d28,#1c5540 55%,#071712)}
+.preview-nature-bright{background:radial-gradient(circle at 72% 20%,#fff2a8,transparent 20%),linear-gradient(160deg,#b8e3dc,#e4edc8 55%,#6b9b66)}
+.theme-choice-copy{display:grid;gap:3px;min-width:0}
+.theme-choice-copy strong{font-size:14px;line-height:1.3}
+.theme-choice-copy small{font-size:11px;line-height:1.35;color:var(--muted)}
+.theme-scene{display:none;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.theme-scene:before,.theme-scene:after{content:"";position:absolute;inset:0;pointer-events:none}
+body[data-stardust-theme="cosmic-dark"]{--bg:#070918;--panel:rgba(17,23,48,.88);--panel2:rgba(24,30,61,.94);--text:#e9edff;--muted:#a7b1d0;--accent:#c2b4ff;--accent2:#8dd9ed;--line:#7776ad55}
+body[data-stardust-theme="cosmic-bright"]{--bg:#dce8ff;--panel:rgba(248,250,255,.82);--panel2:rgba(238,244,255,.96);--text:#1c2446;--muted:#5e6b91;--accent:#7551dc;--accent2:#087f9d;--line:#7889c055}
+body[data-stardust-theme="cosmic-bright"]:before{z-index:-4;background:radial-gradient(ellipse at 12% 18%,#77e4f0a8,transparent 34%),radial-gradient(ellipse at 83% 18%,#e59bff9c,transparent 32%),radial-gradient(ellipse at 70% 88%,#7898f0a0,transparent 38%),linear-gradient(135deg,#d9f5ff 0%,#dce1ff 48%,#f6ddf7 100%)}
+body[data-stardust-theme="nature-dark"]{--bg:#071b17;--panel:rgba(13,39,32,.88);--panel2:rgba(20,54,43,.95);--text:#e4f1df;--muted:#a3bca9;--accent:#a9d68e;--accent2:#e4c47d;--line:#83b79b45}
+body[data-stardust-theme="nature-dark"]:before{z-index:-4;background:radial-gradient(ellipse at 15% 20%,#285f4a88,transparent 38%),radial-gradient(ellipse at 82% 28%,#4c7b5980,transparent 35%),radial-gradient(ellipse at 52% 100%,#1d4b3580,transparent 46%),linear-gradient(155deg,#061612,#102b22 52%,#071711)}
+body[data-stardust-theme="nature-bright"]{--bg:#edf3e6;--panel:rgba(250,251,242,.84);--panel2:rgba(244,248,235,.97);--text:#20372a;--muted:#647a68;--accent:#3f8058;--accent2:#b18443;--line:#79987955}
+body[data-stardust-theme="nature-bright"]:before{z-index:-4;background:radial-gradient(circle at 78% 16%,#fff3b7 0 5%,#fff0b455 12%,transparent 28%),radial-gradient(ellipse at 10% 14%,#d4f1ed,transparent 42%),linear-gradient(180deg,#c8e8e4 0%,#e8f0d9 54%,#d9e8c9 100%)}
+body[data-stardust-theme="cosmic-bright"] .cosmic-decor{opacity:.9}
+body[data-stardust-theme="cosmic-bright"] .cosmic-planet-one{background:radial-gradient(circle at 30% 25%,#fff2d6 0,#e9a5dc 22%,#826fe3 55%,#374f9b 82%);box-shadow:inset -16px -12px 26px #34317b55,0 0 60px #9d7aff70}
+body[data-stardust-theme="cosmic-bright"] .cosmic-planet-one:after{border-color:#ffffffb0;box-shadow:0 0 18px #fff8}
+body[data-stardust-theme="cosmic-bright"] .cosmic-planet-two{background:radial-gradient(circle at 30% 25%,#e8ffff,#42c5df 50%,#4d59b5 85%);box-shadow:0 0 34px #35bcd999}
+body[data-stardust-theme="cosmic-bright"] .stars canvas{opacity:.28}
+body[data-stardust-theme="nature-dark"] .theme-scene,body[data-stardust-theme="nature-bright"] .theme-scene{display:block}
+body[data-stardust-theme^="nature"] .cosmic-decor{display:none}
+body[data-stardust-theme^="nature"] .stars canvas{opacity:.06}
+body[data-stardust-theme="nature-dark"] .theme-scene:before{background:radial-gradient(ellipse at 70% 14%,#9dcf9c33,transparent 24%),radial-gradient(ellipse at 24% 40%,#4e9a7650,transparent 38%),linear-gradient(180deg,transparent 48%,#07171120 72%,#06140fe0 100%)}
+body[data-stardust-theme="nature-dark"] .theme-scene:after{inset:auto 0 0;height:34%;background:radial-gradient(ellipse 17% 90% at 4% 100%,#071b16 96%,transparent 100%),radial-gradient(ellipse 20% 110% at 24% 100%,#0b241b 96%,transparent 100%),radial-gradient(ellipse 23% 100% at 52% 100%,#0a2019 96%,transparent 100%),radial-gradient(ellipse 18% 110% at 79% 100%,#0b241b 96%,transparent 100%),radial-gradient(ellipse 15% 90% at 100% 100%,#071b16 96%,transparent 100%)}
+body[data-stardust-theme="nature-bright"] .theme-scene:before{background:radial-gradient(circle at 78% 16%,#fff9d5a0 0 4%,#fff3b355 10%,transparent 23%),radial-gradient(ellipse at 18% 76%,#ffffff45,transparent 38%)}
+body[data-stardust-theme="nature-bright"] .theme-scene:after{inset:auto 0 0;height:27%;background:radial-gradient(ellipse 28% 100% at 5% 100%,#7da77c 96%,transparent 100%),radial-gradient(ellipse 30% 100% at 48% 100%,#8eb486 96%,transparent 100%),radial-gradient(ellipse 32% 100% at 100% 100%,#6e9c73 96%,transparent 100%);opacity:.52}
+body[data-stardust-theme="nature-dark"] .sidebar,body[data-stardust-theme="cosmic-dark"] .sidebar{background:rgba(5,20,16,.82);border-color:#9fc6a322}
+body[data-stardust-theme="nature-bright"] .sidebar,body[data-stardust-theme="cosmic-bright"] .sidebar{background:rgba(245,249,255,.76);border-color:#ffffffa8;box-shadow:0 8px 28px #364d5c12}
+body[data-stardust-theme^="nature"] .panel,body[data-stardust-theme^="cosmic"] .panel{background:var(--panel)!important;color:var(--text);border-color:var(--line)!important;box-shadow:0 14px 38px #07150e18,inset 0 1px #ffffff18}
+body[data-stardust-theme^="nature"] .quizCard,body[data-stardust-theme^="cosmic"] .quizCard,body[data-stardust-theme^="nature"] .gameCard,body[data-stardust-theme^="cosmic"] .gameCard{background:var(--panel2);color:var(--text);border-color:var(--line)}
+body[data-stardust-theme^="nature"] .navbtn,body[data-stardust-theme^="cosmic"] .navbtn{color:var(--muted)}
+body[data-stardust-theme="cosmic-dark"] .navbtn.active{background:linear-gradient(110deg,#39345f,#263c5c);color:#fff}
+body[data-stardust-theme="cosmic-bright"] .navbtn.active{background:linear-gradient(110deg,#7551dc,#3c9fbe);color:#fff;box-shadow:0 5px 16px #6f65d344}
+body[data-stardust-theme="nature-dark"] .navbtn.active{background:linear-gradient(110deg,#315d45,#244b3d);color:#f2ffe9;box-shadow:inset 0 0 0 1px #b6d79a35}
+body[data-stardust-theme="nature-bright"] .navbtn.active{background:linear-gradient(110deg,#3e8058,#76a66e);color:#fff;box-shadow:0 5px 15px #467a5030}
+body[data-stardust-theme^="cosmic"] .btn.primary{background:linear-gradient(125deg,#7654dc,#269db5);border-color:transparent;color:#fff}
+body[data-stardust-theme="nature-dark"] .btn.primary{background:linear-gradient(125deg,#56885e,#9d9c58);border-color:transparent;color:#fff}
+body[data-stardust-theme="nature-bright"] .btn.primary{background:linear-gradient(125deg,#3f8058,#82a86b);border-color:transparent;color:#fff}
+body[data-stardust-theme="nature-dark"] .btn.subtle{background:#24483a;color:#e3f0df;border-color:#a6cba42b}
+body[data-stardust-theme="nature-bright"] .btn.subtle,body[data-stardust-theme="cosmic-bright"] .btn.subtle{background:#e5ecdf;color:var(--text);border-color:var(--line)}
+body[data-stardust-theme="cosmic-bright"] .btn.subtle{background:#e6eaff}
+body[data-stardust-theme^="nature"] .input,body[data-stardust-theme^="nature"] select,body[data-stardust-theme^="nature"] textarea,body[data-stardust-theme="cosmic-bright"] .input,body[data-stardust-theme="cosmic-bright"] select,body[data-stardust-theme="cosmic-bright"] textarea{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
+body[data-stardust-theme^="nature"] .input::placeholder,body[data-stardust-theme="cosmic-bright"] .input::placeholder{color:var(--muted)}
+body[data-stardust-theme^="nature"] .task:not(.carriedOut),body[data-stardust-theme^="nature"] .stat,body[data-stardust-theme^="nature"] .answer,body[data-stardust-theme^="nature"] .gameTile,body[data-stardust-theme^="nature"] .flashface,body[data-stardust-theme^="nature"] .habitMark,body[data-stardust-theme="cosmic-bright"] .task:not(.carriedOut),body[data-stardust-theme="cosmic-bright"] .stat,body[data-stardust-theme="cosmic-bright"] .answer,body[data-stardust-theme="cosmic-bright"] .gameTile,body[data-stardust-theme="cosmic-bright"] .flashface,body[data-stardust-theme="cosmic-bright"] .habitMark{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
+body[data-stardust-theme="nature-dark"] .task:not(.carriedOut){background:#173c2e!important}
+body[data-stardust-theme="nature-dark"] .answer:hover,body[data-stardust-theme="nature-dark"] .gameTile.selected{background:#315c43!important}
+body[data-stardust-theme="nature-bright"] .answer:hover,body[data-stardust-theme="nature-bright"] .gameTile.selected{background:#dcebd8!important}
+body[data-stardust-theme="cosmic-bright"] .answer:hover,body[data-stardust-theme="cosmic-bright"] .gameTile.selected{background:#dfe3ff!important}
+body[data-stardust-theme^="nature"] .tag,body[data-stardust-theme^="nature"] .taskLevelBadge{background:#315b43;color:#e6f4df}
+body[data-stardust-theme="nature-bright"] .tag,body[data-stardust-theme="nature-bright"] .taskLevelBadge{background:#dcebd8;color:#315d3d}
+body[data-stardust-theme="cosmic-bright"] .tag,body[data-stardust-theme="cosmic-bright"] .taskLevelBadge{background:#e5e2ff;color:#5541a0}
+body[data-stardust-theme^="nature"] .path{background:linear-gradient(90deg,#6eaa7a,#b8c878,#e4c47d);box-shadow:0 0 12px #9cc98b33}
+body[data-stardust-theme="cosmic-bright"] .path{background:linear-gradient(90deg,#54b9db,#8876e5,#e58bd0);box-shadow:0 0 14px #8d78e555}
+body[data-stardust-theme="nature-bright"] .habitMark.checked{background:#d8ead2!important;color:#285d3b!important;border-color:#6b9c68!important}
+body[data-stardust-theme="nature-dark"] .habitMark.checked{background:#315b43!important;color:#e4f1df!important;border-color:#a9d68e!important}
+body[data-stardust-theme^="nature"] .thoughtGraph,body[data-stardust-theme^="nature"] .graphCanvas{background:#102b21}
+body[data-stardust-theme="nature-bright"] .thoughtGraph,body[data-stardust-theme="nature-bright"] .graphCanvas{background:#e3edda}
+body[data-stardust-theme="nature-bright"] .graphCircle{fill:#c8dfc2;stroke:#5f9167}
+body[data-stardust-theme="nature-bright"] .graphLabel{fill:#23432d}
+body[data-stardust-theme="cosmic-bright"] .graphCircle{fill:#dce1ff;stroke:#8576d5}
+body[data-stardust-theme="cosmic-bright"] .graphLabel{fill:#27305b}
+body[data-stardust-theme^="nature"] .graphNode{background:var(--panel2);color:var(--text);border-color:var(--line)}
+body[data-stardust-theme="nature-bright"] .divider,body[data-stardust-theme="cosmic-bright"] .divider{background:#536b5428}
+body[data-stardust-theme="nature-dark"] .brand span{color:#b4d88e}
+body[data-stardust-theme="nature-bright"] .brand span{color:#3f8058}
+body[data-stardust-theme="cosmic-bright"] .brand span{color:#7551dc}
+body[data-stardust-theme="nature-dark"] .brand:before{color:#b4d88e;text-shadow:0 0 12px #9bd38a}
+body[data-stardust-theme="nature-bright"] .brand:before{color:#4d8b5d;text-shadow:none}
+body[data-stardust-theme="cosmic-bright"] .brand:before{color:#7551dc;text-shadow:0 0 12px #a48aff}
+body[data-stardust-theme="nature-dark"] .theme-choice{background:#15372b}
+body[data-stardust-theme="nature-bright"] .theme-choice{background:#f7f9ef}
+body[data-stardust-theme="cosmic-bright"] .theme-choice{background:#f2f5ff}
+body[data-stardust-theme="nature-dark"] .theme-choice-copy small{color:#b0c8b3}
+body[data-stardust-theme="nature-bright"] .theme-choice-copy small,body[data-stardust-theme="cosmic-bright"] .theme-choice-copy small{color:#667c6b}
+body[data-stardust-theme="cosmic-bright"] .smallnote{color:#5e6b91}
+@media(max-width:600px){.themePicker{grid-template-columns:1fr}.theme-choice{min-height:72px}.theme-swatch{width:52px;height:52px;flex-basis:52px}}
+
 </style>
 </head>
 <body><div class="stars"></div>
+<div class="theme-scene" aria-hidden="true"></div>
 <div class="cosmic-decor" aria-hidden="true">
   <div class="cosmic-planet cosmic-planet-one"></div>
   <div class="cosmic-planet cosmic-planet-two"></div>
@@ -150,7 +240,19 @@ textarea{resize:vertical}
 <div id="removedCalendarCompat" class="hide" aria-hidden="true"><button id="extraPrev"></button><button id="extraNext"></button><span id="extraMonth"></span><table id="extraCalendar"></table><span id="extraDayTitle"></span><span id="extraDayInfo"></span></div>
 <section id="stats" class="page"><div class="topline"><h1>✧ Статистика</h1><span class="muted">Обзор твоего пути</span></div><div class="grid2" id="statsCards"></div><div class="panel" style="margin-top:14px"><h2>Активность за последние 14 дней</h2><div id="statsBars" style="display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;min-height:150px"></div><div class="notice">Высота столбца отражает количество записей, занятий и выполненных задач.</div></div><div class="panel" style="margin-top:14px"><h2>Твои категории мыслей</h2><div id="statsThoughts"></div></div></section>
 <section id="projects" class="page"><div class="topline"><h1>🚀 Проекты</h1><span class="muted">Большие цели по маленьким этапам</span></div><div class="panel"><h2>Новый проект</h2><input class="input" id="projectName" placeholder="Название проекта"><textarea class="input" id="projectDesc" rows="3" placeholder="Описание или цель" style="margin-top:8px"></textarea><div class="flex" style="margin-top:8px"><input class="input" id="projectStage" placeholder="Первый этап"><button class="btn primary fit" id="projectAdd">＋ Создать</button></div></div><div id="projectsList" style="display:grid;gap:12px;margin-top:14px"></div></section>
-<section id="settings" class="page"><div class="topline"><h1>⚙ Настройки Stardust</h1></div><div class="panel" id="stardustCloudPanel" style="margin-bottom:14px"><h2>☁ Аккаунт и синхронизация</h2><div id="sdCloudStatus" class="notice" role="status">Подключение к облаку не выполнено.</div><div id="sdAuthFields" style="margin-top:12px"><label for="sdEmail">Электронная почта</label><input class="input" id="sdEmail" type="email" autocomplete="email" placeholder="name@example.com" style="margin-top:5px"><label for="sdPassword" style="display:block;margin-top:10px">Пароль</label><input class="input" id="sdPassword" type="password" autocomplete="current-password" placeholder="Не менее 6 символов" style="margin-top:5px"><div class="flex" style="margin-top:12px"><button class="btn primary" id="sdLogin">Войти</button><button class="btn subtle" id="sdRegister">Создать аккаунт</button></div><button class="btn subtle" id="sdReset" style="margin-top:8px">Восстановить пароль</button></div><div id="sdSignedIn" class="hide" style="margin-top:12px"><div class="muted" id="sdAccountEmail"></div><div class="flex" style="margin-top:10px"><button class="btn primary" id="sdSyncNow">Синхронизировать сейчас</button><button class="btn subtle" id="sdLogout">Выйти</button></div></div><p class="notice">После входа Stardust переносит данные и вложения в личное облачное хранилище. Не закрывай страницу, пока первая синхронизация не завершится.</p></div><div class="panel"><h2>Резервные копии</h2><p class="muted">Экспорт сохраняет данные сайта в JSON-файл. Храни копии отдельно от браузера.</p><button class="btn primary" id="exportAll">✧ Экспорт данных</button><div class="divider"></div><label>Восстановить данные из копии<input class="input" type="file" id="importAll" accept="application/json" style="margin-top:8px"></label><div class="notice">Восстановление заменит текущие данные. Перед этим рекомендуется сделать экспорт.</div></div><div class="panel" style="margin-top:14px"><h2>Оформление</h2><p class="muted">Пробная версия сохраняет космическую палитру исходного сайта и добавляет мягкое свечение, звёздные детали и единый стиль карточек.</p><button class="btn subtle" id="starsToggle">✨ Переключить звёздный фон</button></div></section>
+<section id="settings" class="page"><div class="topline"><h1>⚙ Настройки Stardust</h1></div><div class="panel" id="stardustCloudPanel" style="margin-bottom:14px"><h2>☁ Аккаунт и синхронизация</h2><div id="sdCloudStatus" class="notice" role="status">Подключение к облаку не выполнено.</div><div id="sdAuthFields" style="margin-top:12px"><label for="sdEmail">Электронная почта</label><input class="input" id="sdEmail" type="email" autocomplete="email" placeholder="name@example.com" style="margin-top:5px"><label for="sdPassword" style="display:block;margin-top:10px">Пароль</label><input class="input" id="sdPassword" type="password" autocomplete="current-password" placeholder="Не менее 6 символов" style="margin-top:5px"><div class="flex" style="margin-top:12px"><button class="btn primary" id="sdLogin">Войти</button><button class="btn subtle" id="sdRegister">Создать аккаунт</button></div><button class="btn subtle" id="sdReset" style="margin-top:8px">Восстановить пароль</button></div><div id="sdSignedIn" class="hide" style="margin-top:12px"><div class="muted" id="sdAccountEmail"></div><div class="flex" style="margin-top:10px"><button class="btn primary" id="sdSyncNow">Синхронизировать сейчас</button><button class="btn subtle" id="sdLogout">Выйти</button></div></div><p class="notice">После входа Stardust переносит данные и вложения в личное облачное хранилище. Не закрывай страницу, пока первая синхронизация не завершится.</p></div><div class="panel"><h2>Резервные копии</h2><p class="muted">Экспорт сохраняет данные сайта в JSON-файл. Храни копии отдельно от браузера.</p><button class="btn primary" id="exportAll">✧ Экспорт данных</button><div class="divider"></div><label>Восстановить данные из копии<input class="input" type="file" id="importAll" accept="application/json" style="margin-top:8px"></label><div class="notice">Восстановление заменит текущие данные. Перед этим рекомендуется сделать экспорт.</div></div><div class="panel themeSettingsPanel" style="margin-top:14px">
+<h2>Оформление</h2>
+<p class="muted">Выбери атмосферу Stardust. Каждая тема меняет фон, поверхности, цвета интерфейса и декоративные детали.</p>
+<div class="themePicker" role="group" aria-label="Выбор оформления">
+<button type="button" class="theme-choice" data-theme-choice="cosmic-dark" aria-pressed="false"><span class="theme-swatch preview-cosmic-dark" aria-hidden="true"></span><span class="theme-choice-copy"><strong>Космос · тёмный</strong><small>Глубокая ночь, туманности и звёзды</small></span></button>
+<button type="button" class="theme-choice" data-theme-choice="cosmic-bright" aria-pressed="false"><span class="theme-swatch preview-cosmic-bright" aria-hidden="true"></span><span class="theme-choice-copy"><strong>Космос · яркий</strong><small>Неоновая галактика и светлое стекло</small></span></button>
+<button type="button" class="theme-choice" data-theme-choice="nature-dark" aria-pressed="false"><span class="theme-swatch preview-nature-dark" aria-hidden="true"></span><span class="theme-choice-copy"><strong>Природа · тёмная</strong><small>Ночной лес, мох и северное сияние</small></span></button>
+<button type="button" class="theme-choice" data-theme-choice="nature-bright" aria-pressed="false"><span class="theme-swatch preview-nature-bright" aria-hidden="true"></span><span class="theme-choice-copy"><strong>Природа · светлая</strong><small>Утренний воздух, солнце и зелень</small></span></button>
+</div>
+<div class="divider"></div>
+<button class="btn subtle" id="starsToggle" type="button">✦ Звёздный фон</button>
+<p class="notice">Выбор оформления сохраняется на этом устройстве и не влияет на данные Stardust.</p>
+</div></section>
 <section id="music" class="page"><div class="topline"><h1>♫ Звуки космоса</h1></div><div class="panel"><h2>Перехваченные сигналы</h2><div class="flex"><button class="btn primary fit" id="musicAddOpen">＋ Добавить сигнал</button><button class="btn subtle fit" id="musicShuffle">⤨ Перемешать</button><button class="btn subtle fit" id="musicDeduplicate">Удалить копии</button><select id="musicSort"><option value="asc">Сначала старые</option><option value="desc">Сначала новые</option></select></div><input type="file" id="musicFiles" multiple accept="audio/*" class="hide"><input type="file" id="musicFolder" multiple accept="audio/*" webkitdirectory directory class="hide"><input id="musicLibrarySearch" class="input" type="search" placeholder="Поиск песни по названию или исполнителю…" autocomplete="off" style="margin-top:14px"><div id="musicList" style="margin-top:12px"></div><div id="musicSearchPane" class="hide"></div><div id="musicSavedPane"></div></div></section>
 </main></div>
 <dialog class="quizScreen" id="quizScreen"><div class="quizCard"><div class="topline"><h2 id="quizTitle">Тест</h2><button class="btn subtle fit" id="closeQuiz" type="button">✕</button></div><div class="muted" id="quizMeta"></div><h2 id="quizQuestion" style="font-size:26px;margin-top:18px"></h2><div id="quizAnswers" class="quizAnswers"></div><div id="quizResult" class="hide"></div></div></dialog>
@@ -1524,3 +1626,39 @@ renderFutureLists();
 })();
 </script>
 
+<script>
+/* Theme picker: site-only preference, independent from Stardust data and cloud sync. */
+(()=>{
+'use strict';
+const key='stardustVisualTheme';
+const allowed=new Set(['cosmic-dark','cosmic-bright','nature-dark','nature-bright']);
+const choices=[...document.querySelectorAll('[data-theme-choice]')];
+function applyTheme(name,save=true){
+ const theme=allowed.has(name)?name:'cosmic-dark';
+ document.body.dataset.stardustTheme=theme;
+ choices.forEach(button=>{
+  const active=button.dataset.themeChoice===theme;
+  button.setAttribute('aria-pressed',String(active));
+ });
+ if(save){try{localStorage.setItem(key,theme)}catch(error){console.warn('Не удалось сохранить оформление Stardust',error)}}
+}
+let initial='cosmic-dark';
+try{const stored=localStorage.getItem(key);if(allowed.has(stored))initial=stored}catch(error){console.warn('Не удалось прочитать оформление Stardust',error)}
+applyTheme(initial,false);
+choices.forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice,true)));
+const stars=document.querySelector('.stars');
+const starsButton=document.querySelector('#starsToggle');
+if(stars&&starsButton){
+ let enabled=true;
+ try{enabled=localStorage.getItem('stardust_stars_enabled')!=='false'}catch{}
+ const setStars=value=>{
+  enabled=value;stars.classList.toggle('stars-off',!enabled);
+  try{localStorage.setItem('stardust_stars_enabled',String(enabled))}catch{}
+  starsButton.textContent=enabled?'✦ Звёздный фон: включён':'✧ Звёздный фон: выключен';
+  starsButton.setAttribute('aria-pressed',String(enabled));
+ };
+ setStars(enabled);
+ starsButton.addEventListener('click',()=>setStars(!enabled));
+}
+})();
+</script>
