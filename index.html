@@ -430,6 +430,7 @@ html[data-stardust-theme^="cosmic"] .chibi-svg .girl-cosmic-clip{display:block}
 </div>
 <div class="divider"></div>
 <button class="btn subtle" id="starsToggle" type="button">✦ Звёздный фон</button>
+<label class="notice" style="display:flex;align-items:center;gap:10px;margin-top:12px"><input type="checkbox" id="stardustFriendsToggle" style="width:18px;height:18px;accent-color:var(--accent)"> Скрытые зверьки и декор</label>
 <p class="notice theme-footnote">Выбор оформления сохраняется на этом устройстве и не влияет на данные Stardust.</p>
 </div></section>
 <section id="music" class="page"><div class="topline"><h1>♫ Звуки космоса</h1></div><div class="panel"><h2>Перехваченные сигналы</h2><div class="flex"><button class="btn primary fit" id="musicAddOpen">＋ Добавить сигнал</button><button class="btn subtle fit" id="musicShuffle">⤨ Перемешать</button><button class="btn subtle fit" id="musicDeduplicate">Удалить копии</button><select id="musicSort"><option value="asc">Сначала старые</option><option value="desc">Сначала новые</option></select></div><input type="file" id="musicFiles" multiple accept="audio/*" class="hide"><input type="file" id="musicFolder" multiple accept="audio/*" webkitdirectory directory class="hide"><input id="musicLibrarySearch" class="input" type="search" placeholder="Поиск песни по названию или исполнителю…" autocomplete="off" style="margin-top:14px"><div id="musicList" style="margin-top:12px"></div><div id="musicSearchPane" class="hide"></div><div id="musicSavedPane"></div></div></section>
@@ -1177,6 +1178,7 @@ renderThoughts();
 })();
 </script>
 <script>
+
 (()=>{
  const forest=[
  '<svg viewBox="0 0 64 64"><defs><linearGradient id="foxcoat" x2="0" y2="1"><stop stop-color="#f6b56c"/><stop offset="1" stop-color="#b95e36"/></linearGradient></defs><path d="M12 52Q10 35 20 24Q30 9 44 24Q55 35 52 52Z" fill="url(#foxcoat)" stroke="#75452f" stroke-width="2"/><path d="M18 28L15 13L29 22M38 22L51 13L47 30" fill="#d58a55" stroke="#75452f" stroke-width="2"/><path d="M20 40Q32 31 44 40L42 52H22Z" fill="#f3e5c7"/><path d="M21 27Q25 23 29 28M36 28Q40 23 44 27" fill="none" stroke="#75452f" stroke-width="1.5"/><circle cx="25" cy="34" r="2.5" fill="#30251f"/><circle cx="39" cy="34" r="2.5" fill="#30251f"/><path d="M29 42L32 44L35 42" fill="#5b3029"/><path d="M17 44L9 48M47 44L55 48" stroke="#fff0d6" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -1200,66 +1202,39 @@ renderThoughts();
  '<svg viewBox="0 0 120 80"><path d="M10 58Q40 42 65 21Q89 2 108 9Q85 17 70 35Q45 57 10 58Z" fill="#d8d1ff" opacity=".9"/><path d="M13 62Q45 48 68 29" fill="none" stroke="#a9eaff" stroke-width="3" stroke-linecap="round"/><circle cx="103" cy="10" r="5" fill="#fff3c2"/><path d="M25 14L28 23L37 26L28 29L25 38L22 29L13 26L22 23Z" fill="#fff1bd"/><path d="M83 55L86 62L93 65L86 68L83 75L80 68L73 65L80 62Z" fill="#cbbdff"/></svg>',
  '<svg viewBox="0 0 100 100"><g fill="#d9d2ff"><path d="M50 5L56 40L91 50L56 60L50 95L44 60L9 50L44 40Z"/><circle cx="17" cy="18" r="4"/><circle cx="82" cy="20" r="3"/><circle cx="84" cy="80" r="4"/></g><g fill="#fff4c9"><circle cx="50" cy="50" r="5"/><circle cx="17" cy="18" r="1.5"/><circle cx="82" cy="20" r="1.5"/></g></svg>'
  ];
- const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
  const pick=a=>a[Math.floor(Math.random()*a.length)];
- const spots=['top-left','top-right','bottom-left','bottom-right'];
- function safeSpot(host,size){
-  const r=host.getBoundingClientRect(),pad=10,w=Math.min(size,r.width-2*pad),h=Math.min(size,r.height-2*pad);
-  if(w<28||h<28)return null;
-  const candidates=[
-   {name:'top-left',x:r.left+pad,y:r.top+pad},
-   {name:'top-right',x:r.right-pad-w,y:r.top+pad},
-   {name:'bottom-left',x:r.left+pad,y:r.bottom-pad-h},
-   {name:'bottom-right',x:r.right-pad-w,y:r.bottom-pad-h}
-  ].sort(()=>Math.random()-.5);
-  const textRects=[];
-  const walker=document.createTreeWalker(host,NodeFilter.SHOW_TEXT);
-  while(walker.nextNode()){
-   const node=walker.currentNode;if(!node.nodeValue.trim())continue;
-   const range=document.createRange();range.selectNodeContents(node);
-   for(const q of range.getClientRects())if(q.width>0&&q.height>0)textRects.push(q);
-  }
-  const controls=[...host.querySelectorAll('button,input,textarea,select,img,video,canvas,table,[contenteditable=true]')].map(e=>e.getBoundingClientRect()).filter(q=>q.width&&q.height);
-  return candidates.find(c=>{
-   const box={left:c.x-5,right:c.x+w+5,top:c.y-5,bottom:c.y+h+5};
-   return ![...textRects,...controls].some(q=>box.left<q.right&&box.right>q.left&&box.top<q.bottom&&box.bottom>q.top);
-  })?.name||null;
+ let currentTheme=document.documentElement.dataset.stardustTheme||'cosmic-dark';
+ let enabled=localStorage.getItem('stardustHiddenFriendsEnabled')!=='false';
+ let spawnTimer=null, visible=new Set();const maxVisible=3;
+ function clearArt(){visible.forEach(el=>el.remove());visible.clear();}
+ function spawnOne(){
+  if(!enabled||visible.size>=maxVisible)return;
+  const nature=currentTheme.startsWith('nature'),useFriend=Math.random()<.72;
+  const svg=useFriend?pick(nature?forest:cosmic):pick(nature?natureDecor:spaceDecor);
+  const el=document.createElement('button');el.type='button';
+  el.className='stardust-pop-art '+(useFriend?(nature?'forest-friend':'space-friend'):(nature?'nature-detail':'cosmic-detail'));
+  el.setAttribute('aria-label','Скрытый персонаж или декор. Нажми, чтобы убрать');el.innerHTML=svg;
+  const vw=Math.max(260,window.innerWidth),vh=Math.max(360,window.innerHeight),size=useFriend?48:76;
+  el.style.left=(12+Math.random()*Math.max(1,vw-size-24))+'px';el.style.top=(18+Math.random()*Math.max(1,vh-size-36))+'px';
+  el.style.setProperty('--tilt',(Math.random()*24-12).toFixed(1)+'deg');
+  el.addEventListener('click',()=>{if(el.classList.contains('dissolving'))return;el.classList.add('dissolving');setTimeout(()=>{visible.delete(el);el.remove();},560);});
+  document.body.appendChild(el);visible.add(el);
  }
- function addArt(host,svg,kind,size,index){
-  const spot=safeSpot(host,size);if(!spot)return null;
-  const el=document.createElement('span');el.className='stardust-scenery '+kind+' '+spot;el.setAttribute('aria-hidden','true');el.innerHTML=svg;
-  el.style.setProperty('--tilt',(Math.random()*22-11).toFixed(1)+'deg');
-  el.style.setProperty('--delay',(Math.random()*.6).toFixed(2)+'s');
-  if(index!=null)el.dataset.sceneIndex=String(index);
-  host.appendChild(el);return el;
- }
- function paint(theme){
-  document.querySelectorAll('.stardust-hidden-friend,.stardust-scenery').forEach(el=>el.remove());
-  const nature=theme.startsWith('nature'),friends=nature?forest:cosmic,decor=nature?natureDecor:spaceDecor;
-  document.querySelectorAll('.page').forEach(page=>{
-   const panels=shuffle([...page.querySelectorAll('.panel')].filter(p=>!p.classList.contains('calendar')&&!p.classList.contains('stat')&&!p.classList.contains('quick')));
-   if(!panels.length)return;
-   const used=new Set();
-   for(const panel of panels){
-    if(used.has(panel))continue;
-    if(Math.random()>.62)continue;
-    const friend=addArt(panel,pick(friends),'stardust-hidden-friend '+(nature?'forest-friend':'space-friend'),42);
-    if(friend){used.add(panel);break;}
-   }
-   let placed=0;
-   for(const panel of panels){
-    if(used.has(panel))continue;
-    if(Math.random()>.55)continue;
-    const art=addArt(panel,pick(decor),nature?'nature-detail':'cosmic-detail',58,placed);
-    if(art){used.add(panel);placed++;if(placed>=2)break;}
-   }
-  });
- }
- const style=document.createElement('style');
- style.textContent='.panel{position:relative}.stardust-hidden-friend,.stardust-scenery{position:absolute;display:block;pointer-events:none;z-index:3;filter:drop-shadow(0 3px 4px #0004);animation:stardustSceneIn .75s ease-out var(--delay,0s) both;transform:rotate(var(--tilt,0deg))}.stardust-hidden-friend{width:clamp(39px,5vw,52px);height:clamp(39px,5vw,52px);opacity:.98}.stardust-scenery{width:clamp(46px,6vw,76px);height:auto;opacity:.88}.cosmic-detail{width:clamp(58px,8vw,104px)}.nature-detail{width:clamp(48px,6vw,82px)}.stardust-hidden-friend svg,.stardust-scenery svg{width:100%;height:auto;display:block;overflow:visible}.stardust-hidden-friend.top-left,.stardust-scenery.top-left{top:10px;left:10px}.stardust-hidden-friend.top-right,.stardust-scenery.top-right{top:10px;right:10px}.stardust-hidden-friend.bottom-left,.stardust-scenery.bottom-left{bottom:10px;left:10px}.stardust-hidden-friend.bottom-right,.stardust-scenery.bottom-right{bottom:10px;right:10px}@keyframes stardustSceneIn{from{opacity:0;scale:.78}to{opacity:.94;scale:1}}@media(max-width:550px){.stardust-hidden-friend{width:36px;height:36px}.stardust-scenery{width:48px}.cosmic-detail{width:58px}.nature-detail{width:44px}}';
- document.head.appendChild(style);
- window.paintStardustFriends=paint;
- paint(document.documentElement.dataset.stardustTheme||'cosmic-dark');
+ function schedule(){clearTimeout(spawnTimer);if(!enabled)return;spawnTimer=setTimeout(()=>{spawnOne();schedule();},visible.size<maxVisible?1200+Math.random()*1800:2600+Math.random()*2200);}
+ function setEnabled(value){enabled=!!value;localStorage.setItem('stardustHiddenFriendsEnabled',enabled?'true':'false');if(!enabled){clearTimeout(spawnTimer);clearArt();}else{spawnOne();schedule();}}
+ function paint(theme){currentTheme=theme||currentTheme;clearArt();if(enabled){spawnOne();schedule();}}
+ const style=document.createElement('style');style.textContent=`
+ .stardust-pop-art{position:fixed;z-index:90;display:block;width:clamp(38px,6vw,54px);height:auto;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 3px 5px #0005);transform:rotate(var(--tilt,0deg)) scale(.72);opacity:0;animation:stardustPopIn .65s cubic-bezier(.2,.8,.2,1) forwards;touch-action:manipulation}
+ .stardust-pop-art.cosmic-detail{width:clamp(58px,8vw,82px)}.stardust-pop-art.nature-detail{width:clamp(48px,7vw,72px)}
+ .stardust-pop-art svg{display:block;width:100%;height:auto;overflow:visible}
+ .stardust-pop-art::after{content:"";position:absolute;inset:-12px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle at 30% 42%,#fff 0 7%,transparent 9%),radial-gradient(circle at 65% 30%,#fff 0 10%,transparent 12%),radial-gradient(circle at 55% 67%,#fff 0 13%,transparent 15%),radial-gradient(circle at 25% 72%,#fff 0 8%,transparent 10%);transform:scale(.3)}
+ .stardust-pop-art.dissolving{pointer-events:none;animation:stardustDissolve .52s ease-in forwards}.stardust-pop-art.dissolving::after{opacity:.9;animation:stardustPuff .52s ease-out forwards}
+ @keyframes stardustPopIn{to{opacity:.96;transform:rotate(var(--tilt,0deg)) scale(1)}}@keyframes stardustDissolve{to{opacity:0;transform:rotate(var(--tilt,0deg)) scale(.25);filter:blur(5px)}}@keyframes stardustPuff{to{opacity:0;transform:scale(1.9);filter:blur(3px)}}
+ @media(prefers-reduced-motion:reduce){.stardust-pop-art,.stardust-pop-art.dissolving{animation-duration:.01ms}}
+ `;
+ document.head.appendChild(style);window.paintStardustFriends=paint;window.setStardustFriendsEnabled=setEnabled;
+ const toggle=document.getElementById('stardustFriendsToggle');if(toggle){toggle.checked=enabled;toggle.addEventListener('change',()=>setEnabled(toggle.checked));}
+ if(enabled){spawnOne();schedule();}
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
