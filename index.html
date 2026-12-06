@@ -8,6 +8,10 @@
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Stardust — личное пространство</title>
+<script>
+/* Apply the saved website theme before the first paint. */
+(()=>{let theme='cosmic-dark';try{const standalone=Boolean((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);if(!standalone){const saved=localStorage.getItem('stardustVisualTheme');if(['cosmic-dark','cosmic-bright','nature-dark','nature-bright'].includes(saved))theme=saved}}catch{}document.documentElement.dataset.stardustTheme=theme})();
+</script>
 <style>
 :root{--bg:#080b18;--panel:rgba(20,26,49,.88);--panel2:rgba(28,35,62,.92);--text:#e9edff;--muted:#a7b1d0;--accent:#b7a4ff;--accent2:#8ad9e8;--line:#64709a}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable="true"],.reader{ -webkit-user-select:text;user-select:text;-webkit-touch-callout:default}body{margin:0;color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);min-height:100vh}
@@ -97,194 +101,194 @@ textarea{resize:vertical}
 .theme-choice-copy small{font-size:11px;line-height:1.35;color:var(--muted)}
 .theme-scene{display:none;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .theme-scene:before,.theme-scene:after{content:"";position:absolute;inset:0;pointer-events:none}
-body[data-stardust-theme="cosmic-dark"]{--bg:#070918;--panel:rgba(17,23,48,.88);--panel2:rgba(24,30,61,.94);--text:#e9edff;--muted:#a7b1d0;--accent:#c2b4ff;--accent2:#8dd9ed;--line:#7776ad55}
-body[data-stardust-theme="cosmic-bright"]{--bg:#dce8ff;--panel:rgba(248,250,255,.82);--panel2:rgba(238,244,255,.96);--text:#1c2446;--muted:#5e6b91;--accent:#7551dc;--accent2:#087f9d;--line:#7889c055}
-body[data-stardust-theme="cosmic-bright"]:before{z-index:-4;background:radial-gradient(ellipse at 12% 18%,#77e4f0a8,transparent 34%),radial-gradient(ellipse at 83% 18%,#e59bff9c,transparent 32%),radial-gradient(ellipse at 70% 88%,#7898f0a0,transparent 38%),linear-gradient(135deg,#d9f5ff 0%,#dce1ff 48%,#f6ddf7 100%)}
-body[data-stardust-theme="nature-dark"]{--bg:#071b17;--panel:rgba(13,39,32,.88);--panel2:rgba(20,54,43,.95);--text:#e4f1df;--muted:#a3bca9;--accent:#a9d68e;--accent2:#e4c47d;--line:#83b79b45}
-body[data-stardust-theme="nature-dark"]:before{z-index:-4;background:radial-gradient(ellipse at 15% 20%,#285f4a88,transparent 38%),radial-gradient(ellipse at 82% 28%,#4c7b5980,transparent 35%),radial-gradient(ellipse at 52% 100%,#1d4b3580,transparent 46%),linear-gradient(155deg,#061612,#102b22 52%,#071711)}
-body[data-stardust-theme="nature-bright"]{--bg:#edf3e6;--panel:rgba(250,251,242,.84);--panel2:rgba(244,248,235,.97);--text:#20372a;--muted:#647a68;--accent:#3f8058;--accent2:#b18443;--line:#79987955}
-body[data-stardust-theme="nature-bright"]:before{z-index:-4;background:radial-gradient(circle at 78% 16%,#fff3b7 0 5%,#fff0b455 12%,transparent 28%),radial-gradient(ellipse at 10% 14%,#d4f1ed,transparent 42%),linear-gradient(180deg,#c8e8e4 0%,#e8f0d9 54%,#d9e8c9 100%)}
-body[data-stardust-theme="cosmic-bright"] .cosmic-decor{opacity:.9}
-body[data-stardust-theme="cosmic-bright"] .cosmic-planet-one{background:radial-gradient(circle at 30% 25%,#fff2d6 0,#e9a5dc 22%,#826fe3 55%,#374f9b 82%);box-shadow:inset -16px -12px 26px #34317b55,0 0 60px #9d7aff70}
-body[data-stardust-theme="cosmic-bright"] .cosmic-planet-one:after{border-color:#ffffffb0;box-shadow:0 0 18px #fff8}
-body[data-stardust-theme="cosmic-bright"] .cosmic-planet-two{background:radial-gradient(circle at 30% 25%,#e8ffff,#42c5df 50%,#4d59b5 85%);box-shadow:0 0 34px #35bcd999}
-body[data-stardust-theme="cosmic-bright"] .stars canvas{opacity:.28}
-body[data-stardust-theme="nature-dark"] .theme-scene,body[data-stardust-theme="nature-bright"] .theme-scene{display:block}
-body[data-stardust-theme^="nature"] .cosmic-decor{display:none}
-body[data-stardust-theme^="nature"] .stars canvas{opacity:.06}
-body[data-stardust-theme="nature-dark"] .theme-scene:before{background:radial-gradient(ellipse at 70% 14%,#9dcf9c33,transparent 24%),radial-gradient(ellipse at 24% 40%,#4e9a7650,transparent 38%),linear-gradient(180deg,transparent 48%,#07171120 72%,#06140fe0 100%)}
-body[data-stardust-theme="nature-dark"] .theme-scene:after{inset:auto 0 0;height:34%;background:radial-gradient(ellipse 17% 90% at 4% 100%,#071b16 96%,transparent 100%),radial-gradient(ellipse 20% 110% at 24% 100%,#0b241b 96%,transparent 100%),radial-gradient(ellipse 23% 100% at 52% 100%,#0a2019 96%,transparent 100%),radial-gradient(ellipse 18% 110% at 79% 100%,#0b241b 96%,transparent 100%),radial-gradient(ellipse 15% 90% at 100% 100%,#071b16 96%,transparent 100%)}
-body[data-stardust-theme="nature-bright"] .theme-scene:before{background:radial-gradient(circle at 78% 16%,#fff9d5a0 0 4%,#fff3b355 10%,transparent 23%),radial-gradient(ellipse at 18% 76%,#ffffff45,transparent 38%)}
-body[data-stardust-theme="nature-bright"] .theme-scene:after{inset:auto 0 0;height:27%;background:radial-gradient(ellipse 28% 100% at 5% 100%,#7da77c 96%,transparent 100%),radial-gradient(ellipse 30% 100% at 48% 100%,#8eb486 96%,transparent 100%),radial-gradient(ellipse 32% 100% at 100% 100%,#6e9c73 96%,transparent 100%);opacity:.52}
-body[data-stardust-theme="nature-dark"] .sidebar,body[data-stardust-theme="cosmic-dark"] .sidebar{background:rgba(5,20,16,.82);border-color:#9fc6a322}
-body[data-stardust-theme="nature-bright"] .sidebar,body[data-stardust-theme="cosmic-bright"] .sidebar{background:rgba(245,249,255,.76);border-color:#ffffffa8;box-shadow:0 8px 28px #364d5c12}
-body[data-stardust-theme^="nature"] .panel,body[data-stardust-theme^="cosmic"] .panel{background:var(--panel)!important;color:var(--text);border-color:var(--line)!important;box-shadow:0 14px 38px #07150e18,inset 0 1px #ffffff18}
-body[data-stardust-theme^="nature"] .quizCard,body[data-stardust-theme^="cosmic"] .quizCard,body[data-stardust-theme^="nature"] .gameCard,body[data-stardust-theme^="cosmic"] .gameCard{background:var(--panel2);color:var(--text);border-color:var(--line)}
-body[data-stardust-theme^="nature"] .navbtn,body[data-stardust-theme^="cosmic"] .navbtn{color:var(--muted)}
-body[data-stardust-theme="cosmic-dark"] .navbtn.active{background:linear-gradient(110deg,#39345f,#263c5c);color:#fff}
-body[data-stardust-theme="cosmic-bright"] .navbtn.active{background:linear-gradient(110deg,#7551dc,#3c9fbe);color:#fff;box-shadow:0 5px 16px #6f65d344}
-body[data-stardust-theme="nature-dark"] .navbtn.active{background:linear-gradient(110deg,#315d45,#244b3d);color:#f2ffe9;box-shadow:inset 0 0 0 1px #b6d79a35}
-body[data-stardust-theme="nature-bright"] .navbtn.active{background:linear-gradient(110deg,#3e8058,#76a66e);color:#fff;box-shadow:0 5px 15px #467a5030}
-body[data-stardust-theme^="cosmic"] .btn.primary{background:linear-gradient(125deg,#7654dc,#269db5);border-color:transparent;color:#fff}
-body[data-stardust-theme="nature-dark"] .btn.primary{background:linear-gradient(125deg,#56885e,#9d9c58);border-color:transparent;color:#fff}
-body[data-stardust-theme="nature-bright"] .btn.primary{background:linear-gradient(125deg,#3f8058,#82a86b);border-color:transparent;color:#fff}
-body[data-stardust-theme="nature-dark"] .btn.subtle{background:#24483a;color:#e3f0df;border-color:#a6cba42b}
-body[data-stardust-theme="nature-bright"] .btn.subtle,body[data-stardust-theme="cosmic-bright"] .btn.subtle{background:#e5ecdf;color:var(--text);border-color:var(--line)}
-body[data-stardust-theme="cosmic-bright"] .btn.subtle{background:#e6eaff}
-body[data-stardust-theme^="nature"] .input,body[data-stardust-theme^="nature"] select,body[data-stardust-theme^="nature"] textarea,body[data-stardust-theme="cosmic-bright"] .input,body[data-stardust-theme="cosmic-bright"] select,body[data-stardust-theme="cosmic-bright"] textarea{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
-body[data-stardust-theme^="nature"] .input::placeholder,body[data-stardust-theme="cosmic-bright"] .input::placeholder{color:var(--muted)}
-body[data-stardust-theme^="nature"] .task:not(.carriedOut),body[data-stardust-theme^="nature"] .stat,body[data-stardust-theme^="nature"] .answer,body[data-stardust-theme^="nature"] .gameTile,body[data-stardust-theme^="nature"] .flashface,body[data-stardust-theme^="nature"] .habitMark,body[data-stardust-theme="cosmic-bright"] .task:not(.carriedOut),body[data-stardust-theme="cosmic-bright"] .stat,body[data-stardust-theme="cosmic-bright"] .answer,body[data-stardust-theme="cosmic-bright"] .gameTile,body[data-stardust-theme="cosmic-bright"] .flashface,body[data-stardust-theme="cosmic-bright"] .habitMark{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
-body[data-stardust-theme="nature-dark"] .task:not(.carriedOut){background:#173c2e!important}
-body[data-stardust-theme="nature-dark"] .answer:hover,body[data-stardust-theme="nature-dark"] .gameTile.selected{background:#315c43!important}
-body[data-stardust-theme="nature-bright"] .answer:hover,body[data-stardust-theme="nature-bright"] .gameTile.selected{background:#dcebd8!important}
-body[data-stardust-theme="cosmic-bright"] .answer:hover,body[data-stardust-theme="cosmic-bright"] .gameTile.selected{background:#dfe3ff!important}
-body[data-stardust-theme^="nature"] .tag,body[data-stardust-theme^="nature"] .taskLevelBadge{background:#315b43;color:#e6f4df}
-body[data-stardust-theme="nature-bright"] .tag,body[data-stardust-theme="nature-bright"] .taskLevelBadge{background:#dcebd8;color:#315d3d}
-body[data-stardust-theme="cosmic-bright"] .tag,body[data-stardust-theme="cosmic-bright"] .taskLevelBadge{background:#e5e2ff;color:#5541a0}
-body[data-stardust-theme^="nature"] .path{background:linear-gradient(90deg,#6eaa7a,#b8c878,#e4c47d);box-shadow:0 0 12px #9cc98b33}
-body[data-stardust-theme="cosmic-bright"] .path{background:linear-gradient(90deg,#54b9db,#8876e5,#e58bd0);box-shadow:0 0 14px #8d78e555}
-body[data-stardust-theme="nature-bright"] .habitMark.checked{background:#d8ead2!important;color:#285d3b!important;border-color:#6b9c68!important}
-body[data-stardust-theme="nature-dark"] .habitMark.checked{background:#315b43!important;color:#e4f1df!important;border-color:#a9d68e!important}
-body[data-stardust-theme^="nature"] .thoughtGraph,body[data-stardust-theme^="nature"] .graphCanvas{background:#102b21}
-body[data-stardust-theme="nature-bright"] .thoughtGraph,body[data-stardust-theme="nature-bright"] .graphCanvas{background:#e3edda}
-body[data-stardust-theme="nature-bright"] .graphCircle{fill:#c8dfc2;stroke:#5f9167}
-body[data-stardust-theme="nature-bright"] .graphLabel{fill:#23432d}
-body[data-stardust-theme="cosmic-bright"] .graphCircle{fill:#dce1ff;stroke:#8576d5}
-body[data-stardust-theme="cosmic-bright"] .graphLabel{fill:#27305b}
-body[data-stardust-theme^="nature"] .graphNode{background:var(--panel2);color:var(--text);border-color:var(--line)}
-body[data-stardust-theme="nature-bright"] .divider,body[data-stardust-theme="cosmic-bright"] .divider{background:#536b5428}
-body[data-stardust-theme="nature-dark"] .brand span{color:#b4d88e}
-body[data-stardust-theme="nature-bright"] .brand span{color:#3f8058}
-body[data-stardust-theme="cosmic-bright"] .brand span{color:#7551dc}
-body[data-stardust-theme="nature-dark"] .brand:before{color:#b4d88e;text-shadow:0 0 12px #9bd38a}
-body[data-stardust-theme="nature-bright"] .brand:before{color:#4d8b5d;text-shadow:none}
-body[data-stardust-theme="cosmic-bright"] .brand:before{color:#7551dc;text-shadow:0 0 12px #a48aff}
-body[data-stardust-theme="nature-dark"] .theme-choice{background:#15372b}
-body[data-stardust-theme="nature-bright"] .theme-choice{background:#f7f9ef}
-body[data-stardust-theme="cosmic-bright"] .theme-choice{background:#f2f5ff}
-body[data-stardust-theme="nature-dark"] .theme-choice-copy small{color:#b0c8b3}
-body[data-stardust-theme="nature-bright"] .theme-choice-copy small,body[data-stardust-theme="cosmic-bright"] .theme-choice-copy small{color:#667c6b}
-body[data-stardust-theme="cosmic-bright"] .smallnote{color:#5e6b91}
+html[data-stardust-theme="cosmic-dark"] body{--bg:#070918;--panel:rgba(17,23,48,.88);--panel2:rgba(24,30,61,.94);--text:#e9edff;--muted:#a7b1d0;--accent:#c2b4ff;--accent2:#8dd9ed;--line:#7776ad55}
+html[data-stardust-theme="cosmic-bright"] body{--bg:#dce8ff;--panel:rgba(248,250,255,.82);--panel2:rgba(238,244,255,.96);--text:#1c2446;--muted:#5e6b91;--accent:#7551dc;--accent2:#087f9d;--line:#7889c055}
+html[data-stardust-theme="cosmic-bright"] body:before{z-index:-4;background:radial-gradient(ellipse at 12% 18%,#77e4f0a8,transparent 34%),radial-gradient(ellipse at 83% 18%,#e59bff9c,transparent 32%),radial-gradient(ellipse at 70% 88%,#7898f0a0,transparent 38%),linear-gradient(135deg,#d9f5ff 0%,#dce1ff 48%,#f6ddf7 100%)}
+html[data-stardust-theme="nature-dark"] body{--bg:#071b17;--panel:rgba(13,39,32,.88);--panel2:rgba(20,54,43,.95);--text:#e4f1df;--muted:#a3bca9;--accent:#a9d68e;--accent2:#e4c47d;--line:#83b79b45}
+html[data-stardust-theme="nature-dark"] body:before{z-index:-4;background:radial-gradient(ellipse at 15% 20%,#285f4a88,transparent 38%),radial-gradient(ellipse at 82% 28%,#4c7b5980,transparent 35%),radial-gradient(ellipse at 52% 100%,#1d4b3580,transparent 46%),linear-gradient(155deg,#061612,#102b22 52%,#071711)}
+html[data-stardust-theme="nature-bright"] body{--bg:#edf3e6;--panel:rgba(250,251,242,.84);--panel2:rgba(244,248,235,.97);--text:#20372a;--muted:#647a68;--accent:#3f8058;--accent2:#b18443;--line:#79987955}
+html[data-stardust-theme="nature-bright"] body:before{z-index:-4;background:radial-gradient(circle at 78% 16%,#fff3b7 0 5%,#fff0b455 12%,transparent 28%),radial-gradient(ellipse at 10% 14%,#d4f1ed,transparent 42%),linear-gradient(180deg,#c8e8e4 0%,#e8f0d9 54%,#d9e8c9 100%)}
+html[data-stardust-theme="cosmic-bright"] body .cosmic-decor{opacity:.9}
+html[data-stardust-theme="cosmic-bright"] body .cosmic-planet-one{background:radial-gradient(circle at 30% 25%,#fff2d6 0,#e9a5dc 22%,#826fe3 55%,#374f9b 82%);box-shadow:inset -16px -12px 26px #34317b55,0 0 60px #9d7aff70}
+html[data-stardust-theme="cosmic-bright"] body .cosmic-planet-one:after{border-color:#ffffffb0;box-shadow:0 0 18px #fff8}
+html[data-stardust-theme="cosmic-bright"] body .cosmic-planet-two{background:radial-gradient(circle at 30% 25%,#e8ffff,#42c5df 50%,#4d59b5 85%);box-shadow:0 0 34px #35bcd999}
+html[data-stardust-theme="cosmic-bright"] body .stars canvas{opacity:.28}
+html[data-stardust-theme="nature-dark"] body .theme-scene,html[data-stardust-theme="nature-bright"] body .theme-scene{display:block}
+html[data-stardust-theme^="nature"] body .cosmic-decor{display:none}
+html[data-stardust-theme^="nature"] body .stars canvas{opacity:.06}
+html[data-stardust-theme="nature-dark"] body .theme-scene:before{background:radial-gradient(ellipse at 70% 14%,#9dcf9c33,transparent 24%),radial-gradient(ellipse at 24% 40%,#4e9a7650,transparent 38%),linear-gradient(180deg,transparent 48%,#07171120 72%,#06140fe0 100%)}
+html[data-stardust-theme="nature-dark"] body .theme-scene:after{inset:auto 0 0;height:34%;background:radial-gradient(ellipse 17% 90% at 4% 100%,#071b16 96%,transparent 100%),radial-gradient(ellipse 20% 110% at 24% 100%,#0b241b 96%,transparent 100%),radial-gradient(ellipse 23% 100% at 52% 100%,#0a2019 96%,transparent 100%),radial-gradient(ellipse 18% 110% at 79% 100%,#0b241b 96%,transparent 100%),radial-gradient(ellipse 15% 90% at 100% 100%,#071b16 96%,transparent 100%)}
+html[data-stardust-theme="nature-bright"] body .theme-scene:before{background:radial-gradient(circle at 78% 16%,#fff9d5a0 0 4%,#fff3b355 10%,transparent 23%),radial-gradient(ellipse at 18% 76%,#ffffff45,transparent 38%)}
+html[data-stardust-theme="nature-bright"] body .theme-scene:after{inset:auto 0 0;height:27%;background:radial-gradient(ellipse 28% 100% at 5% 100%,#7da77c 96%,transparent 100%),radial-gradient(ellipse 30% 100% at 48% 100%,#8eb486 96%,transparent 100%),radial-gradient(ellipse 32% 100% at 100% 100%,#6e9c73 96%,transparent 100%);opacity:.52}
+html[data-stardust-theme="nature-dark"] body .sidebar,html[data-stardust-theme="cosmic-dark"] body .sidebar{background:rgba(5,20,16,.82);border-color:#9fc6a322}
+html[data-stardust-theme="nature-bright"] body .sidebar,html[data-stardust-theme="cosmic-bright"] body .sidebar{background:rgba(245,249,255,.76);border-color:#ffffffa8;box-shadow:0 8px 28px #364d5c12}
+html[data-stardust-theme^="nature"] body .panel,html[data-stardust-theme^="cosmic"] body .panel{background:var(--panel)!important;color:var(--text);border-color:var(--line)!important;box-shadow:0 14px 38px #07150e18,inset 0 1px #ffffff18}
+html[data-stardust-theme^="nature"] body .quizCard,html[data-stardust-theme^="cosmic"] body .quizCard,html[data-stardust-theme^="nature"] body .gameCard,html[data-stardust-theme^="cosmic"] body .gameCard{background:var(--panel2);color:var(--text);border-color:var(--line)}
+html[data-stardust-theme^="nature"] body .navbtn,html[data-stardust-theme^="cosmic"] body .navbtn{color:var(--muted)}
+html[data-stardust-theme="cosmic-dark"] body .navbtn.active{background:linear-gradient(110deg,#39345f,#263c5c);color:#fff}
+html[data-stardust-theme="cosmic-bright"] body .navbtn.active{background:linear-gradient(110deg,#7551dc,#3c9fbe);color:#fff;box-shadow:0 5px 16px #6f65d344}
+html[data-stardust-theme="nature-dark"] body .navbtn.active{background:linear-gradient(110deg,#315d45,#244b3d);color:#f2ffe9;box-shadow:inset 0 0 0 1px #b6d79a35}
+html[data-stardust-theme="nature-bright"] body .navbtn.active{background:linear-gradient(110deg,#3e8058,#76a66e);color:#fff;box-shadow:0 5px 15px #467a5030}
+html[data-stardust-theme^="cosmic"] body .btn.primary{background:linear-gradient(125deg,#7654dc,#269db5);border-color:transparent;color:#fff}
+html[data-stardust-theme="nature-dark"] body .btn.primary{background:linear-gradient(125deg,#56885e,#9d9c58);border-color:transparent;color:#fff}
+html[data-stardust-theme="nature-bright"] body .btn.primary{background:linear-gradient(125deg,#3f8058,#82a86b);border-color:transparent;color:#fff}
+html[data-stardust-theme="nature-dark"] body .btn.subtle{background:#24483a;color:#e3f0df;border-color:#a6cba42b}
+html[data-stardust-theme="nature-bright"] body .btn.subtle,html[data-stardust-theme="cosmic-bright"] body .btn.subtle{background:#e5ecdf;color:var(--text);border-color:var(--line)}
+html[data-stardust-theme="cosmic-bright"] body .btn.subtle{background:#e6eaff}
+html[data-stardust-theme^="nature"] body .input,html[data-stardust-theme^="nature"] body select,html[data-stardust-theme^="nature"] body textarea,html[data-stardust-theme="cosmic-bright"] body .input,html[data-stardust-theme="cosmic-bright"] body select,html[data-stardust-theme="cosmic-bright"] body textarea{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
+html[data-stardust-theme^="nature"] body .input::placeholder,html[data-stardust-theme="cosmic-bright"] body .input::placeholder{color:var(--muted)}
+html[data-stardust-theme^="nature"] body .task:not(.carriedOut),html[data-stardust-theme^="nature"] body .stat,html[data-stardust-theme^="nature"] body .answer,html[data-stardust-theme^="nature"] body .gameTile,html[data-stardust-theme^="nature"] body .flashface,html[data-stardust-theme^="nature"] body .habitMark,html[data-stardust-theme="cosmic-bright"] body .task:not(.carriedOut),html[data-stardust-theme="cosmic-bright"] body .stat,html[data-stardust-theme="cosmic-bright"] body .answer,html[data-stardust-theme="cosmic-bright"] body .gameTile,html[data-stardust-theme="cosmic-bright"] body .flashface,html[data-stardust-theme="cosmic-bright"] body .habitMark{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
+html[data-stardust-theme="nature-dark"] body .task:not(.carriedOut){background:#173c2e!important}
+html[data-stardust-theme="nature-dark"] body .answer:hover,html[data-stardust-theme="nature-dark"] body .gameTile.selected{background:#315c43!important}
+html[data-stardust-theme="nature-bright"] body .answer:hover,html[data-stardust-theme="nature-bright"] body .gameTile.selected{background:#dcebd8!important}
+html[data-stardust-theme="cosmic-bright"] body .answer:hover,html[data-stardust-theme="cosmic-bright"] body .gameTile.selected{background:#dfe3ff!important}
+html[data-stardust-theme^="nature"] body .tag,html[data-stardust-theme^="nature"] body .taskLevelBadge{background:#315b43;color:#e6f4df}
+html[data-stardust-theme="nature-bright"] body .tag,html[data-stardust-theme="nature-bright"] body .taskLevelBadge{background:#dcebd8;color:#315d3d}
+html[data-stardust-theme="cosmic-bright"] body .tag,html[data-stardust-theme="cosmic-bright"] body .taskLevelBadge{background:#e5e2ff;color:#5541a0}
+html[data-stardust-theme^="nature"] body .path{background:linear-gradient(90deg,#6eaa7a,#b8c878,#e4c47d);box-shadow:0 0 12px #9cc98b33}
+html[data-stardust-theme="cosmic-bright"] body .path{background:linear-gradient(90deg,#54b9db,#8876e5,#e58bd0);box-shadow:0 0 14px #8d78e555}
+html[data-stardust-theme="nature-bright"] body .habitMark.checked{background:#d8ead2!important;color:#285d3b!important;border-color:#6b9c68!important}
+html[data-stardust-theme="nature-dark"] body .habitMark.checked{background:#315b43!important;color:#e4f1df!important;border-color:#a9d68e!important}
+html[data-stardust-theme^="nature"] body .thoughtGraph,html[data-stardust-theme^="nature"] body .graphCanvas{background:#102b21}
+html[data-stardust-theme="nature-bright"] body .thoughtGraph,html[data-stardust-theme="nature-bright"] body .graphCanvas{background:#e3edda}
+html[data-stardust-theme="nature-bright"] body .graphCircle{fill:#c8dfc2;stroke:#5f9167}
+html[data-stardust-theme="nature-bright"] body .graphLabel{fill:#23432d}
+html[data-stardust-theme="cosmic-bright"] body .graphCircle{fill:#dce1ff;stroke:#8576d5}
+html[data-stardust-theme="cosmic-bright"] body .graphLabel{fill:#27305b}
+html[data-stardust-theme^="nature"] body .graphNode{background:var(--panel2);color:var(--text);border-color:var(--line)}
+html[data-stardust-theme="nature-bright"] body .divider,html[data-stardust-theme="cosmic-bright"] body .divider{background:#536b5428}
+html[data-stardust-theme="nature-dark"] body .brand span{color:#b4d88e}
+html[data-stardust-theme="nature-bright"] body .brand span{color:#3f8058}
+html[data-stardust-theme="cosmic-bright"] body .brand span{color:#7551dc}
+html[data-stardust-theme="nature-dark"] body .brand:before{color:#b4d88e;text-shadow:0 0 12px #9bd38a}
+html[data-stardust-theme="nature-bright"] body .brand:before{color:#4d8b5d;text-shadow:none}
+html[data-stardust-theme="cosmic-bright"] body .brand:before{color:#7551dc;text-shadow:0 0 12px #a48aff}
+html[data-stardust-theme="nature-dark"] body .theme-choice{background:#15372b}
+html[data-stardust-theme="nature-bright"] body .theme-choice{background:#f7f9ef}
+html[data-stardust-theme="cosmic-bright"] body .theme-choice{background:#f2f5ff}
+html[data-stardust-theme="nature-dark"] body .theme-choice-copy small{color:#b0c8b3}
+html[data-stardust-theme="nature-bright"] body .theme-choice-copy small,html[data-stardust-theme="cosmic-bright"] body .theme-choice-copy small{color:#667c6b}
+html[data-stardust-theme="cosmic-bright"] body .smallnote{color:#5e6b91}
 @media(max-width:600px){.themePicker{grid-template-columns:1fr}.theme-choice{min-height:72px}.theme-swatch{width:52px;height:52px;flex-basis:52px}}
 
 body.stardust-standalone .themePicker,body.stardust-standalone .theme-intro,body.stardust-standalone .theme-footnote{display:none!important}
 
 /* Revised, softer themes and illustrated woodland scenes — website only */
-body[data-stardust-theme="cosmic-bright"]{
+html[data-stardust-theme="cosmic-bright"] body{
  --bg:#d9deed;--panel:rgba(244,245,250,.91);--panel2:rgba(235,239,247,.97);
  --text:#30364f;--muted:#68718a;--accent:#77739d;--accent2:#668995;--line:#8993aa66
 }
-body[data-stardust-theme="cosmic-bright"]:before{
+html[data-stardust-theme="cosmic-bright"] body:before{
  background:radial-gradient(ellipse at 14% 20%,#c4d9e1a8,transparent 38%),radial-gradient(ellipse at 84% 18%,#d9c9e2a0,transparent 36%),radial-gradient(ellipse at 60% 90%,#bdc9e0a0,transparent 42%),linear-gradient(145deg,#d9e4e9 0%,#d9dced 52%,#e8dfe8 100%)
 }
-body[data-stardust-theme="cosmic-bright"] .cosmic-decor{opacity:.62}
-body[data-stardust-theme="cosmic-bright"] .cosmic-planet-one{background:radial-gradient(circle at 30% 25%,#f2e7db 0,#c6b6d3 25%,#8889b2 58%,#596987 86%);box-shadow:inset -16px -12px 26px #343b6650,0 0 36px #a3a1c040}
-body[data-stardust-theme="cosmic-bright"] .cosmic-planet-one:after{border-color:#f5f1e8a0;box-shadow:0 0 12px #fff5}
-body[data-stardust-theme="cosmic-bright"] .cosmic-planet-two{background:radial-gradient(circle at 30% 25%,#e7ece9,#a5c1c6 50%,#71849d 85%);box-shadow:0 0 24px #7fabb955}
-body[data-stardust-theme="cosmic-bright"] .stars{opacity:.24}
-body[data-stardust-theme="cosmic-bright"] .theme-choice{background:#edf0f5}
-body[data-stardust-theme="cosmic-bright"] .btn.primary{background:linear-gradient(125deg,#817b9f,#6f9aa4)}
-body[data-stardust-theme="nature-dark"]{
+html[data-stardust-theme="cosmic-bright"] body .cosmic-decor{opacity:.62}
+html[data-stardust-theme="cosmic-bright"] body .cosmic-planet-one{background:radial-gradient(circle at 30% 25%,#f2e7db 0,#c6b6d3 25%,#8889b2 58%,#596987 86%);box-shadow:inset -16px -12px 26px #343b6650,0 0 36px #a3a1c040}
+html[data-stardust-theme="cosmic-bright"] body .cosmic-planet-one:after{border-color:#f5f1e8a0;box-shadow:0 0 12px #fff5}
+html[data-stardust-theme="cosmic-bright"] body .cosmic-planet-two{background:radial-gradient(circle at 30% 25%,#e7ece9,#a5c1c6 50%,#71849d 85%);box-shadow:0 0 24px #7fabb955}
+html[data-stardust-theme="cosmic-bright"] body .stars{opacity:.24}
+html[data-stardust-theme="cosmic-bright"] body .theme-choice{background:#edf0f5}
+html[data-stardust-theme="cosmic-bright"] body .btn.primary{background:linear-gradient(125deg,#817b9f,#6f9aa4)}
+html[data-stardust-theme="nature-dark"] body{
  --bg:#101b16;--panel:rgba(17,35,27,.88);--panel2:rgba(24,46,34,.95);--text:#e7eadc;--muted:#b3bca7;--accent:#a9bd83;--accent2:#c7ae7d;--line:#9bb28b55
 }
-body[data-stardust-theme="nature-bright"]{
+html[data-stardust-theme="nature-bright"] body{
  --bg:#e5e6d9;--panel:rgba(245,244,231,.88);--panel2:rgba(237,239,222,.96);--text:#303d31;--muted:#687765;--accent:#66835f;--accent2:#a88b62;--line:#8c9c7b66
 }
-body[data-stardust-theme="nature-dark"] .theme-scene,
-body[data-stardust-theme="nature-bright"] .theme-scene{display:block;z-index:-2}
-body[data-stardust-theme="nature-dark"] .theme-scene:before{
+html[data-stardust-theme="nature-dark"] body .theme-scene,
+html[data-stardust-theme="nature-bright"] body .theme-scene{display:block;z-index:-2}
+html[data-stardust-theme="nature-dark"] body .theme-scene:before{
  background:linear-gradient(180deg,rgba(5,17,12,.46) 0%,rgba(6,19,13,.48) 45%,rgba(7,20,13,.72) 100%),url('https://images.unsplash.com/photo-1508265802264-937da5e9cc81?auto=format&fit=crop&w=2400&q=85') center 48%/cover no-repeat
 }
-body[data-stardust-theme="nature-bright"] .theme-scene:before{
+html[data-stardust-theme="nature-bright"] body .theme-scene:before{
  background:linear-gradient(180deg,rgba(239,241,226,.36) 0%,rgba(236,238,222,.40) 48%,rgba(229,233,211,.62) 100%),url('https://images.unsplash.com/photo-1710682950229-b18071fae1e8?auto=format&fit=crop&w=2400&q=85') center 48%/cover no-repeat
 }
-body[data-stardust-theme="nature-dark"] .theme-scene:after{inset:0;background:linear-gradient(180deg,transparent 54%,rgba(7,20,13,.42) 100%);}
-body[data-stardust-theme="nature-bright"] .theme-scene:after{inset:0;background:linear-gradient(180deg,rgba(245,243,226,.05) 35%,rgba(226,233,211,.35) 100%);}
+html[data-stardust-theme="nature-dark"] body .theme-scene:after{inset:0;background:linear-gradient(180deg,transparent 54%,rgba(7,20,13,.42) 100%);}
+html[data-stardust-theme="nature-bright"] body .theme-scene:after{inset:0;background:linear-gradient(180deg,rgba(245,243,226,.05) 35%,rgba(226,233,211,.35) 100%);}
 .theme-scene .forest-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-body[data-stardust-theme="nature-dark"] .forest-art{opacity:.68;filter:brightness(.72) saturate(.8)}
-body[data-stardust-theme="nature-bright"] .forest-art{opacity:.38;filter:brightness(1.12) saturate(.72)}
-body[data-stardust-theme="nature-dark"] .cosmic-decor,
-body[data-stardust-theme="nature-bright"] .cosmic-decor{display:none}
-body[data-stardust-theme^="nature"] .stars{opacity:.025}
-body[data-stardust-theme="nature-dark"] .sidebar{background:rgba(10,25,18,.84);border-color:#a8bb8b30}
-body[data-stardust-theme="nature-bright"] .sidebar{background:rgba(241,242,226,.82);border-color:#82947755}
-body[data-stardust-theme="nature-dark"] .panel{background:rgba(17,35,27,.89)!important}
-body[data-stardust-theme="nature-bright"] .panel{background:rgba(245,244,231,.9)!important}
-body[data-stardust-theme="nature-dark"] .theme-choice{background:#1b3327}
-body[data-stardust-theme="nature-bright"] .theme-choice{background:#f1f1e4}
-body[data-stardust-theme="nature-dark"] .theme-choice-copy small{color:#bdc8ae}
-body[data-stardust-theme="nature-bright"] .theme-choice-copy small{color:#687765}
+html[data-stardust-theme="nature-dark"] body .forest-art{opacity:.68;filter:brightness(.72) saturate(.8)}
+html[data-stardust-theme="nature-bright"] body .forest-art{opacity:.38;filter:brightness(1.12) saturate(.72)}
+html[data-stardust-theme="nature-dark"] body .cosmic-decor,
+html[data-stardust-theme="nature-bright"] body .cosmic-decor{display:none}
+html[data-stardust-theme^="nature"] body .stars{opacity:.025}
+html[data-stardust-theme="nature-dark"] body .sidebar{background:rgba(10,25,18,.84);border-color:#a8bb8b30}
+html[data-stardust-theme="nature-bright"] body .sidebar{background:rgba(241,242,226,.82);border-color:#82947755}
+html[data-stardust-theme="nature-dark"] body .panel{background:rgba(17,35,27,.89)!important}
+html[data-stardust-theme="nature-bright"] body .panel{background:rgba(245,244,231,.9)!important}
+html[data-stardust-theme="nature-dark"] body .theme-choice{background:#1b3327}
+html[data-stardust-theme="nature-bright"] body .theme-choice{background:#f1f1e4}
+html[data-stardust-theme="nature-dark"] body .theme-choice-copy small{color:#bdc8ae}
+html[data-stardust-theme="nature-bright"] body .theme-choice-copy small{color:#687765}
 .preview-nature-dark{background:linear-gradient(rgba(7,22,14,.32),rgba(7,22,14,.58)),url('https://images.unsplash.com/photo-1508265802264-937da5e9cc81?auto=format&fit=crop&w=240&q=65') center/cover}
 .preview-nature-bright{background:linear-gradient(rgba(242,242,226,.28),rgba(229,234,213,.38)),url('https://images.unsplash.com/photo-1710682950229-b18071fae1e8?auto=format&fit=crop&w=240&q=65') center/cover}
 .preview-cosmic-bright{background:radial-gradient(circle at 72% 24%,#e9dfcb 0 8%,transparent 9%),radial-gradient(circle at 26% 74%,#b4c3d4 0 13%,transparent 14%),linear-gradient(145deg,#c8d8e2,#c8c9dc 55%,#e3d8e1)}
-@media(max-width:700px){body[data-stardust-theme^="nature"] .theme-scene:before{background-position:center center} .theme-scene .forest-art{opacity:.28}}
+@media(max-width:700px){html[data-stardust-theme^="nature"] body .theme-scene:before{background-position:center center} .theme-scene .forest-art{opacity:.28}}
 
 /* Theme consistency audit: remove cosmic motifs from woodland themes and theme every fixed-colour surface. */
-body[data-stardust-theme^="nature"] .stars,
-body[data-stardust-theme^="nature"] .stars canvas{display:none!important;opacity:0!important}
-body[data-stardust-theme^="nature"] .brand:before{content:"❧"!important;color:var(--accent)!important;text-shadow:none!important}
-body[data-stardust-theme^="nature"] .starEnd{filter:none!important}
-body[data-stardust-theme^="nature"] .starEnd:after{content:"❀";display:inline-block;color:var(--accent2);font-size:25px}
-body[data-stardust-theme^="nature"] .starEnd{font-size:0!important}
-body[data-stardust-theme^="cosmic"] .brand:before{content:"✧"!important;color:var(--accent)!important}
-body[data-stardust-theme^="cosmic"] .starEnd{font-size:26px!important}
-body[data-stardust-theme="cosmic-bright"] .projectCard,
-body[data-stardust-theme="cosmic-bright"] .completedProject,
-body[data-stardust-theme="cosmic-bright"] .searchBox{
+html[data-stardust-theme^="nature"] body .stars,
+html[data-stardust-theme^="nature"] body .stars canvas{display:none!important;opacity:0!important}
+html[data-stardust-theme^="nature"] body .brand:before{content:"❧"!important;color:var(--accent)!important;text-shadow:none!important}
+html[data-stardust-theme^="nature"] body .starEnd{filter:none!important}
+html[data-stardust-theme^="nature"] body .starEnd:after{content:"❀";display:inline-block;color:var(--accent2);font-size:25px}
+html[data-stardust-theme^="nature"] body .starEnd{font-size:0!important}
+html[data-stardust-theme^="cosmic"] body .brand:before{content:"✧"!important;color:var(--accent)!important}
+html[data-stardust-theme^="cosmic"] body .starEnd{font-size:26px!important}
+html[data-stardust-theme="cosmic-bright"] body .projectCard,
+html[data-stardust-theme="cosmic-bright"] body .completedProject,
+html[data-stardust-theme="cosmic-bright"] body .searchBox{
  background:rgba(238,240,247,.96)!important;color:var(--text)!important;border-color:var(--line)!important
 }
-body[data-stardust-theme="cosmic-bright"] .completedProjects{border-color:var(--line)!important}
-body[data-stardust-theme="cosmic-bright"] .cosbar{background:#d7dce8!important}
-body[data-stardust-theme="cosmic-bright"] .cosbar>span{background:linear-gradient(90deg,#8580a6,#7e9ca4)!important}
-body[data-stardust-theme="cosmic-bright"] .projectStage input{accent-color:var(--accent)}
-body[data-stardust-theme="nature-dark"] .projectCard,
-body[data-stardust-theme="nature-dark"] .completedProject,
-body[data-stardust-theme="nature-dark"] .searchBox{
+html[data-stardust-theme="cosmic-bright"] body .completedProjects{border-color:var(--line)!important}
+html[data-stardust-theme="cosmic-bright"] body .cosbar{background:#d7dce8!important}
+html[data-stardust-theme="cosmic-bright"] body .cosbar>span{background:linear-gradient(90deg,#8580a6,#7e9ca4)!important}
+html[data-stardust-theme="cosmic-bright"] body .projectStage input{accent-color:var(--accent)}
+html[data-stardust-theme="nature-dark"] body .projectCard,
+html[data-stardust-theme="nature-dark"] body .completedProject,
+html[data-stardust-theme="nature-dark"] body .searchBox{
  background:rgba(20,43,32,.94)!important;color:var(--text)!important;border-color:var(--line)!important
 }
-body[data-stardust-theme="nature-dark"] .completedProjects{border-color:var(--line)!important}
-body[data-stardust-theme="nature-dark"] .cosbar{background:#263e30!important}
-body[data-stardust-theme="nature-dark"] .cosbar>span{background:linear-gradient(90deg,#78986a,#b1bd80)!important}
-body[data-stardust-theme="nature-dark"] .projectStage input{accent-color:var(--accent)}
-body[data-stardust-theme="nature-bright"] .projectCard,
-body[data-stardust-theme="nature-bright"] .completedProject,
-body[data-stardust-theme="nature-bright"] .searchBox{
+html[data-stardust-theme="nature-dark"] body .completedProjects{border-color:var(--line)!important}
+html[data-stardust-theme="nature-dark"] body .cosbar{background:#263e30!important}
+html[data-stardust-theme="nature-dark"] body .cosbar>span{background:linear-gradient(90deg,#78986a,#b1bd80)!important}
+html[data-stardust-theme="nature-dark"] body .projectStage input{accent-color:var(--accent)}
+html[data-stardust-theme="nature-bright"] body .projectCard,
+html[data-stardust-theme="nature-bright"] body .completedProject,
+html[data-stardust-theme="nature-bright"] body .searchBox{
  background:rgba(242,243,229,.96)!important;color:var(--text)!important;border-color:var(--line)!important;box-shadow:0 10px 28px #26332312
 }
-body[data-stardust-theme="nature-bright"] .completedProjects{border-color:var(--line)!important}
-body[data-stardust-theme="nature-bright"] .cosbar{background:#d8dfce!important}
-body[data-stardust-theme="nature-bright"] .cosbar>span{background:linear-gradient(90deg,#75966a,#b3b987)!important}
-body[data-stardust-theme="nature-bright"] .projectStage input{accent-color:var(--accent)}
-body[data-stardust-theme="nature-dark"] .searchOverlay{background:rgba(3,14,9,.86)!important}
-body[data-stardust-theme="nature-bright"] .searchOverlay{background:rgba(222,229,211,.78)!important}
-body[data-stardust-theme="cosmic-bright"] .searchOverlay{background:rgba(213,220,234,.8)!important}
-body[data-stardust-theme^="nature"] .searchBox{border-color:var(--line)!important}
-body[data-stardust-theme^="nature"] .searchResult{border-color:var(--line)!important;color:var(--text)!important}
-body[data-stardust-theme^="nature"] .searchResult:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)!important}
-body[data-stardust-theme="nature-bright"] .navbtn.active{background:linear-gradient(110deg,#66835f,#91a77a)!important;color:#fff!important}
-body[data-stardust-theme="nature-dark"] .navbtn.active{background:linear-gradient(110deg,#365a40,#536e48)!important;color:#f1f0df!important}
-body[data-stardust-theme="nature-bright"] .btn.primary{background:linear-gradient(125deg,#66835f,#9aab79)!important;color:#fff!important}
-body[data-stardust-theme="nature-dark"] .btn.primary{background:linear-gradient(125deg,#496c4b,#7c8955)!important;color:#fff!important}
-body[data-stardust-theme^="nature"] .path{background:linear-gradient(90deg,#718c61,#a9b77c,#c3a878)!important;box-shadow:none!important}
-body[data-stardust-theme^="nature"] .task{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
-body[data-stardust-theme^="nature"] .task.carriedOut{background:color-mix(in srgb,#a65c58 20%,var(--panel2))!important;border-color:#b77b72!important}
-body[data-stardust-theme^="nature"] .task.carriedOut .taskTitle,
-body[data-stardust-theme^="nature"] .carryNotice{color:#c9877b!important}
-body[data-stardust-theme^="nature"] .taskLevelBadge,
-body[data-stardust-theme^="nature"] .tag{background:color-mix(in srgb,var(--accent) 20%,var(--panel2))!important;color:var(--text)!important}
-body[data-stardust-theme^="nature"] .calendar button:hover,
-body[data-stardust-theme^="nature"] .calendar button.selected{background:color-mix(in srgb,var(--accent) 28%,var(--panel2))!important;color:var(--text)!important}
-body[data-stardust-theme^="nature"] .calendar,
-body[data-stardust-theme^="nature"] .calendar th,
-body[data-stardust-theme^="nature"] .calendar td{color:var(--text)}
-body[data-stardust-theme="nature-bright"] .thoughtGraph,
-body[data-stardust-theme="nature-bright"] .graphCanvas{background:#e8ebdd!important}
-body[data-stardust-theme="nature-dark"] .thoughtGraph,
-body[data-stardust-theme="nature-dark"] .graphCanvas{background:#14271d!important}
-body[data-stardust-theme="cosmic-bright"] .thoughtGraph,
-body[data-stardust-theme="cosmic-bright"] .graphCanvas{background:#e6e8f0!important}
-body[data-stardust-theme^="nature"] .theme-choice{border-color:var(--line)!important}
-body[data-stardust-theme^="nature"] .theme-choice[aria-pressed="true"]{border-color:var(--accent)!important}
+html[data-stardust-theme="nature-bright"] body .completedProjects{border-color:var(--line)!important}
+html[data-stardust-theme="nature-bright"] body .cosbar{background:#d8dfce!important}
+html[data-stardust-theme="nature-bright"] body .cosbar>span{background:linear-gradient(90deg,#75966a,#b3b987)!important}
+html[data-stardust-theme="nature-bright"] body .projectStage input{accent-color:var(--accent)}
+html[data-stardust-theme="nature-dark"] body .searchOverlay{background:rgba(3,14,9,.86)!important}
+html[data-stardust-theme="nature-bright"] body .searchOverlay{background:rgba(222,229,211,.78)!important}
+html[data-stardust-theme="cosmic-bright"] body .searchOverlay{background:rgba(213,220,234,.8)!important}
+html[data-stardust-theme^="nature"] body .searchBox{border-color:var(--line)!important}
+html[data-stardust-theme^="nature"] body .searchResult{border-color:var(--line)!important;color:var(--text)!important}
+html[data-stardust-theme^="nature"] body .searchResult:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)!important}
+html[data-stardust-theme="nature-bright"] body .navbtn.active{background:linear-gradient(110deg,#66835f,#91a77a)!important;color:#fff!important}
+html[data-stardust-theme="nature-dark"] body .navbtn.active{background:linear-gradient(110deg,#365a40,#536e48)!important;color:#f1f0df!important}
+html[data-stardust-theme="nature-bright"] body .btn.primary{background:linear-gradient(125deg,#66835f,#9aab79)!important;color:#fff!important}
+html[data-stardust-theme="nature-dark"] body .btn.primary{background:linear-gradient(125deg,#496c4b,#7c8955)!important;color:#fff!important}
+html[data-stardust-theme^="nature"] body .path{background:linear-gradient(90deg,#718c61,#a9b77c,#c3a878)!important;box-shadow:none!important}
+html[data-stardust-theme^="nature"] body .task{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
+html[data-stardust-theme^="nature"] body .task.carriedOut{background:color-mix(in srgb,#a65c58 20%,var(--panel2))!important;border-color:#b77b72!important}
+html[data-stardust-theme^="nature"] body .task.carriedOut .taskTitle,
+html[data-stardust-theme^="nature"] body .carryNotice{color:#c9877b!important}
+html[data-stardust-theme^="nature"] body .taskLevelBadge,
+html[data-stardust-theme^="nature"] body .tag{background:color-mix(in srgb,var(--accent) 20%,var(--panel2))!important;color:var(--text)!important}
+html[data-stardust-theme^="nature"] body .calendar button:hover,
+html[data-stardust-theme^="nature"] body .calendar button.selected{background:color-mix(in srgb,var(--accent) 28%,var(--panel2))!important;color:var(--text)!important}
+html[data-stardust-theme^="nature"] body .calendar,
+html[data-stardust-theme^="nature"] body .calendar th,
+html[data-stardust-theme^="nature"] body .calendar td{color:var(--text)}
+html[data-stardust-theme="nature-bright"] body .thoughtGraph,
+html[data-stardust-theme="nature-bright"] body .graphCanvas{background:#e8ebdd!important}
+html[data-stardust-theme="nature-dark"] body .thoughtGraph,
+html[data-stardust-theme="nature-dark"] body .graphCanvas{background:#14271d!important}
+html[data-stardust-theme="cosmic-bright"] body .thoughtGraph,
+html[data-stardust-theme="cosmic-bright"] body .graphCanvas{background:#e6e8f0!important}
+html[data-stardust-theme^="nature"] body .theme-choice{border-color:var(--line)!important}
+html[data-stardust-theme^="nature"] body .theme-choice[aria-pressed="true"]{border-color:var(--accent)!important}
 </style>
 </head>
 <body><div class="stars"></div>
@@ -425,7 +429,7 @@ function taskDeletionKey(day,t){return t?.id!=null?'id:'+String(t.id):legacyTask
 function tasksFor(day){const deletedIds=new Set((data.deletedTaskIds||[]).map(String));data.deletedTaskRefs=data.deletedTaskRefs||[];const deletedRefs=new Set(data.deletedTaskRefs.map(String)),raw=data.tasks[day]||[];/* Legacy deletedTaskKeys contain only task descriptions, not stable IDs. They can match newly recreated active tasks, so they are retained as inert history and never applied to current records. */return raw.filter(t=>!deletedIds.has(String(t?.id??''))&&!deletedRefs.has(String(day)+'|'+String(t?.id??'')))}
 function total(){return data.points||0}
 function monthName(d){return d.toLocaleDateString('ru-RU',{month:'long',year:'numeric'})}
-function renderHome(){let dt=new Date(selectedDay+'T12:00:00');$('#todayLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});$('#selectedDayText').textContent=dt.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let ts=tasksFor(selectedDay),done=ts.filter(t=>t.done).length;$('#tasks').innerHTML=ts.map((t,i)=>`<div class="task ${t.done?'done':''} ${t.carriedOut?'carriedOut':''}"><input type="checkbox" ${t.done?'checked':''} ${t.carriedOut?'disabled':''} data-task="${i}"><div class="taskText"><div class="taskTitle">${esc(t.name)}</div>${t.category?`<button type="button" class="tag taskCategoryBadge" data-category-edit="${i}">${esc(t.category)}</button>`:`<button type="button" class="tag taskCategoryBadge" data-category-edit="${i}">＋ Категория</button>`}<button type="button" class="taskLevelBadge" data-level-edit="${i}">LV ${Math.min(3,Math.max(1,Number(t.level)||1))}</button>${t.carriedOut?'<div class="carryNotice">Не выполнена · перенесена на следующий день</div>':''}</div><button class="taskCarry" data-carry="${i}" title="Перенести на следующий день" ${t.done||t.carriedOut?'disabled':''}>⇢</button><button class="taskToUntimed" data-untimed="${i}" type="button" title="Перенести в безвременные задачи" ${t.done||t.carriedOut?'disabled':''}>↓</button><button class="taskDel" data-del="${i}" aria-label="Удалить">✕</button></div>`).join('');$('#emptyTasks').classList.toggle('hide',ts.length>0);$('#dayProgress').textContent=`${done} / ${ts.length}`;$('#pointsBox').textContent=`✦ ${total()}`;$('#totalPoints').textContent=total();if($('#shopBalance'))$('#shopBalance').textContent=total();$('#pathSteps').innerHTML=ts.map(()=>'<span class="dot"></span>').join('');let pct=ts.length?done/ts.length:0;$('#walker').style.left=`${pct*100}%`;$('#dayStats').innerHTML=ts.length?`${done} из ${ts.length} выполнено<br>${done===ts.length?'✨ День завершён!':''}`:'Добавь задачи, чтобы начать.';renderCalendar();$$('[data-task]').forEach(el=>el.onchange=()=>toggleTask(+el.dataset.task));$$('[data-del]').forEach(el=>el.onclick=()=>deleteTask(+el.dataset.del));$$('[data-carry]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();carryTask(+el.dataset.carry)});$$('[data-untimed]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();moveTaskToUntimed(+el.dataset.untimed)});$$('[data-category-edit],[data-level-edit]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();openTaskEditor('day',+(el.dataset.categoryEdit??el.dataset.levelEdit))});bindTaskSwipe();}
+function renderHome(){let dt=new Date(selectedDay+'T12:00:00');$('#todayLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});$('#selectedDayText').textContent=dt.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let ts=tasksFor(selectedDay),done=ts.filter(t=>t.done).length;$('#tasks').innerHTML=ts.map((t,i)=>`<div class="task ${t.done?'done':''} ${t.carriedOut?'carriedOut':''}"><input type="checkbox" ${t.done?'checked':''} ${t.carriedOut?'disabled':''} data-task="${i}"><div class="taskText"><div class="taskTitle">${esc(t.name)}</div>${t.category?`<button type="button" class="tag taskCategoryBadge" data-category-edit="${i}">${esc(t.category)}</button>`:`<button type="button" class="tag taskCategoryBadge" data-category-edit="${i}">＋ Категория</button>`}<button type="button" class="taskLevelBadge" data-level-edit="${i}">LV ${Math.min(3,Math.max(1,Number(t.level)||1))}</button>${t.carriedOut?'<div class="carryNotice">Не выполнена · перенесена на следующий день</div>':''}</div><button class="taskCarry" data-carry="${i}" title="Перенести на следующий день" ${t.done||t.carriedOut?'disabled':''}>⇢</button><button class="taskToUntimed" data-untimed="${i}" type="button" title="Перенести в безвременные задачи" ${t.done||t.carriedOut?'disabled':''}>↓</button><button class="taskDel" data-del="${i}" aria-label="Удалить">✕</button></div>`).join('');$('#emptyTasks').classList.toggle('hide',ts.length>0);$('#dayProgress').textContent=`${done} / ${ts.length}`;$('#pointsBox').textContent=`${document.documentElement.dataset.stardustTheme?.startsWith('nature')?'❀':'✦'} ${total()}`;$('#totalPoints').textContent=total();if($('#shopBalance'))$('#shopBalance').textContent=total();$('#pathSteps').innerHTML=ts.map(()=>'<span class="dot"></span>').join('');let pct=ts.length?done/ts.length:0;$('#walker').style.left=`${pct*100}%`;$('#dayStats').innerHTML=ts.length?`${done} из ${ts.length} выполнено<br>${done===ts.length?'✨ День завершён!':''}`:'Добавь задачи, чтобы начать.';renderCalendar();$$('[data-task]').forEach(el=>el.onchange=()=>toggleTask(+el.dataset.task));$$('[data-del]').forEach(el=>el.onclick=()=>deleteTask(+el.dataset.del));$$('[data-carry]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();carryTask(+el.dataset.carry)});$$('[data-untimed]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();moveTaskToUntimed(+el.dataset.untimed)});$$('[data-category-edit],[data-level-edit]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();openTaskEditor('day',+(el.dataset.categoryEdit??el.dataset.levelEdit))});bindTaskSwipe();}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function carryTask(i){let ts=tasksFor(selectedDay),t=ts[i];if(!t||t.done||t.carriedOut)return;let d=new Date(selectedDay+'T12:00:00');d.setDate(d.getDate()+1);let next=dateKey(d);const now=Date.now();t.carriedOut=true;t.carriedTo=next;t.updatedAt=now;let moved={...t,id:'task_'+now+'_'+Math.random().toString(36).slice(2),done:false,carriedOut:false,carriedTo:undefined,carriedFrom:selectedDay,updatedAt:now};(data.tasks[next]||(data.tasks[next]=[])).push(moved);save();renderHome();toast('Задача отмечена как невыполненная и перенесена на следующий день.');}
 function bindTaskSwipe(){$$('.task').forEach(el=>{let start=null;el.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,select')){start=null;return}start={x:e.clientX,y:e.clientY,idx:Number(el.querySelector('[data-carry]').dataset.carry)}},{passive:true});el.addEventListener('pointerup',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(dx>65&&Math.abs(dx)>Math.abs(dy)*1.3)carryTask(start.idx);start=null},{passive:true});el.addEventListener('pointercancel',()=>{start=null},{passive:true})})}
@@ -434,8 +438,29 @@ function toggleTask(i){let ts=tasksFor(selectedDay),t=ts[i];if(!t||t.carriedOut)
 function deleteTask(i){let ts=tasksFor(selectedDay),t=ts[i];if(!t)return;data.deletedTaskRefs=data.deletedTaskRefs||[];const ref=String(selectedDay)+'|'+String(t.id??'');if(t.id!=null&&!data.deletedTaskRefs.includes(ref))data.deletedTaskRefs.push(ref);if(t.done){const stored=Number(t.pointsAwarded),earned=Number.isFinite(stored)&&stored>=0?stored:pointsFor(t),completionId=t.completionId||('legacy_'+String(t.id||selectedDay)+'_'+String(t.updatedAt||'done'));recordPointEvent('task-revoke:'+t.id+':'+completionId,-earned);}if(t.templateId){data.deletedRecurringTemplateIds=data.deletedRecurringTemplateIds||[];if(!data.deletedRecurringTemplateIds.includes(String(t.templateId)))data.deletedRecurringTemplateIds.push(String(t.templateId));data.recurringTemplates=(data.recurringTemplates||[]).filter(x=>x.id!==t.templateId);}const raw=data.tasks[selectedDay]||[];const rawIndex=raw.indexOf(t);if(rawIndex>=0)raw.splice(rawIndex,1);if(!raw.length)delete data.tasks[selectedDay];/* Earned daily completion bonuses are permanent; deleting a task must not claw them back. */save();renderHome()}
 function renderCalendar(){let y=calendarDate.getFullYear(),m=calendarDate.getMonth();$('#monthTitle').textContent=monthName(calendarDate);let first=new Date(y,m,1).getDay(),shift=(first+6)%7,days=new Date(y,m+1,0).getDate(),rows=Math.ceil((shift+days)/7);let html='<thead><tr>'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';for(let r=0;r<rows;r++){html+='<tr>';for(let c=0;c<7;c++){let n=r*7+c-shift+1;if(n<1||n>days)html+='<td></td>';else{let k=dateKey(new Date(y,m,n)),cls=[];if(k===selectedDay)cls.push('selected');if(k===today)cls.push('today');if(tasksFor(k).length)cls.push('hasTasks');html+=`<td><button class="${cls.join(' ')}" data-date="${k}">${n}</button></td>`}}html+='</tr>'}$('#calendar').innerHTML=html;$$('[data-date]').forEach(b=>b.onclick=()=>{selectedDay=b.dataset.date;renderHome()})}
 function modal(id,open){$(id).classList.toggle('open',open)}
-let lastPage='home';function showPage(id){let target=$('#'+id);if(!target)return;let oldIndex=pageOrder.indexOf(lastPage),newIndex=pageOrder.indexOf(id),direction=newIndex>=oldIndex?'next':'prev';lastPage=id;target.classList.remove('page-arrive-next','page-arrive-prev');target.classList.add('page-arrive-'+direction);$$('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));if(id==='english')window.restoreReaderScroll?.();let active=$('.navbtn.active');if(active)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});if(id==='english'){wordListCollapsed=true;$('#vocabPanel')?.classList.add('vocabCollapsed');if($('#toggleWordList')){$('#toggleWordList').textContent='Развернуть список слов';$('#toggleWordList').setAttribute('aria-expanded','false')}}if(id==='thoughts'){renderThoughts();renderIdeas();renderGraph()}if(id==='focus')renderFocusStats();if(id==='habits')renderHabits();if(id==='shop')renderWishes()}$$('.navbtn').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-let touchStartX=0,touchStartY=0;const pageOrder=['home','english','focus','habits','shop','thoughts','music'];document.querySelector('main').addEventListener('touchstart',e=>{if(e.touches.length===1){touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY}},{passive:true});document.querySelector('main').addEventListener('touchend',e=>{if(!touchStartX)return;if(e.target.closest('input,textarea,select,button,a,[contenteditable=true],.reader,.futureListsRail,.futureListCard,.futureListModal,.futureListScroll,.task,.habitTableWrap td:not(:first-child),.habitTableWrap th:not(:first-child),[data-swipe-exclude]')){touchStartX=0;return;}let dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;touchStartX=0;if(Math.abs(dx)<75||Math.abs(dx)<Math.abs(dy)*1.25||$('#quizScreen').classList.contains('open')||$('#gameScreen').classList.contains('open'))return;let current=$('.page.active')?.id||'home',i=pageOrder.indexOf(current),next=pageOrder[Math.max(0,Math.min(pageOrder.length-1,i+(dx<0?1:-1)))];if(next!==current)showPage(next)},{passive:true});
+let lastPage='home';function showPage(id){let target=$('#'+id);if(!target)return;let oldIndex=pageOrder.indexOf(lastPage),newIndex=pageOrder.indexOf(id),direction=newIndex>=oldIndex?'next':'prev';lastPage=id;target.classList.remove('page-arrive-next','page-arrive-prev');target.classList.add('page-arrive-'+direction);$$('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));$('.page').forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;const pageMain=document.querySelector('main');if(pageMain)pageMain.scrollTop=0;if(id==='english')window.restoreReaderScroll?.();let active=$('.navbtn.active');if(active)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});if(id==='english'){wordListCollapsed=true;$('#vocabPanel')?.classList.add('vocabCollapsed');if($('#toggleWordList')){$('#toggleWordList').textContent='Развернуть список слов';$('#toggleWordList').setAttribute('aria-expanded','false')}}if(id==='thoughts'){renderThoughts();renderIdeas();renderGraph()}if(id==='focus')renderFocusStats();if(id==='habits')renderHabits();if(id==='shop')renderWishes()}$$('.navbtn').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+const pageOrder=['home','english','focus','habits','shop','thoughts','music'];
+const swipeExcluded='input,textarea,select,button,a,[contenteditable=true],.reader,.futureListsRail,.futureListCard,.futureListModal,.futureListScroll,.task,.habitTableWrap,.thoughtCollections,.modal,.searchOverlay,.ideaDrawerPanel,.moodDrawerBody,.quizScreen,.gameScreen,[data-swipe-exclude]';
+let swipeStart=null;
+const swipeMain=document.querySelector('main');
+if(swipeMain){
+ swipeMain.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1||e.target.closest(swipeExcluded)){swipeStart=null;return}
+  const t=e.touches[0];swipeStart={x:t.clientX,y:t.clientY};
+ },{passive:true});
+ document.addEventListener('touchend',e=>{
+  const start=swipeStart;swipeStart=null;if(!start||e.changedTouches.length!==1)return;
+  if(document.querySelector('.modal.open,.searchOverlay.open,.ideaDrawerPanel.ideaDrawerOpen,.moodDrawerBody.open,.quizScreen.open,.gameScreen.open'))return;
+  if(e.target.closest(swipeExcluded))return;
+  const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;
+  if(Math.abs(dx)<75||Math.abs(dx)<Math.abs(dy)*1.3)return;
+  const current=document.querySelector('.page.active')?.id||'home',i=pageOrder.indexOf(current);
+  if(i<0)return;
+  const next=pageOrder[Math.max(0,Math.min(pageOrder.length-1,i+(dx<0?1:-1)))];
+  if(next!==current)showPage(next);
+ },{passive:true});
+ document.addEventListener('touchcancel',()=>{swipeStart=null},{passive:true});
+}
 $('#prevMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()};$('#nextMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()};
 $('#addTaskBtn').onclick=()=>modal('#taskModal',true);$('#cancelTask').onclick=()=>modal('#taskModal',false);$('#saveTask').onclick=()=>{let n=$('#taskName').value.trim();if(!n)return toast('Напиши название задачи');(data.tasks[selectedDay]||(data.tasks[selectedDay]=[])).push({id:'task_'+Date.now()+'_'+Math.random().toString(36).slice(2),updatedAt:Date.now(),name:n,category:$('#taskCategory').value.trim(),done:false});$('#taskName').value=$('#taskCategory').value='';modal('#taskModal',false);save();renderHome()};
 $('#addWords').onclick=()=>{let lines=$('#wordInput').value.split(/\n/).map(x=>x.trim()).filter(Boolean),added=0;for(let line of lines){let parts=line.split(/\s*(?:—|–|-|:|\t)\s*/);if(parts.length>=2&&parts[0]&&parts[1]){let a=parts[0].trim(),b=parts.slice(1).join(' - ').trim();if(!data.words.some(w=>w.en.toLowerCase()===a.toLowerCase()&&w.ru.toLowerCase()===b.toLowerCase())){data.words.push({en:a,ru:b,updatedAt:Date.now()});added++}}}$('#wordInput').value='';cardIndex=Math.max(0,data.words.length-1);save();renderWords();toast(`Добавлено: ${added}`)};
@@ -951,7 +976,7 @@ renderThoughts();
  bar.querySelector('.shp-prev').onclick=()=>step(-1);bar.querySelector('.shp-next').onclick=()=>step(1);bar.querySelector('.shp-play').onclick=()=>audio.paused?audio.play():audio.pause();bar.querySelector('.shp-close').onclick=()=>{audio.pause();audio.removeAttribute('src');audio.load();activeId=null;paused=true;bar.classList.remove('show');syncRows()};audio.onplay=()=>{paused=false;updateButtons()};audio.onpause=()=>{paused=true;updateButtons()};audio.onended=()=>step(1);
  window.loadMusicTrack=async function(id,knownTrack=null){if(activeId===id)return;await setTrack(id,false,knownTrack)};
  window.playMusicTrack=async function(id){if(activeId===id&& !audio.paused){audio.pause();return}if(activeId===id&&audio.paused){await audio.play();return}await setTrack(id,true)};
- window.renderMusic=async function(){let arr=await musicItems();if(musicShuffleIds)arr=arr.filter(x=>musicShuffleIds.includes(x.id)).sort((a,b)=>musicShuffleIds.indexOf(a.id)-musicShuffleIds.indexOf(b.id));else arr.sort((a,b)=>$('#musicSort')?.value==='asc'?a.added-b.added:b.added-a.added);let q=($('#musicLibrarySearch')?.value||'').trim().toLocaleLowerCase();if(q)arr=arr.filter(x=>[x.title,x.name,x.artist].filter(Boolean).join(' ').toLocaleLowerCase().includes(q));let host=$('#musicList');if(!host)return;playlistIds=arr.filter(x=>x.blob||x.previewUrl).map(x=>x.id);const heading=document.querySelector('#music h2');if(heading)heading.textContent='Перехваченные сигналы · '+arr.length;host.innerHTML=arr.map(x=>`<div class="musicTrack ${x.id===activeId?'active':''}" data-mtrack="${esc(x.id)}"><div class="musicArt" data-mplay="${esc(x.id)}">♫</div><div class="musicMain" data-mplay="${esc(x.id)}"><div class="musicTrackTitle">${esc(displayTitle(x))}</div><div class="musicTrackArtist">${esc(musicArtist(x))}</div></div><div class="musicRight"><span class="musicDuration">${x.id===activeId?'●':''}</span><button class="musicDots" data-mdots="${esc(x.id)}">⋯</button></div><div class="musicInlineControls"><button data-inlineprev="${esc(x.id)}" aria-label="Предыдущая">⏮</button><button class="inlinePlay" data-inlineplay="${esc(x.id)}">${x.id===activeId&&!audio.paused?'Ⅱ':'▶'}</button><button data-inlinenext="${esc(x.id)}" aria-label="Следующая">⏭</button></div></div>`).join('')||'<p class="muted">Песен пока нет.</p>';host.querySelectorAll('[data-mplay]').forEach(b=>b.onclick=()=>playMusicTrack(b.dataset.mplay));host.querySelectorAll('[data-inlineplay]').forEach(b=>b.onclick=()=>playMusicTrack(b.dataset.inlineplay));host.querySelectorAll('[data-inlineprev]').forEach(b=>b.onclick=()=>step(-1));host.querySelectorAll('[data-inlinenext]').forEach(b=>b.onclick=()=>step(1));host.querySelectorAll('[data-mdots]').forEach(b=>b.onclick=e=>{e.stopPropagation();host.querySelectorAll('.musicMenuBox').forEach(m=>m.remove());let row=b.closest('.musicTrack'),menu=document.createElement('div');menu.className='musicMenuBox';menu.innerHTML='<button data-mspeed="1">Скорость · 1×</button><button data-mspeed="1.25">Скорость · 1,25×</button><button data-mspeed="1.5">Скорость · 1,5×</button><button data-mspeed="2">Скорость · 2×</button><button data-mlyrics>Текст песни</button><button data-mdelete>Удалить трек</button>';row.appendChild(menu);menu.querySelectorAll('[data-mspeed]').forEach(m=>m.onclick=()=>{audio.playbackRate=Number(m.dataset.mspeed);menu.remove()});menu.querySelector('[data-mlyrics]').onclick=e=>{e.stopPropagation();menu.remove();if(typeof window.openStardustLyrics==='function')window.openStardustLyrics(x.id)};menu.querySelector('[data-mdelete]').onclick=async()=>{if(!confirm('Удалить этот трек?'))return;let db=await musicDbOpen;await new Promise(res=>{let tx=db.transaction('audio','readwrite');tx.objectStore('audio').delete(x.id);tx.oncomplete=res});if(activeId===x.id)bar.querySelector('.shp-close').click();renderMusic()}});syncRows()};
+ window.renderMusic=async function(){let arr=await musicItems();if(musicShuffleIds)arr=arr.filter(x=>musicShuffleIds.includes(x.id)).sort((a,b)=>musicShuffleIds.indexOf(a.id)-musicShuffleIds.indexOf(b.id));else arr.sort((a,b)=>$('#musicSort')?.value==='asc'?a.added-b.added:b.added-a.added);let q=($('#musicLibrarySearch')?.value||'').trim().toLocaleLowerCase();if(q)arr=arr.filter(x=>[x.title,x.name,x.artist].filter(Boolean).join(' ').toLocaleLowerCase().includes(q));let host=$('#musicList');if(!host)return;playlistIds=arr.filter(x=>x.blob||x.previewUrl).map(x=>x.id);const heading=document.querySelector('#music h2');if(heading)heading.textContent=(document.documentElement.dataset.stardustTheme?.startsWith('nature')?'Звуковая поляна':'Перехваченные сигналы')+' · '+arr.length;host.innerHTML=arr.map(x=>`<div class="musicTrack ${x.id===activeId?'active':''}" data-mtrack="${esc(x.id)}"><div class="musicArt" data-mplay="${esc(x.id)}">♫</div><div class="musicMain" data-mplay="${esc(x.id)}"><div class="musicTrackTitle">${esc(displayTitle(x))}</div><div class="musicTrackArtist">${esc(musicArtist(x))}</div></div><div class="musicRight"><span class="musicDuration">${x.id===activeId?'●':''}</span><button class="musicDots" data-mdots="${esc(x.id)}">⋯</button></div><div class="musicInlineControls"><button data-inlineprev="${esc(x.id)}" aria-label="Предыдущая">⏮</button><button class="inlinePlay" data-inlineplay="${esc(x.id)}">${x.id===activeId&&!audio.paused?'Ⅱ':'▶'}</button><button data-inlinenext="${esc(x.id)}" aria-label="Следующая">⏭</button></div></div>`).join('')||'<p class="muted">Песен пока нет.</p>';host.querySelectorAll('[data-mplay]').forEach(b=>b.onclick=()=>playMusicTrack(b.dataset.mplay));host.querySelectorAll('[data-inlineplay]').forEach(b=>b.onclick=()=>playMusicTrack(b.dataset.inlineplay));host.querySelectorAll('[data-inlineprev]').forEach(b=>b.onclick=()=>step(-1));host.querySelectorAll('[data-inlinenext]').forEach(b=>b.onclick=()=>step(1));host.querySelectorAll('[data-mdots]').forEach(b=>b.onclick=e=>{e.stopPropagation();host.querySelectorAll('.musicMenuBox').forEach(m=>m.remove());let row=b.closest('.musicTrack'),menu=document.createElement('div');menu.className='musicMenuBox';menu.innerHTML='<button data-mspeed="1">Скорость · 1×</button><button data-mspeed="1.25">Скорость · 1,25×</button><button data-mspeed="1.5">Скорость · 1,5×</button><button data-mspeed="2">Скорость · 2×</button><button data-mlyrics>Текст песни</button><button data-mdelete>Удалить трек</button>';row.appendChild(menu);menu.querySelectorAll('[data-mspeed]').forEach(m=>m.onclick=()=>{audio.playbackRate=Number(m.dataset.mspeed);menu.remove()});menu.querySelector('[data-mlyrics]').onclick=e=>{e.stopPropagation();menu.remove();if(typeof window.openStardustLyrics==='function')window.openStardustLyrics(x.id)};menu.querySelector('[data-mdelete]').onclick=async()=>{if(!confirm('Удалить этот трек?'))return;let db=await musicDbOpen;await new Promise(res=>{let tx=db.transaction('audio','readwrite');tx.objectStore('audio').delete(x.id);tx.oncomplete=res});if(activeId===x.id)bar.querySelector('.shp-close').click();renderMusic()}});syncRows()};
  $('#musicLibrarySearch').oninput=()=>renderMusic();
  const oldShuffle=$('#musicShuffle')?.onclick;$('#musicShuffle').onclick=async()=>{let arr=(await musicItems()).filter(x=>x.blob||x.previewUrl);musicShuffleIds=shuffleArray(arr).map(x=>x.id);await renderMusic()};
  const oldSort=$('#musicSort')?.onchange;$('#musicSort').onchange=()=>{musicShuffleIds=null;renderMusic()};
@@ -1782,11 +1807,90 @@ renderFutureLists();
 const key='stardustVisualTheme';
 const allowed=new Set(['cosmic-dark','cosmic-bright','nature-dark','nature-bright']);
 const choices=[...document.querySelectorAll('[data-theme-choice]')];
+
+function applyThemeCopy(theme){
+ const nature=theme.startsWith('nature');
+ const nav={home:['⌂ Главная','⌂ Лесная поляна'],english:['📖 Инопланетный','🌿 Гербарий слов'],focus:['◷ Фокус','◷ Тихая поляна'],habits:['◷ Привычки','🍃 Ритмы природы'],shop:['🛍️ Покупки','🌰 Лесная кладовая'],thoughts:['✎ Мысли','🌱 Лесной дневник'],music:['♫ Звуки космоса','♫ Звуки леса'],stats:['✧ Статистика','🌿 Кольца роста'],projects:['🚀 Проекты','🧭 Лесные маршруты'],settings:['⚙ Настройки','⚙ Настройки']};
+ document.querySelectorAll('.navbtn[data-page]').forEach(b=>{const pair=nav[b.dataset.page];if(pair)b.textContent=pair[nature?1:0]});
+ const set=(selector,cosmic,forest)=>{const el=document.querySelector(selector);if(el)el.textContent=nature?forest:cosmic};
+ set('#home .topline h1','Твоя орбита','Лесная поляна');
+ set('#home .quick .info h2','✦ Повторение слов','🍃 Листья знаний');
+ set('#home .mainPanels .panel .topline h2','Путь к звезде','Лесная тропа');
+ const pathLabels=document.querySelectorAll('#home .pathLabel span');
+ if(pathLabels[0])pathLabels[0].textContent=nature?'Росток':'Начало';
+ if(pathLabels[1])pathLabels[1].textContent=nature?'Цветок':'Звезда';
+ set('#english .topline h1','Английский язык','Словарь лесных открытий');
+ set('#focus .topline h1','Фокус','Тихая поляна');
+ set('#focus .panel h2','Фоновый звук','Звуки вокруг');
+ set('#habits .topline h1','Привычки','Ритмы природы');
+ set('#shop .topline h1','Покупки','Лесная кладовая');
+ set('#shop .panel h2','Добавить желание','Добавить в кладовую');
+ const balanceLabel=document.querySelector('#shopBalance')?.parentElement?.querySelector('.muted');
+ if(balanceLabel)balanceLabel.textContent=nature?'баллов роста':'звёздных баллов';
+ set('#thoughts .topline h1','Мысли','Лесной дневник');
+ set('#thoughts .grid2 .panel:first-child h2','Новая запись','Новая заметка');
+ set('#thoughts .grid2 .panel:nth-child(2) h2','Идеи','Зёрна идей');
+ set('#thoughts > .panel h2','Записи','Листья дневника');
+ set('#thoughts #openThoughtGraph','Открыть','Открыть карту');
+ set('#thoughts .thoughtGraphModal h2','Карта связей','Корни мыслей');
+ set('#thoughts .panel:last-of-type h2','Анализ записей','Годовые кольца');
+ set('#music .topline h1','♫ Звуки космоса','♫ Звуки леса');
+ set('#music .panel > h2','Перехваченные сигналы','Звуковая поляна');
+ set('#musicAddOpen','＋ Добавить сигнал','＋ Добавить звук');
+ set('#musicShuffle','⤨ Перемешать','⤨ Случайная прогулка');
+ set('#musicDeduplicate','Удалить копии','Убрать повторы');
+ const search=document.querySelector('#musicLibrarySearch');
+ if(search)search.placeholder=nature?'Поиск мелодии или исполнителя…':'Поиск песни по названию или исполнителю…';
+ set('#stats .topline h1','✧ Статистика','🌿 Кольца роста');
+ set('#stats .panel h2','Активность за последние 14 дней','Следы за последние 14 дней');
+ set('#projects .topline h1','🚀 Проекты','🧭 Лесные маршруты');
+ set('#projects .panel h2','Новый проект','Новый маршрут');
+ const stage=document.querySelector('#projectStage');if(stage)stage.placeholder=nature?'Первый шаг по тропе':'Первый этап';
+ set('#settings .topline h1','⚙ Настройки Stardust','⚙ Настройки Stardust');
+ set('.themeSettingsPanel h2','Оформление','Атмосфера');
+ const starsButton=document.querySelector('#starsToggle');
+ if(starsButton)starsButton.textContent=nature?'❀ Лесной декор':'✦ Звёздный фон';
+}
+
+const themeDetailStyle=document.createElement('style');
+themeDetailStyle.textContent=`
+ html[data-stardust-theme^="nature"] body .panel h2:after{content:" ❀"!important;color:var(--accent2)!important;text-shadow:none!important}
+ html[data-stardust-theme^="nature"] body #starsToggle{display:none!important}
+ html[data-stardust-theme^="nature"] body .thoughtTag,html[data-stardust-theme^="nature"] body .tag,html[data-stardust-theme^="nature"] body .taskLevelBadge{background:#315c43!important;color:#e5f0d8!important;border-color:#86a879!important}
+ html[data-stardust-theme="nature-bright"] body .thoughtTag,html[data-stardust-theme="nature-bright"] body .tag,html[data-stardust-theme="nature-bright"] body .taskLevelBadge{background:#e0ead7!important;color:#365b3d!important;border-color:#a4bc91!important}
+ html[data-stardust-theme^="nature"] body .musicArt{background:linear-gradient(145deg,#315d45,#8d9f69)!important;color:#f2f4df!important;box-shadow:inset 0 0 0 1px #d1e1b333}
+ html[data-stardust-theme="nature-bright"] body .musicArt{background:linear-gradient(145deg,#dce9d2,#9fb98e)!important;color:#35563a!important}
+ html[data-stardust-theme^="nature"] body .musicTrack.active{background:#284b39!important}
+ html[data-stardust-theme="nature-bright"] body .musicTrack.active{background:#e2ead9!important}
+ html[data-stardust-theme^="nature"] body .musicInlineControls button,html[data-stardust-theme^="nature"] body .musicDots,html[data-stardust-theme^="nature"] body #stardustHeaderPlayer button{color:var(--accent)!important}
+ html[data-stardust-theme^="nature"] body #stardustHeaderPlayer{background:var(--panel2)!important;border-color:var(--line)!important}
+ html[data-stardust-theme^="nature"] body #stardustHeaderPlayer .shp-play{background:var(--panel)!important}
+ html[data-stardust-theme^="nature"] body .musicMenuBox,html[data-stardust-theme^="nature"] body .musicMenuBox button{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
+ html[data-stardust-theme^="nature"] body .ideaDrawerToggle{background:linear-gradient(160deg,#315d45,#203d30)!important;border-color:#9bb98a!important;color:#f0f3df!important}
+ html[data-stardust-theme^="nature"] body .ideaDrawerPanel{background:var(--panel2)!important;border-color:var(--line)!important}
+ html[data-stardust-theme^="nature"] body .ideaDrawerPanel .ideaRow input[type=checkbox]{accent-color:var(--accent)!important}
+ html[data-stardust-theme^="nature"] body .flashface.back{background:#315b43!important;color:#f1f3e5!important}
+ html[data-stardust-theme="nature-bright"] body .flashface.back{background:#dce9d3!important;color:#294a31!important}
+ html[data-stardust-theme^="nature"] body .gameTile.selected,html[data-stardust-theme^="nature"] body .answer:hover{background:#315b43!important;border-color:#a9c58f!important}
+ html[data-stardust-theme="nature-bright"] body .gameTile.selected,html[data-stardust-theme="nature-bright"] body .answer:hover{background:#dcebd8!important;border-color:#8baa7d!important}
+ html[data-stardust-theme^="nature"] body .calendar button.selected{background:#52734d!important;color:#fff!important}
+ html[data-stardust-theme^="nature"] body .focusDel{background:#496447!important;color:#f1f3df!important}
+ html[data-stardust-theme^="nature"] body .soundRow button.active{background:#315b43!important;border-color:#a9c58f!important;color:#fff!important}
+ html[data-stardust-theme^="nature"] body .cosmicComet{display:none!important}
+ html[data-stardust-theme^="nature"] body .path{background:linear-gradient(90deg,#66885c,#a9bd7a,#78996a)!important;box-shadow:0 0 9px #8ba87855!important}
+ html[data-stardust-theme^="nature"] body .path .dot{background:#b4c992!important;box-shadow:0 0 6px #b4c99288!important}
+ html[data-stardust-theme^="nature"] body #pointsBox{color:var(--accent)!important}
+ html[data-stardust-theme^="nature"] body .stat,html[data-stardust-theme^="nature"] body .thoughtEntry{border-color:var(--line)!important}
+`;
+document.head.appendChild(themeDetailStyle);
+
 const isStandalone=Boolean(window.matchMedia?.('(display-mode: standalone)').matches||window.navigator.standalone===true);
 if(isStandalone)document.body.classList.add('stardust-standalone');
 function applyTheme(name,save=true){
  const theme=allowed.has(name)?name:'cosmic-dark';
+ document.documentElement.dataset.stardustTheme=theme;
  document.body.dataset.stardustTheme=theme;
+ applyThemeCopy(theme);
  choices.forEach(button=>{
   const active=button.dataset.themeChoice===theme;
   button.setAttribute('aria-pressed',String(active));
