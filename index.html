@@ -1355,7 +1355,7 @@ if(blogHead){new MutationObserver(addBlogEditButton).observe(blogHead,{childList
 /* Thoughts categories: collapse all and persistent drag ordering */
 const categories=qSel('.thoughtCollections');let allCollapsed=false;
 if(categories){
-const controls=document.createElement('div');controls.className='thoughtControls';controls.innerHTML='<button class="btn subtle fit" id="collapseAllThoughts">Свернуть всё</button>';categories.insertAdjacentElement('afterend',controls);
+const controls=document.createElement('div');controls.className='thoughtControls';controls.style.margin='0';controls.style.flex='0 0 auto';controls.style.justifyContent='flex-start';controls.innerHTML='<button class="btn subtle fit" id="collapseAllThoughts">Свернуть всё</button>';const recordsHeading=categories.parentElement.querySelector('h2');if(recordsHeading)recordsHeading.insertAdjacentElement('afterend',controls);else categories.insertAdjacentElement('beforebegin',controls);
 const collapseBtn=qSel('#collapseAllThoughts');
 const setCollapsed=v=>{allCollapsed=v;qSel('#thoughtList')?.classList.toggle('hide',v);collapseBtn.textContent=v?'Развернуть записи':'Свернуть всё'};
 collapseBtn.onclick=()=>setCollapsed(!allCollapsed);
