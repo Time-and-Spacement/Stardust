@@ -10,8 +10,9 @@
 <title>Stardust — личное пространство</title>
 <script>
 /* Apply the saved website theme before the first paint. */
-(()=>{let theme='cosmic-dark';try{const standalone=Boolean((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);if(!standalone){const saved=localStorage.getItem('stardustVisualTheme');if(['cosmic-dark','cosmic-bright','nature-dark','nature-bright'].includes(saved))theme=saved}}catch{}document.documentElement.dataset.stardustTheme=theme})();
+(()=>{let theme='cosmic-dark';try{const standalone=Boolean((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);if(!standalone){const saved=localStorage.getItem('stardustVisualTheme');if(['cosmic-dark','cosmic-bright','nature-dark','nature-bright'].includes(saved))theme=saved}}catch{}document.documentElement.dataset.stardustTheme=theme;document.documentElement.classList.add('stardust-theme-pending')})();
 </script>
+<style>html.stardust-theme-pending body{visibility:hidden!important}</style>
 <style>
 :root{--bg:#080b18;--panel:rgba(20,26,49,.88);--panel2:rgba(28,35,62,.92);--text:#e9edff;--muted:#a7b1d0;--accent:#b7a4ff;--accent2:#8ad9e8;--line:#64709a}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable="true"],.reader{ -webkit-user-select:text;user-select:text;-webkit-touch-callout:default}body{margin:0;color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);min-height:100vh}
@@ -439,7 +440,7 @@ function deleteTask(i){let ts=tasksFor(selectedDay),t=ts[i];if(!t)return;data.de
 function renderCalendar(){let y=calendarDate.getFullYear(),m=calendarDate.getMonth();$('#monthTitle').textContent=monthName(calendarDate);let first=new Date(y,m,1).getDay(),shift=(first+6)%7,days=new Date(y,m+1,0).getDate(),rows=Math.ceil((shift+days)/7);let html='<thead><tr>'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';for(let r=0;r<rows;r++){html+='<tr>';for(let c=0;c<7;c++){let n=r*7+c-shift+1;if(n<1||n>days)html+='<td></td>';else{let k=dateKey(new Date(y,m,n)),cls=[];if(k===selectedDay)cls.push('selected');if(k===today)cls.push('today');if(tasksFor(k).length)cls.push('hasTasks');html+=`<td><button class="${cls.join(' ')}" data-date="${k}">${n}</button></td>`}}html+='</tr>'}$('#calendar').innerHTML=html;$$('[data-date]').forEach(b=>b.onclick=()=>{selectedDay=b.dataset.date;renderHome()})}
 function modal(id,open){$(id).classList.toggle('open',open)}
 let lastPage='home';function showPage(id){let target=$('#'+id);if(!target)return;let oldIndex=pageOrder.indexOf(lastPage),newIndex=pageOrder.indexOf(id),direction=newIndex>=oldIndex?'next':'prev';lastPage=id;target.classList.remove('page-arrive-next','page-arrive-prev');target.classList.add('page-arrive-'+direction);$$('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));$('.page').forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;const pageMain=document.querySelector('main');if(pageMain)pageMain.scrollTop=0;if(id==='english')window.restoreReaderScroll?.();let active=$('.navbtn.active');if(active)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});if(id==='english'){wordListCollapsed=true;$('#vocabPanel')?.classList.add('vocabCollapsed');if($('#toggleWordList')){$('#toggleWordList').textContent='Развернуть список слов';$('#toggleWordList').setAttribute('aria-expanded','false')}}if(id==='thoughts'){renderThoughts();renderIdeas();renderGraph()}if(id==='focus')renderFocusStats();if(id==='habits')renderHabits();if(id==='shop')renderWishes()}$$('.navbtn').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-const pageOrder=['home','english','focus','habits','shop','thoughts','music'];
+const pageOrder=Array.from(document.querySelectorAll('.navbtn[data-page]'),b=>b.dataset.page);
 const swipeExcluded='input,textarea,select,button,a,[contenteditable=true],.reader,.futureListsRail,.futureListCard,.futureListModal,.futureListScroll,.task,.habitTableWrap,.thoughtCollections,.modal,.searchOverlay,.ideaDrawerPanel,.moodDrawerBody,.quizScreen,.gameScreen,[data-swipe-exclude]';
 let swipeStart=null;
 const swipeMain=document.querySelector('main');
@@ -666,7 +667,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 (()=>{
  const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
  let cal=new Date();cal.setDate(1);let projects=()=>data.projects||(data.projects=[]);
- const oldShow=window.showPage;const extraPages=['calendar','stats','projects','settings'];pageOrder.push(...extraPages);
+ const oldShow=window.showPage;const extraPages=['calendar','stats','projects','settings'];
  window.showPage=function(id){oldShow(id);if(extraPages.includes(id)){if(id==='calendar')renderExtraCal();if(id==='stats')renderStats();if(id==='projects')renderProjects()}};
  $$('.navbtn').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
  function dayKey(d){return d.toISOString().slice(0,10)}
@@ -885,7 +886,7 @@ const focusHost=$('#dailyFocus');if(focusHost){const observer=new MutationObserv
  .starCelebration.blackhole .bhflare{position:absolute;left:50%;top:50%;width:68%;height:26%;transform:translate(-50%,-50%) rotate(-13deg);border-radius:50%;border-top:2px solid #fff1cf;border-bottom:1px solid #ffad69;filter:blur(5px);opacity:.75;z-index:2;}
  /* Integrated cosmic accents in interface components, not a wallpaper overlay */
  .panel{background-image:radial-gradient(circle at 96% 4%,#a99aff0b 0 1px,transparent 2px),radial-gradient(circle at 91% 9%,#8bdcf00a 0 1px,transparent 2px)!important;}
- .panel h2:after{content:' ✧';font-size:.72em;color:#a9a5e8;opacity:.72;text-shadow:0 0 9px #a99aff88;}
+ html[data-stardust-theme^="cosmic"] .panel h2:after{content:' ✧';font-size:.72em;color:var(--accent);opacity:.72;text-shadow:0 0 9px currentColor;}html[data-stardust-theme^="nature"] .panel h2:after{content:' ❀';font-size:.72em;color:var(--accent2);opacity:.85;text-shadow:none;}
  .btn:not(.navbtn){background-image:linear-gradient(135deg,#ffffff08,transparent 58%);}
  .modal .panel,.thoughtGraphModal .graphModalPanel{background-image:radial-gradient(circle at 96% 4%,#a99aff12 0 1px,transparent 2px),linear-gradient(145deg,#ffffff05,transparent 55%)!important;}
  .input:focus,textarea:focus,select:focus{border-color:#9f9aff88!important;box-shadow:0 0 0 2px #9288ff18,0 0 18px #8175df22,inset 0 2px 8px #0003!important;}
@@ -1870,6 +1871,12 @@ function applyThemeCopy(theme){
 const themeDetailStyle=document.createElement('style');
 themeDetailStyle.textContent=`
  html[data-stardust-theme^="nature"] body .panel h2:after{content:" ❀"!important;color:var(--accent2)!important;text-shadow:none!important}
+ html[data-stardust-theme^="nature"] body .btn:not(.navbtn),html[data-stardust-theme^="nature"] body .navbtn.active{border-color:var(--line)!important}
+ html[data-stardust-theme^="nature"] body .btn.primary{background:linear-gradient(130deg,#527b55,#78966a)!important;color:#fff!important}
+ html[data-stardust-theme^="nature"] body .btn.subtle,html[data-stardust-theme^="nature"] body .navbtn.active{background:var(--panel2)!important;color:var(--text)!important}
+ html[data-stardust-theme^="nature"] body .input:focus,html[data-stardust-theme^="nature"] body textarea:focus,html[data-stardust-theme^="nature"] body select:focus{outline-color:var(--accent)!important;border-color:var(--accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent)!important}
+ html[data-stardust-theme^="nature"] body .musicInlineControls button,html[data-stardust-theme^="nature"] body .musicDots,html[data-stardust-theme^="nature"] body #stardustHeaderPlayer button{color:var(--text)!important}
+ html[data-stardust-theme^="nature"] body .musicArt,html[data-stardust-theme^="nature"] body .musicTrack.active{border-color:var(--line)!important}
  html[data-stardust-theme^="nature"] body #starsToggle{display:none!important}
  html[data-stardust-theme^="nature"] body .thoughtTag,html[data-stardust-theme^="nature"] body .tag,html[data-stardust-theme^="nature"] body .taskLevelBadge{background:#315c43!important;color:#e5f0d8!important;border-color:#86a879!important}
  html[data-stardust-theme="nature-bright"] body .thoughtTag,html[data-stardust-theme="nature-bright"] body .tag,html[data-stardust-theme="nature-bright"] body .taskLevelBadge{background:#e0ead7!important;color:#365b3d!important;border-color:#a4bc91!important}
@@ -1929,6 +1936,7 @@ function applyTheme(name,save=true){
 let initial='cosmic-dark';
 if(!isStandalone){try{const stored=localStorage.getItem(key);if(allowed.has(stored))initial=stored}catch(error){console.warn('Не удалось прочитать оформление Stardust',error)}}
 applyTheme(initial,false);
+document.documentElement.classList.remove('stardust-theme-pending');
 if(!isStandalone)choices.forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice,true)));
 const stars=document.querySelector('.stars');
 const starsButton=document.querySelector('#starsToggle');
