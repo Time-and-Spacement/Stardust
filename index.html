@@ -2174,16 +2174,16 @@ function applyThemeCopy(theme){
   settings:['⚙ Настройки','⚙ Настройки']
  };
  const navHints={
-  home:['планируй день','планируй день'],
-  english:['исследуй язык','собирай слова'],
-  focus:['держи курс','найди спокойствие'],
-  habits:['держи ритм','поддерживай рост'],
-  shop:['собирай награды','собирай желания'],
-  thoughts:['записывай открытия','сохраняй наблюдения'],
-  music:['слушай сигналы','слушай природу'],
-  stats:['изучай свой путь','наблюдай за ростом'],
-  projects:['планируй экспедиции','прокладывай маршруты'],
-  settings:['меняй оформление','меняй оформление']
+  home:['планировщик задач на день','планировщик задач на день'],
+  english:['изучение слов и чтение','изучение слов и чтение'],
+  focus:['таймер и учёт занятий','таймер и учёт занятий'],
+  habits:['отслеживание привычек','отслеживание привычек'],
+  shop:['награды за достижения','награды за достижения'],
+  thoughts:['заметки, цитаты и идеи','заметки, цитаты и идеи'],
+  music:['личная музыкальная библиотека','личная музыкальная библиотека'],
+  stats:['статистика активности','статистика активности'],
+  projects:['планирование больших целей','планирование больших целей'],
+  settings:['настройки приложения','настройки приложения']
  };
  document.querySelectorAll('.navbtn[data-page]').forEach(button=>{
   const pair=nav[button.dataset.page];
@@ -2222,25 +2222,25 @@ function applyThemeCopy(theme){
  const shopPointsLabel=document.querySelector('#shopBalance')?.parentElement?.querySelector('.muted');
  if(shopPointsLabel)shopPointsLabel.textContent=nature?'баллов роста':'звёздных баллов';
  set('#english .topline h1','Инопланетный','Лесной словарь');
- set('#english .topline .muted','Слова и чтение в пути','Слова и чтение на поляне');
+ set('#english .topline .muted','Слова и чтение','Слова и чтение');
  set('#english .grid2 .panel:first-child h2','Собрать словарный запас','Собрать слова');
  set('#english .grid2 .panel:nth-child(2) h2','Карточки памяти','Листочки слов');
  set('#english .vocabPanel h2','Бортовой словарь','Словарь леса');
  set('#english .panel:nth-of-type(4) h2','Тренировки памяти','Игры на поляне');
  set('#english .readerPanel h2','Чтение материалов','Чтение находок');
  set('#focus .topline h1','Станция фокуса','Тихая поляна');
- set('#focus .topline .muted','Время для выбранной миссии','Время для спокойного занятия');
+ set('#focus .topline .muted','Время для твоего занятия','Время для твоего занятия');
  set('#focus .panel h2','Фоновый сигнал','Звуки вокруг');
  set('#focus .grid2 .panel:first-child h2','Сеансы за день','Сегодня на поляне');
  set('#focus .grid2 .panel:nth-child(2) h2','Журнал сеансов','Хронология');
  set('#habits .topline h1','Орбиты привычек','Ритмы природы');
- set('#habits .topline .muted','Неделя · +5 баллов за полный цикл привычки','Неделя · +5 баллов за полный цикл привычки');
+ set('#habits .topline .muted','Неделя · +5 баллов за полностью выполненную привычку','Неделя · +5 баллов за полностью выполненную привычку');
  set('#habits #toggleHabitHistory','История прошлых циклов','Прошлые сезоны');
  set('#shop .topline h1','Космический магазин','Лесная кладовая');
- set('#shop .topline .muted','Награды за пройденные этапы','Награды за достижения');
+ set('#shop .topline .muted','Награды за достижения','Награды за достижения');
  set('#shop .panel h2','Добавить желание на орбиту','Добавить желание в кладовую');
  set('#thoughts .topline h1','Бортовой журнал','Лесной дневник');
- set('#thoughts .topline .muted','Личные наблюдения и открытия','Личные наблюдения и заметки');
+ set('#thoughts .topline .muted','Твоё личное пространство','Твоё личное пространство');
  set('#thoughts .grid2 .panel:first-child h2','Новая запись в журнале','Новая заметка');
  set('#thoughts .grid2 .panel:nth-child(2) h2','Зёрна идей','Зёрна идей');
  set('#thoughts > .panel h2','Записи журнала','Листья дневника');
@@ -2248,12 +2248,12 @@ function applyThemeCopy(theme){
  set('#thoughts .thoughtGraphModal h2','Карта созвездий мыслей','Корни мыслей');
  set('#thoughts > .panel:nth-of-type(5) h2','Анализ журнала','Годовые кольца');
  set('#stats .topline h1','Навигация прогресса','Кольца роста');
- set('#stats .topline .muted','Обзор пройденного пути','Обзор природного ритма');
+ set('#stats .topline .muted','Обзор твоего пути','Обзор твоего пути');
  set('#stats .panel h2','Активность за последние 14 дней','Следы за последние 14 дней');
  const statsThoughtHeading=document.querySelector('#statsThoughts')?.parentElement?.querySelector('h2');
  if(statsThoughtHeading)statsThoughtHeading.textContent=nature?'Твои лесные заметки':'Созвездия мыслей';
  set('#projects .topline h1','Космические экспедиции','Лесные маршруты');
- set('#projects .topline + .panel p','Большие экспедиции из небольших этапов','Длинные маршруты из маленьких шагов');
+ set('#projects .topline + .panel p','Большие цели по маленьким этапам','Большие цели по маленьким этапам');
  set('#projects .panel h2','Новая экспедиция','Новый маршрут');
  const stage=document.querySelector('#projectStage');
  if(stage)stage.placeholder=nature?'Первый шаг по тропе':'Первый этап экспедиции';
