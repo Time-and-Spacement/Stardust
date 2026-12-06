@@ -1128,6 +1128,19 @@ renderThoughts();
  renderThoughts=function(){if(data.thoughts)data.thoughts.forEach(t=>{if(t.collection==='Мой блог — специальная')t.collection=BLOG});prevRender();let host=$('#thoughtList');if(!host)return;if(thoughtFilter===BLOG){host.innerHTML=`<div style="text-align:center;padding:12px"><button class="btn primary" id="openMyBlog">Открыть дневник</button><div class="muted" style="margin-top:6px;font-size:12px">Записи листаются от новых к старым</div></div>`;$('#openMyBlog').onclick=openBlog;}};
  // Category select and tab interaction opens the journal reader; form remains available for creating entries.
  let listButtons=$('.thoughtCollections');listButtons?.addEventListener('click',e=>{let b=e.target.closest('[data-thfilter]');if(b&&b.dataset.thfilter===BLOG){thoughtFilter=BLOG;renderThoughts();}});
+ // Robust delegated handlers: category and journal buttons survive list re-renders.
+ document.addEventListener('click',function(e){
+  const category=e.target.closest?.('[data-thfilter]');
+  if(category&&category.dataset.thfilter===BLOG){
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   thoughtFilter=BLOG;renderThoughts();return;
+  }
+  if(e.target.closest?.('#openMyBlog')){
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   openBlog();return;
+  }
+ },true);
+ window.openStardustBlog=openBlog;
  // Ensure startup visibility reflects category selection
  select?.addEventListener('change',toggleBlogMedia);
 })();
