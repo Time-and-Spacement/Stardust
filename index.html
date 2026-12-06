@@ -2161,62 +2161,110 @@ const choices=[...document.querySelectorAll('[data-theme-choice]')];
 
 function applyThemeCopy(theme){
  const nature=theme.startsWith('nature');
- const nav={home:['⌂ Главная','⌂ Лесная поляна'],english:['📖 Инопланетный','🌿 Язык леса'],focus:['◷ Фокус','◷ Тихая поляна'],habits:['◷ Привычки','🍃 Ритмы природы'],shop:['🛍️ Покупки','🌰 Лесная кладовая'],thoughts:['✎ Мысли','🌱 Лесной дневник'],music:['♫ Звуки космоса','♫ Звуки леса'],stats:['✧ Статистика','🌿 Состояние природы'],projects:['🚀 Проекты','🧭 Лесные маршруты'],settings:['⚙ Настройки','⚙ Настройки']};
- const navHints={home:'планируй день',english:'изучай языки',focus:'сосредоточься',habits:'следи за привычками',shop:'сохраняй покупки',thoughts:'пиши мысли',music:'слушай музыку',stats:'наблюдай за прогрессом',projects:'веди проекты',settings:'меняй оформление'};
- document.querySelectorAll('.navbtn[data-page]').forEach(b=>{const pair=nav[b.dataset.page];if(pair){b.replaceChildren();const title=document.createElement('span');title.className='navbtn-title';title.textContent=pair[nature?1:0];const hint=document.createElement('span');hint.className='navbtn-hint';hint.textContent='('+navHints[b.dataset.page]+')';b.append(title,hint)}});
- const set=(selector,cosmic,forest)=>{const el=document.querySelector(selector);if(el)el.textContent=nature?forest:cosmic};
+ const nav={
+  home:['⌂ Главная','⌂ Лесная поляна'],
+  english:['📡 Языковая экспедиция','🌿 Лесной словарь'],
+  focus:['◷ Станция фокуса','◷ Тихая поляна'],
+  habits:['✧ Орбиты привычек','🍃 Ритмы природы'],
+  shop:['🛍️ Космический магазин','🌰 Лесная кладовая'],
+  thoughts:['✎ Бортовой журнал','🌱 Лесной дневник'],
+  music:['♫ Звуки космоса','♫ Звуки леса'],
+  stats:['✧ Навигация прогресса','🌿 Кольца роста'],
+  projects:['🚀 Экспедиции','🧭 Лесные маршруты'],
+  settings:['⚙ Настройки','⚙ Настройки']
+ };
+ const navHints={
+  home:['планируй день','планируй день'],
+  english:['исследуй язык','собирай слова'],
+  focus:['держи курс','найди спокойствие'],
+  habits:['держи ритм','поддерживай рост'],
+  shop:['собирай награды','собирай желания'],
+  thoughts:['записывай открытия','сохраняй наблюдения'],
+  music:['слушай сигналы','слушай природу'],
+  stats:['изучай свой путь','наблюдай за ростом'],
+  projects:['планируй экспедиции','прокладывай маршруты'],
+  settings:['меняй оформление','меняй оформление']
+ };
+ document.querySelectorAll('.navbtn[data-page]').forEach(button=>{
+  const pair=nav[button.dataset.page];
+  if(!pair)return;
+  button.replaceChildren();
+  const title=document.createElement('span');title.className='navbtn-title';title.textContent=pair[nature?1:0];
+  const hint=document.createElement('span');hint.className='navbtn-hint';hint.textContent='('+navHints[button.dataset.page][nature?1:0]+')';
+  button.append(title,hint);
+ });
+ const set=(selector,cosmic,forest)=>{
+  const element=document.querySelector(selector);
+  if(element)element.textContent=nature?forest:cosmic;
+ };
  set('#home .topline h1','Твоя орбита','Лесная поляна');
- const smallnote=document.querySelector('.smallnote');if(smallnote)smallnote.innerHTML=nature?'Твоё пространство<br>для маленьких шагов ❀':'Твоё пространство<br>для маленьких шагов ✦';
+ const smallnote=document.querySelector('.smallnote');
+ if(smallnote)smallnote.innerHTML=nature?'Твоё пространство<br>для маленьких шагов ❀':'Твоё пространство<br>для маленьких шагов ✦';
  const quickTitle=document.querySelector('#home .quick .info h2');
- if(quickTitle){quickTitle.textContent=nature?'🌿 Тест на знание леса':'✦ Повторение слов';if(nature){const hint=document.createElement('small');hint.className='forestQuizHint';hint.textContent='(быстрое повторение слов)';quickTitle.appendChild(hint)}}
+ if(quickTitle){
+  quickTitle.textContent=nature?'🌿 Лесная проверка слов':'✦ Словарный сигнал';
+  if(nature){const hint=document.createElement('small');hint.className='forestQuizHint';hint.textContent='(повторение изученных слов)';quickTitle.appendChild(hint)}
+ }
  set('#home .mainPanels .panel .topline h2','Путь к звезде','Лесная тропа');
  const pathLabels=document.querySelectorAll('#home .pathLabel span');
- if(pathLabels[0])pathLabels[0].textContent=nature?'Росток':'Начало';
+ if(pathLabels[0])pathLabels[0].textContent=nature?'Росток':'Стартовая орбита';
  if(pathLabels[1])pathLabels[1].textContent=nature?'Цветок':'Звезда';
- set('#english .topline h1','Английский язык','Лесной словарь');
- set('#english .grid2 .panel:first-child h2','Добавить слова','Собрать слова');
- set('#english .grid2 .panel:nth-child(2) h2','Карточки','Листочки слов');
- set('#english .vocabPanel h2','Мой словарь','Язык леса');
- set('#english .panel:nth-of-type(4) h2','Игры для запоминания','Игры на поляне');
- set('#english .readerPanel h2','Чтение текста','Чтение находок');
- set('#home .mainPanels .panel:nth-child(2) .topline h2','Задачи','Дела на день');
- set('#home #addTaskBtn','＋ Добавить','＋ Добавить дело');
- set('#taskModal h2','Новая задача','Новое дело');
- set('#saveTask','Сохранить','Сохранить дело');
- set('#taskEditModal h2','Изменить задачу','Изменить дело');
- set('#focus .grid2 .panel:first-child h2','За день','Сегодня');
- set('#focus .grid2 .panel:nth-child(2) h2','Сводка','Хронология');
- set('#habits #toggleHabitHistory','История прошлых недель','Прошлые сезоны');
- set('#stats > .panel:nth-of-type(4) h2','Твои категории мыслей','Твои лесные заметки');
- set('#projects .topline + .panel p','Большие цели по маленьким этапам','Длинные маршруты из маленьких шагов');
- set('#focus .topline h1','Фокус','Тихая поляна');
- set('#focus .panel h2','Фоновый звук','Звуки вокруг');
- set('#habits .topline h1','Привычки','Ритмы природы');
- set('#shop .topline h1','Покупки','Лесная кладовая');
- set('#shop .panel h2','Добавить желание','Добавить в кладовую');
- const balanceLabel=document.querySelector('#shopBalance')?.parentElement?.querySelector('.muted');
- if(balanceLabel)balanceLabel.textContent=nature?'баллов роста':'звёздных баллов';
- set('#thoughts .topline h1','Мысли','Лесной дневник');
- set('#thoughts .grid2 .panel:first-child h2','Новая запись','Новая заметка');
- set('#thoughts .grid2 .panel:nth-child(2) h2','Идеи','Зёрна идей');
- set('#thoughts > .panel h2','Записи','Листья дневника');
- set('#thoughts #openThoughtGraph','Открыть','Открыть карту');
- set('#thoughts .thoughtGraphModal h2','Карта связей','Корни мыслей');
- set('#thoughts > .panel:nth-of-type(5) h2','Анализ записей','Годовые кольца');
+ set('#home .mainPanels .panel:nth-child(2) .topline h2','Миссии на сегодня','Дела на поляне');
+ set('#home #addTaskBtn','＋ Добавить миссию','＋ Добавить дело');
+ set('#untimedHead h2','Задачи вне орбиты','Дела без срока');
+ set('.futureListsHead h2','Следующие экспедиции','На лесном горизонте');
+ set('#futureListCreate','＋ Новый маршрут','＋ Новый список');
+ set('#home .sidePanels .panel h2','Звёздный запас','Запас баллов роста');
+ const homeSideHeadings=document.querySelectorAll('#home .sidePanels .panel h2');
+ if(homeSideHeadings[1])homeSideHeadings[1].textContent=nature?'Сегодня на поляне':'Сводка дня';
+ const totalPointsLabel=document.querySelector('#totalPoints')?.parentElement?.querySelector('.muted');
+ if(totalPointsLabel)totalPointsLabel.textContent=nature?'всего баллов роста':'всего звёздных баллов';
+ const shopPointsLabel=document.querySelector('#shopBalance')?.parentElement?.querySelector('.muted');
+ if(shopPointsLabel)shopPointsLabel.textContent=nature?'баллов роста':'звёздных баллов';
+ set('#english .topline h1','Языковая экспедиция','Лесной словарь');
+ set('#english .topline .muted','Слова и чтение в пути','Слова и чтение на поляне');
+ set('#english .grid2 .panel:first-child h2','Собрать словарный запас','Собрать слова');
+ set('#english .grid2 .panel:nth-child(2) h2','Карточки памяти','Листочки слов');
+ set('#english .vocabPanel h2','Бортовой словарь','Словарь леса');
+ set('#english .panel:nth-of-type(4) h2','Тренировки памяти','Игры на поляне');
+ set('#english .readerPanel h2','Чтение материалов','Чтение находок');
+ set('#focus .topline h1','Станция фокуса','Тихая поляна');
+ set('#focus .topline .muted','Время для выбранной миссии','Время для спокойного занятия');
+ set('#focus .panel h2','Фоновый сигнал','Звуки вокруг');
+ set('#focus .grid2 .panel:first-child h2','Сеансы за день','Сегодня на поляне');
+ set('#focus .grid2 .panel:nth-child(2) h2','Журнал сеансов','Хронология');
+ set('#habits .topline h1','Орбиты привычек','Ритмы природы');
+ set('#habits .topline .muted','Неделя · +5 баллов за полный цикл привычки','Неделя · +5 баллов за полный цикл привычки');
+ set('#habits #toggleHabitHistory','История прошлых циклов','Прошлые сезоны');
+ set('#shop .topline h1','Космический магазин','Лесная кладовая');
+ set('#shop .topline .muted','Награды за пройденные этапы','Награды за достижения');
+ set('#shop .panel h2','Добавить желание на орбиту','Добавить желание в кладовую');
+ set('#thoughts .topline h1','Бортовой журнал','Лесной дневник');
+ set('#thoughts .topline .muted','Личные наблюдения и открытия','Личные наблюдения и заметки');
+ set('#thoughts .grid2 .panel:first-child h2','Новая запись в журнале','Новая заметка');
+ set('#thoughts .grid2 .panel:nth-child(2) h2','Зёрна идей','Зёрна идей');
+ set('#thoughts > .panel h2','Записи журнала','Листья дневника');
+ set('#thoughts #openThoughtGraph','Открыть карту созвездий','Открыть карту');
+ set('#thoughts .thoughtGraphModal h2','Карта созвездий мыслей','Корни мыслей');
+ set('#thoughts > .panel:nth-of-type(5) h2','Анализ журнала','Годовые кольца');
+ set('#stats .topline h1','Навигация прогресса','Кольца роста');
+ set('#stats .topline .muted','Обзор пройденного пути','Обзор природного ритма');
+ set('#stats .panel h2','Активность за последние 14 дней','Следы за последние 14 дней');
+ set('#stats > .panel:nth-of-type(4) h2','Созвездия мыслей','Твои лесные заметки');
+ set('#projects .topline h1','Космические экспедиции','Лесные маршруты');
+ set('#projects .topline + .panel p','Большие экспедиции из небольших этапов','Длинные маршруты из маленьких шагов');
+ set('#projects .panel h2','Новая экспедиция','Новый маршрут');
+ const stage=document.querySelector('#projectStage');
+ if(stage)stage.placeholder=nature?'Первый шаг по тропе':'Первый этап экспедиции';
  set('#music .topline h1','♫ Звуки космоса','♫ Звуки леса');
  set('#music .panel > h2','Перехваченные сигналы','Звуковая поляна');
  set('#musicAddOpen','＋ Добавить сигнал','＋ Добавить звук');
- set('#musicShuffle','⤨ Перемешать','⤨ Случайная прогулка');
- set('#musicDeduplicate','Удалить копии','Убрать повторы');
+ set('#musicShuffle','⤨ Перемешать сигналы','⤨ Случайная прогулка');
+ set('#musicDeduplicate','Удалить дубликаты','Убрать повторы');
  const search=document.querySelector('#musicLibrarySearch');
- if(search)search.placeholder=nature?'Поиск мелодии или исполнителя…':'Поиск песни по названию или исполнителю…';
- set('#stats .topline h1','✧ Статистика','🌿 Кольца роста');
- set('#stats .panel h2','Активность за последние 14 дней','Следы за последние 14 дней');
- set('#projects .topline h1','🚀 Проекты','🧭 Лесные маршруты');
- set('#projects .panel h2','Новый проект','Новый маршрут');
- const stage=document.querySelector('#projectStage');if(stage)stage.placeholder=nature?'Первый шаг по тропе':'Первый этап';
+ if(search)search.placeholder=nature?'Поиск мелодии или исполнителя…':'Поиск сигнала по названию или исполнителю…';
  set('#settings .topline h1','⚙ Настройки Stardust','⚙ Настройки Stardust');
- set('.themeSettingsPanel h2','Оформление','Атмосфера');
+ set('.themeSettingsPanel h2','Выбор вселенной','Атмосфера');
  const starsButton=document.querySelector('#starsToggle');
  if(starsButton)starsButton.textContent=nature?'❀ Лесной декор':'✦ Звёздный фон';
 }
