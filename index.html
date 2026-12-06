@@ -576,7 +576,7 @@ function updateWalkerCharacter(){
 function bindWalkerSettings(){
  const color=$('#walkerHairColor');
  // There are two gender buttons: querySelectorAll is required here.
- const choices=$('.walker-gender-choice');
+ const choices=Array.from(document.querySelectorAll('.walker-gender-choice'));
  const refresh=()=>{
   const prefs=walkerPrefs();
   choices.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.walkerGender===prefs.gender)));
