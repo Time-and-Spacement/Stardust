@@ -430,7 +430,7 @@ html[data-stardust-theme^="cosmic"] .chibi-svg .girl-cosmic-clip{display:block}
 </div>
 <div class="divider"></div>
 <button class="btn subtle" id="starsToggle" type="button">✦ Звёздный фон</button>
-<label class="notice" style="display:flex;align-items:center;gap:10px;margin-top:12px"><input type="checkbox" id="stardustFriendsToggle" style="width:18px;height:18px;accent-color:var(--accent)"> Скрытые зверьки и декор</label>
+<button class="btn subtle" id="stardustFriendsToggle" type="button" style="margin-top:12px;width:100%">Прогнать жителей сайта</button>
 <p class="notice theme-footnote">Выбор оформления сохраняется на этом устройстве и не влияет на данные Stardust.</p>
 </div></section>
 <section id="music" class="page"><div class="topline"><h1>♫ Звуки космоса</h1></div><div class="panel"><h2>Перехваченные сигналы</h2><div class="flex"><button class="btn primary fit" id="musicAddOpen">＋ Добавить сигнал</button><button class="btn subtle fit" id="musicShuffle">⤨ Перемешать</button><button class="btn subtle fit" id="musicDeduplicate">Удалить копии</button><select id="musicSort"><option value="asc">Сначала старые</option><option value="desc">Сначала новые</option></select></div><input type="file" id="musicFiles" multiple accept="audio/*" class="hide"><input type="file" id="musicFolder" multiple accept="audio/*" webkitdirectory directory class="hide"><input id="musicLibrarySearch" class="input" type="search" placeholder="Поиск песни по названию или исполнителю…" autocomplete="off" style="margin-top:14px"><div id="musicList" style="margin-top:12px"></div><div id="musicSearchPane" class="hide"></div><div id="musicSavedPane"></div></div></section>
@@ -1220,6 +1220,12 @@ renderThoughts();
    const show=el.dataset.targetPage===activePage;
    el.style.visibility=show?'visible':'hidden';
    el.style.pointerEvents=show?'auto':'none';
+   if(show){
+    const page=el.closest('.page');
+    const size=parseFloat(el.dataset.artSize)||54;
+    const maxTop=Math.max(0,(page?.scrollHeight||window.innerHeight)-size-24);
+    el.style.top=(Number(el.dataset.yRatio||0.2)*maxTop)+'px';
+   }
   });
  }
  function spawnOne(){
@@ -1232,10 +1238,14 @@ renderThoughts();
   el.className='stardust-pop-art '+(useFriend?(nature?'forest-friend':'space-friend'):(nature?'nature-detail':'cosmic-detail'));
   el.setAttribute('role','button');el.setAttribute('tabindex','0');
   el.setAttribute('aria-label',useFriend?'Скрытый зверёк или существо. Нажми, чтобы убрать':'Скрытый элемент темы. Нажми, чтобы убрать');
-  el.dataset.targetPage=page.id;el.innerHTML=svg;
-  const vw=Math.max(260,window.innerWidth),vh=Math.max(360,window.innerHeight),size=useFriend?48:76;
-  el.style.left=(12+Math.random()*Math.max(1,vw-size-24))+'px';
-  el.style.top=(18+Math.random()*Math.max(1,vh-size-36))+'px';
+  const size=useFriend?54:76;
+  el.dataset.targetPage=page.id;
+  el.dataset.artSize=String(size);
+  el.dataset.yRatio=String(.08+Math.random()*.84);
+  el.innerHTML=svg;
+  const contentWidth=Math.max(240,document.querySelector('main')?.clientWidth||window.innerWidth);
+  el.style.left=(12+Math.random()*Math.max(1,contentWidth-size-24))+'px';
+  el.style.top='0px';
   el.style.setProperty('--tilt',(Math.random()*24-12).toFixed(1)+'deg');
   const dismiss=()=>{
    if(el.classList.contains('dissolving'))return;
@@ -1244,7 +1254,7 @@ renderThoughts();
   };
   el.addEventListener('click',e=>{e.preventDefault();dismiss();});
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dismiss();}});
-  document.body.appendChild(el);visible.add(el);syncVisibility(activePage);
+  page.appendChild(el);visible.add(el);syncVisibility(activePage);
  }
  function schedule(){
   clearTimeout(spawnTimer);if(!enabled)return;
@@ -1252,12 +1262,15 @@ renderThoughts();
  }
  function setEnabled(value){
   enabled=!!value;localStorage.setItem('stardustHiddenFriendsEnabled',enabled?'true':'false');
+  const toggle=document.getElementById('stardustFriendsToggle');
+  if(toggle)toggle.textContent=enabled?'Прогнать жителей сайта':'Пригласить жителей сайта';
   if(!enabled){clearTimeout(spawnTimer);clearArt();}
   else{spawnOne();schedule();}
  }
  function paint(theme){currentTheme=theme||currentTheme;clearArt();if(enabled){spawnOne();schedule();}}
  document.head.insertAdjacentHTML('beforeend',`<style>
- .stardust-pop-art{position:fixed;z-index:90;display:block;width:clamp(38px,6vw,54px);height:auto;padding:0;margin:0;border:0;outline:none!important;box-shadow:none!important;background:transparent!important;cursor:pointer;filter:drop-shadow(0 3px 5px #0005);transform:rotate(var(--tilt,0deg)) scale(.72);opacity:0;animation:stardustPopIn .65s cubic-bezier(.2,.8,.2,1) forwards;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+ .page{position:relative}
+ .stardust-pop-art{position:absolute;z-index:90;display:block;width:clamp(38px,6vw,54px);height:auto;padding:0;margin:0;border:0;outline:none!important;box-shadow:none!important;background:transparent!important;cursor:pointer;filter:drop-shadow(0 3px 5px #0005);transform:rotate(var(--tilt,0deg)) scale(.72);opacity:0;animation:stardustPopIn .65s cubic-bezier(.2,.8,.2,1) forwards;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
  .stardust-pop-art:focus,.stardust-pop-art:focus-visible,.stardust-pop-art:active{outline:none!important;box-shadow:none!important;background:transparent!important}
  .stardust-pop-art.cosmic-detail{width:clamp(58px,8vw,82px)}.stardust-pop-art.nature-detail{width:clamp(48px,7vw,72px)}
  .stardust-pop-art svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
@@ -1268,8 +1281,9 @@ renderThoughts();
  </style>`);
  window.paintStardustFriends=paint;window.setStardustFriendsEnabled=setEnabled;window.updateStardustFriendsPage=syncVisibility;
  const toggle=document.getElementById('stardustFriendsToggle');
- if(toggle){toggle.checked=enabled;toggle.addEventListener('change',()=>setEnabled(toggle.checked));}
+ if(toggle){toggle.textContent=enabled?'Прогнать жителей сайта':'Пригласить жителей сайта';toggle.addEventListener('click',()=>setEnabled(!enabled));}
  syncVisibility(activePage);if(enabled){spawnOne();schedule();}
+
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
