@@ -556,7 +556,7 @@ function updateWalkerCharacter(){
   <!-- укороченные хвостики: заканчиваются у плеч, не перекрывают руки и одежду -->
   <path d="M18 19 Q10 25 13 39 L16 47 Q19 50 22 44 L25 34 M46 19 Q54 25 51 39 L48 47 Q45 50 42 44 L39 34" fill="${hair}" stroke="${hair}" stroke-width="1.2" stroke-linejoin="round"/>
   <path d="M19 22 Q14 5 29 4 Q46 1 46 19 Q42 14 37 13 Q29 18 19 22Z" fill="${hair}"/>
-  <path d="M20 16 Q17 25 19 33 L24 29 L24 18 M44 15 Q48 25 45 34 L40 29 L40 17" fill="${hair}"/>
+  <!-- убраны дополнительные пряди, делившие лицо на несколько слоёв -->
  `;
  const boyHair=`
   <!-- свободная короткая стрижка с заметно удлинёнными боковыми прядями -->
@@ -590,14 +590,14 @@ function updateWalkerCharacter(){
    <!-- ноги за юбкой -->
    <path d="M26 64 L24 84 M38 64 L40 84" stroke="${skin}" stroke-width="5" stroke-linecap="round"/>
    <path d="M24 82 L20 89 Q20 92 29 92 L31 89 L29 82 M41 82 L40 89 Q41 92 50 91 L50 88 L44 82" fill="#34324f" stroke="#211e38" stroke-width="1"/>
-   <path d="M23 40 Q18 44 17 52 L14 62 M41 40 Q46 44 47 52 L50 61" fill="none" stroke="${skin}" stroke-width="4" stroke-linecap="round"/>
-   <path d="M24 37 Q32 34 40 37 L44 59 Q32 63 20 59Z" fill="url(#walkerBlouse)" stroke="${nature?'#d8d0bc':'#8173ac'}" stroke-width="1.1"/>
-   ${nature?`<path d="M27 42 L32 47 L37 42" fill="none" stroke="#d2c8b3" stroke-width="1.1"/>`:`<path d="M32 38 L32 58 M25 40 L32 46 L39 40" fill="none" stroke="#eee7ff" stroke-width="1.1"/>`}
+   <path d="M23 39 Q19 41 18 47 L15 59 Q15 62 18 63 Q21 63 22 59 L27 45Z M41 39 Q45 41 46 47 L49 58 Q50 62 47 63 Q44 63 43 59 L37 45Z" fill="url(#walkerBlouse)" stroke="${nature?'#d8d0bc':'#8173ac'}" stroke-width="1" stroke-linejoin="round"/>
+   <path d="M25 37 Q32 34 39 37 Q42 39 42 44 L43 57 Q39 61 32 61 Q25 61 21 57 L22 44 Q22 39 25 37Z" fill="url(#walkerBlouse)" stroke="${nature?'#d8d0bc':'#8173ac'}" stroke-width="1.1" stroke-linejoin="round"/>
+   ${nature?`<path d="M27 42 Q32 47 37 42 M26 53 Q32 56 38 53" fill="none" stroke="#d2c8b3" stroke-width=".8" opacity=".8"/>`:`<path d="M27 41 Q32 46 37 41 M26 53 Q32 56 38 53" fill="none" stroke="#eee7ff" stroke-width=".8" opacity=".8"/>`}
    <!-- юбка накрывает верх ног и нижний край блузки -->
    <path d="${nature?'M20 56 Q32 60 44 56 L49 83 Q32 88 15 83Z':'M20 56 Q32 60 44 56 L47 70 Q32 74 17 70Z'}" fill="${skirt}" stroke="${skirtEdge}" stroke-width="1.2" stroke-linejoin="round"/>
    ${nature?`<path d="M24 61 L22 82 M32 62 L32 85 M40 61 L42 82" stroke="#87936e" stroke-width=".8" fill="none"/>`:`<path d="M24 59 L22 71 M32 60 L32 73 M40 59 L42 71" stroke="#d6cfe3" stroke-width=".8" fill="none"/>`}
    ${head}${girlHair}
-   <path d="M43 10 L44 13 L47 14 L44 15 L43 18 L42 15 L39 14Z" fill="${nature?'#e4d59a':'#f4df9a'}"/>
+
   `;
  }
 }
