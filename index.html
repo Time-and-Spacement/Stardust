@@ -1952,6 +1952,12 @@ html[data-stardust-theme^="nature"] #projects .projectStage input[type="checkbox
 html[data-stardust-theme="nature-dark"] #projects .projectStage input[type="checkbox"]{accent-color:#a9c987!important}
 html[data-stardust-theme="nature-bright"] #projects .projectStage input[type="checkbox"]{accent-color:#648d58!important}
 html[data-stardust-theme^="nature"] #musicMainActions{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+/* Compact cosmic music header: add and shuffle actions share the first row. */
+html[data-stardust-theme^="cosmic"] #musicMainActions{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important}
+html[data-stardust-theme^="cosmic"] #musicMainActions #musicAddOpen{box-sizing:border-box!important;flex:1 1 0!important;min-width:0!important;white-space:nowrap!important}
+html[data-stardust-theme^="cosmic"] #musicMainActions #musicShuffle{box-sizing:border-box!important;flex:0 1 auto!important;min-width:0!important;padding:7px 9px!important;font-size:clamp(11px,3vw,13px)!important;white-space:nowrap!important}
+html[data-stardust-theme^="cosmic"] #musicMainActions #musicDeduplicate,
+html[data-stardust-theme^="cosmic"] #musicMainActions #musicSort{flex:1 1 auto!important;min-width:0!important}
 html[data-stardust-theme^="nature"] #musicMainActions #musicAddOpen,
 html[data-stardust-theme^="nature"] #musicMainActions #musicShuffle{box-sizing:border-box!important;flex:1 1 calc(50% - 8px)!important;min-width:0!important;padding:8px 6px!important;font-size:clamp(11px,3.2vw,14px)!important;white-space:nowrap!important}
 html[data-stardust-theme^="nature"] #musicMainActions #musicDeduplicate,
