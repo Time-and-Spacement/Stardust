@@ -939,9 +939,7 @@ const focusHost=$('#dailyFocus');if(focusHost){const observer=new MutationObserv
  if(typeof window.renderStats==='function'){const baseStats=window.renderStats;window.renderStats=function(){baseStats();let host=document.getElementById('statsCards');if(!host)return;let wrap=document.getElementById('dailyMiniStats');if(!wrap){wrap=document.createElement('div');wrap.id='dailyMiniStats';wrap.className='grid2';wrap.style.marginTop='14px';host.insertAdjacentElement('afterend',wrap)}let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10))}let learned={},focus={},tasks={},thoughts={},moods={};(data.words||[]).forEach(w=>{if(w.learnedDate)learned[w.learnedDate]=(learned[w.learnedDate]||0)+1});(data.focus||[]).forEach(f=>focus[f.date]=(focus[f.date]||0)+(f.seconds||0));Object.entries(data.tasks||{}).forEach(([d,ts])=>tasks[d]=(ts||[]).filter(t=>t.done).length);(data.thoughts||[]).forEach(t=>{let d=new Date(t.created||Date.now()).toISOString().slice(0,10);thoughts[d]=(thoughts[d]||0)+1});(data.moodEntries||[]).forEach(m=>{if(m.mood)moods[m.date]=+m.mood});let series=[['📖 Изученные слова',learned,'слов'],['✎ Заметки',thoughts,'записей'],['☑ Выполненные задачи',tasks,'задач'],['◷ Фокус (мин)',Object.fromEntries(Object.entries(focus).map(([d,s])=>[d,Math.round(s/60)])),'мин'],['☾ Эмоциональное состояние',moods,'уровень 1–5']];function chart(vals,unit,scaleMood=false){let max=scaleMood?5:Math.max(1,...days.map(d=>vals[d]||0));return `<div style="display:flex;gap:5px;align-items:end;height:108px;margin-top:10px">${days.map(d=>{let v=vals[d]||0;return `<div title="${d}: ${v} ${unit}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%"><small style="font-size:10px">${v||''}</small><div style="height:${Math.max(v?3:0,v/max*74)}px;width:100%;max-width:24px;border-radius:5px 5px 2px 2px;background:${scaleMood?(v<=2?'linear-gradient(#d69aab,#80556f)':v===3?'linear-gradient(#9eabc8,#66738d)':'linear-gradient(#b99aff,#6c5b9b)'):'linear-gradient(#a99aff,#5e7da8)'}"></div><small class="muted">${d.slice(8)}</small></div>`}).join('')}</div>`}wrap.innerHTML=series.map(([label,vals,unit],i)=>`<div class="panel"><h2>${label}</h2>${chart(vals,unit,i===4)}</div>`).join('')}};
  const addWordButton=document.getElementById('addWords');if(addWordButton&&addWordButton.onclick){const oldAdd=addWordButton.onclick;addWordButton.onclick=function(e){let before=new Set((data.words||[]).map(w=>w.en+'|'+w.ru));oldAdd.call(this,e);let date=new Date().toISOString().slice(0,10);(data.words||[]).forEach(w=>{if(!w.addedDate&&!before.has(w.en+'|'+w.ru))w.addedDate=date});save()}}
  const stardustShowPage=window.showPage;if(stardustShowPage)window.showPage=function(id){stardustShowPage(id);if(id==='projects'&&window.renderProjects)window.renderProjects();if(id==='stats'&&window.renderStats)window.renderStats()};
- // Swipe navigation: don't initiate/complete when inside a popup, drawer, modal, input, or keyboard-sensitive control
- let main=document.querySelector('main');if(main){main.addEventListener('touchstart',e=>{if(e.target.closest('.modal,.searchOverlay,.ideaDrawerPanel,.moodDrawerBody,.quizScreen,.gameScreen,input,textarea,select,button,[contenteditable=true],.reader,.task,.habitTableWrap td:not(:first-child),.habitTableWrap th:not(:first-child),[data-swipe-exclude]')){touchStartX=0;touchStartY=0}},true);main.addEventListener('touchend',e=>{if(e.target.closest('.modal,.searchOverlay,.ideaDrawerPanel,.moodDrawerBody,.quizScreen,.gameScreen,input,textarea,select,button,[contenteditable=true],.reader,.task,.habitTableWrap td:not(:first-child),.habitTableWrap th:not(:first-child),[data-swipe-exclude]')){touchStartX=0;touchStartY=0}},true)}
-})();
+ })();
 </script>
 
 <script>
@@ -1821,7 +1819,22 @@ function applyThemeCopy(theme){
  const pathLabels=document.querySelectorAll('#home .pathLabel span');
  if(pathLabels[0])pathLabels[0].textContent=nature?'Росток':'Начало';
  if(pathLabels[1])pathLabels[1].textContent=nature?'Цветок':'Звезда';
- set('#english .topline h1','Английский язык','Словарь лесных открытий');
+ set('#english .topline h1','Английский язык','Лесной словарь');
+ set('#english .grid2 .panel:first-child h2','Добавить слова','Собрать гербарий слов');
+ set('#english .grid2 .panel:nth-child(2) h2','Карточки','Листочки слов');
+ set('#english .vocabPanel h2','Мой словарь','Гербарий слов');
+ set('#english .panel:nth-of-type(4) h2','Игры для запоминания','Игры на поляне');
+ set('#english .readerPanel h2','Чтение текста','Чтение находок');
+ set('#home .mainPanels .panel:nth-child(2) .topline h2','Задачи','Дела на день');
+ set('#home #addTaskBtn','＋ Добавить','＋ Добавить дело');
+ set('#taskModal h2','Новая задача','Новое дело');
+ set('#saveTask','Сохранить','Сохранить дело');
+ set('#taskEditModal h2','Изменить задачу','Изменить дело');
+ set('#focus .grid2 .panel:first-child h2','За день','Сегодня');
+ set('#focus .grid2 .panel:nth-child(2) h2','Сводка','Хронология');
+ set('#habits #toggleHabitHistory','История прошлых недель','Прошлые сезоны');
+ set('#stats .panel:nth-of-type(2) h2','Твои категории мыслей','Твои лесные заметки');
+ set('#projects .topline + .panel p','Большие цели по маленьким этапам','Длинные маршруты из маленьких шагов');
  set('#focus .topline h1','Фокус','Тихая поляна');
  set('#focus .panel h2','Фоновый звук','Звуки вокруг');
  set('#habits .topline h1','Привычки','Ритмы природы');
