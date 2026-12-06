@@ -1246,7 +1246,7 @@ let fileInput=document.getElementById('musicFiles');if(fileInput){let old=fileIn
 .futureListModalCard .futureListScroll label span{flex:1;min-width:0;overflow-wrap:anywhere}
 @media(max-width:600px){.futureListCard{flex-basis:154px}.futureListsRail{touch-action:pan-x}.futureListModal{padding:1.5vh 2vw}.futureListModalCard{padding:12px}}
 
-.readerPanel{padding:14px}.readerPanel>h2{font-size:18px;margin:0 0 9px}.readerControls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.readerFontControl{display:flex;align-items:center;gap:8px;flex:1;min-width:190px;font-size:12px;color:var(--muted)}.readerFontControl input{flex:1;min-width:70px;accent-color:var(--accent2)}.readerFontControl output{min-width:38px;text-align:right;font-variant-numeric:tabular-nums}.readerTitle{font-size:12px;margin-top:7px}.reader,.reader *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}.reader .readerDocument{cursor:text;touch-action:pan-y!important;-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important} .reader{height:60vh;max-height:70vh;min-height:320px;overflow:auto;line-height:1.65;white-space:normal!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch}.reader .readerDocument{font-size:var(--reader-font-size,18px);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.reader .readerWarn{font-size:10px;line-height:1.35;color:var(--muted);opacity:.62;margin:0 0 7px;padding:3px 6px;border-left:2px solid #8c87a855}.readerTranslatePopup{position:fixed;z-index:10000;max-width:min(340px,calc(100vw - 24px));min-width:190px;padding:10px 12px;border:1px solid #a99bdf66;border-radius:12px;background:#151b34f5;color:#f4f2ff;box-shadow:0 10px 35px #0009;font-size:13px;line-height:1.4;backdrop-filter:blur(12px)}.readerTranslatePopup[hidden]{display:none}.readerTranslatePopup .readerTranslation{display:block;margin:4px 0 8px;font-size:14px;overflow-wrap:anywhere}.readerTranslatePopup .readerSelected{font-size:11px;color:#b9b5d0;max-height:3em;overflow:hidden}.readerTranslatePopup button{font-size:12px;padding:6px 9px}.readerTranslatePopup .readerTranslateStatus{font-size:12px;color:#c5c0d8}@media(max-width:600px){.readerPanel{padding:12px}.readerControls{gap:7px}.readerFontControl{order:3;flex-basis:100%}.reader{height:55vh;max-height:68vh;min-height:240px}}
+.readerPanel{padding:14px}.readerPanel>h2{font-size:18px;margin:0 0 9px}.readerControls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.readerFontControl{display:flex;align-items:center;gap:8px;flex:1;min-width:190px;font-size:12px;color:var(--muted)}.readerFontControl input{flex:1;min-width:70px;accent-color:var(--accent2)}.readerFontControl output{min-width:38px;text-align:right;font-variant-numeric:tabular-nums}.readerTitle{font-size:12px;margin-top:7px}.reader,.reader *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}.reader .readerDocument{position:relative;cursor:text;touch-action:pan-y!important;-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}.readerSelectionHandle{position:fixed;z-index:10001;width:18px;height:24px;padding:0;border:2px solid #fff;background:#a99bdf;box-shadow:0 2px 8px #0008;border-radius:50% 50% 50% 0;transform:translate(-50%,-10%) rotate(-45deg);touch-action:none;min-width:18px;min-height:24px} .reader{height:60vh;max-height:70vh;min-height:320px;overflow:auto;line-height:1.65;white-space:normal!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch}.reader .readerDocument{font-size:var(--reader-font-size,18px);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.reader .readerWarn{font-size:10px;line-height:1.35;color:var(--muted);opacity:.62;margin:0 0 7px;padding:3px 6px;border-left:2px solid #8c87a855}.readerTranslatePopup{position:fixed;z-index:10000;max-width:min(340px,calc(100vw - 24px));min-width:190px;padding:10px 12px;border:1px solid #a99bdf66;border-radius:12px;background:#151b34f5;color:#f4f2ff;box-shadow:0 10px 35px #0009;font-size:13px;line-height:1.4;backdrop-filter:blur(12px)}.readerTranslatePopup[hidden]{display:none}.readerTranslatePopup .readerTranslation{display:block;margin:4px 0 8px;font-size:14px;overflow-wrap:anywhere}.readerTranslatePopup .readerSelected{font-size:11px;color:#b9b5d0;max-height:3em;overflow:hidden}.readerTranslatePopup button{font-size:12px;padding:6px 9px}.readerTranslatePopup .readerTranslateStatus{font-size:12px;color:#c5c0d8}@media(max-width:600px){.readerPanel{padding:12px}.readerControls{gap:7px}.readerFontControl{order:3;flex-basis:100%}.reader{height:55vh;max-height:68vh;min-height:240px}}
 </style>
 <script>
 (function(){
@@ -1438,7 +1438,7 @@ renderGraph=stableGraph;if(qSel('#graphRefresh'))qSel('#graphRefresh').onclick=s
 const reader=qSel('#reader'),readerTitle=qSel('#readerTitle'),fileInput=qSel('#textFile');
 const fontSlider=qSel('#readerFontSize'),fontValue=qSel('#readerFontSizeValue');
 if(fontSlider){const applyFont=()=>{reader.style.setProperty('--reader-font-size',fontSlider.value+'px');fontValue.textContent=fontSlider.value+' px'};fontSlider.oninput=applyFont;applyFont()}
-let readerTranslateToken=0,readerPopup=null,readerSelectedText='',readerTranslateTimer=null,readerSelectionSync=false;
+let readerTranslateToken=0,readerPopup=null,readerSelectedText='',readerTranslateTimer=null,readerGesture=null,readerRange=null,readerLayer=null,readerHandles=[],readerHandleDrag=null;
 function ensureReaderPopup(){
  if(readerPopup)return readerPopup;
  readerPopup=document.createElement('div');readerPopup.className='readerTranslatePopup';readerPopup.hidden=true;readerPopup.innerHTML='<div class="readerSelected"></div><div class="readerTranslateStatus">Перевожу…</div><span class="readerTranslation"></span><button type="button" class="btn primary" hidden>Добавить в карточки</button>';
@@ -1446,46 +1446,39 @@ function ensureReaderPopup(){
  readerPopup.querySelector('button').onclick=()=>{const clean=readerSelectedText.trim().replace(/^[\\s.,!?;:()[\\]{}"'«»]+|[\\s.,!?;:()[\\]{}"'«»]+$/g,'');if(!clean)return;const existing=data.words.find(w=>String(w.en||'').toLocaleLowerCase()===clean.toLocaleLowerCase());if(existing){if(!existing.ru)existing.ru=readerPopup.querySelector('.readerTranslation').textContent}else data.words.push({en:clean,ru:readerPopup.querySelector('.readerTranslation').textContent});save();renderWords();hideReaderPopup(true);toast(existing?'Перевод добавлен к существующей карточке.':'Добавлено в карточки.')};
  document.body.appendChild(readerPopup);return readerPopup;
 }
-function hideReaderPopup(clear=false){
- if(readerPopup)readerPopup.hidden=true;clearTimeout(readerTranslateTimer);readerTranslateToken++;
- if(clear){readerSelectedText='';readerSelectionSync=true;window.getSelection()?.removeAllRanges();readerSelectionSync=false}
-}
-function positionReaderPopup(range){
- const p=ensureReaderPopup(),rect=range.getBoundingClientRect(),w=Math.min(340,window.innerWidth-24);
- p.style.left=Math.max(12,Math.min(window.innerWidth-w-12,rect.left+rect.width/2-w/2))+'px';
- p.style.top=Math.max(8,rect.top-88)+'px';
-}
+function clearReaderMarks(){readerLayer?.remove();readerLayer=null;readerHandles.forEach(h=>h.remove());readerHandles=[]}
+function hideReaderPopup(clear=false){if(readerPopup)readerPopup.hidden=true;clearTimeout(readerTranslateTimer);readerTranslateToken++;if(clear){clearReaderMarks();readerRange=null;readerSelectedText=''}}
+function positionReaderPopup(range){const p=ensureReaderPopup(),r=range.getBoundingClientRect(),w=Math.min(340,window.innerWidth-24);p.style.left=Math.max(12,Math.min(window.innerWidth-w-12,r.left+r.width/2-w/2))+'px';p.style.top=Math.max(8,r.top-88)+'px'}
 async function translateReaderSelection(text,token){
  const status=readerPopup.querySelector('.readerTranslateStatus'),translation=readerPopup.querySelector('.readerTranslation'),button=readerPopup.querySelector('button');status.textContent='Перевожу через Google…';translation.textContent='';button.hidden=true;
- try{
-  const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ru&dt=t&q='+encodeURIComponent(text.slice(0,4500));
-  const response=await fetch(url,{headers:{Accept:'application/json'}});if(!response.ok)throw Error('Google HTTP '+response.status);
-  const result=await response.json(),translated=Array.isArray(result?.[0])?result[0].map(part=>part?.[0]||'').join('').trim():'';
-  if(token!==readerTranslateToken)return;if(!translated)throw Error('Empty Google translation');
-  translation.textContent=translated;status.textContent='Google Переводчик';button.hidden=false;
- }catch(error){if(token!==readerTranslateToken)return;status.textContent='Google Переводчик сейчас недоступен. Попробуй позже.'}
+ try{const response=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ru&dt=t&q='+encodeURIComponent(text.slice(0,4500)),{headers:{Accept:'application/json'}});if(!response.ok)throw Error('Google HTTP '+response.status);const result=await response.json(),translated=Array.isArray(result?.[0])?result[0].map(part=>part?.[0]||'').join('').trim():'';if(token!==readerTranslateToken)return;if(!translated)throw Error('Empty translation');translation.textContent=translated;status.textContent='Google Переводчик';button.hidden=false}catch(e){if(token===readerTranslateToken)status.textContent='Google Переводчик сейчас недоступен. Попробуй позже.'}
 }
-function syncNativeReaderSelection(){
- if(readerSelectionSync)return;
- const selection=window.getSelection(),doc=reader.querySelector('.readerDocument');
- if(!selection||selection.isCollapsed||!doc||!selection.rangeCount||!doc.contains(selection.anchorNode)||!doc.contains(selection.focusNode)){
-  if(readerPopup&&!readerPopup.hidden)hideReaderPopup(false);
-  return;
- }
- const range=selection.getRangeAt(0).cloneRange(),text=range.toString().trim();
- if(!text)return;
- readerSelectedText=text;const popup=ensureReaderPopup();
- popup.querySelector('.readerSelected').textContent=text;
- popup.querySelector('.readerTranslateStatus').textContent='Обновляю перевод…';
- popup.querySelector('.readerTranslation').textContent='';popup.querySelector('button').hidden=true;
- popup.hidden=false;positionReaderPopup(range);
- clearTimeout(readerTranslateTimer);const token=++readerTranslateToken;
- readerTranslateTimer=setTimeout(()=>translateReaderSelection(text,token),300);
+function readerCaretAt(x,y){let r=document.caretRangeFromPoint?.(x,y);if(!r&&document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(p){r=document.createRange();r.setStart(p.offsetNode,p.offset);r.collapse(true)}}const doc=reader.querySelector('.readerDocument');if(!r||!doc?.contains(r.startContainer))return null;return {node:r.startContainer,offset:r.startOffset}}
+function compareCaret(a,b){const x=document.createRange(),y=document.createRange();x.setStart(a.node,a.offset);x.collapse(true);y.setStart(b.node,b.offset);y.collapse(true);return x.compareBoundaryPoints(Range.START_TO_START,y)}
+function readerRangeFrom(a,b){const r=document.createRange();if(compareCaret(a,b)<=0){r.setStart(a.node,a.offset);r.setEnd(b.node,b.offset)}else{r.setStart(b.node,b.offset);r.setEnd(a.node,a.offset)}return r}
+function updateReaderRange(range,translate=false){
+ if(!range||range.collapsed)return;const text=range.toString().trim();if(!text)return;readerRange=range.cloneRange();readerSelectedText=text;clearReaderMarks();
+ const doc=reader.querySelector('.readerDocument');if(!doc)return;const rects=[...range.getClientRects()];if(!rects.length)return;
+ const layer=document.createElement('div');layer.className='readerSelectionLayer';layer.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:2';doc.style.position='relative';doc.appendChild(layer);readerLayer=layer;
+ const base=doc.getBoundingClientRect();for(const r of rects){const m=document.createElement('span');m.className='readerSelectionRect';m.style.cssText='position:absolute;pointer-events:none;background:#8b7be866;border-radius:2px;left:'+(r.left-base.left+doc.scrollLeft)+'px;top:'+(r.top-base.top+doc.scrollTop)+'px;width:'+r.width+'px;height:'+r.height+'px';layer.appendChild(m)}
+ const addHandle=(kind,x,y)=>{const h=document.createElement('button');h.type='button';h.className='readerSelectionHandle';h.setAttribute('aria-label',kind==='start'?'Начало выделения':'Конец выделения');h.style.left=x+'px';h.style.top=y+'px';h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();readerHandleDrag=kind;h.setPointerCapture?.(e.pointerId)});document.body.appendChild(h);readerHandles.push(h)};
+ addHandle('start',rects[0].left,rects[0].bottom+5);addHandle('end',rects[rects.length-1].right,rects[rects.length-1].bottom+5);
+ const popup=ensureReaderPopup();popup.querySelector('.readerSelected').textContent=text;popup.hidden=false;positionReaderPopup(range);
+ if(translate){clearTimeout(readerTranslateTimer);const token=++readerTranslateToken;popup.querySelector('.readerTranslateStatus').textContent='Обновляю перевод…';popup.querySelector('.readerTranslation').textContent='';popup.querySelector('button').hidden=true;readerTranslateTimer=setTimeout(()=>translateReaderSelection(text,token),260)}
 }
-document.addEventListener('selectionchange',syncNativeReaderSelection);
+function caretFromRangeEnd(range,which){return which==='start'?{node:range.startContainer,offset:range.startOffset}:{node:range.endContainer,offset:range.endOffset}}
+function moveReaderHandle(x,y){if(!readerHandleDrag||!readerRange)return;const p=readerCaretAt(x,y);if(!p)return;let a=caretFromRangeEnd(readerRange,'start'),b=caretFromRangeEnd(readerRange,'end');if(readerHandleDrag==='start')a=p;else b=p;const next=readerRangeFrom(a,b);if(!next.collapsed){if(compareCaret(a,b)>0)readerHandleDrag=readerHandleDrag==='start'?'end':'start';updateReaderRange(next,true)}}
+reader.addEventListener('selectstart',e=>{if(reader.querySelector('.readerDocument')?.contains(e.target))e.preventDefault()});
 reader.addEventListener('contextmenu',e=>{if(reader.querySelector('.readerDocument')?.contains(e.target))e.preventDefault()});
-document.addEventListener('pointerdown',e=>{if(readerPopup&&!readerPopup.hidden&&!readerPopup.contains(e.target)&&!reader.contains(e.target))hideReaderPopup(false)});
-window.addEventListener('scroll',()=>{if(readerPopup&&!readerPopup.hidden){const selection=window.getSelection();if(selection?.rangeCount&&!selection.isCollapsed){const range=selection.getRangeAt(0);if(reader.querySelector('.readerDocument')?.contains(range.commonAncestorContainer))positionReaderPopup(range);else hideReaderPopup(false)}else hideReaderPopup(false)}},true);
+reader.addEventListener('touchstart',e=>{const t=e.touches[0];if(!t||!reader.querySelector('.readerDocument')?.contains(e.target))return;hideReaderPopup(true);readerGesture={x:t.clientX,y:t.clientY,anchor:null,selecting:false};readerGesture.timer=setTimeout(()=>{if(!readerGesture)return;const p=readerCaretAt(readerGesture.x,readerGesture.y);if(p){readerGesture.anchor=p;readerGesture.selecting=true;readerGesture.range=document.createRange();readerGesture.range.setStart(p.node,p.offset);readerGesture.range.collapse(true)}},220)},{passive:true});
+reader.addEventListener('touchmove',e=>{const t=e.touches[0];if(!t)return;if(readerGesture?.selecting){e.preventDefault();const p=readerCaretAt(t.clientX,t.clientY);if(p){const r=readerRangeFrom(readerGesture.anchor,p);readerGesture.range=r;updateReaderRange(r,false)}}},{passive:false});
+reader.addEventListener('touchend',()=>{if(readerGesture){clearTimeout(readerGesture.timer);if(readerGesture.selecting&&readerGesture.range&&!readerGesture.range.collapsed)updateReaderRange(readerGesture.range,true);readerGesture=null}});
+document.addEventListener('pointermove',e=>{if(readerHandleDrag){e.preventDefault();moveReaderHandle(e.clientX,e.clientY)}});
+document.addEventListener('pointerup',()=>{readerHandleDrag=null});
+document.addEventListener('touchmove',e=>{if(readerHandleDrag&&e.touches[0]){e.preventDefault();moveReaderHandle(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
+document.addEventListener('touchend',()=>{readerHandleDrag=null});
+document.addEventListener('pointerdown',e=>{if(readerPopup&&!readerPopup.hidden&&!readerPopup.contains(e.target)&&!reader.contains(e.target)&&!e.target.closest?.('.readerSelectionHandle'))hideReaderPopup(true)});
+window.addEventListener('scroll',()=>{if(readerRange&&readerPopup&&!readerPopup.hidden)positionReaderPopup(readerRange)},true);
 function loadLib(url,key){return new Promise((res,rej)=>{if(window[key])return res(window[key]);let old=document.querySelector('script[data-stardust-lib="'+key+'"]');if(old){old.addEventListener('load',()=>res(window[key]),{once:true});old.addEventListener('error',rej,{once:true});return}let sc=document.createElement('script');sc.src=url;sc.async=true;sc.dataset.stardustLib=key;sc.onload=()=>window[key]?res(window[key]):rej(Error('Библиотека не загрузилась'));sc.onerror=()=>rej(Error('Не удалось загрузить библиотеку'));document.head.appendChild(sc)})}
 function plain(s){return String(s||'').replace(/\r\n?/g,'\n').replace(/\u0000/g,'').replace(/[ \t]+\n/g,'\n').trim()}
 function renderStoredReader(doc){if(!doc||doc.deleted||typeof doc.text!=='string')return;reader.innerHTML=(doc.warn?'<div class="readerWarn">'+escH(doc.warn)+'</div>':'')+'<div class="readerDocument">'+escH(doc.text)+'</div>';readerTitle.textContent=doc.title||''}
