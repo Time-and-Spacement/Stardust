@@ -559,10 +559,10 @@ function updateWalkerCharacter(){
   <path d="M20 16 Q17 25 19 33 L24 29 L24 18 M44 15 Q48 25 45 34 L40 29 L40 17" fill="${hair}"/>
  `;
  const boyHair=`
-  <!-- верх причёски с открытым лбом -->
+  <!-- свободная короткая стрижка с заметно удлинёнными боковыми прядями -->
   <path d="M17 17 C15 13 17 8 21 6 C24 3 28 4 31 5 C35 3 40 5 43 8 C47 11 48 15 45 19 C43 17 42 15 40 14 C38 16 36 17 34 15 C32 13 30 13 28 15 C26 17 24 17 22 15 C20 16 19 17 17 17Z" fill="${hair}" stroke="${hair}" stroke-width="1" stroke-linejoin="round"/>
-  <!-- чуть более длинные волосы у висков и по бокам -->
-  <path d="M18 12 C15 17 15 24 18 29 Q20 31 22 27 L22 19Z M45 12 C48 17 49 24 46 29 Q44 31 42 27 L42 19Z" fill="${hair}" stroke="${hair}" stroke-width=".9" stroke-linejoin="round"/>
+  <!-- боковые пряди спускаются до середины щёк, не заходя на глаза -->
+  <path d="M18 12 C15 17 15 24 17 30 Q18 33 21 31 C23 28 23 23 22 18 L22 14Z M45 12 C48 17 49 24 47 30 Q46 33 43 31 C41 28 41 23 42 18 L42 14Z" fill="${hair}" stroke="${hair}" stroke-width=".9" stroke-linejoin="round"/>
   <path d="M20 11 C23 7 27 7 30 9 M29 8 C33 5 38 7 41 11 M23 13 C26 10 29 10 31 11 M34 12 C37 9 40 10 43 13" fill="none" stroke="${hair}" stroke-width="1.05" opacity=".62" stroke-linecap="round"/>
  `;
  if(prefs.gender==='boy'){
@@ -581,7 +581,6 @@ function updateWalkerCharacter(){
    <path d="M24 39 Q32 43 40 39 M27 39 L29 45 L35 45 L37 39 M32 45 L32 60" fill="none" stroke="${nature?'#aab99a':'#e9e1fa'}" stroke-width="1.1"/>
    <path d="M18 52 L15 61 M46 52 L49 61" fill="none" stroke="${topEdge}" stroke-width="1"/>
    ${head}${boyHair}
-   <path d="M43 10 L44 13 L47 14 L44 15 L43 18 L42 15 L39 14Z" fill="${nature?'#e4d59a':'#f4df9a'}"/>
   `;
  }else{
   const blouse=nature?'#eee8d8':'#aa9bd4',skirt=nature?'#65734d':'#eee9f5',skirtEdge=nature?'#4d5c3a':'#d0c8e0';
