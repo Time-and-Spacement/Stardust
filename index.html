@@ -1672,15 +1672,21 @@ html[data-stardust-theme="cosmic-bright"] body .taskLevelBadge,html[data-stardus
 html[data-stardust-theme="cosmic-bright"] body .thoughtTag{background:#e5eafa!important;color:#34466c!important;border-color:#b8c5e0!important}
 html[data-stardust-theme="cosmic-bright"] body .stat,html[data-stardust-theme="cosmic-bright"] body .answer,html[data-stardust-theme="cosmic-bright"] body .gameTile,html[data-stardust-theme="cosmic-bright"] body .flashface{background:#f1f4fc!important;color:#283452!important;border-color:#bdc9df!important}
 html[data-stardust-theme="cosmic-bright"] body .gameTile.selected,html[data-stardust-theme="cosmic-bright"] body .answer:hover{background:#e0e6f8!important;color:#283452!important;border-color:#8f9ecb!important}
-/* Future-list text contrast can be selected independently of the background image. */
+/* Text tone changes text only; background images and overlays remain untouched. */
 .futureTextToneRow{display:flex;gap:8px;flex-wrap:wrap}
 .futureTextToneRow button{flex:1 1 130px}
-.futureListCard.futureTextDark:before{background:linear-gradient(180deg,#ffffff65,#ffffff85)!important}
-.futureListCard.futureTextDark,.futureListModalCard.futureTextDark{color:#20283a!important;text-shadow:none!important}
-.futureListCard.futureTextDark .futureListDots,.futureListCard.futureTextDark .futureListCount{color:#303b50!important}
-.futureListModalCard.futureTextDark:before{background:#ffffff78!important}
-.futureListModalCard.futureTextDark .futureListDots{color:#536078!important}
-.futureListModalCard.futureTextDark .futureModalHead h2,.futureListModalCard.futureTextDark .futureViewItem,.futureListModalCard.futureTextDark .futureEditItem{color:#20283a!important}
+.futureListCard.futureTextDark .futureListTitle,
+.futureListCard.futureTextDark .futureListLine,
+.futureListCard.futureTextDark .futureListLine>span,
+.futureListCard.futureTextDark .futureListBullet,
+.futureListCard.futureTextDark .futureListDots,
+.futureListCard.futureTextDark .futureListCount{color:#20283a!important;text-shadow:none!important}
+.futureListModalCard.futureTextDark .futureModalHead h2,
+.futureListModalCard.futureTextDark .futureListDots,
+.futureListModalCard.futureTextDark .futureViewItem,
+.futureListModalCard.futureTextDark .futureViewItem span,
+.futureListModalCard.futureTextDark .futureEditItem,
+.futureListModalCard.futureTextDark .futureEditItem span{color:#20283a!important;text-shadow:none!important}
 
 /* Future lists: compact vertical cards, clear themes, dedicated full-list view */
 .futureListsRail{display:flex;flex-direction:row;align-items:stretch;gap:12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;overscroll-behavior-y:auto;scroll-snap-type:x mandatory;padding:12px 3px 10px;touch-action:pan-x; -webkit-overflow-scrolling:touch}
