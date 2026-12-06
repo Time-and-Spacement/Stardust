@@ -2162,7 +2162,7 @@ const choices=[...document.querySelectorAll('[data-theme-choice]')];
 function applyThemeCopy(theme){
  const nature=theme.startsWith('nature');
  const nav={
-  home:['⌂ Главная','⌂ Лесная поляна'],
+  home:['⌂ Космопорт','⌂ Лесная поляна'],
   english:['📡 Языковая экспедиция','🌿 Лесной словарь'],
   focus:['◷ Станция фокуса','◷ Тихая поляна'],
   habits:['✧ Орбиты привычек','🍃 Ритмы природы'],
@@ -2214,8 +2214,8 @@ function applyThemeCopy(theme){
  set('#untimedHead h2','Задачи вне орбиты','Дела без срока');
  set('.futureListsHead h2','Следующие экспедиции','На лесном горизонте');
  set('#futureListCreate','＋ Новый маршрут','＋ Новый список');
- set('#home .sidePanels .panel h2','Звёздный запас','Запас баллов роста');
- const homeSideHeadings=document.querySelectorAll('#home .sidePanels .panel h2');
+ const homeSideHeadings=document.querySelectorAll('#home .sidePanels > .panel:nth-child(3) h2');
+ if(homeSideHeadings[0])homeSideHeadings[0].textContent=nature?'Запас баллов роста':'Звёздный запас';
  if(homeSideHeadings[1])homeSideHeadings[1].textContent=nature?'Сегодня на поляне':'Сводка дня';
  const totalPointsLabel=document.querySelector('#totalPoints')?.parentElement?.querySelector('.muted');
  if(totalPointsLabel)totalPointsLabel.textContent=nature?'всего баллов роста':'всего звёздных баллов';
@@ -2250,7 +2250,8 @@ function applyThemeCopy(theme){
  set('#stats .topline h1','Навигация прогресса','Кольца роста');
  set('#stats .topline .muted','Обзор пройденного пути','Обзор природного ритма');
  set('#stats .panel h2','Активность за последние 14 дней','Следы за последние 14 дней');
- set('#stats > .panel:nth-of-type(4) h2','Созвездия мыслей','Твои лесные заметки');
+ const statsThoughtHeading=document.querySelector('#statsThoughts')?.parentElement?.querySelector('h2');
+ if(statsThoughtHeading)statsThoughtHeading.textContent=nature?'Твои лесные заметки':'Созвездия мыслей';
  set('#projects .topline h1','Космические экспедиции','Лесные маршруты');
  set('#projects .topline + .panel p','Большие экспедиции из небольших этапов','Длинные маршруты из маленьких шагов');
  set('#projects .panel h2','Новая экспедиция','Новый маршрут');
