@@ -753,7 +753,7 @@ async function renderLastMusic(){let h=$('#lastMusicHome'),m;try{m=JSON.parse(lo
  if(!thoughtTypes().includes(BLOG)){ /* special category is virtual, not stored in custom types */ }
  const oldTypes=thoughtTypes; thoughtTypes=function(){return [...oldTypes().filter(x=>x!==BLOG),BLOG]};
  const oldRenderTypeButtons=renderThoughtTypeButtons;
- renderThoughtTypeButtons=function(){oldRenderTypeButtons();let host=$('.thoughtCollections');if(!host)return;let b=host.querySelector('[data-thfilter="'+BLOG+'"]');if(b){b.innerHTML='Мой блог <small style="display:block;font-size:10px;opacity:.75">специальная</small>';b.style.cssText+=';border:1px solid #9b83d9!important;box-shadow:0 0 8px #8d71c633;background:#373052!important;color:#e5d9ff!important';}};
+ renderThoughtTypeButtons=function(){oldRenderTypeButtons();let host=$('.thoughtCollections');if(!host)return;const order=data.thoughtTypeOrder||{},buttons=[...host.querySelectorAll('[data-thfilter]')];buttons.sort((a,b)=>{const av=Object.prototype.hasOwnProperty.call(order,a.dataset.thfilter)?Number(order[a.dataset.thfilter]):999;const bv=Object.prototype.hasOwnProperty.call(order,b.dataset.thfilter)?Number(order[b.dataset.thfilter]):999;return av-bv});const addButton=host.querySelector('#addThoughtTypeBtn');buttons.forEach(button=>host.insertBefore(button,addButton));let b=host.querySelector('[data-thfilter="'+BLOG+'"]');if(b){b.innerHTML='Мой блог <small style="display:block;font-size:10px;opacity:.75">специальная</small>';b.style.cssText+=';border:1px solid #9b83d9!important;box-shadow:0 0 8px #8d71c633;background:#373052!important;color:#e5d9ff!important';}};
  // Blog entries remain searchable and included in the existing word/tag analysis.
  const oldSaveThought=$('#saveThought').onclick;
  const fileInput=$('#thoughtFiles'),fileLabel=fileInput?.previousElementSibling;
@@ -1353,13 +1353,13 @@ qSel('#blogModal').classList.remove('open');showPage('thoughts');qSel('#thoughtT
 }
 if(blogHead){new MutationObserver(addBlogEditButton).observe(blogHead,{childList:true,subtree:true});addBlogEditButton()}
 /* Thoughts categories: collapse all and persistent drag ordering */
-const categories=qSel('.thoughtCollections');let allCollapsed=false;
+const categories=qSel('.thoughtCollections');let allCollapsed=true;
 if(categories){
 const controls=document.createElement('div');controls.className='thoughtControls';controls.style.margin='0';controls.style.flex='0 0 auto';controls.style.justifyContent='flex-start';controls.innerHTML='<button class="btn subtle fit" id="collapseAllThoughts">Свернуть всё</button>';const recordsHeading=categories.parentElement.querySelector('h2');if(recordsHeading)recordsHeading.insertAdjacentElement('afterend',controls);else categories.insertAdjacentElement('beforebegin',controls);
 const collapseBtn=qSel('#collapseAllThoughts');
 const setCollapsed=v=>{allCollapsed=v;qSel('#thoughtList')?.classList.toggle('hide',v);collapseBtn.textContent=v?'Развернуть записи':'Свернуть всё'};
 collapseBtn.onclick=()=>setCollapsed(!allCollapsed);
-categories.addEventListener('click',e=>{if(e.target.closest('[data-thfilter]'))setCollapsed(false)});
+setCollapsed(true);
 function saveOrder(){data.thoughtTypeOrder={};categories.querySelectorAll('[data-thfilter]').forEach((b,i)=>data.thoughtTypeOrder[b.dataset.thfilter]=i);persist()}
 
 /* Touch-friendly long-press reorder and dynamic category handling */
