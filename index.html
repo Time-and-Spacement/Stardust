@@ -900,7 +900,8 @@ renderThoughts();
  const a=normalizeTaskIds(clone(local)),b=normalizeTaskIds(clone(remote)),out={...a,...b};
  for(const k of new Set([...Object.keys(a),...Object.keys(b)])){
   if(k==='readerDocument'){const x=a[k],y=b[k];out[k]=!x?y:!y?x:(Number(y.updatedAt)||0)>=(Number(x.updatedAt)||0)?y:x;}
-  else if(k==='thoughtTypeOrder'){const ta=Number(a.thoughtTypeOrderUpdatedAt)||0,tb=Number(b.thoughtTypeOrderUpdatedAt)||0;out[k]=ta>=tb?(a[k]||{}):(b[k]||{});out.thoughtTypeOrderUpdatedAt=Math.max(ta,tb);}
+  else if(k==='thoughtTypeOrder'){const ta=Number(a.thoughtTypeOrderUpdatedAt)||0,tb=Number(b.thoughtTypeOrderUpdatedAt)||0,hasA=!!(a[k]&&Object.keys(a[k]).length),hasB=!!(b[k]&&Object.keys(b[k]).length);out[k]=ta>tb?(a[k]||{}):tb>ta?(b[k]||{}):hasA?(a[k]||{}):(b[k]||{});}
+  else if(k==='thoughtTypeOrderUpdatedAt')out[k]=Math.max(Number(a[k])||0,Number(b[k])||0);
   else if(k==='futureLists'){const deleted=new Set([...(a.deletedFutureListIds||[]),...(b.deletedFutureListIds||[])].map(String));out[k]=mergeArrays(a[k],b[k],'futureLists').filter(x=>!deleted.has(String(x.id)));}
   else if(k==='habits')out[k]=mergeHabits(a[k],b[k]);
   else if(Array.isArray(a[k])||Array.isArray(b[k]))out[k]=mergeArrays(a[k],b[k],k);
