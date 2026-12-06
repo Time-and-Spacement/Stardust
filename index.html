@@ -1469,7 +1469,7 @@ function updateReaderRange(range,translate=false){
  for(const r of rects){const m=document.createElement('span');m.className='readerSelectionRect';m.style.cssText='position:absolute;pointer-events:none;background:#8b7be866;border-radius:2px;left:'+(r.left-base.left+doc.scrollLeft)+'px;top:'+(r.top-base.top+doc.scrollTop)+'px;width:'+r.width+'px;height:'+r.height+'px';readerLayer.appendChild(m)}
  const place=(h,x,y)=>{h.style.left=x+'px';h.style.top=y+'px'};
  if(readerHandles.length!==2){
-  clearReaderMarks();
+  readerHandles.forEach(h=>h.remove());readerHandles=[];
   const addHandle=(kind)=>{const h=document.createElement('button');h.type='button';h.className='readerSelectionHandle';h.setAttribute('aria-label',kind==='start'?'Начало выделения':'Конец выделения');h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();readerHandleDrag=kind;h.setPointerCapture?.(e.pointerId)});document.body.appendChild(h);readerHandles.push(h);return h};
   addHandle('start');addHandle('end');
  }
