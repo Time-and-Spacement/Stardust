@@ -1799,7 +1799,6 @@ renderThoughts();
 /* Stardust: cross-batch practice */
 (()=>{
  // Quick review samples from every batch, regardless of current vocabulary group.
- const originalQuizStart=window.startQuiz||startQuiz;
  function startQuizAll(){let words=(data.words||[]).filter(w=>!w.learned&&w.ru);if(words.length<4){toast('Для теста нужно минимум 4 неизученных слова с переводом.');return}let pool=shuffleArray(words);quiz={pool:pool.slice(0,Math.min(10,pool.length)),idx:0,correct:0,start:Date.now()};openQuizScreen();$('#quizResult').classList.add('hide');$('#quizQuestion').classList.remove('hide');$('#quizAnswers').classList.remove('hide');if(quizTimerHandle)clearInterval(quizTimerHandle);quizTimerHandle=setInterval(updateQuizTimer,250);quizNext()}
  $('#startQuiz').onclick=startQuizAll;
  // Group picker for games: choose any vocabulary batches and optionally include learned words.
