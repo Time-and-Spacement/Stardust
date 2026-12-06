@@ -925,7 +925,7 @@ async function renderLastMusic(){let h=$('#lastMusicHome'),m;try{m=JSON.parse(lo
  let session=null, syncing=false, suppress=false, timer=null, pending=false, localRevision=0, initialSyncPromise=null, lastRemoteAt=0, lastPayloadSignature='', authReady=false, realtimeChannel=null;
  const say=(message,error=false)=>{status.textContent=message;status.style.color=error?'#ff9eae':'var(--muted)'};
  const clone=value=>JSON.parse(JSON.stringify(value??{}));
- const hasContent=d=>!!(d&&['tasks','untimedTasks','words','focus','thoughts','ideas','habits','wishes','projects','moodEntries','health','diary','recentActivities','recurringTemplates','bonusDays','habitRewards','focusCategories','thoughtTypes','deletedTaskIds','deletedTaskRefs','deletedTaskKeys','deletedUntimedTaskIds','deletedIdeaIds','deletedThoughtIds','deletedRecurringTemplateIds','deletedWishIds','deletedHabitIds','deletedHabitRecords','pointEvents','readerDocument'].some(k=>{const v=d[k];return Array.isArray(v)?v.length>0:!!(v&&typeof v==='object')?Object.keys(v).length>0:typeof v==='number'?v!==0:typeof v==='string'?v.length>0:false;} )||Number(d.points)!==0);
+ const hasContent=d=>!!(d&&['tasks','untimedTasks','words','focus','thoughts','ideas','habits','wishes','projects','moodEntries','health','diary','recentActivities','recurringTemplates','bonusDays','habitRewards','focusCategories','thoughtTypes','deletedTaskIds','deletedTaskRefs','deletedTaskKeys','deletedUntimedTaskIds','deletedIdeaIds','deletedThoughtIds','deletedRecurringTemplateIds','deletedWishIds','deletedHabitIds','deletedHabitRecords','futureLists','deletedFutureListIds','pointEvents','readerDocument'].some(k=>{const v=d[k];return Array.isArray(v)?v.length>0:!!(v&&typeof v==='object')?Object.keys(v).length>0:typeof v==='number'?v!==0:typeof v==='string'?v.length>0:false;} )||Number(d.points)!==0);
  const stable=x=>{if(x&&typeof x==='object'){if(Array.isArray(x))return '['+x.map(stable).join(',')+']';return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}';}return JSON.stringify(x)};
  function itemKey(x,kind){if(x&&x.id!=null)return 'id:'+x.id;if(kind==='words')return 'word:'+String(x.en||'').trim().toLowerCase()+'|'+String(x.ru||'').trim().toLowerCase();if(kind==='focus')return 'focus:'+String(x.date)+'|'+String(x.activity)+'|'+String(x.seconds)+'|'+String(x.started||'');return 'v:'+stable(x)}
  function mergeArrays(a,b,kind){const map=new Map();for(const x of [...(Array.isArray(a)?a:[]),...(Array.isArray(b)?b:[])]){if(!x)continue;const k=itemKey(x,kind),old=map.get(k),xt=Number(x.updatedAt)||Number(x.modifiedAt)||0,ot=Number(old?.updatedAt)||Number(old?.modifiedAt)||0;if(!old||xt>ot||(xt===ot&&stable(x)!==stable(old)))map.set(k,x)}return [...map.values()]}
@@ -939,7 +939,8 @@ async function renderLastMusic(){let h=$('#lastMusicHome'),m;try{m=JSON.parse(lo
  const a=normalizeTaskIds(clone(local)),b=normalizeTaskIds(clone(remote)),out={...a,...b};
  for(const k of new Set([...Object.keys(a),...Object.keys(b)])){
   if(k==='readerDocument'){const x=a[k],y=b[k];out[k]=!x?y:!y?x:(Number(y.updatedAt)||0)>=(Number(x.updatedAt)||0)?y:x;}
-  else   if(k==='habits')out[k]=mergeHabits(a[k],b[k]);
+  else if(k==='futureLists'){const deleted=new Set([...(a.deletedFutureListIds||[]),...(b.deletedFutureListIds||[])].map(String));out[k]=mergeArrays(a[k],b[k],'futureLists').filter(x=>!deleted.has(String(x.id)));}
+  else if(k==='habits')out[k]=mergeHabits(a[k],b[k]);
   else if(Array.isArray(a[k])||Array.isArray(b[k]))out[k]=mergeArrays(a[k],b[k],k);
   else if(k==='tasks'){const m={};for(const day of new Set([...Object.keys(a.tasks||{}),...Object.keys(b.tasks||{})]))m[day]=mergeTaskLists(a.tasks?.[day],b.tasks?.[day]);out.tasks=m;}
   else if(a[k]&&b[k]&&typeof a[k]==='object'&&typeof b[k]==='object')out[k]={...a[k],...b[k]};
@@ -1217,8 +1218,8 @@ let fileInput=document.getElementById('musicFiles');if(fileInput){let old=fileIn
 .futureListCard{position:relative;box-sizing:border-box;flex:0 0 154px;width:154px;height:218px;min-height:218px;max-height:218px;overflow:hidden;border:1px solid #ffffff45;border-radius:15px;padding:12px 10px 10px;background-size:cover;background-position:center;scroll-snap-align:start;display:flex;flex-direction:column;gap:0}
 .futureListCard:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#10172d45,#10172d70);pointer-events:none;border-radius:inherit}
 .futureListCard>*{position:relative}
-.futureListTitle{font-weight:750;font-size:15px;line-height:1.25;margin:1px 42px 3px 0;overflow-wrap:anywhere;min-height:35px}
-.futureListDots{font-size:14px;letter-spacing:2px;line-height:12px;color:#ffffffa8;white-space:nowrap;overflow:hidden;margin:0 0 7px}
+.futureListTitle{font-weight:750;font-size:15px;line-height:1.25;margin:1px 42px 1px 0;overflow-wrap:anywhere;min-height:0}
+.futureListDots{font-size:14px;letter-spacing:2px;line-height:10px;color:#ffffffa8;white-space:nowrap;overflow:hidden;margin:0 0 4px}
 .futureListItems{font-size:12px;line-height:1.45;max-height:124px;overflow:hidden;display:flex;flex-direction:column;gap:5px}
 .futureListLine{display:flex;gap:6px;align-items:flex-start;overflow:hidden}
 .futureListLine>span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
@@ -1256,7 +1257,10 @@ const makeId=p=>p+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).sli
 const persist=()=>{try{save();return true}catch(e){console.error(e);toast('Не удалось сохранить изменения. Проверь свободное место в браузере.');return false}};
 /* Personalized future lists */
 data.futureLists=Array.isArray(data.futureLists)?data.futureLists:[];
+data.deletedFutureListIds=Array.isArray(data.deletedFutureListIds)?data.deletedFutureListIds:[];
+data.futureLists=data.futureLists.filter(l=>l&&(String(l.name||'').trim()||(Array.isArray(l.items)&&l.items.length)));
 let activeFutureId=null;
+let activeFutureIsNew=false;
 const themes=[['Лавандовый','linear-gradient(145deg,#4b3b70,#202b4d)'],['Океан','linear-gradient(145deg,#24556b,#172c45)'],['Сумерки','linear-gradient(145deg,#633d61,#24213e)'],['Лес','linear-gradient(145deg,#31564c,#182e35)'],['Графит','linear-gradient(145deg,#4b5367,#222a3d)']];
 const futureById=id=>data.futureLists.find(x=>String(x.id)===String(id));
 const futureBg=l=>l.image?'url("'+l.image+'")':(themes.find(t=>t[0]===l.theme)?.[1]||themes[0][1]);
@@ -1265,15 +1269,15 @@ const rail=qSel('#futureListsRail'),empty=qSel('#futureListsEmpty');if(!rail)ret
 rail.innerHTML=data.futureLists.map(l=>'<article class="futureListCard" style="background-image:'+futureBg(l)+'" data-swipe-exclude><button class="btn subtle futureListExpand" data-future-open="'+escH(l.id)+'" aria-label="Развернуть список">⤢</button><button class="btn subtle futureListDelete" data-future-delete="'+escH(l.id)+'" aria-label="Удалить список">×</button><h3 class="futureListTitle">'+escH(l.name||'Список')+'</h3><div class="futureListDots">············</div><div class="futureListItems">'+((l.items||[]).length?(l.items||[]).slice(0,4).map(it=>'<div class="futureListLine"><span class="futureListBullet">□</span><span class="'+(it.done?'done':'')+'">'+escH(it.text)+'</span></div>').join(''):'<span class="muted">Пока пусто</span>')+'</div><div class="futureListCount">'+(l.items||[]).filter(x=>x.done).length+' / '+(l.items||[]).length+'</div></article>').join('');
 if(empty)empty.style.display=data.futureLists.length?'none':'block';
 rail.querySelectorAll('[data-future-open]').forEach(b=>b.onclick=()=>openFuture(b.dataset.futureOpen,'view'));
-rail.querySelectorAll('[data-future-delete]').forEach(b=>b.onclick=()=>{const l=futureById(b.dataset.futureDelete);if(l&&confirm('Удалить список «'+(l.name||'Список')+'»?')){data.futureLists=data.futureLists.filter(x=>String(x.id)!==String(l.id));persist();renderFutureLists()}});
+rail.querySelectorAll('[data-future-delete]').forEach(b=>b.onclick=()=>{const l=futureById(b.dataset.futureDelete);if(l&&confirm('Удалить список «'+(l.name||'Список')+'»?')){markFutureDeleted(l.id);persist();renderFutureLists()}});
 }
 function ensureFutureModal(){
 if(qSel('#futureListModal'))return;
-document.body.insertAdjacentHTML('beforeend','<div class="futureListModal" id="futureListModal" data-swipe-exclude><div class="futureListModalCard" id="futureListModalCard"><div class="futureModalHead"><h2 id="futureListModalTitle">Список</h2><button class="btn subtle fit" id="futureListClose">×</button></div><section id="futureListView" class="futureListView"><div class="futureListDots">··················</div><div class="futureListScroll" id="futureListViewItems"></div><div class="flex futureViewActions"><button class="btn primary" id="futureListEdit">Редактировать</button><button class="btn danger fit" id="futureListViewDelete">Удалить</button></div></section><section id="futureListEditPanel" class="futureListEditPanel"><div class="futureListEditor"><input class="input" id="futureListName" maxlength="60" placeholder="Название списка"><div class="notice">Например: Посмотреть, Почитать, Послушать, Сыграть — или придумай своё название.</div><div class="flex futureItemAddRow"><input class="input" id="futureItemInput" placeholder="Новый пункт" autocomplete="off"><button class="btn primary fit" id="futureItemAdd" type="button">＋ Добавить</button></div><div class="notice">Оформление фона</div><div class="futureThemeRow" id="futureThemeRow"></div><label class="notice" for="futureImageInput">Или выбрать картинку из галереи</label><input id="futureImageInput" type="file" accept="image/*" class="input"><div class="flex"><button class="btn primary" id="futureListSave">Сохранить</button><button class="btn subtle fit" id="futureListCancelEdit">Назад</button><button class="btn danger fit" id="futureListDelete">Удалить</button></div></div><div class="futureListScroll" id="futureListScroll"></div></section></div></div>');
+document.body.insertAdjacentHTML('beforeend','<div class="futureListModal" id="futureListModal" data-swipe-exclude><div class="futureListModalCard" id="futureListModalCard"><div class="futureModalHead"><h2 id="futureListModalTitle">Список</h2><button class="btn subtle fit" id="futureListClose">×</button></div><section id="futureListView" class="futureListView"><div class="futureListDots">··················</div><div class="futureListScroll" id="futureListViewItems"></div><div class="flex futureViewActions"><button class="btn primary" id="futureListEdit">Редактировать</button><button class="btn danger fit" id="futureListViewDelete">Удалить</button></div></section><section id="futureListEditPanel" class="futureListEditPanel"><div class="futureListEditor"><input class="input" id="futureListName" maxlength="60" placeholder="Название списка"><div class="notice">Например: Посмотреть, Почитать, Послушать, Сыграть — или придумай своё название.</div><div class="flex futureItemAddRow"><textarea class="input" id="futureItemInput" rows="2" placeholder="Новый пункт. Можно несколько — каждый с новой строки"></textarea><button class="btn primary fit" id="futureItemAdd" type="button">＋ Добавить пункты</button></div><div class="notice">Оформление фона</div><div class="futureThemeRow" id="futureThemeRow"></div><label class="notice" for="futureImageInput">Или выбрать картинку из галереи</label><input id="futureImageInput" type="file" accept="image/*" class="input"><div class="flex"><button class="btn primary" id="futureListSave">Сохранить</button><button class="btn subtle fit" id="futureListCancelEdit">Назад</button><button class="btn danger fit" id="futureListDelete">Удалить</button></div></div><div class="futureListScroll" id="futureListScroll"></div></section></div></div>');
 qSel('#futureListClose').onclick=closeFuture;qSel('#futureListModal').onclick=e=>{if(e.target.id==='futureListModal')closeFuture()};
-qSel('#futureItemAdd').onclick=addFutureItem;qSel('#futureItemInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addFutureItem()}};
+qSel('#futureItemAdd').onclick=addFutureItem;qSel('#futureItemInput').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();addFutureItem()}};
 qSel('#futureListSave').onclick=saveFuture;qSel('#futureListDelete').onclick=deleteFuture;qSel('#futureListViewDelete').onclick=deleteFuture;
-qSel('#futureListEdit').onclick=()=>showFutureEditor();qSel('#futureListCancelEdit').onclick=()=>showFutureView();
+qSel('#futureListEdit').onclick=()=>showFutureEditor();qSel('#futureListCancelEdit').onclick=cancelFutureEdit;
 qSel('#futureImageInput').onchange=readFutureImage;
 }
 function showFutureView(){
@@ -1291,11 +1295,13 @@ qSel('#futureThemeRow').querySelectorAll('[data-future-theme]').forEach(b=>b.onc
 renderFutureModal();
 }
 function openFuture(id,mode='edit'){
-ensureFutureModal();activeFutureId=id||null;
+ensureFutureModal();activeFutureId=id||null;activeFutureIsNew=!id;
 let l=id?futureById(id):null;
-if(!l){l={id:makeId('future'),name:'',items:[],theme:themes[0][0],image:''};data.futureLists.push(l);persist();activeFutureId=l.id}
+if(!l){l={id:makeId('future'),name:'',items:[],theme:themes[0][0],image:'',createdAt:Date.now(),updatedAt:Date.now()};data.futureLists.push(l);activeFutureId=l.id}
 qSel('#futureListModal').classList.add('open');mode==='view'?showFutureView():showFutureEditor();
 }
+function markFutureDeleted(id){const key=String(id);data.deletedFutureListIds=Array.isArray(data.deletedFutureListIds)?data.deletedFutureListIds:[];if(!data.deletedFutureListIds.includes(key))data.deletedFutureListIds.push(key);data.futureLists=data.futureLists.filter(x=>String(x.id)!==key);}
+function cancelFutureEdit(){const l=futureById(activeFutureId);if(activeFutureIsNew&&l){data.futureLists=data.futureLists.filter(x=>String(x.id)!==String(l.id));activeFutureId=null;activeFutureIsNew=false;persist();renderFutureLists();closeFuture();return;}showFutureView();}
 function renderFutureModal(){
 const l=futureById(activeFutureId);if(!l)return;
 qSel('#futureListName').value=l.name||'';qSel('#futureListModalTitle').textContent=l.name||'Список';qSel('#futureListModalCard').style.backgroundImage=futureBg(l);
@@ -1304,26 +1310,26 @@ qSel('#futureListScroll').querySelectorAll('[data-future-modal-check]').forEach(
 qSel('#futureListScroll').querySelectorAll('[data-future-remove]').forEach(b=>b.onclick=()=>{l.items=l.items.filter(x=>String(x.id)!==b.dataset.futureRemove);persist();renderFutureModal();renderFutureLists()});
 }
 function addFutureItem(){
-const l=futureById(activeFutureId),input=qSel('#futureItemInput'),txt=input?.value.trim();
-if(!l||!txt)return;
+const l=futureById(activeFutureId),input=qSel('#futureItemInput'),lines=(input?.value||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+if(!l||!lines.length)return;
 if(!Array.isArray(l.items))l.items=[];
-l.items.push({id:makeId('item'),text:txt,done:false});
-if(!persist()){l.items.pop();return}
-input.value='';renderFutureModal();renderFutureLists();input.focus();
+const added=lines.map(text=>({id:makeId('item'),text,done:false,updatedAt:Date.now()}));l.items.push(...added);l.updatedAt=Date.now();
+if(!persist()){l.items.splice(-added.length,added.length);return}
+activeFutureIsNew=false;input.value='';renderFutureModal();renderFutureLists();input.focus();
 }
 function saveFuture(){
 const l=futureById(activeFutureId);if(!l)return;
 const name=qSel('#futureListName').value.trim();if(!name){toast('Придумай название списка.');return}
-l.name=name;l.updatedAt=Date.now();if(persist()){renderFutureLists();showFutureView();toast('Список сохранён.')}
+l.name=name;l.updatedAt=Date.now();if(persist()){activeFutureIsNew=false;renderFutureLists();showFutureView();toast('Список сохранён.')}
 }
 function deleteFuture(){
 const l=futureById(activeFutureId);if(!l||!confirm('Удалить список «'+(l.name||'Список')+'»?'))return;
-data.futureLists=data.futureLists.filter(x=>String(x.id)!==String(l.id));persist();renderFutureLists();closeFuture();
+markFutureDeleted(l.id);persist();renderFutureLists();closeFuture();
 }
 function closeFuture(){
 const l=futureById(activeFutureId);
-if(l&&!String(l.name||'').trim()&&!(l.items||[]).length){data.futureLists=data.futureLists.filter(x=>String(x.id)!==String(l.id));persist();renderFutureLists()}
-qSel('#futureListModal')?.classList.remove('open');activeFutureId=null;
+if(l&&!String(l.name||'').trim()&&!(l.items||[]).length){data.futureLists=data.futureLists.filter(x=>String(x.id)!==String(l.id));if(!activeFutureIsNew)persist();renderFutureLists()}
+qSel('#futureListModal')?.classList.remove('open');activeFutureId=null;activeFutureIsNew=false;
 }
 async function readFutureImage(e){
 const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Выбери изображение.');return}
