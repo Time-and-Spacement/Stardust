@@ -1802,13 +1802,47 @@ renderThoughts();
  const originalQuizStart=window.startQuiz||startQuiz;
  function startQuizAll(){let words=(data.words||[]).filter(w=>!w.learned&&w.ru);if(words.length<4){toast('Для теста нужно минимум 4 неизученных слова с переводом.');return}let pool=shuffleArray(words);quiz={pool:pool.slice(0,Math.min(10,pool.length)),idx:0,correct:0,start:Date.now()};openQuizScreen();$('#quizResult').classList.add('hide');$('#quizQuestion').classList.remove('hide');$('#quizAnswers').classList.remove('hide');if(quizTimerHandle)clearInterval(quizTimerHandle);quizTimerHandle=setInterval(updateQuizTimer,250);quizNext()}
  $('#startQuiz').onclick=startQuizAll;
- // A group picker for games. Multiple batches may be selected before launch.
- let picker=document.createElement('div');picker.id='gameBatchPicker';picker.className='modal';picker.innerHTML='<div class="panel"><h2>Выбор групп слов</h2><p class="notice">Отметь одну или несколько групп для игры.</p><div id="gameBatchChoices" style="display:grid;gap:8px;margin:12px 0"></div><div class="flex"><button class="btn primary" id="gameBatchStart">Начать</button><button class="btn subtle" id="gameBatchCancel">Отмена</button></div></div>';document.body.appendChild(picker);
+ // Group picker for games: choose any vocabulary batches and optionally include learned words.
+ let picker=document.getElementById('gameBatchPicker');
+ if(!picker){
+  picker=document.createElement('div');picker.id='gameBatchPicker';picker.className='modal';
+  picker.innerHTML='<div class="panel"><h2>Выбор групп слов</h2><p class="notice">Отметь группы, которые хочешь повторить.</p><div id="gameBatchChoices" style="display:grid;gap:8px;margin:12px 0"></div><label class="flex" style="padding:9px;border:1px solid #ffffff20;border-radius:10px"><input type="checkbox" id="gameIncludeLearned"><span>Изученные слова <small class="muted" id="gameLearnedCount"></small></span></label><div class="flex" style="margin-top:12px"><button type="button" class="btn primary" id="gameBatchStart">Начать</button><button type="button" class="btn subtle" id="gameBatchCancel">Отмена</button></div></div>';
+  document.body.appendChild(picker);
+ }
  let pendingGame=null;
- function showBatchPicker(type){pendingGame=type;let groups={};(data.words||[]).filter(w=>!w.learned&&w.en&&w.ru).forEach(w=>{let n=w.batch||1;(groups[n]||(groups[n]=[])).push(w)});let host=$('#gameBatchChoices');host.innerHTML=Object.keys(groups).sort((a,b)=>a-b).map(n=>`<label class="flex" style="padding:8px;border:1px solid #ffffff20;border-radius:10px"><input type="checkbox" data-gamebatch="${n}" checked><span>Группа ${n} <small class="muted">(${groups[n].length} слов)</small></span></label>`).join('')||'<div class="notice">Нет слов для игры.</div>';picker.classList.add('open');}
- $('#gameBatchCancel').onclick=()=>picker.classList.remove('open');$('#gameBatchStart').onclick=()=>{let chosen=[...picker.querySelectorAll('[data-gamebatch]:checked')].map(x=>+x.dataset.gamebatch);picker.classList.remove('open');if(!chosen.length)return toast('Выбери хотя бы одну группу.');let pool=shuffleArray((data.words||[]).filter(w=>!w.learned&&w.en&&w.ru&&chosen.includes(w.batch||1))).slice(0,10);if(pool.length<2)return toast('В выбранных группах недостаточно слов.');let type=pendingGame,direction=$('#gameDirection').value;if(direction==='random')direction=Math.random()<.5?'en-ru':'ru-en';gameState={type,pool,idx:0,correct:0,direction,matched:new Set(),selected:null};$('#gameScreen').classList.add('open');$('#gameFeedback').textContent='';if(gameTimerHandle)clearInterval(gameTimerHandle);gameTimerHandle=null;renderGame()};
- // Intercept the existing game buttons to present the batch selection first.
- document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>showBatchPicker(b.dataset.game));
+ function showBatchPicker(type){
+  pendingGame=type;
+  const words=(data.words||[]).filter(w=>w&&w.en&&w.ru);
+  const groups={};
+  words.filter(w=>!w.learned).forEach(w=>{const n=w.batch||1;(groups[n]||(groups[n]=[])).push(w)});
+  const host=$('#gameBatchChoices');
+  host.innerHTML=Object.keys(groups).sort((a,b)=>Number(a)-Number(b)).map(n=>'<label class="flex" style="padding:8px;border:1px solid #ffffff20;border-radius:10px"><input type="checkbox" data-gamebatch="'+n+'" checked><span>Группа '+n+' <small class="muted">('+groups[n].length+' слов)</small></span></label>').join('')||'<div class="notice">Нет неизученных слов по группам. Можно выбрать изученные.</div>';
+  const learnedCount=words.filter(w=>w.learned).length;
+  $('#gameIncludeLearned').checked=false;
+  $('#gameLearnedCount').textContent='('+learnedCount+' слов)';
+  $('#gameIncludeLearned').disabled=learnedCount===0;
+  picker.classList.add('open');
+ }
+ $('#gameBatchCancel').onclick=()=>picker.classList.remove('open');
+ $('#gameBatchStart').onclick=()=>{
+  const chosen=[...picker.querySelectorAll('[data-gamebatch]:checked')].map(x=>Number(x.dataset.gamebatch));
+  const includeLearned=$('#gameIncludeLearned').checked;
+  const pool=shuffleArray((data.words||[]).filter(w=>w&&w.en&&w.ru&&((!w.learned&&chosen.includes(w.batch||1))||(includeLearned&&w.learned)))).slice(0,10);
+  if(pool.length<2){toast('Выбери группы или изученные слова. Для игры нужно минимум 2 слова с переводом.');return}
+  const type=pendingGame;
+  if(!type){toast('Не удалось определить режим игры. Закрой окно и выбери игру ещё раз.');return}
+  let direction=$('#gameDirection').value;
+  if(direction==='random')direction=Math.random()<.5?'en-ru':'ru-en';
+  gameState={type,pool,idx:0,correct:0,direction,matched:new Set(),selected:null};
+  picker.classList.remove('open');
+  $('#gameFeedback').textContent='';
+  if(gameTimerHandle)clearInterval(gameTimerHandle);
+  gameTimerHandle=null;
+  $('#gameScreen').classList.add('open');
+  try{renderGame()}catch(error){console.error('Stardust game start failed',error);$('#gameScreen').classList.remove('open');gameState=null;picker.classList.add('open');toast('Не удалось запустить игру. Попробуй ещё раз.')}
+ };
+ // Always bind the game launch buttons to the group picker.
+ document.querySelectorAll('[data-game]').forEach(b=>{b.onclick=()=>showBatchPicker(b.dataset.game)});
 })();
 </script>
 
