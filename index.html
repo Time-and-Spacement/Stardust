@@ -473,7 +473,7 @@ html.thought-graph-open,html.thought-graph-open body{overscroll-behavior:none}
 <!-- юбка поверх ног, ноги видны только ниже края --> <path class="girl-skirt" d="M21 57 Q32 61 43 57 L47 69 Q32 73 17 69Z" fill="#667ca8" stroke="#405174" stroke-width="1.2"/><path class="girl-skirt-folds" d="M21 60 L18 68 M28 61 L27 71 M36 61 L37 71 M43 60 L46 68" stroke="#aabce0" stroke-width=".8"/><path d="M24 82 L20 89 Q20 92 29 92 L31 89 L29 82 M41 82 L40 89 Q41 92 50 91 L50 88 L44 82" fill="#34324f" stroke="#211e38" stroke-width="1"/><path d="M20 89 Q25 91 30 89 M40 89 Q45 91 50 89" stroke="#b9b1e8" stroke-width="1"/>
 <!-- маленькая звёздная заколка --> <path class="girl-cosmic-clip" d="M43 10 L44 13 L47 14 L44 15 L43 18 L42 15 L39 14 L42 13Z" fill="#f4df9a"/><path class="girl-nature-clip" d="M43 9 Q50 8 48 15 Q43 16 43 9Z M42 14 Q35 12 37 19 Q42 19 42 14Z" fill="#86b978"/>
 </svg></div><div class="starEnd">⭐</div></div><div class="pathLabel"><span>Начало</span><span>Звезда</span></div></div>
-<div class="panel" style="margin-top:18px"><div class="topline"><h2>Задачи</h2><button class="btn primary fit" id="addTaskBtn">＋ Добавить</button></div><div class="muted" id="selectedDayText"></div><div id="tasks" class="taskList"></div><div id="emptyTasks" class="notice">На этот день пока нет задач. Добавь первую!</div></div><div class="panel" id="untimedPanel" style="margin-top:16px"><div id="untimedHead"><h2 style="margin:0">Безвременные задачи</h2><button class="btn subtle fit" id="untimedToggle" aria-expanded="false">Развернуть</button></div><div id="untimedList" class="collapsed"></div></div>
+<div class="panel" style="margin-top:18px"><div class="topline"><h2>Задачи</h2><button class="btn primary fit" id="addTaskBtn">＋ Добавить</button></div><div class="muted" id="selectedDayText"></div><div id="tasks" class="taskList"></div><div id="emptyTasks" class="notice">На этот день пока нет задач. Добавь первую!</div></div><div class="panel" id="untimedPanel" style="margin-top:16px"><div id="untimedHead"><h2 style="margin:0">Безвременные задачи</h2><button class="btn subtle fit" id="untimedToggle" aria-expanded="false">Развернуть</button></div><div id="untimedList" hidden></div></div>
 </div><div class="sidePanels">
 <div class="panel"><div class="calendarHead"><button class="btn subtle" id="prevMonth">‹</button><strong id="monthTitle"></strong><button class="btn subtle" id="nextMonth">›</button></div><table class="calendar" id="calendar"></table></div>
 <div class="panel futureListsPanel"><div class="futureListsHead"><h2>На будущее</h2><button class="btn primary fit" id="futureListCreate">＋ Создать список</button></div><div id="futureListsRail" class="futureListsRail"></div><div id="futureListsEmpty" class="notice">Создай список того, что хочешь посмотреть, почитать, послушать или попробовать.</div></div><div class="panel"><h2>Баллы</h2><div class="stat"><strong id="totalPoints">0</strong><div class="muted">всего звёздных баллов</div></div><div class="divider"></div><h2>День</h2><div id="dayStats" class="muted">Добавь задачи, чтобы начать.</div></div>
@@ -773,13 +773,16 @@ untimedCss.id='task-system-style';
 untimedCss.textContent=`
 #untimedHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #untimedList{display:grid;gap:8px;margin-top:12px}
-#untimedList.collapsed{display:none}
-.untimedItem{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title actions" "meta actions";align-items:center;gap:4px 10px;padding:11px 12px;background:var(--panel2);border:1px solid #ffffff16;border-radius:12px}
-.untimedTitle{grid-area:title;min-width:0;overflow-wrap:anywhere;font-weight:600}
+#untimedList[hidden]{display:none!important}
+.untimedItem{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title actions" "meta actions";align-items:center;gap:5px 10px;padding:11px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;min-width:0}
+.untimedTitle{grid-area:title;min-width:0;overflow-wrap:anywhere;font-weight:600;line-height:1.35}
 .untimedMeta{grid-area:meta;display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}
 .untimedMeta .tag,.untimedMeta .taskLevelBadge{margin:0}
-.untimedMove{grid-area:actions;border:0;background:transparent;color:var(--accent);font-size:19px;min-width:32px;min-height:34px}
-.untimedItem .taskDel{grid-area:actions;transform:translateX(18px);border:0;background:transparent;font-size:16px}
+.untimedActions{grid-area:actions;display:flex;align-items:center;gap:4px}
+.untimedMove,.untimedActions .taskDel{position:static;transform:none;display:grid;place-items:center;width:30px;height:32px;min-width:30px;min-height:32px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:18px;cursor:pointer}
+.untimedMove:hover,.untimedActions .taskDel:hover{background:#ffffff10;color:var(--text)}
+.untimedActions .taskDel{color:var(--muted)}
+
 #untimedDateModal .panel{max-width:340px}#untimedDateModal input{margin:10px 0}
 .task{display:grid;grid-template-columns:20px minmax(0,1fr) auto;grid-template-areas:"check content actions";align-items:center;gap:10px;padding:12px;background:var(--panel2);border:1px solid #ffffff16;border-radius:13px;min-width:0}
 .taskCheck{grid-area:check;width:18px;height:18px;margin:0;accent-color:var(--accent)}
@@ -804,7 +807,7 @@ untimedCss.textContent=`
 document.head.appendChild(untimedCss);
 function renderUntimed(){
  const host=$('#untimedList');if(!host)return;
- data.untimedTasks=data.untimedTasks||[];host.innerHTML=data.untimedTasks.length?data.untimedTasks.map((t,i)=>'<article class="untimedItem"><strong class="untimedTitle">'+esc(t.name)+'</strong><div class="untimedMeta"><button type="button" class="taskLevelBadge" data-untimed-level="'+i+'">LV '+Math.min(3,Math.max(1,Number(t.level)||1))+'</button><button type="button" class="tag taskCategoryBadge" data-untimed-category="'+i+'">'+(t.category?esc(t.category):'＋ Категория')+'</button></div><div><button class="untimedMove" type="button" data-utmove="'+i+'" title="Вернуть в календарные задачи" aria-label="Вернуть в календарные задачи">↗</button><button class="taskDel" type="button" data-utdel="'+i+'" title="Удалить" aria-label="Удалить">×</button></div></article>').join(''):'<div class="muted">Пока здесь пусто.</div>';
+ data.untimedTasks=data.untimedTasks||[];host.innerHTML=data.untimedTasks.length?data.untimedTasks.map((t,i)=>'<article class="untimedItem"><strong class="untimedTitle">'+esc(t.name)+'</strong><div class="untimedMeta"><button type="button" class="taskLevelBadge" data-untimed-level="'+i+'">LV '+Math.min(3,Math.max(1,Number(t.level)||1))+'</button><button type="button" class="tag taskCategoryBadge" data-untimed-category="'+i+'">'+(t.category?esc(t.category):'＋ Категория')+'</button></div><div class="untimedActions"><button class="untimedMove" type="button" data-utmove="'+i+'" title="Вернуть в календарные задачи" aria-label="Вернуть в календарные задачи">↗</button><button class="taskDel" type="button" data-utdel="'+i+'" title="Удалить" aria-label="Удалить">×</button></div></article>').join(''):'<div class="muted">Пока здесь пусто.</div>';
  host.querySelectorAll('[data-utmove]').forEach(b=>b.onclick=()=>{untimedMoveIndex=+b.dataset.utmove;$('#untimedDate').value=selectedDay;modal('#untimedDateModal',true)});
  host.querySelectorAll('[data-utdel]').forEach(b=>b.onclick=()=>{const t=data.untimedTasks[+b.dataset.utdel];if(t?.id){data.deletedUntimedTaskIds=data.deletedUntimedTaskIds||[];if(!data.deletedUntimedTaskIds.includes(t.id))data.deletedUntimedTaskIds.push(t.id);}data.untimedTasks.splice(+b.dataset.utdel,1);save();renderUntimed()});host.querySelectorAll('[data-untimed-category],[data-untimed-level]').forEach(b=>b.onclick=()=>openTaskEditor('untimed',+(b.dataset.untimedCategory??b.dataset.untimedLevel)));
 }
@@ -817,7 +820,7 @@ function moveTaskToUntimed(i){
  const raw=data.tasks[selectedDay]||[],ri=raw.indexOf(t);if(ri>=0)raw.splice(ri,1);if(!raw.length)delete data.tasks[selectedDay];
  save();renderHome();renderUntimed();toast('Задача перенесена в безвременные.');
 }
-$('#untimedToggle').onclick=()=>{const list=$('#untimedList'),toggle=$('#untimedToggle'),expanded=list.classList.contains('collapsed');if(expanded)renderUntimed();list.classList.toggle('collapsed',!expanded);toggle.setAttribute('aria-expanded',String(expanded));toggle.textContent=expanded?'Свернуть':'Развернуть'};
+$('#untimedToggle').onclick=()=>{const list=$('#untimedList'),toggle=$('#untimedToggle'),opening=list.hidden;if(opening)renderUntimed();list.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));toggle.textContent=opening?'Свернуть':'Развернуть'};
 $('#untimedDateCancel').onclick=()=>modal('#untimedDateModal',false);
 $('#untimedDateSave').onclick=()=>{
  const day=$('#untimedDate').value;if(!day||untimedMoveIndex===null)return toast('Выбери дату.');
@@ -2401,7 +2404,7 @@ renderFutureLists();
 #home #untimedPanel{margin-top:12px!important}
 #home #untimedList>.muted{padding:4px 2px}
 </style>
-</body></html>
+
 
 
 <script>
@@ -2654,3 +2657,4 @@ if(stars&&starsButton){
 }
 })();
 </script>
+</body></html>
