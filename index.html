@@ -574,9 +574,28 @@ function updateWalkerCharacter(){
  }
 }
 function bindWalkerSettings(){
- const color=$('#walkerHairColor');if(!color)return;
- const prefs=walkerPrefs();color.value=prefs.hair;
- updateWalkerCharacter();
+ const color=$('#walkerHairColor');
+ const choices=$('.walker-gender-choice');
+ const refresh=()=>{
+  const prefs=walkerPrefs();
+  choices.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.walkerGender===prefs.gender)));
+  if(color)color.value=prefs.hair;
+  updateWalkerCharacter();
+ };
+ choices.forEach(button=>{
+  button.addEventListener('click',function(){
+   const gender=this.dataset.walkerGender;
+   if(gender!=='girl'&&gender!=='boy')return;
+   localStorage.setItem('stardust_walker_gender',gender);
+   refresh();
+  });
+ });
+ if(color){
+  color.value=walkerPrefs().hair;
+  color.addEventListener('change',()=>localStorage.setItem('stardust_walker_hair',color.value));
+  color.addEventListener('change',updateWalkerCharacter);
+ }
+ refresh();
 }
 
 function renderHome(){let dt=new Date(selectedDay+'T12:00:00');$('#todayLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});$('#selectedDayText').textContent=dt.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let ts=tasksFor(selectedDay),done=ts.filter(t=>t.done).length;$('#tasks').innerHTML=ts.map((t,i)=>`<div class="task ${t.done?'done':''} ${t.carriedOut?'carriedOut':''}"><input type="checkbox" ${t.done?'checked':''} ${t.carriedOut?'disabled':''} data-task="${i}"><div class="taskText"><div class="taskTitle">${esc(t.name)}</div>${t.category?`<button type="button" class="tag taskCategoryBadge" data-category-edit="${i}">${esc(t.category)}</button>`:`<button type="button" class="tag taskCategoryBadge" data-category-edit="${i}">＋ Категория</button>`}<button type="button" class="taskLevelBadge" data-level-edit="${i}">LV ${Math.min(3,Math.max(1,Number(t.level)||1))}</button></div><button class="taskCarry" data-carry="${i}" title="Перенести на следующий день" ${t.done||t.carriedOut?'disabled':''}>⇢</button><button class="taskToUntimed" data-untimed="${i}" type="button" title="Перенести в безвременные задачи" ${t.done||t.carriedOut?'disabled':''}>↓</button><button class="taskDel" data-del="${i}" aria-label="Удалить">✕</button></div>`).join('');$('#emptyTasks').classList.toggle('hide',ts.length>0);$('#dayProgress').textContent=`${done} / ${ts.length}`;$('#pointsAmount').textContent=total();$('#totalPoints').textContent=total();if($('#shopBalance'))$('#shopBalance').textContent=total();$('#pathSteps').innerHTML=ts.map(()=>'<span class="dot"></span>').join('');let pct=ts.length?done/ts.length:0;$('#walker').style.left=`${pct*100}%`;updateWalkerCharacter();$('#dayStats').innerHTML=ts.length?`${done} из ${ts.length} выполнено<br>${done===ts.length?'✨ День завершён!':''}`:'Добавь задачи, чтобы начать.';renderCalendar();$$('[data-task]').forEach(el=>el.onchange=()=>toggleTask(+el.dataset.task));$$('[data-del]').forEach(el=>el.onclick=()=>deleteTask(+el.dataset.del));$$('[data-carry]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();carryTask(+el.dataset.carry)});$$('[data-untimed]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();moveTaskToUntimed(+el.dataset.untimed)});$$('[data-category-edit],[data-level-edit]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();openTaskEditor('day',+(el.dataset.categoryEdit??el.dataset.levelEdit))});bindTaskSwipe();}
