@@ -218,6 +218,73 @@ body[data-stardust-theme="nature-bright"] .theme-choice-copy small{color:#687765
 .preview-nature-bright{background:linear-gradient(rgba(242,242,226,.28),rgba(229,234,213,.38)),url('https://images.unsplash.com/photo-1710682950229-b18071fae1e8?auto=format&fit=crop&w=240&q=65') center/cover}
 .preview-cosmic-bright{background:radial-gradient(circle at 72% 24%,#e9dfcb 0 8%,transparent 9%),radial-gradient(circle at 26% 74%,#b4c3d4 0 13%,transparent 14%),linear-gradient(145deg,#c8d8e2,#c8c9dc 55%,#e3d8e1)}
 @media(max-width:700px){body[data-stardust-theme^="nature"] .theme-scene:before{background-position:center center} .theme-scene .forest-art{opacity:.28}}
+
+/* Theme consistency audit: remove cosmic motifs from woodland themes and theme every fixed-colour surface. */
+body[data-stardust-theme^="nature"] .stars,
+body[data-stardust-theme^="nature"] .stars canvas{display:none!important;opacity:0!important}
+body[data-stardust-theme^="nature"] .brand:before{content:"❧"!important;color:var(--accent)!important;text-shadow:none!important}
+body[data-stardust-theme^="nature"] .starEnd{filter:none!important}
+body[data-stardust-theme^="nature"] .starEnd:after{content:"❀";display:inline-block;color:var(--accent2);font-size:25px}
+body[data-stardust-theme^="nature"] .starEnd{font-size:0!important}
+body[data-stardust-theme^="cosmic"] .brand:before{content:"✧"!important;color:var(--accent)!important}
+body[data-stardust-theme^="cosmic"] .starEnd{font-size:26px!important}
+body[data-stardust-theme="cosmic-bright"] .projectCard,
+body[data-stardust-theme="cosmic-bright"] .completedProject,
+body[data-stardust-theme="cosmic-bright"] .searchBox{
+ background:rgba(238,240,247,.96)!important;color:var(--text)!important;border-color:var(--line)!important
+}
+body[data-stardust-theme="cosmic-bright"] .completedProjects{border-color:var(--line)!important}
+body[data-stardust-theme="cosmic-bright"] .cosbar{background:#d7dce8!important}
+body[data-stardust-theme="cosmic-bright"] .cosbar>span{background:linear-gradient(90deg,#8580a6,#7e9ca4)!important}
+body[data-stardust-theme="cosmic-bright"] .projectStage input{accent-color:var(--accent)}
+body[data-stardust-theme="nature-dark"] .projectCard,
+body[data-stardust-theme="nature-dark"] .completedProject,
+body[data-stardust-theme="nature-dark"] .searchBox{
+ background:rgba(20,43,32,.94)!important;color:var(--text)!important;border-color:var(--line)!important
+}
+body[data-stardust-theme="nature-dark"] .completedProjects{border-color:var(--line)!important}
+body[data-stardust-theme="nature-dark"] .cosbar{background:#263e30!important}
+body[data-stardust-theme="nature-dark"] .cosbar>span{background:linear-gradient(90deg,#78986a,#b1bd80)!important}
+body[data-stardust-theme="nature-dark"] .projectStage input{accent-color:var(--accent)}
+body[data-stardust-theme="nature-bright"] .projectCard,
+body[data-stardust-theme="nature-bright"] .completedProject,
+body[data-stardust-theme="nature-bright"] .searchBox{
+ background:rgba(242,243,229,.96)!important;color:var(--text)!important;border-color:var(--line)!important;box-shadow:0 10px 28px #26332312
+}
+body[data-stardust-theme="nature-bright"] .completedProjects{border-color:var(--line)!important}
+body[data-stardust-theme="nature-bright"] .cosbar{background:#d8dfce!important}
+body[data-stardust-theme="nature-bright"] .cosbar>span{background:linear-gradient(90deg,#75966a,#b3b987)!important}
+body[data-stardust-theme="nature-bright"] .projectStage input{accent-color:var(--accent)}
+body[data-stardust-theme="nature-dark"] .searchOverlay{background:rgba(3,14,9,.86)!important}
+body[data-stardust-theme="nature-bright"] .searchOverlay{background:rgba(222,229,211,.78)!important}
+body[data-stardust-theme="cosmic-bright"] .searchOverlay{background:rgba(213,220,234,.8)!important}
+body[data-stardust-theme^="nature"] .searchBox{border-color:var(--line)!important}
+body[data-stardust-theme^="nature"] .searchResult{border-color:var(--line)!important;color:var(--text)!important}
+body[data-stardust-theme^="nature"] .searchResult:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)!important}
+body[data-stardust-theme="nature-bright"] .navbtn.active{background:linear-gradient(110deg,#66835f,#91a77a)!important;color:#fff!important}
+body[data-stardust-theme="nature-dark"] .navbtn.active{background:linear-gradient(110deg,#365a40,#536e48)!important;color:#f1f0df!important}
+body[data-stardust-theme="nature-bright"] .btn.primary{background:linear-gradient(125deg,#66835f,#9aab79)!important;color:#fff!important}
+body[data-stardust-theme="nature-dark"] .btn.primary{background:linear-gradient(125deg,#496c4b,#7c8955)!important;color:#fff!important}
+body[data-stardust-theme^="nature"] .path{background:linear-gradient(90deg,#718c61,#a9b77c,#c3a878)!important;box-shadow:none!important}
+body[data-stardust-theme^="nature"] .task{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
+body[data-stardust-theme^="nature"] .task.carriedOut{background:color-mix(in srgb,#a65c58 20%,var(--panel2))!important;border-color:#b77b72!important}
+body[data-stardust-theme^="nature"] .task.carriedOut .taskTitle,
+body[data-stardust-theme^="nature"] .carryNotice{color:#c9877b!important}
+body[data-stardust-theme^="nature"] .taskLevelBadge,
+body[data-stardust-theme^="nature"] .tag{background:color-mix(in srgb,var(--accent) 20%,var(--panel2))!important;color:var(--text)!important}
+body[data-stardust-theme^="nature"] .calendar button:hover,
+body[data-stardust-theme^="nature"] .calendar button.selected{background:color-mix(in srgb,var(--accent) 28%,var(--panel2))!important;color:var(--text)!important}
+body[data-stardust-theme^="nature"] .calendar,
+body[data-stardust-theme^="nature"] .calendar th,
+body[data-stardust-theme^="nature"] .calendar td{color:var(--text)}
+body[data-stardust-theme="nature-bright"] .thoughtGraph,
+body[data-stardust-theme="nature-bright"] .graphCanvas{background:#e8ebdd!important}
+body[data-stardust-theme="nature-dark"] .thoughtGraph,
+body[data-stardust-theme="nature-dark"] .graphCanvas{background:#14271d!important}
+body[data-stardust-theme="cosmic-bright"] .thoughtGraph,
+body[data-stardust-theme="cosmic-bright"] .graphCanvas{background:#e6e8f0!important}
+body[data-stardust-theme^="nature"] .theme-choice{border-color:var(--line)!important}
+body[data-stardust-theme^="nature"] .theme-choice[aria-pressed="true"]{border-color:var(--accent)!important}
 </style>
 </head>
 <body><div class="stars"></div>
