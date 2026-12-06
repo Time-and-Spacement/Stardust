@@ -503,14 +503,13 @@ html.thought-graph-open,html.thought-graph-open body{overscroll-behavior:none}
 <h2>Персонаж на пути к звезде</h2>
 <p class="muted">Выбери, кто будет идти к цели, и настрой цвет волос.</p>
 <div class="flex" role="group" aria-label="Выбор персонажа" style="margin-top:10px">
-<button type="button" class="btn subtle" id="walkerGirl" aria-pressed="true">Девочка</button>
-<button type="button" class="btn subtle" id="walkerBoy" aria-pressed="false">Мальчик</button>
+<button type="button" class="btn subtle walker-gender-choice" data-walker-gender="girl" aria-pressed="true">Девочка</button>
+<button type="button" class="btn subtle walker-gender-choice" data-walker-gender="boy" aria-pressed="false">Мальчик</button>
 </div>
 <label for="walkerHairColor" style="display:block;margin-top:12px">Цвет волос</label>
-<div class="flex" style="align-items:center;margin-top:6px">
-<input type="color" id="walkerHairColor" value="#49364f" aria-label="Цвет волос" style="width:58px;height:42px;padding:3px">
-<span class="muted" id="walkerHairColorValue">#49364F</span>
-</div>
+<select id="walkerHairColor" class="input" aria-label="Цвет волос" style="margin-top:6px">
+<option value="#49364f">Тёмно-каштановый</option><option value="#705344">Каштановый</option><option value="#8a7058">Русый</option><option value="#b49a73">Светло-русый</option><option value="#c4aa78">Мягкий блонд</option><option value="#3e3940">Мягкий чёрный</option><option value="#a66d53">Приглушённый рыжий</option><option value="#765d70">Пепельно-лиловый</option>
+</select>
 <div class="divider"></div>
 <button class="btn subtle" id="starsToggle" type="button">✦ Звёздный фон</button>
 <button class="btn subtle" id="stardustFriendsToggle" type="button" style="margin-top:12px;width:100%">Прогнать жителей сайта</button>
@@ -575,15 +574,11 @@ function updateWalkerCharacter(){
  }
 }
 function bindWalkerSettings(){
- const girl=$('#walkerGirl'),boy=$('#walkerBoy'),color=$('#walkerHairColor'),value=$('#walkerHairColorValue');
- if(!girl||!boy||!color)return;
- const prefs=walkerPrefs();color.value=prefs.hair;value.textContent=prefs.hair.toUpperCase();
- const update=()=>{const p=walkerPrefs();girl.setAttribute('aria-pressed',String(p.gender==='girl'));boy.setAttribute('aria-pressed',String(p.gender==='boy'));color.value=p.hair;value.textContent=p.hair.toUpperCase();updateWalkerCharacter();};
- girl.onclick=()=>{localStorage.setItem('stardust_walker_gender','girl');update();};
- boy.onclick=()=>{localStorage.setItem('stardust_walker_gender','boy');update();};
- color.oninput=()=>{localStorage.setItem('stardust_walker_hair',color.value);update();};
- update();
+ const color=$('#walkerHairColor');if(!color)return;
+ const prefs=walkerPrefs();color.value=prefs.hair;
+ updateWalkerCharacter();
 }
+
 function renderHome(){let dt=new Date(selectedDay+'T12:00:00');$('#todayLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});$('#selectedDayText').textContent=dt.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let ts=tasksFor(selectedDay),done=ts.filter(t=>t.done).length;$('#tasks').innerHTML=ts.map((t,i)=>`<div class="task ${t.done?'done':''} ${t.carriedOut?'carriedOut':''}"><input type="checkbox" ${t.done?'checked':''} ${t.carriedOut?'disabled':''} data-task="${i}"><div class="taskText"><div class="taskTitle">${esc(t.name)}</div>${t.category?`<button type="button" class="tag taskCategoryBadge" data-category-edit="${i}">${esc(t.category)}</button>`:`<button type="button" class="tag taskCategoryBadge" data-category-edit="${i}">＋ Категория</button>`}<button type="button" class="taskLevelBadge" data-level-edit="${i}">LV ${Math.min(3,Math.max(1,Number(t.level)||1))}</button></div><button class="taskCarry" data-carry="${i}" title="Перенести на следующий день" ${t.done||t.carriedOut?'disabled':''}>⇢</button><button class="taskToUntimed" data-untimed="${i}" type="button" title="Перенести в безвременные задачи" ${t.done||t.carriedOut?'disabled':''}>↓</button><button class="taskDel" data-del="${i}" aria-label="Удалить">✕</button></div>`).join('');$('#emptyTasks').classList.toggle('hide',ts.length>0);$('#dayProgress').textContent=`${done} / ${ts.length}`;$('#pointsAmount').textContent=total();$('#totalPoints').textContent=total();if($('#shopBalance'))$('#shopBalance').textContent=total();$('#pathSteps').innerHTML=ts.map(()=>'<span class="dot"></span>').join('');let pct=ts.length?done/ts.length:0;$('#walker').style.left=`${pct*100}%`;updateWalkerCharacter();$('#dayStats').innerHTML=ts.length?`${done} из ${ts.length} выполнено<br>${done===ts.length?'✨ День завершён!':''}`:'Добавь задачи, чтобы начать.';renderCalendar();$$('[data-task]').forEach(el=>el.onchange=()=>toggleTask(+el.dataset.task));$$('[data-del]').forEach(el=>el.onclick=()=>deleteTask(+el.dataset.del));$$('[data-carry]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();carryTask(+el.dataset.carry)});$$('[data-untimed]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();moveTaskToUntimed(+el.dataset.untimed)});$$('[data-category-edit],[data-level-edit]').forEach(el=>el.onclick=e=>{e.preventDefault();e.stopPropagation();openTaskEditor('day',+(el.dataset.categoryEdit??el.dataset.levelEdit))});bindTaskSwipe();}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function carryTask(i){let ts=tasksFor(selectedDay),t=ts[i];if(!t||t.done||t.carriedOut)return;let d=new Date(selectedDay+'T12:00:00');d.setDate(d.getDate()+1);let next=dateKey(d);const now=Date.now();t.carriedOut=true;t.carriedTo=next;t.updatedAt=now;let moved={...t,id:'task_'+now+'_'+Math.random().toString(36).slice(2),done:false,carriedOut:false,carriedTo:undefined,carriedFrom:selectedDay,updatedAt:now};(data.tasks[next]||(data.tasks[next]=[])).push(moved);save();renderHome();toast('Задача отмечена как невыполненная и перенесена на следующий день.');}
@@ -851,7 +846,19 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
  function search(q){q=q.toLowerCase().trim();let results=[];if(!q)return results;(data.thoughts||[]).forEach(t=>{let txt=(t.title+' '+t.text+' '+(t.tags||[]).join(' ')).toLowerCase();if(txt.includes(q))results.push({label:'Мысли · '+(t.title||t.collection),text:(t.text||'').slice(0,130),page:'thoughts'})});(data.words||[]).forEach(w=>{if((w.word+' '+w.translation+' '+w.example).toLowerCase().includes(q))results.push({label:'Английский · '+w.word,text:w.translation||'',page:'english'})});(data.ideas||[]).forEach(i=>{if(i.text.toLowerCase().includes(q))results.push({label:'Идея',text:i.text,page:'thoughts'})});(data.wishes||[]).forEach(w=>{if((w.name||w.title||'').toLowerCase().includes(q))results.push({label:'Покупки · '+(w.name||w.title),text:'',page:'shop'})});projects().forEach(p=>{if((p.name+' '+p.desc+' '+p.stages.map(s=>s.text).join(' ')).toLowerCase().includes(q))results.push({label:'Проект · '+p.name,text:p.desc,page:'projects'})});Object.entries(data.tasks||{}).forEach(([date,arr])=>arr.forEach(t=>{if((t.name||t.text||t.title||'').toLowerCase().includes(q))results.push({label:'Задача · '+date,text:t.name||t.text||t.title,page:'home'})}));return results}
  $('#searchOrb').onclick=()=>{$('#globalSearch').classList.add('open');$('#globalSearchInput').focus()};$('#searchClose').onclick=()=>$('#globalSearch').classList.remove('open');$('#globalSearch').onclick=e=>{if(e.target.id==='globalSearch')e.currentTarget.classList.remove('open')};$('#globalSearchInput').oninput=()=>{let r=window.stardustSearch($('#globalSearchInput').value);$('#globalSearchResults').innerHTML=r.length?r.map((x,i)=>`<div class="searchResult" data-sresult="${i}"><strong>${x.label}</strong><div class="muted">${x.text||''}</div></div>`).join():'<div class="muted" style="padding:12px">Ничего не найдено.</div>';$$('[data-sresult]').forEach(b=>b.onclick=()=>{showPage(r[Number(b.dataset.sresult)].page);$('#globalSearch').classList.remove('open')})};
  $('#exportAll').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Stardust_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Резервная копия подготовлена.')};$('#importAll').onchange=e=>{let f=e.target.files[0];if(!f)return;if(!confirm('Заменить текущие данные Stardust данными из файла?'))return;let r=new FileReader();r.onload=()=>{try{let incoming=JSON.parse(r.result);if(!incoming||typeof incoming!=='object')throw Error();localStorage.setItem(key,JSON.stringify(incoming));location.reload()}catch{toast('Файл резервной копии не удалось прочитать.')}};r.readAsText(f)};
- bindWalkerSettings();
+ bindWalkerSettings(); 
+ document.addEventListener('click',e=>{
+  const choice=e.target.closest('[data-walker-gender]');if(!choice)return;
+  localStorage.setItem('stardust_walker_gender',choice.dataset.walkerGender);
+  document.querySelectorAll('[data-walker-gender]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn===choice)));
+  updateWalkerCharacter();
+ });
+ document.addEventListener('change',e=>{
+  if(e.target.id!=='walkerHairColor')return;
+  localStorage.setItem('stardust_walker_hair',e.target.value);
+  updateWalkerCharacter();
+ });
+
 $('#starsToggle').onclick=()=>{document.body.classList.toggle('starsDim');document.body.style.setProperty('--star-opacity',document.body.classList.contains('starsDim')?'.15':'.65')};
  window.renderProjects=renderProjects;window.renderStats=renderStats;window.stardustSearch=search;
 })();
