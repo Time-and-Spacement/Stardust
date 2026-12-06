@@ -2405,6 +2405,31 @@ themeDetailStyle.textContent=`
 `;
 document.head.appendChild(themeDetailStyle);
 
+/* Remove browser tap flashes and focus rectangles from clickable controls. */
+const cleanInteractionStyle=document.createElement('style');
+cleanInteractionStyle.textContent=`
+ html,html body,html body *{-webkit-tap-highlight-color:transparent!important;tap-highlight-color:transparent}
+ html[data-stardust-theme] body button:focus,
+ html[data-stardust-theme] body button:focus-visible,
+ html[data-stardust-theme] body a:focus,
+ html[data-stardust-theme] body a:focus-visible,
+ html[data-stardust-theme] body [role="button"]:focus,
+ html[data-stardust-theme] body [role="button"]:focus-visible,
+ html[data-stardust-theme] body [tabindex]:not(input):not(textarea):not(select):focus,
+ html[data-stardust-theme] body [tabindex]:not(input):not(textarea):not(select):focus-visible,
+ html[data-stardust-theme] body input[type="button"]:focus,
+ html[data-stardust-theme] body input[type="submit"]:focus,
+ html[data-stardust-theme] body input[type="reset"]:focus,
+ html[data-stardust-theme] body input[type="checkbox"]:focus,
+ html[data-stardust-theme] body input[type="radio"]:focus,
+ html[data-stardust-theme] body select:focus{
+  outline:none!important;
+  box-shadow:none!important;
+ }
+ html[data-stardust-theme] body button::-moz-focus-inner{border:0!important}
+`;
+document.head.appendChild(cleanInteractionStyle);
+
 const isStandalone=Boolean(window.matchMedia?.('(display-mode: standalone)').matches||window.navigator.standalone===true);
 if(isStandalone)document.body.classList.add('stardust-standalone');
 function applyTheme(name,save=true){
