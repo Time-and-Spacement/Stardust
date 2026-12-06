@@ -674,7 +674,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
  function renderExtraCal(){let m=cal.getMonth(),y=cal.getFullYear(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();$('#extraMonth').textContent=first.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});let html='<tr>'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<th>'+x+'</th>').join('')+'</tr><tr>';let offset=(first.getDay()+6)%7;for(let i=0;i<offset;i++)html+='<td></td>';for(let d=1;d<=days;d++){let date=new Date(y,m,d),events=eventsFor(date);let key=dayKey(date),tasks=(data.tasks||{})[key]||[],done=tasks.filter(t=>t.done).length,fill=tasks.length?done/tasks.length*100:0;html+=`<td><button class="${events.length?'hasTasks':''}" data-extra-date="${key}" style="--fill:${fill}%" title="${tasks.length?done+' из '+tasks.length+' задач выполнено':'Нет выполненных задач'}"><span>${d}</span></button></td>`;if((offset+d)%7===0&&d!==days)html+='</tr><tr>'}html+='</tr>';$('#extraCalendar').innerHTML=html;$('[data-extra-date]').forEach(b=>b.onclick=()=>{let date=new Date(b.dataset.extraDate+'T12:00:00');$('#extraDayTitle').textContent=date.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let ev=eventsFor(date);$('#extraDayInfo').innerHTML=ev.length?ev.map(x=>'<div class="summaryRow">'+x.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>').join():'<span class="muted">В этот день событий не найдено.</span>'});}
  window.renderExtraCal=renderExtraCal;
  $('#extraPrev').onclick=()=>{cal.setMonth(cal.getMonth()-1);renderExtraCal()};$('#extraNext').onclick=()=>{cal.setMonth(cal.getMonth()+1);renderExtraCal()};
- function renderStats(){let thoughts=data.thoughts||[],words=data.words||[],focus=data.focus||[],habits=data.habits||[];let mins=focus.reduce((n,x)=>n+(x.seconds||0),0)/60;let totalTasks=Object.values(data.tasks||{}).flat().length;let stats=[['✦ Баллы',data.points||0],['✎ Записи',thoughts.length],['📖 Слова',words.length],['◷ Фокус',Math.round(mins)+' мин'],['☾ Привычки',habits.length],['☑ Задачи',totalTasks]];$('#statsCards').innerHTML=stats.map(([a,b])=>`<div class="panel stat"><div>${a}</div><strong>${b}</strong></div>`).join('');let days=[];for(let i=13;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=dayKey(d),count=thoughts.filter(t=>dayKey(new Date(t.created||Date.now()))===key).length+focus.filter(f=>f.date===key).length+((data.tasks||{})[key]||[]).filter(t=>t.done).length;days.push({d,count})}let max=Math.max(1,...days.map(x=>x.count));$('#statsBars').innerHTML=days.map(x=>`<div title="${x.d.toLocaleDateString('ru-RU')} · ${x.count}" style="display:flex;flex-direction:column;align-items:center;gap:5px"><div style="height:120px;width:100%;display:flex;align-items:end"><span style="height:${Math.max(5,x.count/max*100)}%;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(#a99aff,#5e7da8)"></span></div><small class="muted">${x.d.getDate()}</small></div>`).join('');let cats={};thoughts.forEach(t=>cats[t.collection||'Мысли']=(cats[t.collection||'Мысли']||0)+1);$('#statsThoughts').innerHTML=Object.entries(cats).length?Object.entries(cats).map(([n,c])=>`<div class="summaryRow"><span>${n}</span><strong>${c}</strong></div>`).join():'<div class="muted">Пока нет записей.</div>'}
+ function renderStats(){let thoughts=data.thoughts||[],words=data.words||[],focus=data.focus||[],habits=data.habits||[];let mins=focus.reduce((n,x)=>n+(x.seconds||0),0)/60;let totalTasks=Object.values(data.tasks||{}).flat().length;let stats=[[(document.documentElement.dataset.stardustTheme?.startsWith('nature')?'❀ Баллы роста':'✦ Баллы'),data.points||0],['✎ Записи',thoughts.length],['📖 Слова',words.length],['◷ Фокус',Math.round(mins)+' мин'],['☾ Привычки',habits.length],['☑ Задачи',totalTasks]];$('#statsCards').innerHTML=stats.map(([a,b])=>`<div class="panel stat"><div>${a}</div><strong>${b}</strong></div>`).join('');let days=[];for(let i=13;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=dayKey(d),count=thoughts.filter(t=>dayKey(new Date(t.created||Date.now()))===key).length+focus.filter(f=>f.date===key).length+((data.tasks||{})[key]||[]).filter(t=>t.done).length;days.push({d,count})}let max=Math.max(1,...days.map(x=>x.count));$('#statsBars').innerHTML=days.map(x=>`<div title="${x.d.toLocaleDateString('ru-RU')} · ${x.count}" style="display:flex;flex-direction:column;align-items:center;gap:5px"><div style="height:120px;width:100%;display:flex;align-items:end"><span style="height:${Math.max(5,x.count/max*100)}%;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(#a99aff,#5e7da8)"></span></div><small class="muted">${x.d.getDate()}</small></div>`).join('');let cats={};thoughts.forEach(t=>cats[t.collection||'Мысли']=(cats[t.collection||'Мысли']||0)+1);$('#statsThoughts').innerHTML=Object.entries(cats).length?Object.entries(cats).map(([n,c])=>`<div class="summaryRow"><span>${n}</span><strong>${c}</strong></div>`).join():'<div class="muted">Пока нет записей.</div>'}
  function renderProjects(){
   let host=$('#projectsList'),all=projects();
   all.forEach(p=>{p.stages=p.stages||[];if(!p.status)p.status='active'});
@@ -1814,6 +1814,8 @@ function applyThemeCopy(theme){
  document.querySelectorAll('.navbtn[data-page]').forEach(b=>{const pair=nav[b.dataset.page];if(pair)b.textContent=pair[nature?1:0]});
  const set=(selector,cosmic,forest)=>{const el=document.querySelector(selector);if(el)el.textContent=nature?forest:cosmic};
  set('#home .topline h1','Твоя орбита','Лесная поляна');
+ const points=document.querySelector('#pointsBox');if(points){const amount=points.textContent.replace(/^\\D*\\s*/,'');points.textContent=(nature?'❀ ':'✦ ')+amount}
+ const smallnote=document.querySelector('.smallnote');if(smallnote)smallnote.innerHTML=nature?'Твоё пространство<br>для маленьких шагов ❀':'Твоё пространство<br>для маленьких шагов ✦';
  set('#home .quick .info h2','✦ Повторение слов','🍃 Листья знаний');
  set('#home .mainPanels .panel .topline h2','Путь к звезде','Лесная тропа');
  const pathLabels=document.querySelectorAll('#home .pathLabel span');
@@ -1833,7 +1835,7 @@ function applyThemeCopy(theme){
  set('#thoughts > .panel h2','Записи','Листья дневника');
  set('#thoughts #openThoughtGraph','Открыть','Открыть карту');
  set('#thoughts .thoughtGraphModal h2','Карта связей','Корни мыслей');
- set('#thoughts .panel:last-of-type h2','Анализ записей','Годовые кольца');
+ set('#thoughts > .panel:nth-of-type(5) h2','Анализ записей','Годовые кольца');
  set('#music .topline h1','♫ Звуки космоса','♫ Звуки леса');
  set('#music .panel > h2','Перехваченные сигналы','Звуковая поляна');
  set('#musicAddOpen','＋ Добавить сигнал','＋ Добавить звук');
@@ -1877,6 +1879,20 @@ themeDetailStyle.textContent=`
  html[data-stardust-theme^="nature"] body .focusDel{background:#496447!important;color:#f1f3df!important}
  html[data-stardust-theme^="nature"] body .soundRow button.active{background:#315b43!important;border-color:#a9c58f!important;color:#fff!important}
  html[data-stardust-theme^="nature"] body .cosmicComet{display:none!important}
+ html[data-stardust-theme^="nature"] body .stars,html[data-stardust-theme^="nature"] body .starfield-layer{display:none!important;opacity:0!important}
+ html[data-stardust-theme^="nature"] body .task input[type="checkbox"]{accent-color:var(--accent)!important}
+ html[data-stardust-theme^="nature"] body .reader mark{background:#52734d!important;color:#fff!important}
+ html[data-stardust-theme^="nature"] body .readerTranslatePopup{background:var(--panel2)!important;border-color:var(--line)!important;color:var(--text)!important}
+ html[data-stardust-theme^="nature"] body .readerTranslatePopup .readerSelected{color:var(--muted)!important}
+ html[data-stardust-theme^="nature"] body .graphCanvas{background:var(--panel2)!important}
+ html[data-stardust-theme^="nature"] body .graphCanvas .graphLink{stroke:var(--accent2)!important}
+ html[data-stardust-theme^="nature"] body .graphCanvas .graphCircle{fill:var(--panel)!important;stroke:var(--accent)!important}
+ html[data-stardust-theme="nature-bright"] body .graphCanvas .graphLabel{fill:#29432d!important}
+ html[data-stardust-theme="nature-dark"] body .graphCanvas .graphLabel{fill:#e3eedf!important}
+ html[data-stardust-theme^="nature"] body #dailyMiniStats .panel div[style*="linear-gradient"]{background:linear-gradient(#8eaa78,#54764e)!important}
+ html[data-stardust-theme^="nature"] body .historyDot.done{background:#52734d!important;color:#fff!important}
+ html[data-stardust-theme^="nature"] body .habitMark.checked{accent-color:var(--accent)!important}
+ html[data-stardust-theme^="nature"] body .readerWarn{border-left-color:var(--accent2)!important}
  html[data-stardust-theme^="nature"] body .path{background:linear-gradient(90deg,#66885c,#a9bd7a,#78996a)!important;box-shadow:0 0 9px #8ba87855!important}
  html[data-stardust-theme^="nature"] body .path .dot{background:#b4c992!important;box-shadow:0 0 6px #b4c99288!important}
  html[data-stardust-theme^="nature"] body #pointsBox{color:var(--accent)!important}
