@@ -1805,7 +1805,7 @@ renderThoughts();
  let picker=document.getElementById('gameBatchPicker');
  if(!picker){
   picker=document.createElement('div');picker.id='gameBatchPicker';picker.className='modal';
-  picker.innerHTML='<div class="panel"><h2>Выбор групп слов</h2><p class="notice">Отметь группы, которые хочешь повторить.</p><div id="gameBatchChoices" style="display:grid;gap:8px;margin:12px 0"></div><label class="flex" style="padding:9px;border:1px solid #ffffff20;border-radius:10px"><input type="checkbox" id="gameIncludeLearned"><span>Изученные слова <small class="muted" id="gameLearnedCount"></small></span></label><div class="flex" style="margin-top:12px"><button type="button" class="btn primary" id="gameBatchStart">Начать</button><button type="button" class="btn subtle" id="gameBatchCancel">Отмена</button></div></div>';
+  picker.innerHTML='<div class="panel"><h2>Выбор групп слов</h2><p class="notice">Отметь группы, которые хочешь повторить.</p><div id="gameBatchChoices" style="display:grid;gap:8px;margin:12px 0"></div><label class="flex" style="padding:9px;border:1px solid #ffffff20;border-radius:10px"><input type="checkbox" id="gameIncludeLearned"><span>Изученные <small class="muted" id="gameLearnedCount"></small></span></label><div class="flex" style="margin-top:12px"><button type="button" class="btn primary" id="gameBatchStart">Начать</button><button type="button" class="btn subtle" id="gameBatchCancel">Отмена</button></div></div>';
   document.body.appendChild(picker);
  }
  let pendingGame=null;
@@ -1815,7 +1815,7 @@ renderThoughts();
   const groups={};
   words.filter(w=>!w.learned).forEach(w=>{const n=w.batch||1;(groups[n]||(groups[n]=[])).push(w)});
   const host=$('#gameBatchChoices');
-  host.innerHTML=Object.keys(groups).sort((a,b)=>Number(a)-Number(b)).map(n=>'<label class="flex" style="padding:8px;border:1px solid #ffffff20;border-radius:10px"><input type="checkbox" data-gamebatch="'+n+'" checked><span>Группа '+n+' <small class="muted">('+groups[n].length+' слов)</small></span></label>').join('')||'<div class="notice">Нет неизученных слов по группам. Можно выбрать изученные.</div>';
+  host.innerHTML=Object.keys(groups).sort((a,b)=>Number(a)-Number(b)).map(n=>'<label class="flex" style="padding:8px;border:1px solid #ffffff20;border-radius:10px"><input type="checkbox" data-gamebatch="'+n+'"><span>Группа '+n+' <small class="muted">('+groups[n].length+' слов)</small></span></label>').join('')||'<div class="notice">Нет неизученных слов по группам. Можно выбрать изученные.</div>';
   const learnedCount=words.filter(w=>w.learned).length;
   $('#gameIncludeLearned').checked=false;
   $('#gameLearnedCount').textContent='('+learnedCount+' слов)';
@@ -2355,7 +2355,7 @@ function applyThemeCopy(theme){
   shop:['🛍️ Космический магазин','🌰 Лесная кладовая'],
   thoughts:['✎ Бортовой журнал','🌱 Лесной дневник'],
   music:['♫ Звуки космоса','♫ Звуки леса'],
-  stats:['✧ Навигация прогресса','🌿 Кольца роста'],
+  stats:['✧ Навигация прогресса','🌿 Лесная активность'],
   projects:['🚀 Экспедиции','🧭 Лесные маршруты'],
   settings:['⚙ Настройки','⚙ Настройки']
  };
@@ -2433,7 +2433,7 @@ function applyThemeCopy(theme){
  set('#thoughts #openThoughtGraph','Открыть карту созвездий','Открыть карту');
  set('#thoughts .thoughtGraphModal h2','Карта созвездий мыслей','Корни мыслей');
  set('#thoughts > .panel:nth-of-type(5) h2','Анализ журнала','Годовые кольца');
- set('#stats .topline h1','Навигация прогресса','Кольца роста');
+ set('#stats .topline h1','Навигация прогресса','Лесная активность');
  set('#stats .topline .muted','Обзор твоего пути','Обзор твоего пути');
  set('#stats .panel h2','Активность за последние 14 дней','Следы за последние 14 дней');
  const statsThoughtHeading=document.querySelector('#statsThoughts')?.parentElement?.querySelector('h2');
