@@ -12,10 +12,13 @@
 /* Prevent stale default UI from flashing before local and cloud state are ready. */
 document.documentElement.classList.add('stardust-booting');
 window.__stardustBootState={cloud:false,scripts:false};
-window.__stardustTryFinishBoot=()=>{const state=window.__stardustBootState;if(state&&state.cloud&&state.scripts)document.documentElement.classList.remove('stardust-booting')};
+/* Local data is already usable; do not make the first screen wait for cloud assets. */
+try{const localData=localStorage.getItem('stardust_data_v1');if(localData&&localData.length>2)window.__stardustBootState.cloud=true}catch{}
+window.__stardustTryFinishBoot=()=>{const state=window.__stardustBootState;if(state&&state.cloud&&state.scripts){document.documentElement.classList.remove('stardust-booting');clearTimeout(window.__stardustBootTimer);window.__stardustBootTimer=null}};
 window.__stardustMarkCloudReady=()=>{window.__stardustBootState.cloud=true;window.__stardustTryFinishBoot?.()};
 window.__stardustMarkScriptsReady=()=>{window.__stardustBootState.scripts=true;window.__stardustTryFinishBoot?.()};
-setTimeout(()=>{if(document.documentElement.classList.contains('stardust-booting')){console.warn('Stardust startup timed out; showing locally available data.');window.__stardustBootState.cloud=true;window.__stardustBootState.scripts=true;window.__stardustTryFinishBoot?.()}},12000);
+/* If there is no local copy, wait briefly for cloud data, then show the local interface. */
+window.__stardustBootTimer=setTimeout(()=>{if(document.documentElement.classList.contains('stardust-booting')){console.warn('Stardust startup timed out; showing locally available data.');window.__stardustBootState.cloud=true;window.__stardustTryFinishBoot?.()}},2500);
 /* Apply the saved website theme before the first paint. */
 (()=>{let theme='cosmic-dark';try{const saved=localStorage.getItem('stardustVisualTheme');if(['cosmic-dark','cosmic-bright','nature-dark','nature-bright'].includes(saved))theme=saved}catch{}document.documentElement.dataset.stardustTheme=theme})();
 </script>
@@ -463,7 +466,7 @@ html.thought-graph-open,html.thought-graph-open body{overscroll-behavior:none}
 <!-- юбка поверх ног, ноги видны только ниже края --> <path class="girl-skirt" d="M21 57 Q32 61 43 57 L47 69 Q32 73 17 69Z" fill="#667ca8" stroke="#405174" stroke-width="1.2"/><path class="girl-skirt-folds" d="M21 60 L18 68 M28 61 L27 71 M36 61 L37 71 M43 60 L46 68" stroke="#aabce0" stroke-width=".8"/><path d="M24 82 L20 89 Q20 92 29 92 L31 89 L29 82 M41 82 L40 89 Q41 92 50 91 L50 88 L44 82" fill="#34324f" stroke="#211e38" stroke-width="1"/><path d="M20 89 Q25 91 30 89 M40 89 Q45 91 50 89" stroke="#b9b1e8" stroke-width="1"/>
 <!-- маленькая звёздная заколка --> <path class="girl-cosmic-clip" d="M43 10 L44 13 L47 14 L44 15 L43 18 L42 15 L39 14 L42 13Z" fill="#f4df9a"/><path class="girl-nature-clip" d="M43 9 Q50 8 48 15 Q43 16 43 9Z M42 14 Q35 12 37 19 Q42 19 42 14Z" fill="#86b978"/>
 </svg></div><div class="starEnd">⭐</div></div><div class="pathLabel"><span>Начало</span><span>Звезда</span></div></div>
-<div class="panel" style="margin-top:18px"><div class="topline"><h2>Задачи</h2><button class="btn primary fit" id="addTaskBtn">＋ Добавить</button></div><div class="muted" id="selectedDayText"></div><div id="tasks" class="taskList"></div><div id="emptyTasks" class="notice">На этот день пока нет задач. Добавь первую!</div></div><div class="panel" id="untimedPanel" style="margin-top:16px"><div id="untimedHead"><h2 style="margin:0">Безвременные задачи</h2><button class="btn subtle fit" id="untimedToggle">Развернуть</button></div><div id="untimedList" class="collapsed"></div></div>
+<div class="panel" style="margin-top:18px"><div class="topline"><h2>Задачи</h2><button class="btn primary fit" id="addTaskBtn">＋ Добавить</button></div><div class="muted" id="selectedDayText"></div><div id="tasks" class="taskList"></div><div id="emptyTasks" class="notice">На этот день пока нет задач. Добавь первую!</div></div><div class="panel" id="untimedPanel" style="margin-top:16px"><div id="untimedHead"><h2 style="margin:0">Безвременные задачи</h2><button class="btn subtle fit" id="untimedToggle">Развернуть</button></div><div id="untimedList" hidden></div></div>
 </div><div class="sidePanels">
 <div class="panel"><div class="calendarHead"><button class="btn subtle" id="prevMonth">‹</button><strong id="monthTitle"></strong><button class="btn subtle" id="nextMonth">›</button></div><table class="calendar" id="calendar"></table></div>
 <div class="panel futureListsPanel"><div class="futureListsHead"><h2>На будущее</h2><button class="btn primary fit" id="futureListCreate">＋ Создать список</button></div><div id="futureListsRail" class="futureListsRail"></div><div id="futureListsEmpty" class="notice">Создай список того, что хочешь посмотреть, почитать, послушать или попробовать.</div></div><div class="panel"><h2>Баллы</h2><div class="stat"><strong id="totalPoints">0</strong><div class="muted">всего звёздных баллов</div></div><div class="divider"></div><h2>День</h2><div id="dayStats" class="muted">Добавь задачи, чтобы начать.</div></div>
@@ -755,11 +758,11 @@ $('#saveThought').onclick=async()=>{let text=$('#thoughtText').value.trim(),titl
 
 // Untimed task list and transfers.
 data.untimedTasks=data.untimedTasks||[];
-let untimedListFolded=true,untimedMoveIndex=null;
+let untimedMoveIndex=null;
 const untimedModalMarkup='<div class="modal" id="untimedDateModal"><div class="panel"><h2>Выбрать день</h2><label for="untimedDate">Дата переноса</label><input class="input" type="date" id="untimedDate"><div class="flex"><button class="btn primary" id="untimedDateSave">Сохранить</button><button class="btn subtle" id="untimedDateCancel">Отмена</button></div></div></div>';
 document.body.insertAdjacentHTML('beforeend',untimedModalMarkup);
 const untimedCss=document.createElement('style');
-untimedCss.textContent='#untimedHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#untimedList{display:grid;gap:8px;margin-top:12px}#untimedList.collapsed{display:none}.untimedItem{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;align-items:center;column-gap:7px;row-gap:3px;padding:10px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px}.untimedTitle{grid-column:1;grid-row:1;min-width:0;overflow-wrap:anywhere;font-weight:600}.untimedMeta{grid-column:1;grid-row:2;display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}.untimedMeta .tag,.untimedMeta .taskLevelBadge{margin:0}.untimedMove{grid-column:2;grid-row:1;align-self:center;border:0;background:transparent;color:var(--accent);font-size:20px;cursor:pointer;padding:0 5px;min-width:28px;min-height:32px}.untimedItem .taskDel{grid-column:3;grid-row:1;align-self:center;padding:0 4px;min-width:24px;min-height:32px;font-size:16px}#untimedDateModal .panel{max-width:340px}#untimedDateModal input{margin:10px 0}.taskCarry+.taskToUntimed{margin-left:8px}';
+untimedCss.textContent='#untimedHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#untimedList{display:grid;gap:8px;margin-top:12px}#untimedList[hidden]{display:none!important}.untimedItem{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;align-items:center;column-gap:7px;row-gap:3px;padding:10px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px}.untimedTitle{grid-column:1;grid-row:1;min-width:0;overflow-wrap:anywhere;font-weight:600}.untimedMeta{grid-column:1;grid-row:2;display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}.untimedMeta .tag,.untimedMeta .taskLevelBadge{margin:0}.untimedMove{grid-column:2;grid-row:1;align-self:center;border:0;background:transparent;color:var(--accent);font-size:20px;cursor:pointer;padding:0 5px;min-width:28px;min-height:32px}.untimedItem .taskDel{grid-column:3;grid-row:1;align-self:center;padding:0 4px;min-width:24px;min-height:32px;font-size:16px}#untimedDateModal .panel{max-width:340px}#untimedDateModal input{margin:10px 0}.taskCarry+.taskToUntimed{margin-left:8px}';
 document.head.appendChild(untimedCss);
 function renderUntimed(){
  const host=$('#untimedList');if(!host)return;
@@ -776,7 +779,7 @@ function moveTaskToUntimed(i){
  const raw=data.tasks[selectedDay]||[],ri=raw.indexOf(t);if(ri>=0)raw.splice(ri,1);if(!raw.length)delete data.tasks[selectedDay];
  save();renderHome();renderUntimed();toast('Задача перенесена в безвременные.');
 }
-$('#untimedToggle').onclick=()=>{if(untimedListFolded)renderUntimed();untimedListFolded=!untimedListFolded;$('#untimedList').classList.toggle('collapsed',untimedListFolded);$('#untimedToggle').textContent=untimedListFolded?'Развернуть':'Свернуть'};
+$('#untimedToggle').onclick=()=>{const list=$('#untimedList'),toggle=$('#untimedToggle'),expanded=list.hidden;list.hidden=!expanded;toggle.setAttribute('aria-expanded',String(expanded));toggle.textContent=expanded?'Свернуть':'Развернуть';if(expanded)renderUntimed()};
 $('#untimedDateCancel').onclick=()=>modal('#untimedDateModal',false);
 $('#untimedDateSave').onclick=()=>{
  const day=$('#untimedDate').value;if(!day||untimedMoveIndex===null)return toast('Выбери дату.');
