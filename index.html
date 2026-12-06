@@ -167,6 +167,7 @@ body[data-stardust-theme="nature-bright"] .theme-choice-copy small,body[data-sta
 body[data-stardust-theme="cosmic-bright"] .smallnote{color:#5e6b91}
 @media(max-width:600px){.themePicker{grid-template-columns:1fr}.theme-choice{min-height:72px}.theme-swatch{width:52px;height:52px;flex-basis:52px}}
 
+body.stardust-standalone .themePicker,body.stardust-standalone .theme-intro,body.stardust-standalone .theme-footnote{display:none!important}
 </style>
 </head>
 <body><div class="stars"></div>
@@ -242,7 +243,7 @@ body[data-stardust-theme="cosmic-bright"] .smallnote{color:#5e6b91}
 <section id="projects" class="page"><div class="topline"><h1>🚀 Проекты</h1><span class="muted">Большие цели по маленьким этапам</span></div><div class="panel"><h2>Новый проект</h2><input class="input" id="projectName" placeholder="Название проекта"><textarea class="input" id="projectDesc" rows="3" placeholder="Описание или цель" style="margin-top:8px"></textarea><div class="flex" style="margin-top:8px"><input class="input" id="projectStage" placeholder="Первый этап"><button class="btn primary fit" id="projectAdd">＋ Создать</button></div></div><div id="projectsList" style="display:grid;gap:12px;margin-top:14px"></div></section>
 <section id="settings" class="page"><div class="topline"><h1>⚙ Настройки Stardust</h1></div><div class="panel" id="stardustCloudPanel" style="margin-bottom:14px"><h2>☁ Аккаунт и синхронизация</h2><div id="sdCloudStatus" class="notice" role="status">Подключение к облаку не выполнено.</div><div id="sdAuthFields" style="margin-top:12px"><label for="sdEmail">Электронная почта</label><input class="input" id="sdEmail" type="email" autocomplete="email" placeholder="name@example.com" style="margin-top:5px"><label for="sdPassword" style="display:block;margin-top:10px">Пароль</label><input class="input" id="sdPassword" type="password" autocomplete="current-password" placeholder="Не менее 6 символов" style="margin-top:5px"><div class="flex" style="margin-top:12px"><button class="btn primary" id="sdLogin">Войти</button><button class="btn subtle" id="sdRegister">Создать аккаунт</button></div><button class="btn subtle" id="sdReset" style="margin-top:8px">Восстановить пароль</button></div><div id="sdSignedIn" class="hide" style="margin-top:12px"><div class="muted" id="sdAccountEmail"></div><div class="flex" style="margin-top:10px"><button class="btn primary" id="sdSyncNow">Синхронизировать сейчас</button><button class="btn subtle" id="sdLogout">Выйти</button></div></div><p class="notice">После входа Stardust переносит данные и вложения в личное облачное хранилище. Не закрывай страницу, пока первая синхронизация не завершится.</p></div><div class="panel"><h2>Резервные копии</h2><p class="muted">Экспорт сохраняет данные сайта в JSON-файл. Храни копии отдельно от браузера.</p><button class="btn primary" id="exportAll">✧ Экспорт данных</button><div class="divider"></div><label>Восстановить данные из копии<input class="input" type="file" id="importAll" accept="application/json" style="margin-top:8px"></label><div class="notice">Восстановление заменит текущие данные. Перед этим рекомендуется сделать экспорт.</div></div><div class="panel themeSettingsPanel" style="margin-top:14px">
 <h2>Оформление</h2>
-<p class="muted">Выбери атмосферу Stardust. Каждая тема меняет фон, поверхности, цвета интерфейса и декоративные детали.</p>
+<p class="muted theme-intro">Выбери атмосферу Stardust. Каждая тема меняет фон, поверхности, цвета интерфейса и декоративные детали.</p>
 <div class="themePicker" role="group" aria-label="Выбор оформления">
 <button type="button" class="theme-choice" data-theme-choice="cosmic-dark" aria-pressed="false"><span class="theme-swatch preview-cosmic-dark" aria-hidden="true"></span><span class="theme-choice-copy"><strong>Космос · тёмный</strong><small>Глубокая ночь, туманности и звёзды</small></span></button>
 <button type="button" class="theme-choice" data-theme-choice="cosmic-bright" aria-pressed="false"><span class="theme-swatch preview-cosmic-bright" aria-hidden="true"></span><span class="theme-choice-copy"><strong>Космос · яркий</strong><small>Неоновая галактика и светлое стекло</small></span></button>
@@ -251,7 +252,7 @@ body[data-stardust-theme="cosmic-bright"] .smallnote{color:#5e6b91}
 </div>
 <div class="divider"></div>
 <button class="btn subtle" id="starsToggle" type="button">✦ Звёздный фон</button>
-<p class="notice">Выбор оформления сохраняется на этом устройстве и не влияет на данные Stardust.</p>
+<p class="notice theme-footnote">Выбор оформления сохраняется на этом устройстве и не влияет на данные Stardust.</p>
 </div></section>
 <section id="music" class="page"><div class="topline"><h1>♫ Звуки космоса</h1></div><div class="panel"><h2>Перехваченные сигналы</h2><div class="flex"><button class="btn primary fit" id="musicAddOpen">＋ Добавить сигнал</button><button class="btn subtle fit" id="musicShuffle">⤨ Перемешать</button><button class="btn subtle fit" id="musicDeduplicate">Удалить копии</button><select id="musicSort"><option value="asc">Сначала старые</option><option value="desc">Сначала новые</option></select></div><input type="file" id="musicFiles" multiple accept="audio/*" class="hide"><input type="file" id="musicFolder" multiple accept="audio/*" webkitdirectory directory class="hide"><input id="musicLibrarySearch" class="input" type="search" placeholder="Поиск песни по названию или исполнителю…" autocomplete="off" style="margin-top:14px"><div id="musicList" style="margin-top:12px"></div><div id="musicSearchPane" class="hide"></div><div id="musicSavedPane"></div></div></section>
 </main></div>
@@ -1633,6 +1634,8 @@ renderFutureLists();
 const key='stardustVisualTheme';
 const allowed=new Set(['cosmic-dark','cosmic-bright','nature-dark','nature-bright']);
 const choices=[...document.querySelectorAll('[data-theme-choice]')];
+const isStandalone=Boolean(window.matchMedia?.('(display-mode: standalone)').matches||window.navigator.standalone===true);
+if(isStandalone)document.body.classList.add('stardust-standalone');
 function applyTheme(name,save=true){
  const theme=allowed.has(name)?name:'cosmic-dark';
  document.body.dataset.stardustTheme=theme;
@@ -1643,9 +1646,9 @@ function applyTheme(name,save=true){
  if(save){try{localStorage.setItem(key,theme)}catch(error){console.warn('Не удалось сохранить оформление Stardust',error)}}
 }
 let initial='cosmic-dark';
-try{const stored=localStorage.getItem(key);if(allowed.has(stored))initial=stored}catch(error){console.warn('Не удалось прочитать оформление Stardust',error)}
+if(!isStandalone){try{const stored=localStorage.getItem(key);if(allowed.has(stored))initial=stored}catch(error){console.warn('Не удалось прочитать оформление Stardust',error)}}
 applyTheme(initial,false);
-choices.forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice,true)));
+if(!isStandalone)choices.forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice,true)));
 const stars=document.querySelector('.stars');
 const starsButton=document.querySelector('#starsToggle');
 if(stars&&starsButton){
