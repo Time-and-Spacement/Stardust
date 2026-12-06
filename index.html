@@ -553,10 +553,11 @@ function updateWalkerCharacter(){
   <path d="M28 34 L28 38 L36 38 L36 34" fill="${skin}"/>
  `;
  const girlHair=`
-  <!-- прежняя длина хвостиков, с немного более заметными боковыми прядями -->
+  <!-- прежняя причёска с длинными хвостиками -->
   <path d="M18 19 Q9 26 12 48 L15 65 Q17 71 22 63 L25 37 M46 19 Q55 26 52 48 L49 65 Q47 71 42 63 L39 37" fill="${hair}" stroke="${hair}" stroke-width="1.2"/>
   <path d="M19 22 Q14 5 29 4 Q46 1 46 19 Q42 14 37 13 Q29 18 19 22Z" fill="${hair}"/>
-  <path d="M20 16 Q16 25 18 36 L23 32 L25 19 M44 16 Q48 25 46 36 L41 32 L39 19" fill="${hair}" stroke="${hair}" stroke-width=".7" stroke-linejoin="round"/>
+  <!-- короткие боковые пряди, не заходящие на щёки -->
+  <path d="M19 17 Q15 20 16 25 L19 23 M45 17 Q49 20 48 25 L45 23" fill="none" stroke="${hair}" stroke-width="1.5" stroke-linecap="round"/>
  `;
  const boyHair=`
   <!-- свободная короткая стрижка с заметно удлинёнными боковыми прядями -->
