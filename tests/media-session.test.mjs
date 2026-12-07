@@ -149,9 +149,9 @@ test('gives every mascot exactly one expression-specific mouth', () => {
 test('colours paired forest mascot ears to the character body', () => {
   const symbols = moodSprite.split('<symbol ').slice(1).map(block => block.split('</symbol>')[0]);
   const forest = symbols.filter(symbol => symbol.includes('data-character="forest-animal"'));
-  assert.equal(forest.length, 33);
+  assert.equal(forest.length, 35);
   const pairedEars = forest.filter(symbol => symbol.includes("Z M") && symbol.includes('fill="var(--mood-primary,#9bba80)" stroke="'));
-  assert.equal(pairedEars.length, 32, 'all forest mascots except the two-character support icon must have paired ears');
+  assert.equal(pairedEars.length, 33, 'all forest mascots except the two-character support icon and orange mascot must have paired ears matching the forest palette');
 });
 
  
