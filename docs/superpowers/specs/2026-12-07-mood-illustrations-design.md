@@ -5,7 +5,7 @@ Status: Updated 2026-12-07 — pastel emotion faces implemented; live browser ve
 
 ## Intent
 
-Replace every standard emoji currently used inside Stardust's mood and wellbeing tracker with original, hand-drawn-style SVG illustrations. The tracker should feel native to the selected Stardust world: cosmic artwork in either cosmic theme, forest artwork in either nature theme. Preserve the user's existing mood history and all existing data semantics.
+Replace every standard emoji currently used inside Stardust's mood and wellbeing tracker with original, hand-drawn-style SVG illustrations. Emotion icons use the supplied reference's round pastel face style in both worlds, with cosmic or forest palette accents. Scale and wellbeing-state illustrations retain their existing cosmic-character and forest-animal styles. Preserve the user's existing mood history and all existing data semantics.
 
 ## Goals
 
@@ -37,7 +37,7 @@ Replace every standard emoji currently used inside Stardust's mood and wellbeing
 ## Approaches considered
 
 1. **SVG sprite with reusable symbols (chosen).** Store the illustrations as named SVG symbols in one local asset, then render the matching symbol with inline `<svg><use>`. This keeps the artwork crisp, light, reusable across check-in and history, and avoids network requests or runtime image generation.
-2. **Separate SVG file per illustration.** Gives each drawing an independent file, but creates many files and repetitive loading/markup for 60 variants.
+2. **Separate SVG file per illustration.** Gives each drawing an independent file, but creates many files and repetitive loading/markup for 70 variants.
 3. **Raster illustrations.** Could support painterly artwork, but increases asset size and makes crisp scaling and theme palette adaptation harder.
 
 The SVG sprite is chosen because Stardust already uses inline SVG and has four theme variants; a local sprite is the simplest maintainable option without adding dependencies.
@@ -46,12 +46,13 @@ The SVG sprite is chosen because Stardust already uses inline SVG and has four t
 
 - Add one local asset: `assets/mood-illustrations.svg`.
 - Add the sprite to the service worker precache list in `sw.js` and bump the PWA cache version so installed copies receive the asset with the updated page.
-- Include 60 symbols:
-  - 15 emotions × 2 worlds (cosmic and nature) = 30;
-  - 3 scales × 5 levels × 2 worlds = 30.
+- Include 70 symbols:
+  - 17 emotion labels (15 current plus two legacy labels) × 2 worlds (cosmic and nature) = 34;
+  - 3 scales × 5 levels × 2 worlds = 30;
+  - 3 wellbeing states × 2 worlds = 6.
 - Use stable IDs such as `emotion-joy-cosmic`, `emotion-joy-nature`, `scale-mood-1-cosmic`, and `scale-mental-5-nature`; retain all existing IDs so saved history and UI mappings continue to resolve.
-- Cosmic emotion illustrations use small space-world characters, objects, and scenes; forest variants use animals, plants, and woodland scenes. Concepts should reflect the emotion without relying on facial emoji-like circles as the only visual language. For example, warmth can be a shared blanket or steaming cup; support can be an interspecies greeting in the cosmic world and a helping forest-animal scene in the nature world.
-- Scale illustrations should communicate the progression from level 1 to level 5 through scene, posture, light, or activity, rather than only changing a face.
+- Emotion illustrations use the uploaded reference as the visual direction: simple round pastel faces, small expressive eyes, a clear mouth, soft cheek colour, and a few tiny decorative marks. Avoid alien bodies, animal ears, props, or complex scenes in emotion icons. Both worlds use this same face language; their pastel fills and theme-coloured outlines distinguish the cosmic and forest palettes.
+- The three wellbeing scales and three wellbeing states retain their existing cosmic character and forest-animal mascot illustrations. Scale illustrations communicate progression through their existing scene, posture, light, or activity.
 - Use theme-family CSS variables for face outlines and accents so dark and bright versions remain legible without duplicating all artwork; use soft emotion-specific pastel face fills.
 - Keep existing Russian text labels next to the illustrations. The illustration is supplementary, not the only label.
 - Replace the three native selects with accessible custom choices, retaining the same selected values and empty value when the user chooses “Не отмечать”. Saving continues to write `mood`, `body`, and `mental` as the same strings used today.
