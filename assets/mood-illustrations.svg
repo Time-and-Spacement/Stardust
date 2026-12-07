@@ -96,7 +96,7 @@
     </g>
     <path d="M12 51 Q8 43 16 40 Q24 43 20 52 Q16 57 12 51Z" fill="#e98d83"/><path d="M18 45 Q24 38 29 45" fill="none" stroke="var(--mood-gold,#f6cf83)" stroke-width="2.5" stroke-linecap="round"/>
     <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
-  </symbol><symbol id="emotion-warmth-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="warm">
+  <g class="warmth-tea"><path d="M51 43h12v10q-6 7-12 0Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.8"/><path d="M63 46q8-1 5 5-2 3-5 2" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="1.8"/><path d="M54 39q-3-4 0-7m5 7q-3-4 0-7" fill="none" stroke="var(--mood-gold,#f6cf83)" stroke-width="1.8" stroke-linecap="round"/><path d="M53 47h8" stroke="var(--mood-accent,#8dd9ed)" stroke-width="1.4"/></g></symbol><symbol id="emotion-warmth-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="warm">
     <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
     
     <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
@@ -115,7 +115,7 @@
     </g>
     <path d="M12 51 Q8 43 16 40 Q24 43 20 52 Q16 57 12 51Z" fill="#e98d83"/><path d="M18 45 Q24 38 29 45" fill="none" stroke="var(--mood-gold,#f6cf83)" stroke-width="2.5" stroke-linecap="round"/>
     <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
-  </symbol><symbol id="emotion-inspiration-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="bright">
+  <g class="warmth-tea"><path d="M51 43h12v10q-6 7-12 0Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.8"/><path d="M63 46q8-1 5 5-2 3-5 2" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="1.8"/><path d="M54 39q-3-4 0-7m5 7q-3-4 0-7" fill="none" stroke="var(--mood-gold,#f6cf83)" stroke-width="1.8" stroke-linecap="round"/><path d="M53 47h8" stroke="var(--mood-accent,#8dd9ed)" stroke-width="1.4"/></g></symbol><symbol id="emotion-inspiration-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="bright">
     <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
     
     <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
@@ -552,7 +552,7 @@
     </g>
     <path d="M11 45 Q17 38 23 45 L28 51 M61 45 Q55 38 49 45 L44 51" fill="none" stroke="var(--mood-gold,#f6cf83)" stroke-width="4" stroke-linecap="round"/>
     <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
-  </symbol><symbol id="emotion-support-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="kind">
+  <g class="support-handshake"><path d="M20 49q5-6 11-2l5 4 5-4q6-4 11 2l-7 8q-3 3-7 0l-2-2-2 2q-4 3-7 0Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.8" stroke-linejoin="round"/><path d="M30 48l6 5q2 2 4 0l5-5" fill="none" stroke="var(--mood-gold,#f6cf83)" stroke-width="2.2" stroke-linecap="round"/><path d="M25 51l4 4m16-4-4 4" stroke="var(--mood-ink,#29324d)" stroke-width="1.4" stroke-linecap="round"/></g></symbol><symbol id="emotion-support-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="kind">
     <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
     <g transform="translate(-13 6) scale(.66)"><ellipse cx="36" cy="31" rx="17" ry="17" fill="#8dd9e8" stroke="var(--mood-ink,#29324d)" stroke-width="2"/><path d="M25 17 Q17 4 22 3 M47 17 Q55 4 50 3" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3"/><circle cx="29" cy="30" r="2.5" fill="#29324d"/><circle cx="43" cy="30" r="2.5" fill="#29324d"/><path d="M30 38 Q36 44 42 38" fill="none" stroke="#29324d" stroke-width="2"/></g>
     <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
@@ -571,7 +571,7 @@
     </g>
     <path d="M11 45 Q17 38 23 45 L28 51 M61 45 Q55 38 49 45 L44 51" fill="none" stroke="var(--mood-gold,#f6cf83)" stroke-width="4" stroke-linecap="round"/>
     <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
-  </symbol><symbol id="scale-mood-1-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="stressed">
+  <g class="support-handshake"><path d="M20 49q5-6 11-2l5 4 5-4q6-4 11 2l-7 8q-3 3-7 0l-2-2-2 2q-4 3-7 0Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.8" stroke-linejoin="round"/><path d="M30 48l6 5q2 2 4 0l5-5" fill="none" stroke="var(--mood-gold,#f6cf83)" stroke-width="2.2" stroke-linecap="round"/><path d="M25 51l4 4m16-4-4 4" stroke="var(--mood-ink,#29324d)" stroke-width="1.4" stroke-linecap="round"/></g></symbol><symbol id="scale-mood-1-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="stressed">
     <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
     
     <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
