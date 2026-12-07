@@ -1778,11 +1778,19 @@ renderThoughts();
  const TABLE='stardust_data';
  const DATA_KEY='stardust_data_v1';
  const $id=id=>document.getElementById(id);
- const status=$id('sdCloudStatus');
+ const ensureStatus=()=>{
+  let target=$id('sdCloudStatus');
+  if(!target){
+   const host=$id('stardustCloudPanel')||$id('settings');
+   if(host){target=document.createElement('div');target.id='sdCloudStatus';target.className='notice';target.setAttribute('role','status');host.insertBefore(target,host.firstChild?.nextSibling||null);}
+  }
+  return target;
+ };
+ const status=ensureStatus();
  if(!window.supabase?.createClient||!status){if(status)status.textContent='Не удалось загрузить модуль облачной синхронизации. Проверь подключение к интернету.';window.__stardustMarkCloudReady?.();return;}
  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
  let session=null, syncing=false, suppress=false, timer=null, pending=false, localRevision=0, initialSyncPromise=null, lastRemoteAt=0, lastPayloadSignature='', authReady=false, realtimeChannel=null;
- const say=(message,error=false)=>{const target=$id('sdCloudStatus');if(!target){console.warn('Stardust cloud status element is unavailable:',message);return;}target.textContent=message;target.style.color=error?'#ff9eae':'var(--muted)'};
+ const say=(message,error=false)=>{const target=ensureStatus();if(!target){console.warn('Stardust cloud status element is unavailable:',message);return;}target.textContent=String(message??'');target.style.color=error?'#ff9eae':'var(--muted)'}
  const clone=value=>JSON.parse(JSON.stringify(value??{}));
  const hasContent=d=>!!(d&&['tasks','untimedTasks','words','focus','thoughts','ideas','habits','wishes','projects','moodEntries','health','diary','recentActivities','recurringTemplates','bonusDays','bonusDayState','habitRewards','focusCategories','thoughtTypes','thoughtTypeOrder','deletedTaskIds','deletedTaskRefs','deletedTaskKeys','deletedUntimedTaskIds','deletedIdeaIds','deletedThoughtIds','deletedProjectIds','deletedRecurringTemplateIds','deletedWishIds','deletedHabitIds','deletedHabitRecords','futureLists','deletedFutureListIds','pointEvents','readerDocument','languageWords'].some(k=>{const v=d[k];return Array.isArray(v)?v.length>0:!!(v&&typeof v==='object')?Object.keys(v).length>0:typeof v==='number'?v!==0:typeof v==='string'?v.length>0:false;} )||Number(d.points)!==0);
  const stable=x=>{if(x&&typeof x==='object'){if(Array.isArray(x))return '['+x.map(stable).join(',')+']';return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}';}return JSON.stringify(x)};
@@ -1817,18 +1825,25 @@ renderThoughts();
  for(const day of new Set([...Object.keys(bonusA),...Object.keys(bonusB)])){const x=bonusA[day],y=bonusB[day],xt=Number(x?.updatedAt)||0,yt=Number(y?.updatedAt)||0;mergedBonusState[day]=!x?y:!y?x:xt>yt?x:yt>xt?y:(Number(x?.value)||0)===0?x:(Number(y?.value)||0)===0?y:x;}
  out.bonusDayState=mergedBonusState;out.bonusDays={};for(const [day,state] of Object.entries(mergedBonusState))if(Number(state?.value)>0)out.bonusDays[day]=Number(state.value);
  if(ledgerReady(a)&&ledgerReady(b)){
-  out.pointsBase=Math.max(Number(a.pointsBase)||0,Number(b.pointsBase)||0);
+  // Align different device baselines before unioning events.
+  const baseA=Number(a.pointsBase)||0,baseB=Number(b.pointsBase)||0;
+  out.pointsBase=Math.max(baseA,baseB);
   out.pointEvents=mergeArrays(a.pointEvents,b.pointEvents,'pointEvents');
+  for(const base of new Set([baseA,baseB])){
+   if(base===out.pointsBase)continue;
+   const id='pe_baseline_adjust_'+base+'_to_'+out.pointsBase;
+   if(!out.pointEvents.some(e=>String(e?.id)===id))out.pointEvents.push({id,delta:base-out.pointsBase,createdAt:0});
+  }
   out.points=out.pointsBase+out.pointEvents.reduce((sum,e)=>sum+(Number(e?.delta)||0),0);
  }else if(ledgerReady(a)||ledgerReady(b)){
-  // Keep the ledger when syncing with an older client that still stores an absolute balance.
-  // Treat only the difference from the ledger baseline as a legacy-side adjustment.
+  // Compare an older client's absolute balance with the ledger's current balance.
   const ledger=ledgerReady(a)?a:b;
   const legacy=ledgerReady(a)?b:a;
   out.pointsBase=Number(ledger.pointsBase)||0;
   out.pointEvents=mergeArrays(ledger.pointEvents,[],'pointEvents');
-  const legacyBalance=legacy.points==null?out.pointsBase:(Number(legacy.points)||0);
-  const legacyDelta=legacyBalance-out.pointsBase;
+  const ledgerBalance=out.pointsBase+out.pointEvents.reduce((sum,e)=>sum+(Number(e?.delta)||0),0);
+  const legacyBalance=legacy.points==null?ledgerBalance:(Number(legacy.points)||0);
+  const legacyDelta=legacyBalance-ledgerBalance;
   if(legacyDelta!==0){
    const id='pe_legacy_migration_'+out.pointsBase+'_'+legacyBalance;
    if(!out.pointEvents.some(e=>String(e?.id)===id))out.pointEvents.push({id,delta:legacyDelta,createdAt:Date.now()});
