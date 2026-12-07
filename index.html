@@ -2258,7 +2258,7 @@ const focusHost=$('#dailyFocus');if(focusHost){focusHost.addEventListener('click
  };
  const faceSvg=(fill,eyes,mouth,extra='',size=36,variant='default')=>{
   const nature=world()==='nature',stroke=nature?'#56765A':'#655B82',hair=nature?'#49634E':'#514A67',skinShadow=nature?'#B7D0B8':'#C5BCE0';
-  const scaleMatch=variant.match(/^scale-(mood|body|mental)-(\\d)$/);
+  const scaleMatch=variant.match(/^scale-(mood|body|mental)-(\d)$/);
   const poseKey=scaleMatch?scalePoses[scaleMatch[1]][Number(scaleMatch[2])-1]:variant.replace(/^state-/,'');
   const arms=mascotPoses[poseKey]||mascotPoses.calm;
   const hairStyles=[
