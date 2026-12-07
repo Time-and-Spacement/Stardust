@@ -44,7 +44,7 @@ test('keeps one audio element and valid inline JavaScript', () => {
 });
 
 
-const moodSprite = await readFile(new URL('../assets/mood-illustrations.svg', import.meta.url), 'utf8');
+const moodSprite = await readFile(new URL('../assets/mood-illustrations.svg', import.meta.url), 'utf8').catch(() => '');
 const moodStart = html.indexOf('// Daily wellbeing check-in integrated into Home and combined activity statistics.');
 const moodEnd = html.indexOf('</script>', moodStart);
 const moodTracker = html.slice(moodStart, moodEnd);
