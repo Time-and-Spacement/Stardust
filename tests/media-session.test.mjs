@@ -32,7 +32,7 @@ test('keeps system playback state synchronized and clears it on close', () => {
 });
 
 test('bumps the PWA cache so installed copies refresh the player code', () => {
-  assert.ok(serviceWorker.includes('stardust-pwa-v83'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v85'));
 });
 
 test('keeps one audio element and valid inline JavaScript', () => {
@@ -85,7 +85,7 @@ test('renders mood illustrations instead of emoji in check-in, history and mood 
 
 test('pre-caches the illustration sprite for installed PWA copies', () => {
   assert.ok(serviceWorker.includes('./assets/mood-illustrations.svg'));
-  assert.ok(serviceWorker.includes('stardust-pwa-v83'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v85'));
 });
 
 
@@ -139,4 +139,13 @@ test('gives every mascot exactly one expression-specific mouth', () => {
     assert.equal(mouthMatches[0][1], mouths[expression], id + ' mouth must match its expression');
     assert.ok(!symbol.includes('M29 39 Q36 45 43 39 Q42 49 36 49 Q30 49 29 39Z'), id + ' must not contain the permanent smiling mouth');
   }
+});
+
+
+test('colours paired forest mascot ears to the character body', () => {
+  const symbols = moodSprite.split('<symbol ').slice(1).map(block => block.split('</symbol>')[0]);
+  const forest = symbols.filter(symbol => symbol.includes('data-character="forest-animal"'));
+  assert.equal(forest.length, 30);
+  const pairedEars = forest.filter(symbol => /<path d="[^"]*Z M[^"]*" fill="var\\(--mood-primary,#9bba80\\)" stroke="/.test(symbol));
+  assert.equal(pairedEars.length, 29, 'all forest mascots with paired ears must inherit their body colour');
 });
