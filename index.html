@@ -1339,7 +1339,7 @@ const focusHost=$('#dailyFocus');if(focusHost){focusHost.addEventListener('click
  const scaleLabels={mood:['Очень тяжело','Тяжеловато','Нейтрально','Хорошо','Отлично'],body:['Совсем без сил','Усталость','Обычно','Хорошо','Очень бодро'],mental:['Тяжёлое','Неустойчивое','Среднее','Хорошее','Отличное']};
  const scaleTitles={mood:'Эмоциональное состояние',body:'Физическое состояние',mental:'Моральное состояние'};
  const world=()=>document.documentElement.dataset.stardustTheme?.startsWith('nature')?'nature':'cosmic';
- const illustration=(id,label,size=36)=>'<svg class="moodArt" width="'+size+'" height="'+size+'" viewBox="0 0 72 72" role="img" aria-label="'+label+'"><use href="assets/mood-illustrations.svg#'+id+'" xlink:href="assets/mood-illustrations.svg#'+id+'"></use></svg>';
+ const illustration=(id,label,size=36)=>'<svg class="moodArt" width="'+size+'" height="'+size+'" viewBox="0 0 72 72" aria-hidden="true"><use href="assets/mood-illustrations.svg#'+id+'"></use></svg>';
  const emotionIcon=(label,size=36)=>{const item=emotions.find(x=>x.label===label);return item?illustration('emotion-'+item.slug+'-'+world(),item.label,size):''};
  const scaleIcon=(type,value,size=34)=>illustration('scale-'+type+'-'+value+'-'+world(),scaleLabels[type][Number(value)-1]||scaleTitles[type],size);
  const panel=document.createElement('div');panel.className='panel';panel.id='moodCheckPanel';
