@@ -43,6 +43,7 @@ The SVG sprite is chosen because Stardust already uses inline SVG and has four t
 ## Design decisions
 
 - Add one local asset: `assets/mood-illustrations.svg`.
+- Add the sprite to the service worker precache list in `sw.js` and bump the PWA cache version so installed copies receive the asset with the updated page.
 - Include 60 symbols:
   - 15 emotions × 2 worlds (cosmic and nature) = 30;
   - 3 scales × 5 levels × 2 worlds = 30.
@@ -61,9 +62,13 @@ The SVG sprite is chosen because Stardust already uses inline SVG and has four t
 - Choice cards must be reachable and operable by keyboard, expose selected state, and retain visible focus styling.
 - Artwork must not obscure labels, overflow the drawer, or make the mobile check-in substantially taller than necessary. Use consistent compact illustration sizes and allow the emotion choices to wrap.
 
+## Builder check
+
+A separate reviewer agent is not available in this environment, so the design was reviewed against the current implementation directly. One important delivery detail was added: the SVG sprite must be precached by the service worker, because the current PWA cache list only precaches the HTML and core app assets. No unanswered product decisions remain; exact illustration subjects and SVG path construction are implementation details.
+
 ## Verification
 
 - Add Node tests for the sprite's complete symbol inventory, theme selection mapping, unchanged stored field names/values, and absence of emoji glyphs in mood-tracker UI and mood-related statistics.
 - Run the full Node test suite and parse every inline script in `index.html`.
-- Inspect the final diff to ensure only the tracker UI/assets/tests and the PWA cache version (if needed for asset refresh) changed.
+- Inspect the final diff to ensure only the tracker UI/assets/tests and the PWA cache version changed.
 - Report separately what was verified in code/CI and what still requires checking in a real browser or installed PWA.
