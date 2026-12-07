@@ -32,7 +32,7 @@ test('keeps system playback state synchronized and clears it on close', () => {
 });
 
 test('bumps the PWA cache so installed copies refresh the player code', () => {
-  assert.ok(serviceWorker.includes('stardust-pwa-v80'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v81'));
 });
 
 test('keeps one audio element and valid inline JavaScript', () => {
@@ -50,7 +50,7 @@ const moodEnd = html.indexOf('</script>', moodStart);
 const moodTracker = html.slice(moodStart, moodEnd);
 
 test('provides all 60 unique cosmic and forest mood illustration symbols', () => {
-  const ids = [...moodSprite.matchAll(/<symbol\\b[^>]*\\bid="([^"]+)"/g)].map(match => match[1]);
+  const ids = [...moodSprite.matchAll(/<symbol\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]);
   const emotionSlugs = ['joy','calm','warmth','inspiration','gratitude','sadness','anxiety','irritation','stress','confusion','tiredness','emptiness','curiosity','confidence','support'];
   const expected = [
     ...emotionSlugs.flatMap(slug => ['cosmic','nature'].map(world => `emotion-${slug}-${world}`)),
