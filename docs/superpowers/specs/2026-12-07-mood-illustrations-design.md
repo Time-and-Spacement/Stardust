@@ -1,0 +1,69 @@
+# Mood Tracker Illustrations — Design
+
+Date: 2026-12-07
+Status: Awaiting user approval
+
+## Intent
+
+Replace every standard emoji currently used inside Stardust's mood and wellbeing tracker with original, hand-drawn-style SVG illustrations. The tracker should feel native to the selected Stardust world: cosmic artwork in either cosmic theme, forest artwork in either nature theme. Preserve the user's existing mood history and all existing data semantics.
+
+## Goals
+
+- Provide a distinct cosmic and forest illustration for each of the 15 named emotions.
+- Provide distinct illustrations for each of the three wellbeing scales (emotional, physical, moral), for all five levels, in both visual worlds.
+- Reuse the same illustration mapping in the daily check-in, saved-history rows, and mood-related statistics.
+- Remove standard emoji glyphs from the entire mood tracker, including its heading, drawer heading, scale choices, history, and mood-related chart labels.
+- Keep labels readable and controls usable at mobile sizes, with accessible names and keyboard-operable choices.
+- Adapt illustration palettes to the four existing themes: cosmic-dark, cosmic-bright, nature-dark, and nature-bright.
+
+## Non-goals
+
+- Do not change the meanings or Russian labels of emotions and scale levels.
+- Do not change the saved `data.moodEntries` structure, date handling, save flow, cloud sync, or historical records.
+- Do not redesign unrelated statistics cards or remove emoji/icons elsewhere in Stardust.
+- Do not add a third-party illustration, icon, or UI dependency.
+
+## Constraints and current implementation
+
+- The tracker is created in an inline IIFE in `index.html` around lines 1332–1344.
+- Emotion records currently store Russian labels, not emoji; scale records store the existing values 1–5. This allows the visual layer to change without migrating user data.
+- The three scales are currently native selects. Since SVG cannot be reliably embedded inside native option rows, their visible controls must become custom, accessible choice cards while preserving the same underlying values and blank/unmarked state.
+- Mood history is rendered by `renderMoodStats()` in the same IIFE. A later statistics patch also includes a mood chart label.
+- Theme family is available through `document.documentElement.dataset.stardustTheme`: `cosmic-dark`, `cosmic-bright`, `nature-dark`, `nature-bright`. The two themes in each family should share illustration subjects while using theme-aware colors.
+- Existing Node test infrastructure uses `node --test`; current tests are in `tests/media-session.test.mjs`.
+
+## Approaches considered
+
+1. **SVG sprite with reusable symbols (chosen).** Store the illustrations as named SVG symbols in one local asset, then render the matching symbol with inline `<svg><use>`. This keeps the artwork crisp, light, reusable across check-in and history, and avoids network requests or runtime image generation.
+2. **Separate SVG file per illustration.** Gives each drawing an independent file, but creates many files and repetitive loading/markup for 60 variants.
+3. **Raster illustrations.** Could support painterly artwork, but increases asset size and makes crisp scaling and theme palette adaptation harder.
+
+The SVG sprite is chosen because Stardust already uses inline SVG and has four theme variants; a local sprite is the simplest maintainable option without adding dependencies.
+
+## Design decisions
+
+- Add one local asset: `assets/mood-illustrations.svg`.
+- Include 60 symbols:
+  - 15 emotions × 2 worlds (cosmic and nature) = 30;
+  - 3 scales × 5 levels × 2 worlds = 30.
+- Use stable IDs such as `emotion-joy-cosmic`, `emotion-joy-nature`, `scale-emotional-1-cosmic`, and `scale-moral-5-nature`.
+- Cosmic emotion illustrations use small space-world characters, objects, and scenes; forest variants use animals, plants, and woodland scenes. Concepts should reflect the emotion without relying on facial emoji-like circles as the only visual language. For example, warmth can be a shared blanket or steaming cup; support can be an interspecies greeting in the cosmic world and a helping forest-animal scene in the nature world.
+- Scale illustrations should communicate the progression from level 1 to level 5 through scene, posture, light, or activity, rather than only changing a face.
+- Use theme-family CSS variables for colors so dark and bright versions remain legible without duplicating all artwork.
+- Keep existing Russian text labels next to the illustrations. The illustration is supplementary, not the only label.
+- Replace the three native selects with accessible custom choices, retaining the same selected values and empty value when the user chooses “Не отмечать”. Saving continues to write `mood`, `body`, and `mental` as the same strings used today.
+- In the history rows, show the matching emotion and scale SVGs. In mood-related charts, use the relevant scale illustration where there is room; otherwise use a plain text label and the same visual palette, never an emoji.
+- Remove the moon glyph from the tracker and mood-statistics headings. Leave unrelated Stardust iconography unchanged.
+
+## Accessibility and responsive behaviour
+
+- Every SVG shown with adjacent text is decorative (`aria-hidden="true"`); any icon-only use must have a meaningful accessible label.
+- Choice cards must be reachable and operable by keyboard, expose selected state, and retain visible focus styling.
+- Artwork must not obscure labels, overflow the drawer, or make the mobile check-in substantially taller than necessary. Use consistent compact illustration sizes and allow the emotion choices to wrap.
+
+## Verification
+
+- Add Node tests for the sprite's complete symbol inventory, theme selection mapping, unchanged stored field names/values, and absence of emoji glyphs in mood-tracker UI and mood-related statistics.
+- Run the full Node test suite and parse every inline script in `index.html`.
+- Inspect the final diff to ensure only the tracker UI/assets/tests and the PWA cache version (if needed for asset refresh) changed.
+- Report separately what was verified in code/CI and what still requires checking in a real browser or installed PWA.
