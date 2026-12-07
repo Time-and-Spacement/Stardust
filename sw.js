@@ -1,4 +1,4 @@
-const CACHE = "stardust-pwa-v94";
+const CACHE = "stardust-pwa-v95";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.webp", "./icon-512.webp", "./loading-screen.jpg", "./assets/mood-illustrations.svg"];
 self.addEventListener("install", event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))); self.clients.claim(); });
