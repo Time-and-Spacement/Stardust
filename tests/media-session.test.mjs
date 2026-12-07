@@ -42,3 +42,45 @@ test('keeps one audio element and valid inline JavaScript', () => {
     assert.doesNotThrow(() => new Function(source), 'inline script ' + (index + 1) + ' must parse');
   }
 });
+
+
+const moodSprite = await readFile(new URL('../assets/mood-illustrations.svg', import.meta.url), 'utf8');
+const moodStart = html.indexOf('// Daily wellbeing check-in integrated into Home and combined activity statistics.');
+const moodEnd = html.indexOf('</script>', moodStart);
+const moodTracker = html.slice(moodStart, moodEnd);
+
+test('provides all 60 unique cosmic and forest mood illustration symbols', () => {
+  const ids = [...moodSprite.matchAll(/<symbol\\b[^>]*\\bid="([^"]+)"/g)].map(match => match[1]);
+  const emotionSlugs = ['joy','calm','warmth','inspiration','gratitude','sadness','anxiety','irritation','stress','confusion','tiredness','emptiness','curiosity','confidence','support'];
+  const expected = [
+    ...emotionSlugs.flatMap(slug => ['cosmic','nature'].map(world => `emotion-${slug}-${world}`)),
+    ...['mood','body','mental'].flatMap(type => [1,2,3,4,5].flatMap(level => ['cosmic','nature'].map(world => `scale-${type}-${level}-${world}`))),
+  ];
+  assert.equal(ids.length, 60, 'sprite must contain exactly 60 symbols');
+  assert.equal(new Set(ids).size, 60, 'symbol IDs must be unique');
+  assert.deepEqual([...ids].sort(), expected.sort());
+});
+
+test('preserves the original emotion labels and scale semantics', () => {
+  for (const label of ['Радость','Спокойствие','Тепло','Воодушевление','Благодарность','Грусть','Тревога','Раздражение','Стресс','Растерянность','Усталость','Пустота','Любопытство','Уверенность','Поддержка']) {
+    assert.ok(moodTracker.includes(label), 'missing emotion label: ' + label);
+  }
+  for (const field of ['mood','body','mental','note','emotions','date']) {
+    assert.ok(moodTracker.includes(field), 'missing stored field: ' + field);
+  }
+  for (const level of ['Очень тяжело','Тяжеловато','Нейтрально','Хорошо','Отлично','Совсем без сил','Усталость','Обычно','Очень бодро','Тяжёлое','Неустойчивое','Среднее','Хорошее','Отличное']) {
+    assert.ok(moodTracker.includes(level), 'missing scale label: ' + level);
+  }
+});
+
+test('renders mood illustrations instead of emoji in check-in, history and mood charts', () => {
+  assert.ok(moodTracker.includes('mood-illustrations.svg'));
+  assert.ok(moodTracker.includes('aria-hidden="true"'));
+  assert.ok(!/[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}]/u.test(moodTracker), 'mood tracker script must not contain emoji glyphs');
+  assert.ok(!html.includes('☾ Эмоциональное состояние'), 'mood chart heading must not use a moon glyph');
+});
+
+test('pre-caches the illustration sprite for installed PWA copies', () => {
+  assert.ok(serviceWorker.includes('./assets/mood-illustrations.svg'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v81'));
+});
