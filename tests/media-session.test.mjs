@@ -76,7 +76,9 @@ test('preserves the original emotion labels and scale semantics', () => {
 test('renders mood illustrations instead of emoji in check-in, history and mood charts', () => {
   assert.ok(moodTracker.includes('mood-illustrations.svg'));
   assert.ok(moodTracker.includes('aria-hidden="true"'));
-  assert.ok(!/[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}]/u.test(moodTracker), 'mood tracker script must not contain emoji glyphs');
+  assert.ok(moodTracker.includes('new MutationObserver(refreshMoodIllustrations)'), 'theme changes must refresh artwork');
+  assert.ok(!moodTracker.includes('<select id="moodLevel"'), 'scale controls must use illustrated choices');
+  assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(moodTracker), 'mood tracker script must not contain emoji glyphs');
   assert.ok(!html.includes('☾ Эмоциональное состояние'), 'mood chart heading must not use a moon glyph');
 });
 
