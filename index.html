@@ -2228,8 +2228,37 @@ const focusHost=$('#dailyFocus');if(focusHost){focusHost.addEventListener('click
   sick:{fill:'#D9E7D6',eyes:'<path d="M19 32 L29 33 M43 33 L53 32"/>',mouth:'<path d="M30 49 Q36 45 42 49"/>',extra:'<path d="M23 15 L49 15 L49 21 L23 21Z" fill="#FFFFFF" stroke="#7D9D84" stroke-width="1.4"/><path d="M36 15 V21" stroke="#7D9D84" stroke-width="1.2"/>'},
   recovering:{fill:'#DCEBD9',eyes:'<path d="M19 31 Q24 25 29 31 M43 31 Q48 25 53 31"/>',mouth:'<path d="M28 44 Q36 52 44 44"/>',extra:'<path d="M55 8 Q67 10 61 24 Q50 22 55 8Z" fill="#91B98B" stroke="#56765A" stroke-width="1.3"/>'}
  };
+ const mascotPoses={
+  joy:'<path class="mascot-arm" d="M25 44 Q17 39 15 27"/><path class="mascot-arm" d="M47 44 Q55 39 57 27"/>',
+  calm:'<path class="mascot-arm" d="M25 43 Q20 49 23 55"/><path class="mascot-arm" d="M47 43 Q52 49 49 55"/>',
+  warmth:'<path class="mascot-arm" d="M25 43 Q18 48 28 51"/><path class="mascot-arm" d="M47 43 Q44 48 39 47"/>',
+  inspiration:'<path class="mascot-arm" d="M25 43 Q17 35 20 24"/><path class="mascot-arm" d="M47 43 Q54 45 57 51"/>',
+  gratitude:'<path class="mascot-arm" d="M25 43 Q30 48 35 49"/><path class="mascot-arm" d="M47 43 Q42 48 37 49"/>',
+  sadness:'<path class="mascot-arm" d="M25 43 Q18 49 19 57"/><path class="mascot-arm" d="M47 43 Q54 49 53 57"/>',
+  anxiety:'<path class="mascot-arm" d="M25 43 Q31 50 35 51"/><path class="mascot-arm" d="M47 43 Q41 50 37 51"/>',
+  irritation:'<path class="mascot-arm" d="M25 43 Q19 47 20 53"/><path class="mascot-arm" d="M47 43 Q53 47 52 53"/>',
+  stress:'<path class="mascot-arm" d="M25 43 Q16 42 12 48"/><path class="mascot-arm" d="M47 43 Q56 42 60 48"/>',
+  confusion:'<path class="mascot-arm" d="M25 43 Q18 39 20 31"/><path class="mascot-arm" d="M47 43 Q54 39 56 31"/>',
+  emptiness:'<path class="mascot-arm" d="M25 43 Q18 50 18 58"/><path class="mascot-arm" d="M47 43 Q54 50 54 58"/>',
+  curiosity:'<path class="mascot-arm" d="M25 43 Q17 39 13 34"/><path class="mascot-arm" d="M47 43 Q54 38 58 31"/>',
+  confidence:'<path class="mascot-arm" d="M25 43 Q18 45 22 51"/><path class="mascot-arm" d="M47 43 Q54 45 50 51"/>',
+  relief:'<path class="mascot-arm" d="M25 43 Q17 38 13 33"/><path class="mascot-arm" d="M47 43 Q55 38 59 33"/>',
+  loneliness:'<path class="mascot-arm" d="M25 43 Q31 50 35 52"/><path class="mascot-arm" d="M47 43 Q41 50 37 52"/>',
+  tiredness:'<path class="mascot-arm" d="M25 43 Q18 51 20 58"/><path class="mascot-arm" d="M47 43 Q54 51 52 58"/>',
+  support:'<path class="mascot-arm" d="M25 43 Q16 39 13 32"/><path class="mascot-arm" d="M47 43 Q56 39 59 32"/>',
+  sick:'<path class="mascot-arm" d="M25 43 Q20 49 25 54"/><path class="mascot-arm" d="M47 43 Q52 49 47 54"/>',
+  recovering:'<path class="mascot-arm" d="M25 43 Q18 37 19 29"/><path class="mascot-arm" d="M47 43 Q55 39 57 30"/>'
+ };
+ const scalePoses={
+  mood:['anxiety','sadness','calm','relief','joy'],
+  body:['tiredness','sadness','calm','relief','joy'],
+  mental:['sadness','anxiety','calm','confidence','inspiration']
+ };
  const faceSvg=(fill,eyes,mouth,extra='',size=36,variant='default')=>{
   const nature=world()==='nature',stroke=nature?'#56765A':'#655B82',hair=nature?'#49634E':'#514A67',skinShadow=nature?'#B7D0B8':'#C5BCE0';
+  const scaleMatch=variant.match(/^scale-(mood|body|mental)-(\\d)$/);
+  const poseKey=scaleMatch?scalePoses[scaleMatch[1]][Number(scaleMatch[2])-1]:variant.replace(/^state-/,'');
+  const arms=mascotPoses[poseKey]||mascotPoses.calm;
   const hairStyles=[
    '<path d="M13 34 Q9 13 27 8 Q44 1 57 17 Q63 24 59 36 Q53 25 45 22 Q31 28 17 34Z"/>',
    '<path d="M13 35 Q9 15 25 9 Q43 2 57 17 Q62 24 59 35 L52 27 Q45 31 39 25 Q29 32 21 27Z"/>',
@@ -2238,16 +2267,29 @@ const focusHost=$('#dailyFocus');if(focusHost){focusHost.addEventListener('click
   ];
   let hash=0;for(let i=0;i<variant.length;i++)hash=(hash*31+variant.charCodeAt(i))>>>0;
   const hairShape=hairStyles[hash%hairStyles.length];
+  const themeMark=nature
+   ? '<path d="M36 44 Q27 37 31 31 Q39 33 36 44Z" fill="#8CB58A" stroke="'+stroke+'" stroke-width="1"/><path d="M36 44 Q44 35 47 39 Q44 46 36 44Z" fill="#A8C99A" stroke="'+stroke+'" stroke-width="1"/>'
+   : '<path d="M36 43 L38 47 L42 48 L38 50 L36 54 L34 50 L30 48 L34 47Z" fill="#F2C978" stroke="'+stroke+'" stroke-width=".8"/>';
   return '<svg class="moodArt" width="'+size+'" height="'+size+'" viewBox="0 0 72 72" role="img" aria-hidden="true">'+
-   '<ellipse cx="13.5" cy="38" rx="5.2" ry="8" fill="'+skinShadow+'" stroke="'+stroke+'" stroke-width="1.5"/><ellipse cx="58.5" cy="38" rx="5.2" ry="8" fill="'+skinShadow+'" stroke="'+stroke+'" stroke-width="1.5"/>'+
-   '<path d="M36 9 C22 9 14 19 14 34 L14 42 C14 56 24 64 36 64 C48 64 58 56 58 42 L58 34 C58 19 50 9 36 9Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.2"/>'+
-   '<path d="M20 43 Q23 40 27 43" fill="none" stroke="#E99A9A" stroke-width="2.2" opacity=".55" stroke-linecap="round"/><path d="M45 43 Q49 40 52 43" fill="none" stroke="#E99A9A" stroke-width="2.2" opacity=".55" stroke-linecap="round"/>'+
-   '<path d="M19 25 Q24 21 29 24 M43 24 Q48 21 53 25" fill="none" stroke="'+hair+'" stroke-width="2.8" stroke-linecap="round"/>'+
-   '<g fill="'+hair+'" stroke="'+hair+'" stroke-width="1.2" stroke-linejoin="round">'+hairShape+'</g>'+
-   '<g fill="none" stroke="#514B55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'+eyes+'</g>'+
-   '<path d="M36 36 Q33 40 36 42" fill="none" stroke="#9B7774" stroke-width="1.7" stroke-linecap="round"/>'+
-   '<g fill="none" stroke="#79545B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'+mouth+'</g>'+
-   extra+'</svg>';
+   '<ellipse cx="36" cy="67" rx="19" ry="3" fill="'+stroke+'" opacity=".14"/>'+
+   '<path class="mascot-leg" d="M30 55 Q29 61 27 65 M42 55 Q43 61 45 65" fill="none" stroke="'+stroke+'" stroke-width="4.2" stroke-linecap="round"/>'+
+   '<path d="M22 65 Q27 63 31 65 M41 65 Q46 63 50 65" fill="none" stroke="'+hair+'" stroke-width="3.2" stroke-linecap="round"/>'+
+   '<g fill="none" stroke="'+stroke+'" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">'+arms+'</g>'+
+   '<path class="mascot-body" d="M25 40 Q36 36 47 40 Q51 43 50 57 Q36 63 22 57 Q21 44 25 40Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>'+
+   '<path d="M29 43 Q36 47 43 43 L42 56 Q36 59 30 56Z" fill="'+skinShadow+'" opacity=".55"/>'+
+   '<path d="M33 40 Q36 43 39 40" fill="none" stroke="'+stroke+'" stroke-width="1.3"/>'+
+   themeMark+
+   '<g transform="translate(11.5 -1) scale(.68)">'+
+    '<ellipse cx="13.5" cy="38" rx="5.2" ry="8" fill="'+skinShadow+'" stroke="'+stroke+'" stroke-width="1.5"/><ellipse cx="58.5" cy="38" rx="5.2" ry="8" fill="'+skinShadow+'" stroke="'+stroke+'" stroke-width="1.5"/>'+
+    '<path d="M36 9 C22 9 14 19 14 34 L14 42 C14 56 24 64 36 64 C48 64 58 56 58 42 L58 34 C58 19 50 9 36 9Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.2"/>'+
+    '<path d="M20 43 Q23 40 27 43" fill="none" stroke="#E99A9A" stroke-width="2.2" opacity=".55" stroke-linecap="round"/><path d="M45 43 Q49 40 52 43" fill="none" stroke="#E99A9A" stroke-width="2.2" opacity=".55" stroke-linecap="round"/>'+
+    '<path d="M19 25 Q24 21 29 24 M43 24 Q48 21 53 25" fill="none" stroke="'+hair+'" stroke-width="2.8" stroke-linecap="round"/>'+
+    '<g fill="'+hair+'" stroke="'+hair+'" stroke-width="1.2" stroke-linejoin="round">'+hairShape+'</g>'+
+    '<g fill="none" stroke="#514B55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'+eyes+'</g>'+
+    '<path d="M36 36 Q33 40 36 42" fill="none" stroke="#9B7774" stroke-width="1.7" stroke-linecap="round"/>'+
+    '<g fill="none" stroke="#79545B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'+mouth+'</g>'+
+    extra+
+   '</g></svg>';
  };
  const illustration=(id,label,size=36)=>{
   const bits=id.split('-'),worldName=bits.pop(),type=bits.shift(),slug=bits.join('-');
