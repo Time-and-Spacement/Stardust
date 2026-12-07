@@ -25,4 +25,8 @@ The native Android launch screen uses a dark background and then hands off to th
 
 The APK has its own WebView storage, separate from Chrome's installed PWA storage. Sign in with the same Stardust account so cloud-synced data can load. Data that exists only in the old PWA's local storage and has not synced to the cloud will not automatically be copied into the APK.
 
+## Updating the debug APK
+
+All debug builds use the same repository-managed Android debug signing key so a newer APK can be installed over the previous debug build. This key is for testing builds only; it is not a Play Store release key.
+
 The website/PWA files and deployment configuration are not changed by this Android wrapper branch.
