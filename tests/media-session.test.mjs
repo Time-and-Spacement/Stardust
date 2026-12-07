@@ -32,7 +32,7 @@ test('keeps system playback state synchronized and clears it on close', () => {
 });
 
 test('bumps the PWA cache so installed copies refresh the player code', () => {
-  assert.ok(serviceWorker.includes('stardust-pwa-v94'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v95'));
 });
 
 test('keeps one audio element and valid inline JavaScript', () => {
@@ -103,7 +103,7 @@ test('renders mood illustrations instead of emoji in check-in, history and mood 
 
 test('pre-caches the illustration sprite for installed PWA copies', () => {
   assert.ok(serviceWorker.includes('./assets/mood-illustrations.svg'));
-  assert.ok(serviceWorker.includes('stardust-pwa-v94'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v95'));
 });
 
 
@@ -197,4 +197,16 @@ test('renders emotion, state, and scale illustrations as full-body mascots with 
   }
   assert.ok(renderer.includes('mascotPoses['), 'renderer must select a pose for each illustration');
   assert.ok(renderer.includes(String.raw`variant.match(/^scale-(mood|body|mental)-(\d)$/)`), 'scale levels must resolve to their own poses');
+});
+
+
+test('lets users hide optional navigation tabs without touching their stored data', () => {
+  assert.ok(html.includes('id="navPreferencesPanel"'), 'navigation preferences must be available in Settings');
+  assert.ok(html.includes("const requiredNavigationPages=['home','shop','settings']"), 'Home, Shop and Settings must always be visible');
+  assert.ok(html.includes("const navigationPreferenceKey='stardust_navigation_preferences_v1'"), 'visibility and order must be stored per device');
+  assert.ok(html.includes("localStorage.setItem(navigationPreferenceKey,JSON.stringify(navigationPreferences))"), 'navigation preferences must be persisted locally');
+  assert.ok(html.includes("button.style.display=visible?'':'none'"), 'disabled tabs must be hidden');
+  assert.ok(html.includes('navigationPreferences.order=reordered'), 'tab order must be editable');
+  assert.ok(html.includes('Скрытие вкладки не удаляет её записи и настройки'), 'the UI must explain that hiding a tab does not delete its data');
+  assert.ok(html.includes("if(!target||!pageOrder.includes(id))return;"), 'hidden tabs must not open through navigation or swipes');
 });
