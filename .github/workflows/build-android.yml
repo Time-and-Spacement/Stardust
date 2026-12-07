@@ -42,10 +42,15 @@ jobs:
       - name: Generate Android launcher icons from the selected rocket artwork
         run: |
           mkdir -p assets
-          node --input-type=module -e "import sharp from 'sharp'; await sharp('icon-512.webp').resize(1024, 1024).png().toFile('assets/icon.png')"
+          node --input-type=module -e "import sharp from 'sharp'; const art = sharp('icon-512.webp').resize(1088, 1088, { fit: 'cover', position: 'centre' }).extract({ left: 32, top: 32, width: 1024, height: 1024 }); await art.clone().png().toFile('assets/icon.png'); await art.clone().png().toFile('assets/icon-foreground.png'); await sharp({ create: { width: 1024, height: 1024, channels: 4, background: '#080b18' } }).png().toFile('assets/icon-background.png');"
           npx capacitor-assets generate --android --assetPath assets
       - name: Sync Capacitor
         run: npx cap sync android
+      - name: Use the same debug signing key for every update
+        run: |
+          mkdir -p "$HOME/.android"
+          cp android-signing/debug.keystore "$HOME/.android/debug.keystore"
+          keytool -list -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
