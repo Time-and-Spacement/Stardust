@@ -32,7 +32,7 @@ test('keeps system playback state synchronized and clears it on close', () => {
 });
 
 test('bumps the PWA cache so installed copies refresh the player code', () => {
-  assert.ok(serviceWorker.includes('stardust-pwa-v82'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v83'));
 });
 
 test('keeps one audio element and valid inline JavaScript', () => {
@@ -85,7 +85,7 @@ test('renders mood illustrations instead of emoji in check-in, history and mood 
 
 test('pre-caches the illustration sprite for installed PWA copies', () => {
   assert.ok(serviceWorker.includes('./assets/mood-illustrations.svg'));
-  assert.ok(serviceWorker.includes('stardust-pwa-v82'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v83'));
 });
 
 
@@ -107,4 +107,35 @@ test('uses fully drawn mascot icons rather than abstract face marks', () => {
   }
   assert.ok(moodSprite.includes('class="warmth-tea"'), 'warmth icons must include a recognisable tea cup');
   assert.ok(moodSprite.includes('class="support-handshake"'), 'support icons must include a helping handshake');
+});
+
+
+test('gives every mascot exactly one expression-specific mouth', () => {
+  const symbols = moodSprite.split('<symbol ').slice(1).map(block => block.split('</symbol>')[0]);
+  const mouths = {
+    happy: 'M29 42 Q36 50 43 42 Q42 51 36 51 Q30 51 29 42Z',
+    calm: 'M31 45 Q36 46 41 45',
+    warm: 'M30 44 Q36 48 42 44',
+    bright: 'M28 41 Q36 53 44 41 Q43 52 36 52 Q29 52 28 41Z',
+    grateful: 'M30 44 Q36 49 42 44',
+    sad: 'M29 49 Q36 41 43 49',
+    worried: 'M30 48 Q36 43 42 48',
+    annoyed: 'M30 46 L42 46',
+    stressed: 'M30 46 Q36 44 42 46',
+    confused: 'M30 45 Q34 42 37 46 Q40 49 43 45',
+    sleepy: 'M31 46 Q36 48 41 46',
+    quiet: 'M33 46 L39 46',
+    curious: 'M33 44 Q36 41 39 44 Q39 48 36 48 Q33 48 33 44Z',
+    proud: 'M29 43 Q36 50 43 43',
+    kind: 'M30 44 Q36 49 42 44',
+  };
+  assert.equal(symbols.length, 60);
+  for (const symbol of symbols) {
+    const id = symbol.match(/id="([^"]+)"/)?.[1] || '';
+    const expression = symbol.match(/data-expression="([^"]+)"/)?.[1] || '';
+    const mouthMatches = [...symbol.matchAll(/<path class="mouth" d="([^"]+)"/g)];
+    assert.equal(mouthMatches.length, 1, id + ' must contain exactly one mouth');
+    assert.equal(mouthMatches[0][1], mouths[expression], id + ' mouth must match its expression');
+    assert.ok(!symbol.includes('M29 39 Q36 45 43 39 Q42 49 36 49 Q30 49 29 39Z'), id + ' must not contain the permanent smiling mouth');
+  }
 });
