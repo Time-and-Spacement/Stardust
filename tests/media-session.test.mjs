@@ -16,6 +16,8 @@ test('registers Android play, pause, previous, and next actions', () => {
   for (const action of ['play', 'pause', 'previoustrack', 'nexttrack']) {
     assert.ok(player.includes("setActionHandler('" + action + "'"), 'missing action handler: ' + action);
   }
+  assert.ok(moodSprite.includes('class="warmth-tea"'), 'warmth icons must include a recognisable tea cup');
+  assert.ok(moodSprite.includes('class="support-handshake"'), 'support icons must include a helping handshake');
 });
 
 test('publishes the selected track metadata', () => {
@@ -97,6 +99,9 @@ test('uses fully drawn mascot icons rather than abstract face marks', () => {
     const attributes = symbol.slice(0, splitAt);
     const artwork = symbol.slice(splitAt + 1);
     assert.match(attributes, /data-character="(alien|forest-animal)"/, 'icon ' + (index + 1) + ' must identify a recognizable character');
+    const iconId = attributes.match(/id="([^"]+)"/)?.[1] || '';
+    const expectedCharacter = iconId.endsWith('-cosmic') ? 'alien' : 'forest-animal';
+    assert.ok(attributes.includes('data-character="' + expectedCharacter + '"'), 'icon ' + iconId + ' must match its theme');
     assert.match(artwork, /class="body"/, 'icon ' + (index + 1) + ' must have a defined body silhouette');
     assert.match(artwork, /class="face"/, 'icon ' + (index + 1) + ' must have a defined face');
     assert.match(artwork, /class="eye"/, 'icon ' + (index + 1) + ' must have visible eyes');
