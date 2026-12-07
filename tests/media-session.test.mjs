@@ -89,13 +89,13 @@ test('renders mood illustrations instead of emoji in check-in, history and mood 
 
 test('pre-caches the illustration sprite for installed PWA copies', () => {
   assert.ok(serviceWorker.includes('./assets/mood-illustrations.svg'));
-  assert.ok(serviceWorker.includes('stardust-pwa-v85'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v88'));
 });
 
 
 test('renders all active and legacy emotions as pastel round-face illustrations in both themes', () => {
   const symbols = moodSprite.split('<symbol ').slice(1).map(block => block.split('</symbol>')[0]);
-  const emotionSymbols = symbols.filter(symbol => /<symbol id="emotion-/.test(symbol));
+  const emotionSymbols = symbols.filter(symbol => /^id="emotion-/.test(symbol));
   assert.equal(symbols.length, 70, 'all emotion, state and scale icons must remain available');
   assert.equal(emotionSymbols.length, 34, '17 current and legacy emotion labels must have cosmic and forest variants');
   for (const symbol of emotionSymbols) {
@@ -110,7 +110,7 @@ test('renders all active and legacy emotions as pastel round-face illustrations 
     assert.match(artwork, /class="freckle"/, iconId + ' must include small decorative details');
     assert.ok(!artwork.includes('class="body"'), iconId + ' must not retain the old mascot body silhouette');
   }
-  const remainingMascots = symbols.filter(symbol => !/<symbol id="emotion-/.test(symbol));
+  const remainingMascots = symbols.filter(symbol => !/^id="emotion-/.test(symbol));
   assert.equal(remainingMascots.length, 36, 'all wellbeing scale and state illustrations must remain intact');
   for (const symbol of remainingMascots) {
     const attributes = symbol.slice(0, symbol.indexOf('>'));
