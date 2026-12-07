@@ -149,3 +149,12 @@ test('colours paired forest mascot ears to the character body', () => {
   const pairedEars = forest.filter(symbol => symbol.includes("Z M") && symbol.includes('fill="var(--mood-primary,#9bba80)" stroke="'));
   assert.equal(pairedEars.length, 29, 'all forest mascots with paired ears must inherit their body colour');
 });
+
+ 
+test('shows a contrasting neighbour hand resting on each forest bear head', () => {
+  const joy = moodSprite.split('<symbol id="emotion-joy-nature"')[1]?.split('</symbol>')[0] || '';
+  const inspiration = moodSprite.split('<symbol id="emotion-inspiration-nature"')[1]?.split('</symbol>')[0] || '';
+  assert.ok(joy.includes('class="other-hand"') && joy.includes('fill="#c88c58"'));
+  assert.ok(inspiration.includes('class="other-hand"') && inspiration.includes('fill="#9bba80"'));
+  assert.ok(inspiration.includes('fill="#c88c58"'), 'the second bear must be orange');
+});
