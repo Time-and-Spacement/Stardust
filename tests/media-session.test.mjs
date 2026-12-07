@@ -11,19 +11,19 @@ const player = html.slice(start, end);
 
 test('registers Android play, pause, previous, and next actions', () => {
   for (const action of ['play', 'pause', 'previoustrack', 'nexttrack']) {
-    assert.match(player, new RegExp("setActionHandler\\(['\"]" + action + "['\"]"));
+    assert.ok(player.includes("setActionHandler('" + action + "'"), 'missing action handler: ' + action);
   }
 });
 
 test('publishes the selected track metadata', () => {
-  assert.match(player, /new MediaMetadata\\(/);
-  assert.match(player, /updateMediaMetadata\\(x\\)/);
-  assert.match(player, /navigator\\.mediaSession/);
+  assert.ok(player.includes('new MediaMetadata('));
+  assert.ok(player.includes('updateMediaMetadata(x)'));
+  assert.ok(player.includes('navigator.mediaSession'));
 });
 
 test('keeps system playback state synchronized and clears it on close', () => {
-  assert.match(player, /playbackState\\s*=/);
-  assert.match(player, /audio\\.onplay/);
-  assert.match(player, /audio\\.onpause/);
-  assert.match(player, /metadata\\s*=\\s*null/);
+  assert.ok(player.includes('playbackState='));
+  assert.ok(player.includes('audio.onplay'));
+  assert.ok(player.includes('audio.onpause'));
+  assert.ok(player.includes('mediaSession.metadata=null'));
 });
