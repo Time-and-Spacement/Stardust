@@ -197,3 +197,21 @@ test('saves and restores selected states without changing legacy mood entries', 
   assert.match(moodTracker, /legacyEmotionIcons/);
   assert.match(moodTracker, /stateIcon\(label,28\)/);
 });
+
+test('renders emotion, state, and scale illustrations as full-body mascots with distinct poses', () => {
+  const rendererStart = moodTracker.indexOf('const faceSvg=');
+  const rendererEnd = moodTracker.indexOf('const illustration=', rendererStart);
+  const renderer = moodTracker.slice(rendererStart, rendererEnd);
+  assert.ok(renderer.includes('class="mascot-body"'), 'mascot torso must be present');
+  assert.ok(renderer.includes('class="mascot-arm"'), 'mascot arms must be present');
+  assert.ok(renderer.includes('class="mascot-leg"'), 'mascot legs must be present');
+  const poseNames = [
+    'joy','calm','warmth','inspiration','gratitude','sadness','anxiety','irritation',
+    'stress','confusion','emptiness','curiosity','confidence','relief','loneliness',
+    'tiredness','support','sick','recovering'
+  ];
+  for (const pose of poseNames) {
+    assert.ok(renderer.includes(pose + ':'), 'missing distinct mascot pose: ' + pose);
+  }
+  assert.ok(renderer.includes('mascotPoses['), 'renderer must select a pose for each illustration');
+});
