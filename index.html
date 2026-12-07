@@ -510,7 +510,849 @@ html[data-stardust-theme="cosmic-bright"] body .cosmic-orbit{border-color:#6e6bb
 }
 
 </style></head>
-<body><div class="stars"></div>
+<body><svg id="moodIllustrationSprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+  <linearGradient id="moodAlienShade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#6e5bb6" stop-opacity=".12"/></linearGradient>
+  <linearGradient id="moodForestShade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#55785b" stop-opacity=".14"/></linearGradient>
+</defs><symbol id="emotion-joy-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="happy" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#F7E38C" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M21 31 Q25 25 29 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 31 Q47 25 51 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.62"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.62"/>
+  <path class="mouth" d="M29 41 Q36 50 43 41 Q42 49 36 49 Q30 49 29 41Z" fill="#6D5D60" stroke="none"/>
+</symbol><symbol id="emotion-joy-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="happy" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#EBDDA0" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M21 31 Q25 25 29 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 31 Q47 25 51 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.62"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.62"/>
+  <path class="mouth" d="M29 41 Q36 50 43 41 Q42 49 36 49 Q30 49 29 41Z" fill="#6D5D60" stroke="none"/>
+</symbol><symbol id="emotion-calm-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="calm" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#DDE8DB" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M20 31 Q25 26 30 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M42 31 Q47 26 52 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.38"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.38"/>
+  <path class="mouth" d="M30 44 Q36 48 42 44" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-calm-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="calm" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#D7E3D0" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M20 31 Q25 26 30 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M42 31 Q47 26 52 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.38"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.38"/>
+  <path class="mouth" d="M30 44 Q36 48 42 44" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-warmth-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="warm" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#FFD19A" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M19 31 Q25 24 31 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M41 31 Q47 24 53 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.72"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.72"/>
+  <path class="mouth" d="M29 43 Q36 51 43 43" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-warmth-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="warm" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#EBC49C" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M19 31 Q25 24 31 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M41 31 Q47 24 53 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.72"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.72"/>
+  <path class="mouth" d="M29 43 Q36 51 43 43" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-inspiration-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="bright" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#DCEBF2" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M21 31 Q25 24 30 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M42 31 Q47 24 51 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.56"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.56"/>
+  <path class="mouth" d="M27 41 Q36 52 45 41 Q43 50 36 50 Q29 50 27 41Z" fill="#6D5D60" stroke="none"/>
+</symbol><symbol id="emotion-inspiration-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="bright" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#CFE2DE" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M21 31 Q25 24 30 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M42 31 Q47 24 51 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.56"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.56"/>
+  <path class="mouth" d="M27 41 Q36 52 45 41 Q43 50 36 50 Q29 50 27 41Z" fill="#6D5D60" stroke="none"/>
+</symbol><symbol id="emotion-gratitude-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="grateful" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#F3C5D0" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M20 32 Q25 26 30 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M42 32 Q47 26 52 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.62"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.62"/>
+  <path class="mouth" d="M30 44 Q36 49 42 44" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-gratitude-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="grateful" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#EAC2C8" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M20 32 Q25 26 30 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M42 32 Q47 26 52 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.62"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.62"/>
+  <path class="mouth" d="M30 44 Q36 49 42 44" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-sadness-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="sad" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#E5D2E9" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M21 31 Q25 27 29 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 32 Q47 27 51 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.35"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.35"/>
+  <path d="M53 37 Q59 44 54 48 Q49 47 53 37Z" fill="#8CC9E7" opacity=".9"/><path class="mouth" d="M29 49 Q36 41 43 49" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-sadness-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="sad" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#DCCDE2" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M21 31 Q25 27 29 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 32 Q47 27 51 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.35"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.35"/>
+  <path d="M53 37 Q59 44 54 48 Q49 47 53 37Z" fill="#8CC9E7" opacity=".9"/><path class="mouth" d="M29 49 Q36 41 43 49" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-anxiety-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="worried" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#E3F3B2" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="brow" d="M19 24 Q25 18 31 24" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="brow" d="M41 24 Q47 18 53 24" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="eye" d="M21 30 Q25 26 29 30 Q29 37 25 38 Q21 37 21 30Z" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 30 Q47 26 51 30 Q51 37 47 38 Q43 37 43 30Z" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.4"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.4"/>
+  <path class="mouth" d="M32 46 Q36 42 40 46 Q40 51 36 51 Q32 51 32 46Z" fill="#6D5D60" stroke="none"/>
+</symbol><symbol id="emotion-anxiety-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="worried" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#DDE9B0" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="brow" d="M19 24 Q25 18 31 24" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="brow" d="M41 24 Q47 18 53 24" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="eye" d="M21 30 Q25 26 29 30 Q29 37 25 38 Q21 37 21 30Z" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 30 Q47 26 51 30 Q51 37 47 38 Q43 37 43 30Z" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.4"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.4"/>
+  <path class="mouth" d="M32 46 Q36 42 40 46 Q40 51 36 51 Q32 51 32 46Z" fill="#6D5D60" stroke="none"/>
+</symbol><symbol id="emotion-irritation-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="annoyed" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#F08F86" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="brow" d="M19 25 L30 29" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="brow" d="M42 29 L53 25" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="eye" d="M21 31 Q25 28 29 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 31 Q47 28 51 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.2"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.2"/>
+  <path class="mouth" d="M30 46 L42 46" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-irritation-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="annoyed" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#E98F7F" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="brow" d="M19 25 L30 29" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="brow" d="M42 29 L53 25" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="eye" d="M21 31 Q25 28 29 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 31 Q47 28 51 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.2"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.2"/>
+  <path class="mouth" d="M30 46 L42 46" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-stress-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="stressed" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#CCD8DE" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="brow" d="M20 23 L30 27" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="brow" d="M42 27 L52 23" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="eye" d="M21 29 L29 35" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 35 L51 29" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.25"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.25"/>
+  <path class="mouth" d="M30 46 Q33 43 36 46 Q39 49 42 46" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-stress-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="stressed" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#CFDAD3" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="brow" d="M20 23 L30 27" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="brow" d="M42 27 L52 23" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="eye" d="M21 29 L29 35" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 35 L51 29" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.25"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.25"/>
+  <path class="mouth" d="M30 46 Q33 43 36 46 Q39 49 42 46" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-confusion-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="confused" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#F4C8B2" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="brow" d="M19 23 Q25 19 31 23" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="brow" d="M42 21 Q48 17 53 21" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="eye" d="M21 30 Q25 26 29 30 Q29 37 25 38 Q21 37 21 30Z" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 31 Q47 27 51 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.35"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.35"/>
+  <path class="mouth" d="M30 46 Q34 42 37 46 Q40 50 43 45" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-confusion-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="confused" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#EFCBB3" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="brow" d="M19 23 Q25 19 31 23" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="brow" d="M42 21 Q48 17 53 21" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="eye" d="M21 30 Q25 26 29 30 Q29 37 25 38 Q21 37 21 30Z" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 31 Q47 27 51 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.35"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.35"/>
+  <path class="mouth" d="M30 46 Q34 42 37 46 Q40 50 43 45" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-tiredness-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="sleepy" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#D8C8E6" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M20 33 Q25 29 30 33" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M42 33 Q47 29 52 33" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.3"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.3"/>
+  <path class="mouth" d="M32 46 Q36 44 40 46 Q40 51 36 51 Q32 51 32 46Z" fill="#6D5D60" stroke="none"/>
+</symbol><symbol id="emotion-tiredness-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="sleepy" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#D5D0DE" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M20 33 Q25 29 30 33" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M42 33 Q47 29 52 33" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.3"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.3"/>
+  <path class="mouth" d="M32 46 Q36 44 40 46 Q40 51 36 51 Q32 51 32 46Z" fill="#6D5D60" stroke="none"/>
+</symbol><symbol id="emotion-emptiness-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="quiet" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#F7ECEA" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M22 32 Q25 31 28 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M44 32 Q47 31 50 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.08"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.08"/>
+  <path class="mouth" d="M33 46 L39 46" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-emptiness-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="quiet" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#EAE6D8" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M22 32 Q25 31 28 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M44 32 Q47 31 50 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.08"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.08"/>
+  <path class="mouth" d="M33 46 L39 46" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-curiosity-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="curious" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#E9EFA9" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="brow" d="M20 23 Q25 19 30 23" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="brow" d="M42 23 Q47 19 52 23" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="eye" d="M21 30 Q25 25 29 30 Q29 38 25 38 Q21 38 21 30Z" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 30 Q47 25 51 30 Q51 38 47 38 Q43 38 43 30Z" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.35"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.35"/>
+  <path class="mouth" d="M32 45 Q36 41 40 45 Q40 51 36 51 Q32 51 32 45Z" fill="#6D5D60" stroke="none"/>
+</symbol><symbol id="emotion-curiosity-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="curious" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#DDE9AE" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="brow" d="M20 23 Q25 19 30 23" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="brow" d="M42 23 Q47 19 52 23" fill="none" stroke="#6D5D60" stroke-width="2.1" stroke-linecap="round"/><path class="eye" d="M21 30 Q25 25 29 30 Q29 38 25 38 Q21 38 21 30Z" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 30 Q47 25 51 30 Q51 38 47 38 Q43 38 43 30Z" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.35"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.35"/>
+  <path class="mouth" d="M32 45 Q36 41 40 45 Q40 51 36 51 Q32 51 32 45Z" fill="#6D5D60" stroke="none"/>
+</symbol><symbol id="emotion-confidence-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="proud" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#D7F1B5" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M20 31 Q25 27 30 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M42 31 Q47 27 52 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.42"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.42"/>
+  <path class="mouth" d="M30 44 Q37 50 43 42" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-confidence-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="proud" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#D2E4B7" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M20 31 Q25 27 30 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M42 31 Q47 27 52 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.42"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.42"/>
+  <path class="mouth" d="M30 44 Q37 50 43 42" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-support-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="kind" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#DDEAD8" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M20 31 Q25 25 30 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M42 31 Q47 25 52 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.68"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.68"/>
+  <path class="mouth" d="M29 43 Q36 51 43 43" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="emotion-support-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="kind" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#D3E5D0" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M20 31 Q25 25 30 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M42 31 Q47 25 52 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.68"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.68"/>
+  <path class="mouth" d="M29 43 Q36 51 43 43" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol><symbol id="scale-mood-1-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="stressed">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#9d8be8" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M25 22 Q14 8 20 4 M47 22 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+    <g class="face">
+      M24 34 L32 31 M40 31 L48 34
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      
+      <path class="mouth" d="M30 46 Q36 44 42 46" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/><path d="M54 12 Q62 15 56 23" fill="none" stroke="var(--mood-accent,#8dd9ed)" stroke-width="2"/></symbol><symbol id="scale-mood-1-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="stressed">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M13 30 Q4 13 22 12 Q31 14 31 30Z M41 30 Q41 14 50 12 Q68 13 59 30Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+    <g class="face">
+      M24 34 L32 31 M40 31 L48 34
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      <ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/>
+      <path class="mouth" d="M30 46 Q36 44 42 46" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/><path d="M54 12 Q62 15 56 23" fill="none" stroke="var(--mood-accent,#8dd9ed)" stroke-width="2"/></symbol><symbol id="scale-mood-2-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="worried">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#9d8be8" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M25 22 Q14 8 20 4 M47 22 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+    <g class="face">
+      M24 34 L32 30 M40 30 L48 34
+      <path class="eye" d="M24 35 Q28 39 32 35 M40 35 Q44 39 48 35" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2.6" stroke-linecap="round"/>
+      
+      <path class="mouth" d="M30 48 Q36 43 42 48" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-mood-2-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="worried">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M17 28 Q4 11 14 7 Q24 14 29 28Z M43 28 Q48 14 58 7 Q68 11 55 28Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+    <g class="face">
+      M24 34 L32 30 M40 30 L48 34
+      <path class="eye" d="M24 35 Q28 39 32 35 M40 35 Q44 39 48 35" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/>
+      <path class="mouth" d="M30 48 Q36 43 42 48" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-mood-3-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="calm">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#9d8be8" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M25 22 Q14 8 20 4 M47 22 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+    <g class="face">
+      M24 32 Q28 31 32 32 M40 32 Q44 31 48 32
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      
+      <path class="mouth" d="M31 45 Q36 46 41 45" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-mood-3-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="calm">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M13 29 Q9 12 27 15 L31 29Z M41 29 L45 15 Q63 12 59 29Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+    <g class="face">
+      M24 32 Q28 31 32 32 M40 32 Q44 31 48 32
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      <ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/>
+      <path class="mouth" d="M31 45 Q36 46 41 45" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-mood-4-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="happy">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#9d8be8" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M25 22 Q14 8 20 4 M47 22 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+    <g class="face">
+      M24 32 Q28 29 32 32 M40 32 Q44 29 48 32
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      
+      <path class="mouth" d="M30 42 Q36 47 42 42 Q41 47 36 47 Q31 47 30 42Z" fill="var(--mood-ink,#29324d)" stroke="none"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    <path d="M54 12 L57 18 64 20 58 23 56 30 53 23 47 20 53 18Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/>
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-mood-4-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="happy">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M12 29 Q8 7 25 13 Q31 18 30 30Z M42 30 Q41 18 47 13 Q64 7 60 29Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+    <g class="face">
+      M24 32 Q28 29 32 32 M40 32 Q44 29 48 32
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      <ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/>
+      <path class="mouth" d="M30 42 Q36 47 42 42 Q41 47 36 47 Q31 47 30 42Z" fill="var(--mood-ink,#29324d)" stroke="none"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    <path d="M54 12 L57 18 64 20 58 23 56 30 53 23 47 20 53 18Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/>
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-mood-5-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="bright">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#9d8be8" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M25 22 Q14 8 20 4 M47 22 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+    <g class="face">
+      M23 30 Q28 25 33 30 M39 30 Q44 25 49 30
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      
+      <path class="mouth" d="M28 41 Q36 47 44 41 Q43 47 36 47 Q29 47 28 41Z" fill="var(--mood-ink,#29324d)" stroke="none"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    <path d="M54 12 L57 18 64 20 58 23 56 30 53 23 47 20 53 18Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/>
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/><path d="M56 10 L58 16 64 18 58 21 56 27 54 21 48 18 54 16Z" fill="var(--mood-gold,#f6cf83)"/></symbol><symbol id="scale-mood-5-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="bright">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M14 29 L10 7 Q28 10 31 28Z M41 28 Q44 10 62 7 L58 29Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+    <g class="face">
+      M23 30 Q28 25 33 30 M39 30 Q44 25 49 30
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      <ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/>
+      <path class="mouth" d="M28 41 Q36 47 44 41 Q43 47 36 47 Q29 47 28 41Z" fill="var(--mood-ink,#29324d)" stroke="none"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    <path d="M54 12 L57 18 64 20 58 23 56 30 53 23 47 20 53 18Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/>
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/><path d="M56 10 L58 16 64 18 58 21 56 27 54 21 48 18 54 16Z" fill="var(--mood-gold,#f6cf83)"/></symbol><symbol id="scale-body-1-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="stressed">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#9d8be8" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M25 22 Q14 8 20 4 M47 22 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+    <g class="face">
+      M24 34 L32 31 M40 31 L48 34
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      
+      <path class="mouth" d="M30 46 Q36 44 42 46" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/><path d="M54 12 Q62 15 56 23" fill="none" stroke="var(--mood-accent,#8dd9ed)" stroke-width="2"/></symbol><symbol id="scale-body-1-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="stressed">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M14 29 L10 7 Q28 10 31 28Z M41 28 Q44 10 62 7 L58 29Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+    <g class="face">
+      M24 34 L32 31 M40 31 L48 34
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      <ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/>
+      <path class="mouth" d="M30 46 Q36 44 42 46" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/><path d="M54 12 Q62 15 56 23" fill="none" stroke="var(--mood-accent,#8dd9ed)" stroke-width="2"/></symbol><symbol id="scale-body-2-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="worried">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#9d8be8" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M25 22 Q14 8 20 4 M47 22 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+    <g class="face">
+      M24 34 L32 30 M40 30 L48 34
+      <path class="eye" d="M24 35 Q28 39 32 35 M40 35 Q44 39 48 35" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2.6" stroke-linecap="round"/>
+      
+      <path class="mouth" d="M30 48 Q36 43 42 48" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-body-2-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="worried">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M13 28 Q10 8 27 14 L31 29Z M41 29 L45 14 Q62 8 59 28Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+    <g class="face">
+      M24 34 L32 30 M40 30 L48 34
+      <path class="eye" d="M24 35 Q28 39 32 35 M40 35 Q44 39 48 35" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/>
+      <path class="mouth" d="M30 48 Q36 43 42 48" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-body-3-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="calm">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#9d8be8" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M25 22 Q14 8 20 4 M47 22 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+    <g class="face">
+      M24 32 Q28 31 32 32 M40 32 Q44 31 48 32
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      
+      <path class="mouth" d="M31 45 Q36 46 41 45" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-body-3-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="calm">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M12 26 Q8 8 26 12 Q32 17 31 29Z M41 29 Q40 17 46 12 Q64 8 60 26Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+    <g class="face">
+      M24 32 Q28 31 32 32 M40 32 Q44 31 48 32
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      <ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/>
+      <path class="mouth" d="M31 45 Q36 46 41 45" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-body-4-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="happy">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#9d8be8" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M25 22 Q14 8 20 4 M47 22 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+    <g class="face">
+      M24 32 Q28 29 32 32 M40 32 Q44 29 48 32
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      
+      <path class="mouth" d="M30 42 Q36 47 42 42 Q41 47 36 47 Q31 47 30 42Z" fill="var(--mood-ink,#29324d)" stroke="none"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    <path d="M54 12 L57 18 64 20 58 23 56 30 53 23 47 20 53 18Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/>
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-body-4-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="happy">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M15 28 Q8 12 26 15 L31 30Z M41 30 L46 15 Q64 12 57 28Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+    <g class="face">
+      M24 32 Q28 29 32 32 M40 32 Q44 29 48 32
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      <ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/>
+      <path class="mouth" d="M30 42 Q36 47 42 42 Q41 47 36 47 Q31 47 30 42Z" fill="var(--mood-ink,#29324d)" stroke="none"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    <path d="M54 12 L57 18 64 20 58 23 56 30 53 23 47 20 53 18Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/>
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-body-5-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="bright">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#9d8be8" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M25 22 Q14 8 20 4 M47 22 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+    <g class="face">
+      M23 30 Q28 25 33 30 M39 30 Q44 25 49 30
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      
+      <path class="mouth" d="M28 41 Q36 47 44 41 Q43 47 36 47 Q29 47 28 41Z" fill="var(--mood-ink,#29324d)" stroke="none"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    <path d="M54 12 L57 18 64 20 58 23 56 30 53 23 47 20 53 18Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/>
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/><path d="M56 10 L58 16 64 18 58 21 56 27 54 21 48 18 54 16Z" fill="var(--mood-gold,#f6cf83)"/></symbol><symbol id="scale-body-5-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="bright">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M13 29 Q8 10 27 14 L31 30Z M41 30 L45 14 Q64 10 59 29Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+    <g class="face">
+      M23 30 Q28 25 33 30 M39 30 Q44 25 49 30
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      <ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/>
+      <path class="mouth" d="M28 41 Q36 47 44 41 Q43 47 36 47 Q29 47 28 41Z" fill="var(--mood-ink,#29324d)" stroke="none"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    <path d="M54 12 L57 18 64 20 58 23 56 30 53 23 47 20 53 18Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/>
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/><path d="M56 10 L58 16 64 18 58 21 56 27 54 21 48 18 54 16Z" fill="var(--mood-gold,#f6cf83)"/></symbol><symbol id="scale-mental-1-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="stressed">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#9d8be8" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M25 22 Q14 8 20 4 M47 22 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+    <g class="face">
+      M24 34 L32 31 M40 31 L48 34
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      
+      <path class="mouth" d="M30 46 Q36 44 42 46" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/><path d="M54 12 Q62 15 56 23" fill="none" stroke="var(--mood-accent,#8dd9ed)" stroke-width="2"/></symbol><symbol id="scale-mental-1-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="stressed">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M15 28 Q8 12 26 15 L31 30Z M41 30 L46 15 Q64 12 57 28Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+    <g class="face">
+      M24 34 L32 31 M40 31 L48 34
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      <ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/>
+      <path class="mouth" d="M30 46 Q36 44 42 46" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/><path d="M54 12 Q62 15 56 23" fill="none" stroke="var(--mood-accent,#8dd9ed)" stroke-width="2"/></symbol><symbol id="scale-mental-2-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="worried">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#9d8be8" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M25 22 Q14 8 20 4 M47 22 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+    <g class="face">
+      M24 34 L32 30 M40 30 L48 34
+      <path class="eye" d="M24 35 Q28 39 32 35 M40 35 Q44 39 48 35" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2.6" stroke-linecap="round"/>
+      
+      <path class="mouth" d="M30 48 Q36 43 42 48" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-mental-2-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="worried">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M13 29 Q8 10 27 14 L31 30Z M41 30 L45 14 Q64 10 59 29Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+    <g class="face">
+      M24 34 L32 30 M40 30 L48 34
+      <path class="eye" d="M24 35 Q28 39 32 35 M40 35 Q44 39 48 35" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/>
+      <path class="mouth" d="M30 48 Q36 43 42 48" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-mental-3-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="calm">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#9d8be8" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M25 22 Q14 8 20 4 M47 22 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+    <g class="face">
+      M24 32 Q28 31 32 32 M40 32 Q44 31 48 32
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      
+      <path class="mouth" d="M31 45 Q36 46 41 45" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-mental-3-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="calm">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M16 28 Q8 7 28 17 Q34 21 32 31Z M40 31 Q38 21 44 17 Q64 7 56 28Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+    <g class="face">
+      M24 32 Q28 31 32 32 M40 32 Q44 31 48 32
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      <ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/>
+      <path class="mouth" d="M31 45 Q36 46 41 45" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-mental-4-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="happy">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#9d8be8" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M25 22 Q14 8 20 4 M47 22 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+    <g class="face">
+      M24 32 Q28 29 32 32 M40 32 Q44 29 48 32
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      
+      <path class="mouth" d="M30 42 Q36 47 42 42 Q41 47 36 47 Q31 47 30 42Z" fill="var(--mood-ink,#29324d)" stroke="none"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    <path d="M54 12 L57 18 64 20 58 23 56 30 53 23 47 20 53 18Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/>
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-mental-4-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="happy">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M12 25 Q8 8 24 13 Q31 17 28 29Z M44 29 Q41 17 48 13 Q64 8 60 25Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+    <g class="face">
+      M24 32 Q28 29 32 32 M40 32 Q44 29 48 32
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      <ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/>
+      <path class="mouth" d="M30 42 Q36 47 42 42 Q41 47 36 47 Q31 47 30 42Z" fill="var(--mood-ink,#29324d)" stroke="none"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    <path d="M54 12 L57 18 64 20 58 23 56 30 53 23 47 20 53 18Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/>
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/></symbol><symbol id="scale-mental-5-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="bright">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#a99bea" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#9d8be8" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M25 22 Q14 8 20 4 M47 22 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+    <g class="face">
+      M23 30 Q28 25 33 30 M39 30 Q44 25 49 30
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      
+      <path class="mouth" d="M28 41 Q36 47 44 41 Q43 47 36 47 Q29 47 28 41Z" fill="var(--mood-ink,#29324d)" stroke="none"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    <path d="M54 12 L57 18 64 20 58 23 56 30 53 23 47 20 53 18Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/>
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/><path d="M56 10 L58 16 64 18 58 21 56 27 54 21 48 18 54 16Z" fill="var(--mood-gold,#f6cf83)"/></symbol><symbol id="scale-mental-5-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="bright">
+    <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+    
+    <path d="M27 54 L24 62 M45 54 L48 62" fill="none" stroke="#9b795e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
+    <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+    <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
+    <path d="M21 25 Q8 -1 20 3 Q31 8 30 28Z M42 28 Q41 8 52 3 Q64 -1 51 25Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+    <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+    <g class="face">
+      M23 30 Q28 25 33 30 M39 30 Q44 25 49 30
+      <ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/>
+      <ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/>
+      <path class="mouth" d="M28 41 Q36 47 44 41 Q43 47 36 47 Q29 47 28 41Z" fill="var(--mood-ink,#29324d)" stroke="none"/>
+      <circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".45"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".45"/>
+    </g>
+    <path d="M54 12 L57 18 64 20 58 23 56 30 53 23 47 20 53 18Z" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/>
+    <path d="M28 19 Q36 15 44 19" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+  <path d="M10 15 L12 19 17 20 13 23 12 28 9 23 5 21 9 19Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1"/><path d="M56 10 L58 16 64 18 58 21 56 27 54 21 48 18 54 16Z" fill="var(--mood-gold,#f6cf83)"/></symbol><symbol id="emotion-relief-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="grateful" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#F8D8A5" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M20 32 Q25 26 30 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M42 32 Q47 26 52 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.62"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.62"/>
+  <path class="mouth" d="M30 44 Q36 49 42 44" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="emotion-relief-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="grateful" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#EED9B3" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M20 32 Q25 26 30 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M42 32 Q47 26 52 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.62"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.62"/>
+  <path class="mouth" d="M30 44 Q36 49 42 44" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="emotion-loneliness-cosmic" viewBox="0 0 72 72" data-character="emotion-face" data-expression="sad" data-world="cosmic">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#C8D6E8" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M21 31 Q25 27 29 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 32 Q47 27 51 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.35"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.35"/>
+  <path d="M53 37 Q59 44 54 48 Q49 47 53 37Z" fill="#8CC9E7" opacity=".9"/><path class="mouth" d="M29 49 Q36 41 43 49" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="emotion-loneliness-nature" viewBox="0 0 72 72" data-character="emotion-face" data-expression="sad" data-world="nature">
+  <circle class="face" cx="36" cy="36" r="28.5" fill="#D0D9E3" stroke="var(--mood-primary,#9d8be8)" stroke-width="1.4" stroke-opacity=".42"/>
+  <path d="M17 28 Q22 11 39 9 Q27 15 22 29Z" fill="#fff" opacity=".18"/>
+  <path class="eye" d="M21 31 Q25 27 29 32" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="eye" d="M43 32 Q47 27 51 31" fill="none" stroke="#6D5D60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="cheek" cx="18.5" cy="43" r="4" fill="#E99591" opacity="0.35"/><circle class="cheek" cx="53.5" cy="43" r="4" fill="#E99591" opacity="0.35"/>
+  <path d="M53 37 Q59 44 54 48 Q49 47 53 37Z" fill="#8CC9E7" opacity=".9"/><path class="mouth" d="M29 49 Q36 41 43 49" fill="none" stroke="#6D5D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="state-tiredness-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="sleepy">
+ <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+ <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+ <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".85"/>
+ <path d="M25 19 Q14 8 20 4 M47 19 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+ <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+ <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+ <g class="face"><path class="eye" d="M24 35 Q28 31 32 35 M40 35 Q44 31 48 35" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2.2" stroke-linecap="round"/><path class="mouth" d="M31 46 Q36 48 41 46" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2.2" stroke-linecap="round"/><circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".55"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".55"/></g>
+ <path d="M52 10 Q62 4 65 12 Q59 10 57 16 Q64 16 66 22 Q54 23 51 17Z" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.2"/><text x="54" y="34" font-size="9" font-weight="700" fill="var(--mood-gold,#f6cf83)">z</text>
+ </symbol>
+<symbol id="state-tiredness-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="sleepy">
+ <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+ <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2"/>
+ <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#c4d2a4)" opacity=".85"/>
+ <path d="M12 25 Q8 8 24 13 Q31 17 28 29Z M44 29 Q41 17 48 13 Q64 8 60 25Z" fill="#9bba80" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+ <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.4"/>
+ <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+ <g class="face"><path class="eye" d="M24 35 Q28 31 32 35 M40 35 Q44 31 48 35" fill="none" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/><path class="mouth" d="M31 46 Q36 48 41 46" fill="none" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linecap="round"/><circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".55"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".55"/></g>
+ <path d="M52 10 Q62 4 65 12 Q59 10 57 16 Q64 16 66 22 Q54 23 51 17Z" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><text x="54" y="34" font-size="9" font-weight="700" fill="var(--mood-gold,#e9c77f)">z</text>
+ </symbol>
+<symbol id="state-sick-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="worried">
+ <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+ <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+ <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".85"/>
+ <path d="M25 19 Q14 8 20 4 M47 19 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+ <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+ <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+ <g class="face"><ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/><path class="mouth" d="M30 48 Q36 43 42 48" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2.2" stroke-linecap="round"/><circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".55"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".55"/></g>
+ <path d="M25 16 Q36 9 47 16 L45 22 Q36 18 27 22Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.3"/><path d="M20 49 Q36 56 52 49 L50 55 Q36 62 22 55Z" fill="#e58c87" stroke="var(--mood-ink,#29324d)" stroke-width="1.3"/><rect x="57" y="35" width="7" height="19" rx="3.5" fill="#f3f5f4" stroke="var(--mood-ink,#29324d)" stroke-width="1.3"/><circle cx="60.5" cy="50" r="2" fill="#e58c87"/><path d="M60.5 39 V47" stroke="#e58c87" stroke-width="1.5" stroke-linecap="round"/>
+ </symbol>
+<symbol id="state-sick-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="worried">
+ <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+ <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2"/>
+ <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#c4d2a4)" opacity=".85"/>
+ <path d="M12 25 Q8 8 24 13 Q31 17 28 29Z M44 29 Q41 17 48 13 Q64 8 60 25Z" fill="#9bba80" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+ <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.4"/>
+ <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+ <g class="face"><ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#344638)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#344638)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/><ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/><path class="mouth" d="M30 48 Q36 43 42 48" fill="none" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linecap="round"/><circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".55"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".55"/></g>
+ <path d="M25 16 Q36 9 47 16 L45 22 Q36 18 27 22Z" fill="var(--mood-soft,#c4d2a4)" stroke="var(--mood-ink,#344638)" stroke-width="1.3"/><path d="M20 49 Q36 56 52 49 L50 55 Q36 62 22 55Z" fill="#e58c87" stroke="var(--mood-ink,#344638)" stroke-width="1.3"/><rect x="57" y="35" width="7" height="19" rx="3.5" fill="#f3f5f4" stroke="var(--mood-ink,#344638)" stroke-width="1.3"/><circle cx="60.5" cy="50" r="2" fill="#e58c87"/><path d="M60.5 39 V47" stroke="#e58c87" stroke-width="1.5" stroke-linecap="round"/>
+ </symbol>
+<symbol id="state-recovering-cosmic" viewBox="0 0 72 72" data-character="alien" data-expression="calm">
+ <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+ <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
+ <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".85"/>
+ <path d="M25 19 Q14 8 20 4 M47 19 Q58 8 52 4" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="5" r="4" fill="var(--mood-gold,#f6cf83)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><circle cx="52" cy="5" r="4" fill="var(--mood-accent,#8dd9ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/>
+ <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9d8be8)" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
+ <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#c2b5ff" opacity=".8"/>
+ <g class="face"><ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#29324d)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/><path class="mouth" d="M31 45 Q36 46 41 45" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="2.2" stroke-linecap="round"/><circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".55"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".55"/></g>
+ <path d="M17 49 Q36 58 54 49 L57 59 Q36 67 15 59Z" fill="var(--mood-soft,#b8c5ed)" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><path d="M53 37 L65 37 L64 49 Q59 53 54 49Z" fill="#f4d49b" stroke="var(--mood-ink,#29324d)" stroke-width="1.4"/><path d="M65 40 Q72 40 69 47 Q67 50 64 47" fill="none" stroke="var(--mood-ink,#29324d)" stroke-width="1.5"/><path d="M57 33 Q53 29 57 26 Q61 29 57 33Z" fill="#fff" opacity=".9"/>
+ </symbol>
+<symbol id="state-recovering-nature" viewBox="0 0 72 72" data-character="forest-animal" data-expression="calm">
+ <ellipse cx="36" cy="65" rx="19" ry="4" fill="var(--mood-ink,#29324d)" opacity=".15"/>
+ <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.2"/>
+ <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#c4d2a4)" opacity=".85"/>
+ <path d="M12 25 Q8 8 24 13 Q31 17 28 29Z M44 29 Q41 17 48 13 Q64 8 60 25Z" fill="#9bba80" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+ <ellipse cx="36" cy="31" rx="22" ry="20" fill="var(--mood-primary,#9bba80)" stroke="var(--mood-ink,#344638)" stroke-width="2.4"/>
+ <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
+ <g class="face"><ellipse class="eye" cx="28" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#344638)"/><ellipse class="eye" cx="44" cy="35" rx="2.8" ry="4" fill="var(--mood-ink,#344638)"/><circle cx="29" cy="34" r="1" fill="#fff"/><circle cx="45" cy="34" r="1" fill="#fff"/><ellipse cx="36" cy="41" rx="10" ry="7" fill="#f3d9bd" stroke="var(--mood-ink,#344638)" stroke-width="1.2"/><path d="M33 39 Q36 36 39 39 Q36 43 33 39Z" fill="#644b48"/><path class="mouth" d="M31 45 Q36 46 41 45" fill="none" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linecap="round"/><circle cx="19" cy="42" r="3" fill="#ef9b98" opacity=".55"/><circle cx="53" cy="42" r="3" fill="#ef9b98" opacity=".55"/></g>
+ <path d="M17 49 Q36 58 54 49 L57 59 Q36 67 15 59Z" fill="var(--mood-soft,#c4d2a4)" stroke="var(--mood-ink,#344638)" stroke-width="1.5"/><path d="M53 37 L65 37 L64 49 Q59 53 54 49Z" fill="#f4d49b" stroke="var(--mood-ink,#344638)" stroke-width="1.4"/><path d="M65 40 Q72 40 69 47 Q67 50 64 47" fill="none" stroke="var(--mood-ink,#344638)" stroke-width="1.5"/><path d="M57 33 Q53 29 57 26 Q61 29 57 33Z" fill="#fff" opacity=".9"/>
+ </symbol>
+</svg>
+<div class="stars"></div>
 <div class="theme-scene" aria-hidden="true">
 <svg class="forest-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
  <defs>
@@ -1341,7 +2183,7 @@ const focusHost=$('#dailyFocus');if(focusHost){focusHost.addEventListener('click
  const scaleLabels={mood:['Очень тяжело','Тяжеловато','Нейтрально','Хорошо','Отлично'],body:['Совсем без сил','Усталость','Обычно','Хорошо','Очень бодро'],mental:['Тяжёлое','Неустойчивое','Среднее','Хорошее','Отличное']};
  const scaleTitles={mood:'Эмоциональное состояние',body:'Физическое состояние',mental:'Моральное состояние'};
  const world=()=>document.documentElement.dataset.stardustTheme?.startsWith('nature')?'nature':'cosmic';
- const illustration=(id,label,size=36)=>'<svg class="moodArt" width="'+size+'" height="'+size+'" viewBox="0 0 72 72" aria-hidden="true"><use href="assets/mood-illustrations.svg#'+id+'"></use></svg>';
+ const illustration=(id,label,size=36)=>'<svg class="moodArt" width="'+size+'" height="'+size+'" viewBox="0 0 72 72" aria-hidden="true"><use href="#'+id+'"></use></svg>';
  const emotionIcon=(label,size=36)=>{const item=emotions.find(x=>x.label===label),slug=item?.slug||legacyEmotionIcons[label];return slug?illustration('emotion-'+slug+'-'+world(),label,size):''};
  const stateIcon=(label,size=36)=>{const item=states.find(x=>x.label===label);return item?illustration('state-'+item.slug+'-'+world(),label,size):''};
  const scaleIcon=(type,value,size=34)=>illustration('scale-'+type+'-'+value+'-'+world(),scaleLabels[type][Number(value)-1]||scaleTitles[type],size);
