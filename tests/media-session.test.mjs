@@ -32,7 +32,7 @@ test('keeps system playback state synchronized and clears it on close', () => {
 });
 
 test('bumps the PWA cache so installed copies refresh the player code', () => {
-  assert.ok(serviceWorker.includes('stardust-pwa-v81'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v82'));
 });
 
 test('keeps one audio element and valid inline JavaScript', () => {
@@ -90,10 +90,12 @@ test('pre-caches the illustration sprite for installed PWA copies', () => {
 
 
 test('uses fully drawn mascot icons rather than abstract face marks', () => {
-  const symbols = [...moodSprite.matchAll(/<symbol\b([^>]*)>([\s\\S]*?)<\/symbol>/g)];
+  const symbols = moodSprite.split('<symbol ').slice(1).map(block => block.split('</symbol>')[0]);
   assert.equal(symbols.length, 60, 'all mood and scale icons must remain available');
-  for (const [index, match] of symbols.entries()) {
-    const [, attributes, artwork] = match;
+  for (const [index, symbol] of symbols.entries()) {
+    const splitAt = symbol.indexOf('>');
+    const attributes = symbol.slice(0, splitAt);
+    const artwork = symbol.slice(splitAt + 1);
     assert.match(attributes, /data-character="(alien|forest-animal)"/, 'icon ' + (index + 1) + ' must identify a recognizable character');
     assert.match(artwork, /class="body"/, 'icon ' + (index + 1) + ' must have a defined body silhouette');
     assert.match(artwork, /class="face"/, 'icon ' + (index + 1) + ' must have a defined face');
