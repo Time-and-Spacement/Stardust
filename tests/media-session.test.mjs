@@ -28,3 +28,10 @@ test('keeps system playback state synchronized and clears it on close', () => {
   assert.ok(player.includes('mediaSession.metadata=null'));
 });
 \ntest('bumps the PWA cache so installed copies refresh the player code', () => {\n  assert.ok(serviceWorker.includes('stardust-pwa-v80'));\n});\n
+test('keeps one audio element and valid inline JavaScript', () => {
+  assert.equal((player.match(/createElement\\('audio'\\)/g) || []).length, 1);
+  const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]).filter(source => source.trim());
+  for (const [index, source] of scripts.entries()) {
+    assert.doesNotThrow(() => new Function(source), 'inline script ' + (index + 1) + ' must parse');
+  }
+});
