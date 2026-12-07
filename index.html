@@ -693,6 +693,7 @@ function rebuildPointLedger(snapshot){
   if(!habit)continue;
   const habitId=String(habit.id||('habit_'+encodeURIComponent(String(habit.name||'').trim().toLocaleLowerCase())));
   const weeks=[...new Set((Array.isArray(habit.rewardedWeeks)?habit.rewardedWeeks:[]).map(String))];
+  habit.earned=Math.max(Number(habit.earned)||0,weeks.length*5);
   for(const week of weeks){
    const id='habit-reward:'+habitId+':'+week;
    if(!habitIds.has(id)){habitEvents.push({id,delta:5,createdAt:0});habitIds.add(id);}
