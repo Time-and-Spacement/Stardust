@@ -39,11 +39,11 @@
 - Sprite IDs: `emotion-<slug>-cosmic`, `emotion-<slug>-nature`, `scale-<mood|body|mental>-<1..5>-<cosmic|nature>`.
 - The sprite contains exactly 60 named symbols.
 
-- [ ] **Step 1: Add failing tests** for the complete 60-symbol inventory, SVG symbol uniqueness, all existing Russian emotion labels and scale semantics, and absence of mood emoji in the tracker block and mood chart label.
-- [ ] **Step 2: Run the tests and confirm they fail** because the sprite and illustrated UI do not yet exist.
-- [ ] **Step 3: Add the SVG sprite** with 30 distinct emotion illustrations and 30 distinct scale illustrations, using shared theme-family palette variables and accessible viewBox dimensions.
-- [ ] **Step 4: Run the tests and confirm they pass.**
-- [ ] **Step 5: Commit** the sprite and tests.
+- [x] **Step 1: Add failing tests** for the complete 60-symbol inventory, SVG symbol uniqueness, all existing Russian emotion labels and scale semantics, and absence of mood emoji in the tracker block and mood chart label.
+- [x] **Step 2: Run the tests and confirm they fail** because the sprite and illustrated UI do not yet exist.
+- [x] **Step 3: Add the SVG sprite** with 30 distinct emotion illustrations and 30 distinct scale illustrations, using shared theme-family palette variables and accessible viewBox dimensions.
+- [x] **Step 4: Run the tests and confirm they pass.**
+- [x] **Step 5: Commit** the sprite and tests.
 
 ### Task 2: Daily mood check-in UI
 
@@ -55,12 +55,12 @@
 - Scale values remain strings `''`, `'1'`, `'2'`, `'3'`, `'4'`, `'5'`.
 - SVG markup uses local sprite references and decorative `aria-hidden="true"`.
 
-- [ ] **Step 1: Add a failing test** that checks all 15 emotion IDs are mapped, each scale has five values, and the check-in uses accessible custom scale choices rather than emoji-bearing native options.
-- [ ] **Step 2: Run it and confirm the expected failure.**
-- [ ] **Step 3: Replace emoji emotion buttons with illustrated cards** while keeping `data-emotion` labels and selected-state behaviour.
-- [ ] **Step 4: Replace the three native selects with keyboard-operable illustrated choice groups**, including a clear “Не отмечать” state; preserve the existing `mood`, `body`, and `mental` form values.
-- [ ] **Step 5: Add compact responsive styles** for illustrations, focus, selected states, and four theme variants.
-- [ ] **Step 6: Run tests and inline-script syntax checks; commit.**
+- [x] **Step 1: Add a failing test** that checks all 15 emotion IDs are mapped, each scale has five values, and the check-in uses accessible custom scale choices rather than emoji-bearing native options.
+- [x] **Step 2: Run it and confirm the expected failure.**
+- [x] **Step 3: Replace emoji emotion buttons with illustrated cards** while keeping `data-emotion` labels and selected-state behaviour.
+- [x] **Step 4: Replace the three native selects with keyboard-operable illustrated choice groups**, including a clear “Не отмечать” state; preserve the existing `mood`, `body`, and `mental` form values.
+- [x] **Step 5: Add compact responsive styles** for illustrations, focus, selected states, and four theme variants.
+- [x] **Step 6: Run tests and inline-script syntax checks; commit.**
 
 ### Task 3: History and mood-related statistics
 
@@ -73,11 +73,11 @@
 - Numeric values map to `scale-<type>-<value>-<world>`.
 - The combined statistics heading is plain text, with no moon/emoji glyph.
 
-- [ ] **Step 1: Add failing tests** for illustration references in history rows, scale mapping, and emoji-free mood chart labels.
-- [ ] **Step 2: Run tests and confirm failure.**
-- [ ] **Step 3: Update `renderMoodStats()`** to render SVGs for saved emotions and all three scales without changing history data.
-- [ ] **Step 4: Replace the moon glyph in the combined mood chart heading** with plain text.
-- [ ] **Step 5: Run all tests and parse every inline script; commit.**
+- [x] **Step 1: Add failing tests** for illustration references in history rows, scale mapping, and emoji-free mood chart labels.
+- [x] **Step 2: Run tests and confirm failure.**
+- [x] **Step 3: Update `renderMoodStats()`** to render SVGs for saved emotions and all three scales without changing history data.
+- [x] **Step 4: Replace the moon glyph in the combined mood chart heading** with plain text.
+- [x] **Step 5: Run all tests and parse every inline script; commit.**
 
 ### Task 4: PWA cache and final verification
 
@@ -85,12 +85,12 @@
 - Modify: `sw.js`
 - No workflow file change required: `.github/workflows/test-web.yml` already runs `node --test tests/media-session.test.mjs` on pushes to `main`.
 
-- [ ] **Step 1: Add a failing test** that asserts the sprite is in the service-worker precache and the PWA cache version has advanced.
-- [ ] **Step 2: Run tests and confirm failure.**
-- [ ] **Step 3: Add `./assets/mood-illustrations.svg` to precache and bump cache to `stardust-pwa-v81`; ensure the workflow runs the expanded Node test file.**
-- [ ] **Step 4: Run the complete Node test suite and all inline-script syntax checks.**
-- [ ] **Step 5: Inspect the diff against the spec and commit.**
-- [ ] **Step 6: Verify the GitHub Actions test and Pages deploy runs; report code/CI evidence separately from real-device verification.**
+- [x] **Step 1: Add a failing test** that asserts the sprite is in the service-worker precache and the PWA cache version has advanced.
+- [x] **Step 2: Run tests and confirm failure.**
+- [x] **Step 3: Add `./assets/mood-illustrations.svg` to precache and bump cache to `stardust-pwa-v81`; ensure the workflow runs the expanded Node test file.**
+- [x] **Step 4: Run the complete Node test suite and all inline-script syntax checks.**
+- [x] **Step 5: Inspect the diff against the spec and commit.**
+- [x] **Step 6: Verify the GitHub Actions test and Pages deploy runs; report code/CI evidence separately from real-device verification.**
 
 
 ## Execution Notes
