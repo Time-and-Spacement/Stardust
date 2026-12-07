@@ -141,7 +141,7 @@ test('gives every mascot exactly one expression-specific mouth', () => {
     quiet: 'M33 46 L39 46',
     curious: 'M33 44 Q36 41 39 44 Q39 48 36 48 Q33 48 33 44Z',
     proud: 'M29 43 Q36 50 43 43',
-    kind: 'M21 31 Q25 35 29 31',
+    kind: 'M30 44 Q36 48 42 44',
   };
   assert.equal(symbols.length, 70);
   for (const symbol of symbols) {
