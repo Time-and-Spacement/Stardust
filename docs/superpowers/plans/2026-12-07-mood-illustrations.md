@@ -14,7 +14,8 @@
 
 - Preserve `data.moodEntries` fields `date`, `emotions`, `mood`, `body`, `mental`, and `note`.
 - Preserve Russian emotion names and level labels exactly.
-- Emotion icons use round pastel faces in both worlds, with cosmic/forest theme accents.\n- Scale and wellbeing-state icons retain cosmic character and forest-animal artwork.
+- Emotion icons use round pastel faces in both worlds, with cosmic/forest theme accents.
+- Scale and wellbeing-state icons retain cosmic character and forest-animal artwork.
 - Do not leave standard emoji glyphs anywhere in the mood tracker or mood-related statistics.
 - Do not change unrelated Stardust sections or the Android app.
 - Use only local SVG assets; add no third-party dependencies.
@@ -32,14 +33,14 @@
 ### Task 1: Regression tests and SVG sprite
 
 **Files:**
-- Create: `assets/mood-illustrations.svg`
+- Modify: `assets/mood-illustrations.svg`
 - Modify: `tests/media-session.test.mjs`
 
 **Interfaces:**
 - Sprite IDs: `emotion-<slug>-cosmic`, `emotion-<slug>-nature`, `scale-<mood|body|mental>-<1..5>-<cosmic|nature>`.
 - The sprite contains exactly 70 named symbols: 34 emotion faces (17 labels × 2 worlds), 30 scale mascots, and 6 state mascots.
 
-- [x] **Step 1: Add failing tests** for the complete 60-symbol inventory, SVG symbol uniqueness, all existing Russian emotion labels and scale semantics, and absence of mood emoji in the tracker block and mood chart label.
+- [x] **Step 1: Add failing tests** for the complete 70-symbol inventory, SVG symbol uniqueness, all existing Russian emotion labels and scale semantics, and absence of mood emoji in the tracker block and mood chart label.
 - [x] **Step 2: Run the tests and confirm they fail** because the sprite and illustrated UI do not yet exist.
 - [x] **Step 3: Add the SVG sprite** with 34 pastel round-face emotion illustrations and 36 unchanged scale/state mascot illustrations, using theme-family accent variables and accessible viewBox dimensions.
 - [x] **Step 4: Run the tests and confirm they pass.**
@@ -55,7 +56,7 @@
 - Scale values remain strings `''`, `'1'`, `'2'`, `'3'`, `'4'`, `'5'`.
 - SVG markup uses local sprite references and decorative `aria-hidden="true"`.
 
-- [x] **Step 1: Add a failing test** that checks all 15 emotion IDs are mapped, each scale has five values, and the check-in uses accessible custom scale choices rather than emoji-bearing native options.
+- [x] **Step 1: Add a failing test** that checks all 15 current emotion IDs and two legacy IDs are mapped, each scale has five values, and the check-in uses accessible custom scale choices rather than emoji-bearing native options.
 - [x] **Step 2: Run it and confirm the expected failure.**
 - [x] **Step 3: Replace emoji emotion buttons with illustrated cards** while keeping `data-emotion` labels and selected-state behaviour.
 - [x] **Step 4: Replace the three native selects with keyboard-operable illustrated choice groups**, including a clear “Не отмечать” state; preserve the existing `mood`, `body`, and `mental` form values.
@@ -109,3 +110,24 @@
 - Bumped the PWA cache from `stardust-pwa-v88` to `stardust-pwa-v89` so installed copies refresh the changed sprite.
 - Updated regression tests to enforce the round-face style, preserve scale/state mascots, and validate the 70-symbol inventory.
 - Current GitHub Actions runs for the latest branch commits report `startup_failure` before job creation; automated CI has not yet executed these changes. Inline-script syntax was independently checked in the connected runtime, but this is not a substitute for the project's Node test runner.
+
+
+### Task 5: Replace emotion mascot art with pastel face icons
+
+**Files:**
+- Modify: `assets/mood-illustrations.svg`
+- Modify: `tests/media-session.test.mjs`
+- Modify: `sw.js`
+
+**Interfaces:**
+- Keep all 70 stable symbol IDs.
+- Replace only the 34 emotion symbols (17 current/legacy labels × cosmic/nature).
+- Preserve the 30 scale and 6 wellbeing-state mascot symbols exactly.
+- The emotion face style uses a pastel circle, two expressive eyes, one mouth, soft cheeks, and small decorative freckles.
+
+- [x] **Step 1: Add failing tests** for 34 round-face emotion symbols, retained scale/state mascots, 70 unique IDs, and the PWA cache version.
+- [x] **Step 2: Run the tests and confirm they fail** against the old emotion mascots.
+- [x] **Step 3: Replace the 34 emotion symbols** with the round pastel face style while retaining their IDs and expression mappings.
+- [x] **Step 4: Bump the service-worker cache to `stardust-pwa-v89`** so installed copies refresh the sprite.
+- [x] **Step 5: Verify symbol inventory, uniqueness, face structure, theme variants, and inline-script syntax in the connected runtime.**
+- [ ] **Step 6: Run the project's Node test suite and verify GitHub Pages deployment** once GitHub Actions can start jobs.
