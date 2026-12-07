@@ -141,7 +141,7 @@
     <path d="M22 48 Q15 45 13 51 M50 48 Q57 45 59 51" fill="none" stroke="#b98a64" stroke-width="5" stroke-linecap="round"/>
     <path class="body" d="M21 43 Q22 39 29 40 L43 40 Q50 39 51 44 L53 57 Q36 63 19 57Z" fill="#c88c58" stroke="var(--mood-ink,#29324d)" stroke-width="2.2"/>
     <path d="M27 48 Q36 54 45 48 L44 57 Q36 60 28 57Z" fill="var(--mood-soft,#b8c5ed)" opacity=".8"/>
-    <path d="M14 30 L13 9 Q28 13 31 29Z M41 29 Q44 13 59 9 L58 30Z" fill="#c88c58" stroke="var(--mood-ink,#344638)" stroke-width="2.2" stroke-linejoin="round"/>
+    <path class="other-hand" d="M49 -2 C48 3 49 7 51 10 L54 15 Q56 18 58 16 Q59 14 57 11 L60 13 Q63 13 64 10 Q64 8 61 6 L57 2 L56 -2Z" fill="#9bba80" stroke="var(--mood-ink,#344638)" stroke-width="2" stroke-linejoin="round"/><path d="M52 4 L55 8 M56 2 L59 6" fill="none" stroke="var(--mood-ink,#344638)" stroke-width="1.1" stroke-linecap="round"/>
     <ellipse cx="36" cy="31" rx="22" ry="20" fill="#c88c58" stroke="var(--mood-ink,#29324d)" stroke-width="2.4"/>
     <path d="M20 24 Q36 5 52 24 Q49 12 36 11 Q23 12 20 24Z" fill="#e6bd91" opacity=".8"/>
     <g class="face">
