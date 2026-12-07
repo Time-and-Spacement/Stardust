@@ -1,7 +1,7 @@
 # Mood Tracker Illustrations — Design
 
 Date: 2026-12-07
-Status: Implemented — automated tests passed; live browser verification pending
+Status: Updated 2026-12-07 — pastel emotion faces implemented; live browser verification pending
 
 ## Intent
 
@@ -9,18 +9,20 @@ Replace every standard emoji currently used inside Stardust's mood and wellbeing
 
 ## Goals
 
-- Provide a distinct cosmic and forest illustration for each of the 15 named emotions.
+- Provide a round pastel face illustration for each of the 15 current emotions, plus two legacy labels retained for historical entries, in both cosmic and forest themes.
 - Provide distinct illustrations for each of the three wellbeing scales (emotional, physical, moral), for all five levels, in both visual worlds.
 - Reuse the same illustration mapping in the daily check-in, saved-history rows, and mood-related statistics.
 - Remove standard emoji glyphs from the entire mood tracker, including its heading, drawer heading, scale choices, history, and mood-related chart labels.
 - Keep labels readable and controls usable at mobile sizes, with accessible names and keyboard-operable choices.
-- Adapt illustration palettes to the four existing themes: cosmic-dark, cosmic-bright, nature-dark, and nature-bright.
+- Adapt face colours and accents to the four existing themes: cosmic-dark, cosmic-bright, nature-dark, and nature-bright.
+- Keep the existing mascot illustration style for the three wellbeing scales and three wellbeing states.
 
 ## Non-goals
 
 - Do not change the meanings or Russian labels of emotions and scale levels.
 - Do not change the saved `data.moodEntries` structure, date handling, save flow, cloud sync, or historical records.
 - Do not redesign unrelated statistics cards or remove emoji/icons elsewhere in Stardust.
+- Do not change the existing scale or wellbeing-state mascot artwork.
 - Do not add a third-party illustration, icon, or UI dependency.
 
 ## Constraints and current implementation
@@ -47,13 +49,13 @@ The SVG sprite is chosen because Stardust already uses inline SVG and has four t
 - Include 60 symbols:
   - 15 emotions × 2 worlds (cosmic and nature) = 30;
   - 3 scales × 5 levels × 2 worlds = 30.
-- Use stable IDs such as `emotion-joy-cosmic`, `emotion-joy-nature`, `scale-emotional-1-cosmic`, and `scale-moral-5-nature`.
+- Use stable IDs such as `emotion-joy-cosmic`, `emotion-joy-nature`, `scale-mood-1-cosmic`, and `scale-mental-5-nature`; retain all existing IDs so saved history and UI mappings continue to resolve.
 - Cosmic emotion illustrations use small space-world characters, objects, and scenes; forest variants use animals, plants, and woodland scenes. Concepts should reflect the emotion without relying on facial emoji-like circles as the only visual language. For example, warmth can be a shared blanket or steaming cup; support can be an interspecies greeting in the cosmic world and a helping forest-animal scene in the nature world.
 - Scale illustrations should communicate the progression from level 1 to level 5 through scene, posture, light, or activity, rather than only changing a face.
-- Use theme-family CSS variables for colors so dark and bright versions remain legible without duplicating all artwork.
+- Use theme-family CSS variables for face outlines and accents so dark and bright versions remain legible without duplicating all artwork; use soft emotion-specific pastel face fills.
 - Keep existing Russian text labels next to the illustrations. The illustration is supplementary, not the only label.
 - Replace the three native selects with accessible custom choices, retaining the same selected values and empty value when the user chooses “Не отмечать”. Saving continues to write `mood`, `body`, and `mental` as the same strings used today.
-- In the history rows, show the matching emotion and scale SVGs. In mood-related charts, use the relevant scale illustration where there is room; otherwise use a plain text label and the same visual palette, never an emoji.
+- In the history rows, show the matching round-face emotion and existing scale/state SVGs. In mood-related charts, use the relevant scale illustration where there is room; otherwise use a plain text label and the same visual palette, never an emoji.
 - Remove the moon glyph from the tracker and mood-statistics headings. Leave unrelated Stardust iconography unchanged.
 
 ## Accessibility and responsive behaviour
@@ -68,7 +70,7 @@ A separate reviewer agent is not available in this environment, so the design wa
 
 ## Verification
 
-- Add Node tests for the sprite's complete symbol inventory, theme selection mapping, unchanged stored field names/values, and absence of emoji glyphs in mood-tracker UI and mood-related statistics.
+- Add Node tests for the 70-symbol inventory, round-face structure for all 34 current/legacy emotion variants, unchanged mascot artwork for scales and states, theme selection mapping, unchanged stored field names/values, and absence of emoji glyphs in mood-tracker UI and mood-related statistics.
 - Run the full Node test suite and parse every inline script in `index.html`.
 - Inspect the final diff to ensure only the tracker UI/assets/tests and the PWA cache version changed.
 - Report separately what was verified in code/CI and what still requires checking in a real browser or installed PWA.
