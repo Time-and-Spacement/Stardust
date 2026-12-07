@@ -1,0 +1,16 @@
+name: Stardust recovery probe
+
+on:
+  push:
+    branches:
+      - diagnostics/pages-recovery-20261207
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm Actions event dispatch
+        run: echo "GitHub Actions event dispatch is working"
