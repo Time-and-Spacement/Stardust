@@ -78,7 +78,7 @@ test('preserves the original emotion labels and scale semantics', () => {
 test('renders mood illustrations instead of emoji in check-in, history and mood charts', () => {
   assert.ok(moodTracker.includes('mood-illustrations.svg'));
   assert.ok(moodTracker.includes('moodStateChoices'), 'state selector must be present');
-  assert.ok(moodTracker.includes('state-sick-'), 'illness must have a dedicated illustration');
+  assert.ok(moodTracker.includes("slug:'sick'"), 'illness must have a dedicated illustration');
   assert.ok(moodTracker.includes('legacyEmotionIcons'), 'old emotion labels must remain renderable in history');
   assert.ok(moodTracker.includes('aria-hidden="true"'));
   assert.ok(moodTracker.includes('new MutationObserver(refreshMoodIllustrations)'), 'theme changes must refresh artwork');
