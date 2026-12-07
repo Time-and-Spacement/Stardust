@@ -49,7 +49,7 @@ const moodStart = html.indexOf('// Daily wellbeing check-in integrated into Home
 const moodEnd = html.indexOf('</script>', moodStart);
 const moodTracker = html.slice(moodStart, moodEnd);
 
-test('provides all 60 unique cosmic and forest mood illustration symbols', () => {
+test('provides all 70 unique cosmic and forest mood illustration symbols', () => {
   const ids = [...moodSprite.matchAll(/<symbol\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]);
   const emotionSlugs = ['joy','calm','warmth','inspiration','gratitude','sadness','anxiety','irritation','stress','confusion','tiredness','emptiness','curiosity','confidence','support','relief','loneliness'];
   const expected = [
@@ -61,6 +61,18 @@ test('provides all 60 unique cosmic and forest mood illustration symbols', () =>
   assert.equal(ids.length, 70, 'sprite must contain the 60 existing symbols plus 10 new emotion and state symbols');
   assert.equal(new Set(ids).size, 70, 'symbol IDs must be unique');
   assert.deepEqual([...ids].sort(), expected.sort());
+});
+
+test('embeds the same illustration symbols in the page and references them locally', () => {
+  const start = html.indexOf('<svg id="moodIllustrationSprite"');
+  const end = html.indexOf('</svg>', start) + 6;
+  const embedded = html.slice(start, end);
+  const embeddedIds = [...embedded.matchAll(/<symbol\\b[^>]*\\bid="([^"]+)"/g)].map(match => match[1]);
+  const sourceIds = [...moodSprite.matchAll(/<symbol\\b[^>]*\\bid="([^"]+)"/g)].map(match => match[1]);
+  assert.ok(start >= 0 && end > start, 'inline sprite must exist in the document body');
+  assert.deepEqual(embeddedIds, sourceIds, 'embedded sprite must match the maintained source sprite');
+  assert.ok(moodTracker.includes('href="#'), 'illustrations must reference in-page symbols');
+  assert.ok(!moodTracker.includes('assets/mood-illustrations.svg#'), 'rendering must not request an external sprite');
 });
 
 test('preserves the original emotion labels and scale semantics', () => {
@@ -76,7 +88,7 @@ test('preserves the original emotion labels and scale semantics', () => {
 });
 
 test('renders mood illustrations instead of emoji in check-in, history and mood charts', () => {
-  assert.ok(moodTracker.includes('mood-illustrations.svg'));
+  assert.ok(moodTracker.includes('href=\"#'));\n  assert.ok(html.includes('id=\"moodIllustrationSprite\"'), 'all mood symbols must be embedded in the page');\n  assert.ok(!moodTracker.includes('assets/mood-illustrations.svg#'), 'icons must not depend on a separately loaded SVG file');
   assert.ok(moodTracker.includes('moodStateChoices'), 'state selector must be present');
   assert.ok(moodTracker.includes("slug:'sick'"), 'illness must have a dedicated illustration');
   assert.ok(moodTracker.includes('legacyEmotionIcons'), 'old emotion labels must remain renderable in history');
@@ -107,7 +119,7 @@ test('renders all active and legacy emotions as pastel round-face illustrations 
     assert.equal((artwork.match(/class="eye"/g) || []).length, 2, iconId + ' must have two eyes');
     assert.match(artwork, /class="mouth"/, iconId + ' must have an expression-specific mouth');
     assert.match(artwork, /class="cheek"/, iconId + ' must include soft cheek details');
-    assert.match(artwork, /class="freckle"/, iconId + ' must include small decorative details');
+    assert.doesNotMatch(artwork, /class="freckle"/, iconId + ' must avoid scattered decorative dots');\n    assert.match(artwork, /class=\"eye\"/, iconId + ' must have clear eye shapes');
     assert.ok(!artwork.includes('class="body"'), iconId + ' must not retain the old mascot body silhouette');
   }
   const remainingMascots = symbols.filter(symbol => !/^id="emotion-/.test(symbol));
