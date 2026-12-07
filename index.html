@@ -1326,7 +1326,7 @@ const focusHost=$('#dailyFocus');if(focusHost){focusHost.addEventListener('click
 </script>
 
 <script>
-// Daily wellbeing check-in with theme-matched original SVG illustrations.
+// Daily wellbeing check-in integrated into Home and combined activity statistics.
 (()=>{
  const home=document.querySelector('#home .sidePanels'); if(!home)return;
  const emotions=[
@@ -1361,6 +1361,8 @@ const focusHost=$('#dailyFocus');if(focusHost){focusHost.addEventListener('click
  function loadToday(){const entry=(data.moodEntries||[]).find(x=>x.date===keyToday());choices.querySelectorAll('[data-emotion]').forEach(b=>{const selected=entry?.emotions?.includes(b.dataset.emotion);b.setAttribute('aria-pressed',String(!!selected));b.dataset.selected=selected?'1':'0'});['mood','body','mental'].forEach(type=>setScale(panel.querySelector('[data-scale="'+type+'"]'),entry?.[type]??''));panel.querySelector('#moodNote').value=entry?.note||'';panel.querySelector('#moodSavedNote').textContent=entry?'Отметка за сегодня сохранена — можно обновить её.':''}
  panel.querySelector('#saveMoodEntry').onclick=()=>{const date=keyToday(),entry={date,emotions:[...choices.querySelectorAll('[data-selected="1"]')].map(b=>b.dataset.emotion),mood:panel.querySelector('[data-scale="mood"] button[aria-pressed="true"]')?.dataset.value||'',body:panel.querySelector('[data-scale="body"] button[aria-pressed="true"]')?.dataset.value||'',mental:panel.querySelector('[data-scale="mental"] button[aria-pressed="true"]')?.dataset.value||'',note:panel.querySelector('#moodNote').value.trim()};data.moodEntries=data.moodEntries||[];const i=data.moodEntries.findIndex(x=>x.date===date);if(i>=0)data.moodEntries[i]=entry;else data.moodEntries.push(entry);save();panel.querySelector('#moodSavedNote').textContent='Сохранено за сегодня.';renderMoodStats()};
  loadToday();
+ function refreshMoodIllustrations(){choices.querySelectorAll('[data-emotion]').forEach(b=>{const label=b.dataset.emotion;b.innerHTML=emotionIcon(label,42)+'<span>'+label+'</span>'});panel.querySelectorAll('.moodScaleChoices').forEach(group=>{const type=group.dataset.scale;group.querySelectorAll('.moodScaleOption').forEach(b=>{const value=b.dataset.value;b.innerHTML=scaleIcon(type,value,38)+'<span>'+scaleLabels[type][Number(value)-1]+'</span>'})});renderMoodStats()}
+ const themeObserver=new MutationObserver(refreshMoodIllustrations);themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-stardust-theme']});
  let moodEdgeStart=null;document.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0];moodEdgeStart={x:t.clientX,y:t.clientY,home:document.querySelector('#home')?.classList.contains('active')}},{passive:true});
  document.addEventListener('touchend',e=>{if(!moodEdgeStart||!moodEdgeStart.home){moodEdgeStart=null;return}const t=e.changedTouches[0],dx=t.clientX-moodEdgeStart.x,dy=t.clientY-moodEdgeStart.y;if(Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.3){if(moodEdgeStart.x<28&&dx>0&&!drawer.classList.contains('open'))openMoodDrawer();else if(drawer.classList.contains('open')&&dx<0)closeMoodDrawer()}moodEdgeStart=null},{passive:true});
  const stats=document.querySelector('#stats');if(stats){const box=document.createElement('div');box.className='panel';box.style.marginTop='14px';box.innerHTML='<h2>Самочувствие и активность по дням</h2><div class="notice">Сопоставление отметок самочувствия с задачами, фокусом, привычками и записями — не причинно-следственный вывод.</div><div id="moodStatsRows"></div>';stats.appendChild(box)}
@@ -1371,14 +1373,13 @@ const focusHost=$('#dailyFocus');if(focusHost){focusHost.addEventListener('click
  }
  window.renderMoodStats=renderMoodStats;renderMoodStats();const original=window.showPage;if(original)window.showPage=function(id){original(id);if(id==='stats')renderMoodStats()};
 })();
-})();
 </script>
 
 <script>
 // Stardust combined refinement patch
 (()=>{
  const css=document.createElement('style');css.textContent=`
- /* Mood selections */ #moodEmotionChoices button[data-selected="1"]{border:2px solid #8b35ff!important;box-shadow:0 0 0 2px #8b35ff33,0 0 12px #8b35ff66!important;background:#34204e!important;color:#fff!important}
+ /* Mood selections */ #moodEmotionChoices button[aria-pressed="true"]{border:2px solid var(--mood-selected,#8b35ff)!important;box-shadow:0 0 0 2px #8b35ff33,0 0 12px #8b35ff66!important;background:var(--mood-selected-bg,#34204e)!important;color:#fff!important}
  /* Project stage layout */ .projectStage{display:flex!important;align-items:center!important;gap:12px!important;min-width:0}.projectStage input[type=checkbox]{width:22px!important;height:22px!important;min-width:22px!important;flex:0 0 22px!important;accent-color:#a99aff!important}.projectStage .stageText{flex:1;min-width:0;overflow-wrap:anywhere}.stageDelete{border:0;background:transparent;color:#b8a5cf;font-size:19px;padding:2px 6px;cursor:pointer;flex:0 0 auto}
  /* Daily completion ring */ .dayRing{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;position:relative;background:conic-gradient(#a99aff var(--progress),#202744 0);vertical-align:middle}.dayRing:before{content:'';position:absolute;inset:4px;border-radius:50%;background:#171f39}.dayRing span{position:relative;font-size:10px;color:#d9d3ff}.calendar button.dayRing{border-radius:50%!important;width:34px!important;height:34px!important;padding:0!important}
  /* Astronomical celebration effects: recognizable stars, quasar and black hole */
