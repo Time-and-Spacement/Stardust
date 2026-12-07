@@ -2201,13 +2201,61 @@ const focusHost=$('#dailyFocus');if(focusHost){focusHost.addEventListener('click
   loneliness:{fill:'#D7D9EC',eyes:'<path d="M19 33 Q24 29 29 34 M43 34 Q48 29 53 33"/>',mouth:'<path d="M29 49 Q36 43 43 49" />',extra:'<circle cx="15" cy="18" r="2" fill="#A8B1D0" stroke="none"/><circle cx="58" cy="16" r="2" fill="#A8B1D0" stroke="none"/>'}
  };
  const scaleProfiles={
-  mood:[['#CFE1F4','M19 31 Q24 27 29 32 M43 32 Q48 27 53 31','M28 49 Q36 40 44 49'],['#DADDF0','M19 31 Q24 28 29 32 M43 32 Q48 28 53 31','M29 47 Q36 42 43 47'],['#E6E5D9','M19 31 Q24 29 29 31 M43 31 Q48 29 53 31','M29 44 L43 44'],['#DCEBD9','M19 31 Q24 26 29 31 M43 31 Q48 26 53 31','M28 43 Q36 50 44 43'],['#FFE39A','M19 31 Q24 24 29 31 M43 31 Q48 24 53 31','M27 41 Q36 55 45 41']],
-  body:[['#D7DDE8','M19 33 Q24 37 29 33 M43 33 Q48 37 53 33','M30 47 L42 47'],['#DCE4E9','M19 32 Q24 35 29 32 M43 32 Q48 35 53 32','M30 46 Q36 43 42 46'],['#E6E5D9','M19 31 Q24 29 29 31 M43 31 Q48 29 53 31','M29 44 L43 44'],['#DCEBD9','M19 31 Q24 26 29 31 M43 31 Q48 26 53 31','M28 43 Q36 50 44 43'],['#FFE39A','M19 31 Q24 24 29 31 M43 31 Q48 24 53 31','M27 41 Q36 55 45 41']],
-  mental:[['#D7D9EC','M19 33 Q24 37 29 34 M43 34 Q48 37 53 33','M29 49 Q36 43 43 49'],['#E1DDF0','M19 32 Q24 35 29 32 M43 32 Q48 35 53 32','M29 47 Q36 42 43 47'],['#E6E5D9','M19 31 Q24 29 29 31 M43 31 Q48 29 53 31','M29 44 L43 44'],['#DCEBD9','M19 31 Q24 26 29 31 M43 31 Q48 26 53 31','M28 43 Q36 50 44 43'],['#FFE39A','M19 31 Q24 24 29 31 M43 31 Q48 24 53 31','M27 41 Q36 55 45 41']]
+  mood:[
+   ['#CFE1F4','<path d="M19 31 Q24 35 29 33 M43 33 Q48 35 53 31"/>','<path d="M28 51 Q36 43 44 51"/>'],
+   ['#DADDF0','<path d="M19 31 Q24 33 29 32 M43 32 Q48 33 53 31"/>','<path d="M29 48 Q36 44 43 48"/>'],
+   ['#E6E5D9','<ellipse cx="24" cy="31" rx="3.1" ry="3.8"/><ellipse cx="48" cy="31" rx="3.1" ry="3.8"/>','<path d="M29 46 L43 46"/>'],
+   ['#DCEBD9','<path d="M19 31 Q24 25 29 31 M43 31 Q48 25 53 31"/>','<path d="M28 44 Q36 51 44 44"/>'],
+   ['#FFE39A','<circle cx="24" cy="30" r="4.1"/><circle cx="48" cy="30" r="4.1"/>','<path d="M26 42 Q36 58 46 42 Q43 54 36 54 Q29 54 26 42Z" fill="#79545B"/>']
+  ],
+  body:[
+   ['#D7DDE8','<path d="M19 32 Q24 37 29 34 M43 34 Q48 37 53 32"/>','<path d="M30 50 Q36 46 42 50"/>'],
+   ['#DCE4E9','<path d="M19 32 Q24 35 29 33 M43 33 Q48 35 53 32"/>','<path d="M29 48 Q36 45 43 48"/>'],
+   ['#E6E5D9','<ellipse cx="24" cy="31" rx="3.2" ry="3.8"/><ellipse cx="48" cy="31" rx="3.2" ry="3.8"/>','<path d="M29 46 L43 46"/>'],
+   ['#DCEBD9','<path d="M19 31 Q24 25 29 31 M43 31 Q48 25 53 31"/>','<path d="M28 44 Q36 51 44 44"/>'],
+   ['#FFE39A','<path d="M19 31 Q24 24 29 31 M43 31 Q48 24 53 31"/>','<path d="M26 42 Q36 57 46 42 Q43 53 36 53 Q29 53 26 42Z" fill="#79545B"/>']
+  ],
+  mental:[
+   ['#D7D9EC','<ellipse cx="24" cy="32" rx="3.5" ry="4.4"/><ellipse cx="48" cy="32" rx="3.5" ry="4.4"/>','<path d="M29 51 Q36 43 43 51"/>'],
+   ['#E1DDF0','<path d="M19 32 Q24 35 29 33 M43 33 Q48 35 53 32"/>','<path d="M29 48 Q36 44 43 48"/>'],
+   ['#E6E5D9','<ellipse cx="24" cy="31" rx="3.1" ry="3.8"/><ellipse cx="48" cy="31" rx="3.1" ry="3.8"/>','<path d="M29 46 L43 46"/>'],
+   ['#DCEBD9','<path d="M19 31 Q24 26 29 31 M43 31 Q48 26 53 31"/>','<path d="M28 44 Q36 51 44 44"/>'],
+   ['#FFE39A','<path d="M19 30 L29 28 M43 28 L53 30"/>','<path d="M27 42 Q36 55 45 42"/>']
+  ]
  };
- const world=()=>document.documentElement.dataset.stardustTheme?.startsWith('nature')?'nature':'cosmic';
- const faceSvg=(fill,eyes,mouth,extra='',size=36)=>{const nature=world()==='nature',stroke=nature?'#56765A':'#655B82',shine=nature?'#FFFFFF':'#FFFFFF';return '<svg class="moodArt" width="'+size+'" height="'+size+'" viewBox="0 0 72 72" role="img" aria-hidden="true"><circle cx="36" cy="37" r="28.5" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.2"/><path d="M17 20 Q24 8 39 9 Q28 13 22 25Z" fill="'+shine+'" opacity=".42" stroke="none"/><g fill="none" stroke="#625761" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">'+eyes+mouth+'</g>'+extra+(nature?'<path d="M9 48 Q3 39 11 34 Q19 39 9 48Z" fill="#91B98B" stroke="#56765A" stroke-width="1.2"/>':'<path d="M62 47 L65 42 L68 47 L65 52Z" fill="#B7A7F2" stroke="none"/>')+'</svg>'};
- const illustration=(id,label,size=36)=>{const bits=id.split('-'),worldName=bits.pop(),type=bits.shift(),slug=bits.join('-');if(type==='emotion'){const p=faceProfiles[slug];return p?faceSvg(p.fill,p.eyes,p.mouth,p.extra||'',size):''}if(type==='state'){const p=slug==='sick'?{fill:'#D9E7D6',eyes:'<path d="M19 32 L29 32 M43 32 L53 32"/>',mouth:'<path d="M30 47 Q36 43 42 47"/>',extra:'<path d="M29 17 L43 17 L43 25 L29 25Z" fill="#FFFFFF" stroke="#7D9D84" stroke-width="1.5"/>'}:slug==='recovering'?{fill:'#DCEBD9',eyes:'<path d="M19 31 Q24 26 29 31 M43 31 Q48 26 53 31"/>',mouth:'<path d="M28 43 Q36 51 44 43"/>',extra:'<path d="M55 8 Q67 10 61 24 Q50 22 55 8Z" fill="#91B98B" stroke="#56765A" stroke-width="1.3"/>'}:{fill:'#D7DDE8',eyes:'<path d="M19 33 Q24 37 29 33 M43 33 Q48 37 53 33"/>',mouth:'<path d="M30 47 L42 47"/>',extra:'<path d="M18 14 Q24 9 30 14 M42 14 Q48 9 54 14"/>'};return faceSvg(p.fill,p.eyes,p.mouth,p.extra,size)}if(type==='scale'){const scale=bits.shift(),value=Number(bits.shift()),p=scaleProfiles[scale]?.[value-1];return p?faceSvg(p[0],p[1],p[2],'',size):''}return ''};
+ const stateProfiles={
+  tiredness:{fill:'#D7DDE8',eyes:'<path d="M18 32 Q24 38 30 33 M42 33 Q48 38 54 32"/>',mouth:'<path d="M29 50 Q36 45 43 50"/>',extra:'<path d="M56 12 Q65 7 63 18 M62 20 Q69 15 68 25" fill="none" stroke="#8A91AD" stroke-width="2.2" stroke-linecap="round"/>'},
+  sick:{fill:'#D9E7D6',eyes:'<path d="M19 32 L29 33 M43 33 L53 32"/>',mouth:'<path d="M30 49 Q36 45 42 49"/>',extra:'<path d="M23 15 L49 15 L49 21 L23 21Z" fill="#FFFFFF" stroke="#7D9D84" stroke-width="1.4"/><path d="M36 15 V21" stroke="#7D9D84" stroke-width="1.2"/>'},
+  recovering:{fill:'#DCEBD9',eyes:'<path d="M19 31 Q24 25 29 31 M43 31 Q48 25 53 31"/>',mouth:'<path d="M28 44 Q36 52 44 44"/>',extra:'<path d="M55 8 Q67 10 61 24 Q50 22 55 8Z" fill="#91B98B" stroke="#56765A" stroke-width="1.3"/>'}
+ };
+ const faceSvg=(fill,eyes,mouth,extra='',size=36,variant='default')=>{
+  const nature=world()==='nature',stroke=nature?'#56765A':'#655B82',hair=nature?'#49634E':'#514A67',skinShadow=nature?'#B7D0B8':'#C5BCE0';
+  const hairStyles=[
+   '<path d="M13 34 Q9 13 27 8 Q44 1 57 17 Q63 24 59 36 Q53 25 45 22 Q31 28 17 34Z"/>',
+   '<path d="M13 35 Q9 15 25 9 Q43 2 57 17 Q62 24 59 35 L52 27 Q45 31 39 25 Q29 32 21 27Z"/>',
+   '<path d="M13 34 Q11 17 24 10 Q39 2 53 13 Q62 20 59 35 Q54 27 49 24 Q35 18 21 31Z"/>',
+   '<path d="M13 34 Q8 20 20 11 Q26 4 34 10 Q42 2 50 12 Q64 17 59 35 Q52 25 45 26 Q35 19 27 28 Q19 25 13 34Z"/>'
+  ];
+  let hash=0;for(let i=0;i<variant.length;i++)hash=(hash*31+variant.charCodeAt(i))>>>0;
+  const hairShape=hairStyles[hash%hairStyles.length];
+  return '<svg class="moodArt" width="'+size+'" height="'+size+'" viewBox="0 0 72 72" role="img" aria-hidden="true">'+
+   '<ellipse cx="13.5" cy="38" rx="5.2" ry="8" fill="'+skinShadow+'" stroke="'+stroke+'" stroke-width="1.5"/><ellipse cx="58.5" cy="38" rx="5.2" ry="8" fill="'+skinShadow+'" stroke="'+stroke+'" stroke-width="1.5"/>'+
+   '<path d="M36 9 C22 9 14 19 14 34 L14 42 C14 56 24 64 36 64 C48 64 58 56 58 42 L58 34 C58 19 50 9 36 9Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.2"/>'+
+   '<path d="M20 43 Q23 40 27 43" fill="none" stroke="#E99A9A" stroke-width="2.2" opacity=".55" stroke-linecap="round"/><path d="M45 43 Q49 40 52 43" fill="none" stroke="#E99A9A" stroke-width="2.2" opacity=".55" stroke-linecap="round"/>'+
+   '<path d="M19 25 Q24 21 29 24 M43 24 Q48 21 53 25" fill="none" stroke="'+hair+'" stroke-width="2.8" stroke-linecap="round"/>'+
+   '<g fill="'+hair+'" stroke="'+hair+'" stroke-width="1.2" stroke-linejoin="round">'+hairShape+'</g>'+
+   '<g fill="none" stroke="#514B55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'+eyes+'</g>'+
+   '<path d="M36 36 Q33 40 36 42" fill="none" stroke="#9B7774" stroke-width="1.7" stroke-linecap="round"/>'+
+   '<g fill="none" stroke="#79545B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'+mouth+'</g>'+
+   extra+'</svg>';
+ };
+ const illustration=(id,label,size=36)=>{
+  const bits=id.split('-'),worldName=bits.pop(),type=bits.shift(),slug=bits.join('-');
+  if(type==='emotion'){const p=faceProfiles[slug];return p?faceSvg(p.fill,p.eyes,p.mouth,p.extra||'',size,slug):''}
+  if(type==='state'){const p=stateProfiles[slug];return p?faceSvg(p.fill,p.eyes,p.mouth,p.extra||'',size,'state-'+slug):''}
+  if(type==='scale'){const scale=bits.shift(),value=Number(bits.shift()),p=scaleProfiles[scale]?.[value-1];return p?faceSvg(p[0],p[1],p[2],'',size,'scale-'+scale+'-'+value):''}
+  return '';
+ };
  const emotionIcon=(label,size=36)=>{const item=emotions.find(x=>x.label===label),slug=item?.slug||legacyEmotionIcons[label];return slug?illustration('emotion-'+slug+'-'+world(),label,size):''};
  const stateIcon=(label,size=36)=>{const item=states.find(x=>x.label===label);return item?illustration('state-'+item.slug+'-'+world(),label,size):''};
  const scaleIcon=(type,value,size=34)=>illustration('scale-'+type+'-'+value+'-'+world(),scaleLabels[type][Number(value)-1]||scaleTitles[type],size);
