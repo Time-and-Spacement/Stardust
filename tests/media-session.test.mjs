@@ -106,17 +106,18 @@ test('uses fully drawn mascot icons rather than abstract face marks', () => {
     assert.ok((artwork.match(/<path\b/g) || []).length >= 5, 'icon ' + (index + 1) + ' must have enough detail to read as an illustrated mascot');
   }
   assert.ok(moodSprite.includes('class="warmth-tea"'), 'warmth icons must include a recognisable tea cup');
-  assert.ok(moodSprite.includes('class="support-handshake"'), 'support icons must include a helping handshake');
+  assert.ok(moodSprite.includes('class="support-hug"'), 'support icons must show two mascots embracing');
+  assert.ok(moodSprite.includes('class="mouth-secondary"'), 'both embracing mascots must have visible expressions');
 });
 
 
 test('gives every mascot exactly one expression-specific mouth', () => {
   const symbols = moodSprite.split('<symbol ').slice(1).map(block => block.split('</symbol>')[0]);
   const mouths = {
-    happy: 'M29 42 Q36 50 43 42 Q42 51 36 51 Q30 51 29 42Z',
+    happy: 'M30 42 Q36 47 42 42 Q41 47 36 47 Q31 47 30 42Z',
     calm: 'M31 45 Q36 46 41 45',
     warm: 'M30 44 Q36 48 42 44',
-    bright: 'M28 41 Q36 53 44 41 Q43 52 36 52 Q29 52 28 41Z',
+    bright: 'M28 41 Q36 47 44 41 Q43 47 36 47 Q29 47 28 41Z',
     grateful: 'M30 44 Q36 49 42 44',
     sad: 'M29 49 Q36 41 43 49',
     worried: 'M30 48 Q36 43 42 48',
