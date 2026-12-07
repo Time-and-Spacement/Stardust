@@ -196,5 +196,5 @@ test('renders emotion, state, and scale illustrations as full-body mascots with 
     assert.ok(renderer.includes(pose + ':'), 'missing distinct mascot pose: ' + pose);
   }
   assert.ok(renderer.includes('mascotPoses['), 'renderer must select a pose for each illustration');
-  assert.ok(renderer.includes(String.raw`variant.match(/^scale-(mood|body|mental)-(\\d)$/)`), 'scale levels must resolve to their own poses');
+  assert.ok(renderer.includes(String.raw`variant.match(/^scale-(mood|body|mental)-(\d)$/)`), 'scale levels must resolve to their own poses');
 });
