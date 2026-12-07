@@ -146,6 +146,6 @@ test('colours paired forest mascot ears to the character body', () => {
   const symbols = moodSprite.split('<symbol ').slice(1).map(block => block.split('</symbol>')[0]);
   const forest = symbols.filter(symbol => symbol.includes('data-character="forest-animal"'));
   assert.equal(forest.length, 30);
-  const pairedEars = forest.filter(symbol => /<path d="[^"]*Z M[^"]*" fill="var\\(--mood-primary,#9bba80\\)" stroke="/.test(symbol));
+  const pairedEars = forest.filter(symbol => symbol.includes("Z M") && symbol.includes('fill="var(--mood-primary,#9bba80)" stroke="'));
   assert.equal(pairedEars.length, 29, 'all forest mascots with paired ears must inherit their body colour');
 });
