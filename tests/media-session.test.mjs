@@ -93,27 +93,36 @@ test('pre-caches the illustration sprite for installed PWA copies', () => {
 });
 
 
-test('uses fully drawn mascot icons rather than abstract face marks', () => {
+test('renders all active and legacy emotions as pastel round-face illustrations in both themes', () => {
   const symbols = moodSprite.split('<symbol ').slice(1).map(block => block.split('</symbol>')[0]);
+  const emotionSymbols = symbols.filter(symbol => /<symbol id="emotion-/.test(symbol));
   assert.equal(symbols.length, 70, 'all emotion, state and scale icons must remain available');
-  for (const [index, symbol] of symbols.entries()) {
-    const splitAt = symbol.indexOf('>');
-    const attributes = symbol.slice(0, splitAt);
-    const artwork = symbol.slice(splitAt + 1);
-    assert.match(attributes, /data-character="(alien|forest-animal)"/, 'icon ' + (index + 1) + ' must identify a recognizable character');
+  assert.equal(emotionSymbols.length, 34, '17 current and legacy emotion labels must have cosmic and forest variants');
+  for (const symbol of emotionSymbols) {
+    const attributes = symbol.slice(0, symbol.indexOf('>'));
+    const artwork = symbol.slice(symbol.indexOf('>') + 1);
+    const iconId = attributes.match(/id="([^"]+)"/)?.[1] || '';
+    assert.match(attributes, /data-character="emotion-face"/, iconId + ' must use the new round-face style');
+    assert.match(artwork, /<circle class="face"/, iconId + ' must have a pastel circular face');
+    assert.equal((artwork.match(/class="eye"/g) || []).length, 2, iconId + ' must have two eyes');
+    assert.match(artwork, /class="mouth"/, iconId + ' must have an expression-specific mouth');
+    assert.match(artwork, /class="cheek"/, iconId + ' must include soft cheek details');
+    assert.match(artwork, /class="freckle"/, iconId + ' must include small decorative details');
+    assert.ok(!artwork.includes('class="body"'), iconId + ' must not retain the old mascot body silhouette');
+  }
+  const remainingMascots = symbols.filter(symbol => !/<symbol id="emotion-/.test(symbol));
+  assert.equal(remainingMascots.length, 36, 'all wellbeing scale and state illustrations must remain intact');
+  for (const symbol of remainingMascots) {
+    const attributes = symbol.slice(0, symbol.indexOf('>'));
+    const artwork = symbol.slice(symbol.indexOf('>') + 1);
     const iconId = attributes.match(/id="([^"]+)"/)?.[1] || '';
     const expectedCharacter = iconId.endsWith('-cosmic') ? 'alien' : 'forest-animal';
-    assert.ok(attributes.includes('data-character="' + expectedCharacter + '"'), 'icon ' + iconId + ' must match its theme');
-    assert.match(artwork, /class="body"/, 'icon ' + (index + 1) + ' must have a defined body silhouette');
-    assert.match(artwork, /class="face"/, 'icon ' + (index + 1) + ' must have a defined face');
-    assert.match(artwork, /class="eye"/, 'icon ' + (index + 1) + ' must have visible eyes');
-    assert.ok((artwork.match(/<path\b/g) || []).length >= 5, 'icon ' + (index + 1) + ' must have enough detail to read as an illustrated mascot');
+    assert.ok(attributes.includes('data-character="' + expectedCharacter + '"'), iconId + ' must retain its existing theme character');
+    assert.match(artwork, /class="body"/, iconId + ' must retain its body silhouette');
+    assert.match(artwork, /class="face"/, iconId + ' must retain its face');
+    assert.match(artwork, /class="eye"/, iconId + ' must retain its eyes');
   }
-  assert.ok(moodSprite.includes('class="warmth-tea"'), 'warmth icons must include a recognisable tea cup');
-  assert.ok(moodSprite.includes('class="support-hug"'), 'support icons must show two mascots embracing');
-  assert.ok(moodSprite.includes('class="mouth-secondary"'), 'both embracing mascots must have visible expressions');
 });
-
 
 test('gives every mascot exactly one expression-specific mouth', () => {
   const symbols = moodSprite.split('<symbol ').slice(1).map(block => block.split('</symbol>')[0]);
@@ -134,7 +143,7 @@ test('gives every mascot exactly one expression-specific mouth', () => {
     proud: 'M29 43 Q36 50 43 43',
     kind: 'M21 31 Q25 35 29 31',
   };
-  assert.equal(symbols.length, 60);
+  assert.equal(symbols.length, 70);
   for (const symbol of symbols) {
     const id = symbol.match(/id="([^"]+)"/)?.[1] || '';
     const expression = symbol.match(/data-expression="([^"]+)"/)?.[1] || '';
@@ -149,19 +158,23 @@ test('gives every mascot exactly one expression-specific mouth', () => {
 test('colours paired forest mascot ears to the character body', () => {
   const symbols = moodSprite.split('<symbol ').slice(1).map(block => block.split('</symbol>')[0]);
   const forest = symbols.filter(symbol => symbol.includes('data-character="forest-animal"'));
-  assert.equal(forest.length, 35);
+  assert.equal(forest.length, 18);
   const pairedEars = forest.filter(symbol => symbol.includes("Z M") && symbol.includes('fill="var(--mood-primary,#9bba80)" stroke="'));
-  assert.equal(pairedEars.length, 33, 'all forest mascots except the two-character support icon and orange mascot must have paired ears matching the forest palette');
+  assert.equal(pairedEars.length, 18, 'all remaining forest scale and state mascots must have paired ears matching the forest palette');
 });
 
  
-test('keeps forest emotion mascots free of detached neighbour hands', () => {
-  const joy = moodSprite.split('<symbol id="emotion-joy-nature"')[1]?.split('</symbol>')[0] || '';
-  const inspiration = moodSprite.split('<symbol id="emotion-inspiration-nature"')[1]?.split('</symbol>')[0] || '';
-  assert.ok(!joy.includes('other-hand'), 'joy icon must not have a floating hand');
-  assert.ok(!inspiration.includes('other-hand'), 'inspiration icon must not have a floating hand');
-  assert.match(joy, /Q8 8 24 13/, 'joy mascot must have its ears');
-  assert.match(inspiration, /Q8 8 24 13/, 'inspiration mascot must have its ears');
+test('uses the round-face emotion style in both cosmic and forest themes', () => {
+  for (const slug of ['joy','calm','warmth','inspiration','gratitude','sadness','anxiety','irritation','stress','confusion','tiredness','emptiness','curiosity','confidence','support','relief','loneliness']) {
+    for (const world of ['cosmic','nature']) {
+      const id = 'emotion-' + slug + '-' + world;
+      const symbol = moodSprite.split('<symbol id="' + id + '"')[1]?.split('</symbol>')[0] || '';
+      assert.ok(symbol, id + ' must exist');
+      assert.ok(symbol.startsWith(' viewBox="0 0 72 72" data-character="emotion-face"'), id + ' must use the round-face character style');
+      assert.match(symbol, /<circle class="face"/, id + ' must have a round face');
+      assert.doesNotMatch(symbol, /class="ear|other-hand|class="body"/, id + ' must not retain animal or alien body parts');
+    }
+  }
 });
 
 test('saves and restores selected states without changing legacy mood entries', () => {
