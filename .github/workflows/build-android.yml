@@ -39,6 +39,11 @@ jobs:
         run: npm run build:web
       - name: Generate Android project
         run: npx cap add android
+      - name: Generate Android launcher icons from the selected rocket artwork
+        run: |
+          mkdir -p assets
+          node --input-type=module -e "import sharp from 'sharp'; await sharp('icon-512.webp').resize(1024, 1024).png().toFile('assets/icon.png')"
+          npx capacitor-assets generate --android --assetPath assets
       - name: Sync Capacitor
         run: npx cap sync android
       - name: Build debug APK
