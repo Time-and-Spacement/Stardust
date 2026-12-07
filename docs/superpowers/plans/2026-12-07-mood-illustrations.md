@@ -1,0 +1,93 @@
+# Mood Tracker Illustrations Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Replace every emoji in the Stardust mood tracker with original theme-matched SVG illustrations while preserving saved mood data.
+
+**Architecture:** Add one local SVG sprite containing 60 reusable symbols, then render the correct symbol from the existing mood labels and numeric scale values. Replace native scale selects with accessible custom choice cards that keep the same stored values. Precache the sprite and bump the PWA cache.
+
+**Tech Stack:** HTML, CSS, inline JavaScript, SVG, Node.js built-in test runner.
+
+**Spec:** `docs/superpowers/specs/2026-12-07-mood-illustrations-design.md`
+
+## Global Constraints
+
+- Preserve `data.moodEntries` fields `date`, `emotions`, `mood`, `body`, `mental`, and `note`.
+- Preserve Russian emotion names and level labels exactly.
+- Cosmic themes use cosmic art; nature themes use forest art.
+- Do not leave standard emoji glyphs anywhere in the mood tracker or mood-related statistics.
+- Do not change unrelated Stardust sections or the Android app.
+- Use only local SVG assets; add no third-party dependencies.
+
+## Review Focus
+
+- Existing records with missing or empty scale values remain unselected and are not rewritten.
+- Previously saved emotion labels still resolve to their matching illustrations.
+- Switching between all four themes selects the correct world without losing current selections.
+- Keyboard and touch users can select, deselect, and clear each scale.
+- The PWA can load the SVG sprite offline after its cache is updated.
+
+---
+
+### Task 1: Regression tests and SVG sprite
+
+**Files:**
+- Create: `assets/mood-illustrations.svg`
+- Modify: `tests/media-session.test.mjs`
+
+**Interfaces:**
+- Sprite IDs: `emotion-<slug>-cosmic`, `emotion-<slug>-nature`, `scale-<mood|body|mental>-<1..5>-<cosmic|nature>`.
+- The sprite contains exactly 60 named symbols.
+
+- [ ] **Step 1: Add failing tests** for the complete 60-symbol inventory, SVG symbol uniqueness, all existing Russian emotion labels and scale semantics, and absence of mood emoji in the tracker block and mood chart label.
+- [ ] **Step 2: Run the tests and confirm they fail** because the sprite and illustrated UI do not yet exist.
+- [ ] **Step 3: Add the SVG sprite** with 30 distinct emotion illustrations and 30 distinct scale illustrations, using shared theme-family palette variables and accessible viewBox dimensions.
+- [ ] **Step 4: Run the tests and confirm they pass.**
+- [ ] **Step 5: Commit** the sprite and tests.
+
+### Task 2: Daily mood check-in UI
+
+**Files:**
+- Modify: `index.html`
+
+**Interfaces:**
+- Theme resolver returns `cosmic` for `cosmic-dark` / `cosmic-bright`, otherwise `nature`.
+- Scale values remain strings `''`, `'1'`, `'2'`, `'3'`, `'4'`, `'5'`.
+- SVG markup uses local sprite references and decorative `aria-hidden="true"`.
+
+- [ ] **Step 1: Add a failing test** that checks all 15 emotion IDs are mapped, each scale has five values, and the check-in uses accessible custom scale choices rather than emoji-bearing native options.
+- [ ] **Step 2: Run it and confirm the expected failure.**
+- [ ] **Step 3: Replace emoji emotion buttons with illustrated cards** while keeping `data-emotion` labels and selected-state behaviour.
+- [ ] **Step 4: Replace the three native selects with keyboard-operable illustrated choice groups**, including a clear “Не отмечать” state; preserve the existing `mood`, `body`, and `mental` form values.
+- [ ] **Step 5: Add compact responsive styles** for illustrations, focus, selected states, and four theme variants.
+- [ ] **Step 6: Run tests and inline-script syntax checks; commit.**
+
+### Task 3: History and mood-related statistics
+
+**Files:**
+- Modify: `index.html`
+- Modify: `tests/media-session.test.mjs`
+
+**Interfaces:**
+- History renderer maps saved Russian labels to the same emotion slug map used by the check-in.
+- Numeric values map to `scale-<type>-<value>-<world>`.
+- The combined statistics heading is plain text, with no moon/emoji glyph.
+
+- [ ] **Step 1: Add failing tests** for illustration references in history rows, scale mapping, and emoji-free mood chart labels.
+- [ ] **Step 2: Run tests and confirm failure.**
+- [ ] **Step 3: Update `renderMoodStats()`** to render SVGs for saved emotions and all three scales without changing history data.
+- [ ] **Step 4: Replace the moon glyph in the combined mood chart heading** with plain text.
+- [ ] **Step 5: Run all tests and parse every inline script; commit.**
+
+### Task 4: PWA cache and final verification
+
+**Files:**
+- Modify: `sw.js`
+- Modify: `.github/workflows/test-web.yml`
+
+- [ ] **Step 1: Add a failing test** that asserts the sprite is in the service-worker precache and the PWA cache version has advanced.
+- [ ] **Step 2: Run tests and confirm failure.**
+- [ ] **Step 3: Add `./assets/mood-illustrations.svg` to precache and bump cache to `stardust-pwa-v81`; ensure the workflow runs the expanded Node test file.**
+- [ ] **Step 4: Run the complete Node test suite and all inline-script syntax checks.**
+- [ ] **Step 5: Inspect the diff against the spec and commit.**
+- [ ] **Step 6: Verify the GitHub Actions test and Pages deploy runs; report code/CI evidence separately from real-device verification.**
