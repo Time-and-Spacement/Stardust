@@ -56,6 +56,7 @@ test('provides all 60 unique cosmic and forest mood illustration symbols', () =>
     ...emotionSlugs.flatMap(slug => ['cosmic','nature'].map(world => `emotion-${slug}-${world}`)),
     ...['mood','body','mental'].flatMap(type => [1,2,3,4,5].flatMap(level => ['cosmic','nature'].map(world => `scale-${type}-${level}-${world}`))),
   ];
+  assert.match(moodSprite, /viewBox="0 0 72 72"/, 'sprite must expose a valid illustration viewport');
   assert.equal(ids.length, 60, 'sprite must contain exactly 60 symbols');
   assert.equal(new Set(ids).size, 60, 'symbol IDs must be unique');
   assert.deepEqual([...ids].sort(), expected.sort());
