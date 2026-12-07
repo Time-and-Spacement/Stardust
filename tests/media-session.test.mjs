@@ -32,7 +32,7 @@ test('keeps system playback state synchronized and clears it on close', () => {
 });
 
 test('bumps the PWA cache so installed copies refresh the player code', () => {
-  assert.ok(serviceWorker.includes('stardust-pwa-v85'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v88'));
 });
 
 test('keeps one audio element and valid inline JavaScript', () => {
@@ -51,22 +51,23 @@ const moodTracker = html.slice(moodStart, moodEnd);
 
 test('provides all 60 unique cosmic and forest mood illustration symbols', () => {
   const ids = [...moodSprite.matchAll(/<symbol\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]);
-  const emotionSlugs = ['joy','calm','warmth','inspiration','gratitude','sadness','anxiety','irritation','stress','confusion','tiredness','emptiness','curiosity','confidence','support'];
+  const emotionSlugs = ['joy','calm','warmth','inspiration','gratitude','sadness','anxiety','irritation','stress','confusion','tiredness','emptiness','curiosity','confidence','support','relief','loneliness'];
   const expected = [
     ...emotionSlugs.flatMap(slug => ['cosmic','nature'].map(world => `emotion-${slug}-${world}`)),
     ...['mood','body','mental'].flatMap(type => [1,2,3,4,5].flatMap(level => ['cosmic','nature'].map(world => `scale-${type}-${level}-${world}`))),
+    ...['tiredness','sick','recovering'].flatMap(state => ['cosmic','nature'].map(world => `state-${state}-${world}`)),
   ];
   assert.match(moodSprite, /viewBox="0 0 72 72"/, 'sprite must expose a valid illustration viewport');
-  assert.equal(ids.length, 60, 'sprite must contain exactly 60 symbols');
-  assert.equal(new Set(ids).size, 60, 'symbol IDs must be unique');
+  assert.equal(ids.length, 70, 'sprite must contain the 60 existing symbols plus 10 new emotion and state symbols');
+  assert.equal(new Set(ids).size, 70, 'symbol IDs must be unique');
   assert.deepEqual([...ids].sort(), expected.sort());
 });
 
 test('preserves the original emotion labels and scale semantics', () => {
-  for (const label of ['Радость','Спокойствие','Тепло','Воодушевление','Благодарность','Грусть','Тревога','Раздражение','Стресс','Растерянность','Усталость','Пустота','Любопытство','Уверенность','Поддержка']) {
+  for (const label of ['Радость','Спокойствие','Тепло','Воодушевление','Благодарность','Грусть','Тревога','Раздражение','Стресс','Растерянность','Пустота','Любопытство','Уверенность','Облегчение','Одиночество']) {
     assert.ok(moodTracker.includes(label), 'missing emotion label: ' + label);
   }
-  for (const field of ['mood','body','mental','note','emotions','date']) {
+  for (const field of ['mood','body','mental','note','emotions','states','date']) {
     assert.ok(moodTracker.includes(field), 'missing stored field: ' + field);
   }
   for (const level of ['Очень тяжело','Тяжеловато','Нейтрально','Хорошо','Отлично','Совсем без сил','Усталость','Обычно','Очень бодро','Тяжёлое','Неустойчивое','Среднее','Хорошее','Отличное']) {
@@ -76,6 +77,9 @@ test('preserves the original emotion labels and scale semantics', () => {
 
 test('renders mood illustrations instead of emoji in check-in, history and mood charts', () => {
   assert.ok(moodTracker.includes('mood-illustrations.svg'));
+  assert.ok(moodTracker.includes('moodStateChoices'), 'state selector must be present');
+  assert.ok(moodTracker.includes('state-sick-'), 'illness must have a dedicated illustration');
+  assert.ok(moodTracker.includes('legacyEmotionIcons'), 'old emotion labels must remain renderable in history');
   assert.ok(moodTracker.includes('aria-hidden="true"'));
   assert.ok(moodTracker.includes('new MutationObserver(refreshMoodIllustrations)'), 'theme changes must refresh artwork');
   assert.ok(!moodTracker.includes('<select id="moodLevel"'), 'scale controls must use illustrated choices');
@@ -91,7 +95,7 @@ test('pre-caches the illustration sprite for installed PWA copies', () => {
 
 test('uses fully drawn mascot icons rather than abstract face marks', () => {
   const symbols = moodSprite.split('<symbol ').slice(1).map(block => block.split('</symbol>')[0]);
-  assert.equal(symbols.length, 60, 'all mood and scale icons must remain available');
+  assert.equal(symbols.length, 70, 'all emotion, state and scale icons must remain available');
   for (const [index, symbol] of symbols.entries()) {
     const splitAt = symbol.indexOf('>');
     const attributes = symbol.slice(0, splitAt);
@@ -145,16 +149,24 @@ test('gives every mascot exactly one expression-specific mouth', () => {
 test('colours paired forest mascot ears to the character body', () => {
   const symbols = moodSprite.split('<symbol ').slice(1).map(block => block.split('</symbol>')[0]);
   const forest = symbols.filter(symbol => symbol.includes('data-character="forest-animal"'));
-  assert.equal(forest.length, 30);
+  assert.equal(forest.length, 33);
   const pairedEars = forest.filter(symbol => symbol.includes("Z M") && symbol.includes('fill="var(--mood-primary,#9bba80)" stroke="'));
-  assert.equal(pairedEars.length, 29, 'all forest mascots with paired ears must inherit their body colour');
+  assert.equal(pairedEars.length, 32, 'all forest mascots except the two-character support icon must have paired ears');
 });
 
  
-test('shows a contrasting neighbour hand resting on each forest bear head', () => {
+test('keeps forest emotion mascots free of detached neighbour hands', () => {
   const joy = moodSprite.split('<symbol id="emotion-joy-nature"')[1]?.split('</symbol>')[0] || '';
   const inspiration = moodSprite.split('<symbol id="emotion-inspiration-nature"')[1]?.split('</symbol>')[0] || '';
-  assert.ok(joy.includes('class="other-hand"') && joy.includes('fill="#c88c58"'));
-  assert.ok(inspiration.includes('class="other-hand"') && inspiration.includes('fill="#9bba80"'));
-  assert.ok(inspiration.includes('fill="#c88c58"'), 'the second bear must be orange');
+  assert.ok(!joy.includes('other-hand'), 'joy icon must not have a floating hand');
+  assert.ok(!inspiration.includes('other-hand'), 'inspiration icon must not have a floating hand');
+  assert.match(joy, /Q8 8 24 13/, 'joy mascot must have its ears');
+  assert.match(inspiration, /Q8 8 24 13/, 'inspiration mascot must have its ears');
+});
+
+test('saves and restores selected states without changing legacy mood entries', () => {
+  assert.match(moodTracker, /states:\[\.\.\.stateChoices\.querySelectorAll/);
+  assert.match(moodTracker, /entry\?\.states\?\.includes/);
+  assert.match(moodTracker, /legacyEmotionIcons/);
+  assert.match(moodTracker, /stateIcon\(label,28\)/);
 });
