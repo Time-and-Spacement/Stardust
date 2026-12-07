@@ -87,3 +87,17 @@ test('pre-caches the illustration sprite for installed PWA copies', () => {
   assert.ok(serviceWorker.includes('./assets/mood-illustrations.svg'));
   assert.ok(serviceWorker.includes('stardust-pwa-v81'));
 });
+
+
+test('uses fully drawn mascot icons rather than abstract face marks', () => {
+  const symbols = [...moodSprite.matchAll(/<symbol\\b([^>]*)>([\\s\\S]*?)<\\/symbol>/g)];
+  assert.equal(symbols.length, 60, 'all mood and scale icons must remain available');
+  for (const [index, match] of symbols.entries()) {
+    const [, attributes, artwork] = match;
+    assert.match(attributes, /data-character="(alien|forest-animal)"/, 'icon ' + (index + 1) + ' must identify a recognizable character');
+    assert.match(artwork, /class="body"/, 'icon ' + (index + 1) + ' must have a defined body silhouette');
+    assert.match(artwork, /class="face"/, 'icon ' + (index + 1) + ' must have a defined face');
+    assert.match(artwork, /class="eye"/, 'icon ' + (index + 1) + ' must have visible eyes');
+    assert.ok((artwork.match(/<path\\b/g) || []).length >= 5, 'icon ' + (index + 1) + ' must have enough detail to read as an illustrated mascot');
+  }
+});
