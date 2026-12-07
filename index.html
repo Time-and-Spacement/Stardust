@@ -1503,7 +1503,7 @@ renderThoughts();
   try{
    const metadata={title:displayTitle(track),artist:musicArtist(track)||'Stardust',album:'Stardust'};
    const artwork=typeof track.art==='string'?track.art.trim():'';
-   if(artwork&&/^(https?:|data:image\\/)/i.test(artwork))metadata.artwork=[{src:artwork}];
+   if(artwork&&(/^(https?:)/i.test(artwork)||artwork.startsWith('data:image/')))metadata.artwork=[{src:artwork}];
    mediaSession.metadata=new MediaMetadata(metadata);
   }catch(error){console.warn('Stardust: media metadata unavailable',error)}
  }
