@@ -275,6 +275,7 @@ test('opens the Stardust onboarding in the browser top layer when replay is clic
   assert.ok(scriptStart > dialogEnd && scriptEnd > scriptStart, 'onboarding controller must follow its dialog markup');
   assert.match(html, /#stardustOnboarding:not\(\[open\]\)\s*\{\s*display:\s*none/);
   assert.match(html, /#stardustOnboarding::backdrop/);
+  assert.match(html, /#stardustOnboarding \.onboarding-dialog\{width:100%;height:100%;min-height:0/);
 
   const script = html.slice(scriptStart + '<script>'.length, scriptEnd);
   const { document, elements, bodyClasses } = makeOnboardingDom();
