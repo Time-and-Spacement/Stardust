@@ -271,6 +271,7 @@ export function initMusicTab(api) {
       }
       updateMediaMetadata(item);
       syncRows();
+      syncMediaPlaybackState();
       if (autoplay) {
         await audio.play();
       }
@@ -295,6 +296,12 @@ export function initMusicTab(api) {
         id: item.id, title: item.title || item.name, artist: artistName(item), dismissed: false
       }));
     } catch (error) {}
+  }
+
+  function syncMediaPlaybackState() {
+    const session = navigator.mediaSession;
+    if (!session) return;
+    try { session.playbackState = !activeId ? 'none' : audio.paused ? 'paused' : 'playing'; } catch (error) {}
   }
 
   function updateMediaMetadata(item) {
@@ -335,6 +342,7 @@ export function initMusicTab(api) {
       try { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = 'none'; } catch (error) {}
     }
     syncRows();
+    syncMediaPlaybackState();
   }
 
   if (playerBar) {
@@ -346,8 +354,8 @@ export function initMusicTab(api) {
     });
     $('.shp-close', playerBar).addEventListener('click', closePlayer);
   }
-  audio.addEventListener('play', syncRows);
-  audio.addEventListener('pause', syncRows);
+  audio.addEventListener('play', () => { syncRows(); syncMediaPlaybackState(); });
+  audio.addEventListener('pause', () => { syncRows(); syncMediaPlaybackState(); });
   audio.addEventListener('ended', () => step(1));
   audio.addEventListener('timeupdate', syncLyricsControls);
   audio.addEventListener('durationchange', syncLyricsControls);
