@@ -131,19 +131,40 @@ export function initMusicTab(api) {
     return row;
   }
 
+  function closeOpenMenu() {
+    list.querySelectorAll('.musicMenuBox').forEach(menu => menu.remove());
+  }
+
   function buildMenu(row, id) {
-    row.querySelector('.musicMenuBox')?.remove();
+    const existingMenu = row.querySelector('.musicMenuBox');
+    if (existingMenu) {
+      existingMenu.remove();
+      return;
+    }
+    closeOpenMenu();
     const menu = document.createElement('div');
     menu.className = 'musicMenuBox';
-    const speeds = [
-      ['1×', '1'], ['1,25×', '1.25'], ['1,5×', '1.5'], ['2×', '2']
-    ];
-    for (const [label, value] of speeds) {
-      const button = makeButton('Скорость · ' + label, 'speed');
-      button.dataset.speed = value;
-      button.dataset.trackId = id;
-      menu.appendChild(button);
-    }
+
+    const speedControl = document.createElement('label');
+    speedControl.className = 'musicSpeedControl';
+    const speedHeading = document.createElement('span');
+    speedHeading.textContent = 'Скорость';
+    const speedValue = document.createElement('output');
+    speedValue.className = 'musicSpeedValue';
+    const currentRate = Number(window.__stardustPlaybackRate) || 1;
+    speedValue.textContent = currentRate.toLocaleString('ru-RU') + '×';
+    const slider = document.createElement('input');
+    slider.type = 'range';
+    slider.min = '0.5';
+    slider.max = '2';
+    slider.step = '0.05';
+    slider.value = String(currentRate);
+    slider.dataset.speedSlider = 'true';
+    slider.dataset.trackId = id;
+    slider.setAttribute('aria-label', 'Скорость воспроизведения');
+    speedControl.append(speedHeading, slider, speedValue);
+    menu.appendChild(speedControl);
+
     const lyrics = makeButton('Текст песни', 'lyrics');
     lyrics.dataset.trackId = id;
     const remove = makeButton('Удалить трек', 'delete');
@@ -243,7 +264,7 @@ export function initMusicTab(api) {
   const playerBar = ensureHeaderPlayer();
   if (playerBar) {
     const style = document.createElement('style');
-    style.textContent = '#stardustHeaderPlayer{display:none;align-items:center;gap:4px;margin:5px 8px 8px;padding:6px 8px;border:1px solid #9c9bdf28;border-radius:13px;background:#151a33;min-width:0}#stardustHeaderPlayer.show{display:flex}#stardustHeaderPlayer .shp-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--text)}#stardustHeaderPlayer button{flex:0 0 auto;border:0;background:transparent;color:#b7a4ff;font-size:18px;padding:1px 4px;cursor:pointer}#stardustHeaderPlayer .shp-play{font-size:17px;border-radius:8px;background:#252c4b}.musicTrack{grid-template-columns:42px minmax(0,1fr) auto}.musicInlineControls{display:none;grid-column:1/-1;align-items:center;justify-content:center;gap:12px;padding:5px 0 2px}.musicInlineControls button{border:0;background:transparent;color:#b7a4ff;font-size:20px;padding:3px 8px}';
+    style.textContent = '#stardustHeaderPlayer{display:none;align-items:center;gap:4px;margin:5px 8px 8px;padding:6px 8px;border:1px solid #9c9bdf28;border-radius:13px;background:#151a33;min-width:0}#stardustHeaderPlayer.show{display:flex}#stardustHeaderPlayer .shp-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--text)}#stardustHeaderPlayer button{flex:0 0 auto;border:0;background:transparent;color:#b7a4ff;font-size:18px;padding:1px 4px;cursor:pointer}#stardustHeaderPlayer .shp-play{font-size:17px;border-radius:8px;background:#252c4b}.musicTrack{grid-template-columns:42px minmax(0,1fr) auto}.musicInlineControls{display:none;grid-column:1/-1;align-items:center;justify-content:center;gap:12px;padding:5px 0 2px}.musicInlineControls button{border:0;background:transparent;color:#b7a4ff;font-size:20px;padding:3px 8px}.musicMenuBox{position:absolute;z-index:30;right:8px;top:calc(100% + 5px);min-width:min(230px,82vw);padding:10px;border:1px solid #ffffff24;border-radius:12px;background:var(--panel,#171c32);box-shadow:0 12px 30px #0008;display:grid;gap:7px}.musicTrack{position:relative}.musicSpeedControl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;font-size:13px;color:var(--text)}.musicSpeedControl input{grid-column:1/-1;width:100%;min-width:0;accent-color:#b7a4ff;touch-action:pan-y}.musicSpeedValue{font-variant-numeric:tabular-nums;color:var(--muted)}.musicMenuBox button{width:100%;text-align:left;border:0;border-radius:8px;background:#ffffff0b;color:var(--text);padding:9px 10px}';
     document.head.appendChild(style);
   }
 
@@ -550,11 +571,11 @@ export function initMusicTab(api) {
   function openLyricsModal() {
     if (lyricsModal) return lyricsModal;
     const style = document.createElement('style');
-    style.textContent = '#lyricsModal{position:fixed;inset:0;z-index:9999;background:#080b16dd;display:none;align-items:center;justify-content:center;padding:3vh 3vw}#lyricsModal.open{display:flex}#lyricsPanel{width:min(900px,96vw);height:90vh;max-height:90vh;background:var(--panel,#171c32);border:1px solid #ffffff20;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px #0009}#lyricsControls{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #ffffff18}#lyricsControls button{background:transparent;color:var(--text,#eee);border:0;font-size:20px;padding:4px 8px}#lyricsSeek{flex:1;min-width:40px}#lyricsTimes{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:0 12px 6px}#lyricsBody{flex:1;min-height:0;overflow-y:auto;padding:14px}#lyricsText{width:100%;height:100%;min-height:100%;resize:none;border:0;outline:0;background:transparent;color:var(--text,#eee);font:inherit;font-size:16px;line-height:1.75;padding:5px}#lyricsFooter{padding:8px 12px;border-top:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center;gap:8px}#lyricsFooter button{border:0;border-radius:10px;padding:8px 12px;background:#ffffff12;color:var(--text,#eee)}@media(max-width:600px){#lyricsModal{padding:2vh 2vw}#lyricsPanel{height:92vh;width:96vw}#lyricsControls{gap:4px;padding:6px}#lyricsControls button{padding:4px;font-size:18px}}';
+    style.textContent = '#lyricsModal{position:fixed;inset:0;z-index:9999;background:#080b16dd;display:none;align-items:center;justify-content:center;padding:3vh 3vw}#lyricsModal.open{display:flex}#lyricsPanel{width:min(900px,96vw);height:90vh;max-height:90vh;background:var(--panel,#171c32);border:1px solid #ffffff20;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px #0009}#lyricsControls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px 10px;border-bottom:1px solid #ffffff18}#lyricsControls button{background:transparent;color:var(--text,#eee);border:0;font-size:20px;padding:4px 8px}#lyricsControls .lyricsTransport{display:flex;align-items:center;gap:8px;min-width:0}#lyricsTrackTitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lyricsSeek{grid-column:1/-1;display:block;width:100%;min-width:0;height:30px;margin:0;padding:0;accent-color:#b7a4ff;touch-action:pan-y}#lyricsTimes{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:0 12px 6px}#lyricsBody{flex:1;min-height:0;overflow-y:auto;padding:14px}#lyricsText{width:100%;height:100%;min-height:100%;resize:none;border:0;outline:0;background:transparent;color:var(--text,#eee);font:inherit;font-size:16px;line-height:1.75;padding:5px}#lyricsFooter{padding:8px 12px;border-top:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center;gap:8px}#lyricsFooter button{border:0;border-radius:10px;padding:8px 12px;background:#ffffff12;color:var(--text,#eee)}@media(max-width:600px){#lyricsModal{padding:2vh 2vw}#lyricsPanel{height:92vh;width:96vw}#lyricsControls{gap:6px;padding:8px}#lyricsControls button{padding:4px;font-size:18px}#lyricsSeek{height:34px}}';
     document.head.appendChild(style);
     const modal = document.createElement('div');
     modal.id = 'lyricsModal';
-    modal.innerHTML = '<div id="lyricsPanel"><div id="lyricsControls"><div id="lyricsTrackTitle"></div><button id="lyricsPrev" aria-label="Предыдущий трек">⏮</button><button id="lyricsPlay" aria-label="Пауза или воспроизведение">▶</button><button id="lyricsNext" aria-label="Следующий трек">⏭</button><input id="lyricsSeek" type="range" min="0" max="1000" value="0"><button id="lyricsCloseTop" aria-label="Закрыть">×</button></div><div id="lyricsTimes"><span id="lyricsNow">0:00</span><span id="lyricsTotal">0:00</span></div><div id="lyricsBody"><textarea id="lyricsText" placeholder="Вставь сюда текст песни. Он сохранится для этого трека автоматически…"></textarea></div><div id="lyricsFooter"><button id="lyricsSearch">Найти текст в интернете</button><span style="font-size:12px;color:var(--muted)">Текст сохраняется и синхронизируется</span><button id="lyricsClose">Закрыть</button></div></div>';
+    modal.innerHTML = '<div id="lyricsPanel"><div id="lyricsControls"><div class="lyricsTransport"><div id="lyricsTrackTitle"></div><button id="lyricsPrev" aria-label="Предыдущий трек">⏮</button><button id="lyricsPlay" aria-label="Пауза или воспроизведение">▶</button><button id="lyricsNext" aria-label="Следующий трек">⏭</button><button id="lyricsCloseTop" aria-label="Закрыть">×</button></div><input id="lyricsSeek" type="range" min="0" max="1000" value="0"></div><div id="lyricsTimes"><span id="lyricsNow">0:00</span><span id="lyricsTotal">0:00</span></div><div id="lyricsBody"><textarea id="lyricsText" placeholder="Вставь сюда текст песни. Он сохранится для этого трека автоматически…"></textarea></div><div id="lyricsFooter"><button id="lyricsSearch">Найти текст в интернете</button><span style="font-size:12px;color:var(--muted)">Текст сохраняется и синхронизируется</span><button id="lyricsClose">Закрыть</button></div></div>';
     document.body.appendChild(modal);
     modal.addEventListener('click', event => { if (event.target === modal) closeLyrics(); });
     const $l = id => $('#' + id, modal);
@@ -663,6 +684,21 @@ export function initMusicTab(api) {
     lyricsId = null;
     lyricsTitle = '';
   }
+
+  list.addEventListener('input', event => {
+    const slider = event.target.closest('[data-speed-slider]');
+    if (!slider || !list.contains(slider)) return;
+    const rate = Number(slider.value) || 1;
+    window.__stardustPlaybackRate = rate;
+    audio.playbackRate = rate;
+    const output = slider.parentElement.querySelector('.musicSpeedValue');
+    if (output) output.textContent = rate.toLocaleString('ru-RU') + '×';
+  });
+
+  document.addEventListener('pointerdown', event => {
+    if (event.target.closest('.musicMenuBox, .musicDots')) return;
+    closeOpenMenu();
+  });
 
   list.addEventListener('click', async event => {
     const target = event.target.closest('[data-music-action]');
