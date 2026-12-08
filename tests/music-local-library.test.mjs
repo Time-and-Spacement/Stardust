@@ -33,7 +33,7 @@ test('keeps legacy handle playback but strips device-local fields from cloud met
   assert.ok(html.includes("indexedDB.open('StardustMusic',3)"));
   assert.ok(html.includes('async function musicHandleGet(id)'));
   assert.ok(html.includes('async function musicGet(id)'));
-  assert.match(html, /function cleanMusic\(item\).*delete out\.localHandle;delete out\.relativePath/);
+  assert.match(html, /function cleanMusic\(item\).*delete out\.blob;delete out\.localHandle;delete out\.relativePath/);
 });
 
 test('uses one browser folder picker without FileSystemHandle enumeration', () => {
