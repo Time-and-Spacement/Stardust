@@ -314,7 +314,7 @@ test('closes the task modal before the onboarding dialog so the dialog is not tr
 
 
 test('shows the disabled Back button on the first onboarding slide without allowing activation', () => {
-  assert.match(html, /<button class="onboarding-back" id="onboardingBack" type="button" disabled>Назад<\\/button>/);
-  assert.match(html, /#stardustOnboarding \.onboarding-back:disabled\\{visibility:visible;opacity:\.38;cursor:not-allowed\\}/);
-  assert.match(html, /back\.disabled=current===0/);
+  assert.ok(html.includes('<button class="onboarding-back" id="onboardingBack" type="button" disabled>Назад</button>'));
+  assert.ok(html.includes('#stardustOnboarding .onboarding-back:disabled{visibility:visible;opacity:.38;cursor:not-allowed}'));
+  assert.ok(html.includes('back.disabled=current===0'));
 });
