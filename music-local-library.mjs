@@ -41,7 +41,11 @@ export function prepareLocalMusicItems(files = [], existingItems = []) {
   for (const file of Array.from(files || [])) {
     if (!isAudioFile(file)) continue;
 
-    const relativePath = String(file.webkitRelativePath || file.name || '').replace(/\\/g, '/');
+    const selectedPath = String(file.webkitRelativePath || file.name || '').replace(/\\/g, '/');
+    // webkitRelativePath includes the selected root folder; the old scanner stored
+    // paths relative to that root, so remove its first segment to preserve track IDs.
+    const pathParts = selectedPath.split('/').filter(Boolean);
+    const relativePath = pathParts.length > 1 ? pathParts.slice(1).join('/') : selectedPath;
     if (!relativePath) continue;
     const id = makeLocalTrackId(relativePath, file);
     if (prepared.has(id)) continue;
