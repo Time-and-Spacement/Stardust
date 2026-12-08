@@ -7,7 +7,7 @@ import {
   isPlayableMusicItem,
   prepareLocalMusicItems
 } from '../music-local-library.mjs';
-import { getMusicPlaylistClearIds } from '../music-sync-policy.mjs';
+import { getMusicPlaylistClearIds, mergeMusicDeletionStates, effectiveDeletedMusicIds } from '../music-sync-policy.mjs';
 import { initMusicTab } from '../music-tab.mjs';
 import { readFile } from 'node:fs/promises';
 
@@ -102,7 +102,7 @@ test('music list has one delegated click handler and one renderer', () => {
   assert.match(moduleSource, /list\.addEventListener\('click'/);
   assert.match(moduleSource, /async function renderMusic\(\)/);
   assert.match(moduleSource, /window\.renderMusic = renderMusic/);
-  assert.equal((html.match(/import \{ initMusicTab \} from '\.\/music-tab\.mjs\?v=111'/g) || []).length, 1);
+  assert.equal((html.match(/import \{ initMusicTab \} from '\.\/music-tab\.mjs\?v=112'/g) || []).length, 1);
   assert.ok(!html.includes('// Unified music playback: one persistent audio instance'));
   assert.ok(!html.includes('// Stardust v21: lyric workspace'));
 });
@@ -165,7 +165,7 @@ test('ordinary song audio stays local while Focus-loop audio keeps its existing 
 });
 
 test('PWA caches the new music tab module and refreshes installed copies', () => {
-  assert.match(sw, /stardust-pwa-v111/);
+  assert.match(sw, /stardust-pwa-v112/);
   assert.match(sw, /\.\/music-local-library\.mjs/);
   assert.match(sw, /\.\/music-tab\.mjs/);
 });
@@ -211,4 +211,33 @@ test('track playback falls back to string-matched IndexedDB records and requests
 test('lyrics workspace uses almost the full mobile viewport and a larger full-width seek control', () => {
   assert.match(moduleSource, /height:96dvh/);
   assert.match(moduleSource, /#lyricsSeek\{[^}]*width:100%[^}]*height:42px/);
+});
+
+
+test('explicit re-import overrides legacy cloud deletion tombstones across later merges', () => {
+  const legacy = ['song-a', 'song-b'];
+  const restored = { 'song-a': { deleted: false, updatedAt: 200 } };
+  const effective = effectiveDeletedMusicIds(legacy, restored);
+  assert.deepEqual(effective, ['song-b']);
+  const mergedState = mergeMusicDeletionStates(restored, { 'song-a': { deleted: true, updatedAt: 100 } });
+  assert.equal(mergedState['song-a'].deleted, false);
+  assert.deepEqual(effectiveDeletedMusicIds(legacy, mergedState), ['song-b']);
+});
+
+test('a later explicit deletion wins over an earlier re-import state on every device', () => {
+  const restored = { 'song-a': { deleted: false, updatedAt: 200 } };
+  const deleted = { 'song-a': { deleted: true, updatedAt: 300 } };
+  const mergedState = mergeMusicDeletionStates(restored, deleted);
+  assert.equal(mergedState['song-a'].deleted, true);
+  assert.deepEqual(effectiveDeletedMusicIds([], mergedState), ['song-a']);
+});
+
+test('legacy deletion tombstones still apply when no explicit restore state exists', () => {
+  assert.deepEqual(effectiveDeletedMusicIds(['song-a', 'song-b'], {}), ['song-a', 'song-b']);
+});
+
+test('music deletion state merges by newest timestamp independent of device order', () => {
+  const older = { 'song-a': { deleted: true, updatedAt: 10 } };
+  const newer = { 'song-a': { deleted: false, updatedAt: 20 } };
+  assert.deepEqual(mergeMusicDeletionStates(older, newer), mergeMusicDeletionStates(newer, older));
 });

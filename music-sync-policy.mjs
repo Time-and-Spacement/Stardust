@@ -30,3 +30,31 @@ export function filterDeletedMusicEntries(items = [], deletedIds = []) {
   const deleted = new Set(mergeDeletedMusicIds(deletedIds));
   return items.filter(item => item && (item.kind !== 'music' || !deleted.has(String(item.id))));
 }
+
+
+// Per-track deletion state lets an explicit re-import override legacy cloud tombstones.
+// The newest state wins across devices; ties prefer deletion to avoid accidental resurrection.
+export function mergeMusicDeletionStates(...groups) {
+  const out = {};
+  for (const group of groups) {
+    if (!group || typeof group !== 'object' || Array.isArray(group)) continue;
+    for (const [id, value] of Object.entries(group)) {
+      if (!value || typeof value !== 'object') continue;
+      const next = { deleted: Boolean(value.deleted), updatedAt: Number(value.updatedAt) || 0 };
+      const previous = out[id];
+      if (!previous || next.updatedAt > previous.updatedAt ||
+          (next.updatedAt === previous.updatedAt && next.deleted && !previous.deleted)) out[id] = next;
+    }
+  }
+  return out;
+}
+
+export function effectiveDeletedMusicIds(legacyIds = [], state = {}) {
+  const deleted = new Set((legacyIds || []).filter(id => id != null && String(id) !== '').map(String));
+  for (const [id, value] of Object.entries(state || {})) {
+    if (!value || typeof value !== 'object' || !(Number(value.updatedAt) > 0)) continue;
+    if (value.deleted) deleted.add(String(id));
+    else deleted.delete(String(id));
+  }
+  return [...deleted];
+}

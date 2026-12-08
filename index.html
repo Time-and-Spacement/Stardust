@@ -17,7 +17,7 @@ try{
  const raw=localStorage.getItem('stardust_data_v1');
  if(raw){
   const local=JSON.parse(raw);
-  const keys=['tasks','untimedTasks','words','focus','thoughts','ideas','habits','wishes','projects','moodEntries','health','diary','recentActivities','recurringTemplates','bonusDays','bonusDayState','habitRewards','focusCategories','thoughtTypes','thoughtTypeOrder','deletedMusicIds','deletedTaskIds','deletedTaskRefs','deletedTaskKeys','deletedUntimedTaskIds','deletedIdeaIds','deletedThoughtIds','deletedProjectIds','deletedRecurringTemplateIds','deletedWishIds','deletedHabitIds','deletedHabitRecords','futureLists','deletedFutureListIds','pointEvents','readerDocument'];
+  const keys=['tasks','untimedTasks','words','focus','thoughts','ideas','habits','wishes','projects','moodEntries','health','diary','recentActivities','recurringTemplates','bonusDays','bonusDayState','habitRewards','focusCategories','thoughtTypes','thoughtTypeOrder','deletedMusicIds','musicDeletionState','deletedTaskIds','deletedTaskRefs','deletedTaskKeys','deletedUntimedTaskIds','deletedIdeaIds','deletedThoughtIds','deletedProjectIds','deletedRecurringTemplateIds','deletedWishIds','deletedHabitIds','deletedHabitRecords','futureLists','deletedFutureListIds','pointEvents','readerDocument'];
   window.__stardustBootState.cloud=keys.some(k=>{const v=local?.[k];return Array.isArray(v)?v.length>0:v&&typeof v==='object'?Object.keys(v).length>0:typeof v==='number'?v!==0:typeof v==='string'?v.length>0:false})||Number(local?.points)!==0;
  }
 }catch{}
@@ -2582,7 +2582,7 @@ renderThoughts();
 
 
 <script type="module">
-import { initMusicTab } from './music-tab.mjs?v=111';
+import { initMusicTab } from './music-tab.mjs?v=112';
 initMusicTab(window.__stardustMusicApi);
 </script>
 <script>
@@ -2933,7 +2933,7 @@ initMusicTab(window.__stardustMusicApi);
  let session=null, syncing=false, suppress=false, timer=null, pending=false, localRevision=0, initialSyncPromise=null, lastRemoteAt=0, lastPayloadSignature='', authReady=false, realtimeChannel=null;
  const say=(message,error=false)=>{const target=ensureStatus();if(!target){console.warn('Stardust cloud status element is unavailable:',message);return;}target.textContent=String(message??'');target.style.color=error?'#ff9eae':'var(--muted)'}
  const clone=value=>JSON.parse(JSON.stringify(value??{}));
- const hasContent=d=>!!(d&&['tasks','untimedTasks','words','focus','thoughts','ideas','habits','wishes','projects','moodEntries','health','diary','recentActivities','recurringTemplates','bonusDays','bonusDayState','habitRewards','focusCategories','thoughtTypes','thoughtTypeOrder','deletedTaskIds','deletedTaskRefs','deletedTaskKeys','deletedUntimedTaskIds','deletedIdeaIds','deletedThoughtIds','deletedProjectIds','deletedRecurringTemplateIds','deletedWishIds','deletedHabitIds','deletedHabitRecords','futureLists','deletedFutureListIds','pointEvents','readerDocument','languageWords'].some(k=>{const v=d[k];return Array.isArray(v)?v.length>0:!!(v&&typeof v==='object')?Object.keys(v).length>0:typeof v==='number'?v!==0:typeof v==='string'?v.length>0:false;} )||Number(d.points)!==0);
+ const hasContent=d=>!!(d&&['tasks','untimedTasks','words','focus','thoughts','ideas','habits','wishes','projects','moodEntries','health','diary','recentActivities','recurringTemplates','bonusDays','bonusDayState','habitRewards','focusCategories','thoughtTypes','thoughtTypeOrder','deletedTaskIds','deletedTaskRefs','deletedTaskKeys','deletedUntimedTaskIds','deletedIdeaIds','deletedThoughtIds','deletedProjectIds','deletedRecurringTemplateIds','deletedWishIds','deletedHabitIds','deletedHabitRecords','futureLists','deletedFutureListIds','musicDeletionState','pointEvents','readerDocument','languageWords'].some(k=>{const v=d[k];return Array.isArray(v)?v.length>0:!!(v&&typeof v==='object')?Object.keys(v).length>0:typeof v==='number'?v!==0:typeof v==='string'?v.length>0:false;} )||Number(d.points)!==0);
  const stable=x=>{if(x&&typeof x==='object'){if(Array.isArray(x))return '['+x.map(stable).join(',')+']';return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}';}return JSON.stringify(x)};
  function itemKey(x,kind){if(x&&x.id!=null)return 'id:'+x.id;if(kind==='words')return 'word:'+String(x.en||'').trim().toLowerCase()+'|'+String(x.ru||'').trim().toLowerCase();if(kind==='focus')return 'focus:'+String(x.date)+'|'+String(x.activity)+'|'+String(x.seconds)+'|'+String(x.started||'');return 'v:'+stable(x)}
  function mergeArrays(a,b,kind){const map=new Map();for(const x of [...(Array.isArray(a)?a:[]),...(Array.isArray(b)?b:[])]){if(!x)continue;const k=itemKey(x,kind),old=map.get(k),xt=Number(x.updatedAt)||Number(x.modifiedAt)||0,ot=Number(old?.updatedAt)||Number(old?.modifiedAt)||0;if(!old||xt>ot||(xt===ot&&stable(x)>stable(old)))map.set(k,x)}return [...map.values()]}
@@ -2942,7 +2942,44 @@ initMusicTab(window.__stardustMusicApi);
  function mergeHabits(local,remote){const map=new Map();for(const h of [...(Array.isArray(local)?local:[]),...(Array.isArray(remote)?remote:[])]){if(!h)continue;const id=String(h.id||('habit_'+encodeURIComponent(String(h.name||'').trim().toLocaleLowerCase()))),old=map.get(id);if(!old){map.set(id,{...h,id});continue;}const ht=Number(h.updatedAt)||0,ot=Number(old.updatedAt)||0,winner=ht>ot?h:ot>ht?old:stable(h)>stable(old)?h:old,other=winner===h?old:h;map.set(id,{...other,...winner,id,dates:[...new Set([...(old.dates||[]),...(h.dates||[])])].sort(),rewarded:[...new Set([...(old.rewarded||[]),...(h.rewarded||[])])],rewardedWeeks:[...new Set([...(old.rewardedWeeks||[]),...(h.rewardedWeeks||[])])],earned:Math.max(Number(old.earned)||0,Number(h.earned)||0)});}return [...map.values()]}
  function normalizeProjects(list){return (Array.isArray(list)?list:[]).filter(Boolean).map(p=>{const project={...p,id:String(p.id??('project_'+Date.now()))};const deleted=new Set((project.deletedStageIds||[]).map(String));project.stages=(Array.isArray(project.stages)?project.stages:[]).map((stage,i)=>({...stage,id:String(stage.id??('stage_'+project.id+'_'+i+'_'+encodeURIComponent(String(stage.text||''))))})).filter(stage=>!deleted.has(String(stage.id)));return project;});}
  function mergeProjects(local,remote,deletedIds=[]){const removed=new Set((deletedIds||[]).map(String)),map=new Map();for(const p of [...normalizeProjects(local),...normalizeProjects(remote)]){if(removed.has(String(p.id)))continue;const old=map.get(String(p.id));if(!old){map.set(String(p.id),p);continue;}const pt=Number(p.updatedAt)||0,ot=Number(old.updatedAt)||0;const winner=pt>ot?p:ot>pt?old:stable(p)>stable(old)?p:old;const stageMap=new Map();for(const stage of [...old.stages,...p.stages]){const id=String(stage.id),prev=stageMap.get(id),st=Number(stage.updatedAt)||0,prevAt=Number(prev?.updatedAt)||0;if(!prev||st>prevAt||(st===prevAt&&stable(stage)>stable(prev)))stageMap.set(id,stage);}const deletedStages=new Set([...(old.deletedStageIds||[]),...(p.deletedStageIds||[])].map(String));map.set(String(p.id),{...old,...winner,stages:[...stageMap.values()].filter(stage=>!deletedStages.has(String(stage.id))),deletedStageIds:[...deletedStages]});}return [...map.values()]}
- function mergeData(local,remote){
+ 
+// Per-track deletion state lets an explicit re-import override legacy cloud tombstones.
+// The newest state wins across devices; ties prefer deletion to avoid accidental resurrection.
+function mergeMusicDeletionStates(...groups){
+ const out={};
+ for(const group of groups){
+  if(!group||typeof group!=='object'||Array.isArray(group))continue;
+  for(const [id,value] of Object.entries(group)){
+   if(!value||typeof value!=='object')continue;
+   const next={deleted:Boolean(value.deleted),updatedAt:Number(value.updatedAt)||0};
+   const previous=out[id];
+   if(!previous||next.updatedAt>previous.updatedAt||(next.updatedAt===previous.updatedAt&&next.deleted&&!previous.deleted))out[id]=next;
+  }
+ }
+ return out;
+}
+function effectiveDeletedMusicIds(legacyIds=[],state={}){
+ const deleted=new Set((legacyIds||[]).filter(id=>id!=null&&String(id)!=='').map(String));
+ for(const [id,value] of Object.entries(state||{})){
+  if(!value||typeof value!=='object'||!(Number(value.updatedAt)>0))continue;
+  if(value.deleted)deleted.add(String(id));else deleted.delete(String(id));
+ }
+ return [...deleted];
+}
+function setMusicDeletionState(ids,deleted){
+ const state={...(data.musicDeletionState||{})};
+ for(const rawId of ids||[]){
+  if(rawId==null||String(rawId)==='')continue;
+  const id=String(rawId),previous=state[id];
+  state[id]={deleted:Boolean(deleted),updatedAt:Math.max(Date.now(),(Number(previous?.updatedAt)||0)+1)};
+ }
+ data.musicDeletionState=state;
+ const selected=new Set((ids||[]).filter(id=>id!=null).map(String));
+ const legacy=(data.deletedMusicIds||[]).filter(id=>!selected.has(String(id)));
+ data.deletedMusicIds=deleted?[...new Set([...legacy,...selected])]:legacy;
+}
+
+function mergeData(local,remote){
  const ledgerReady=d=>!!(d&&Object.prototype.hasOwnProperty.call(d,'pointsBase')&&Array.isArray(d.pointEvents));
  const useLedger=ledgerReady(local)&&ledgerReady(remote);
  const legacyPoints=Math.max(Number(local?.points)||0,Number(remote?.points)||0);
@@ -2953,6 +2990,7 @@ initMusicTab(window.__stardustMusicApi);
   else if(k==='thoughtTypeOrderUpdatedAt')out[k]=Math.max(Number(a[k])||0,Number(b[k])||0);
   else if(k==='projects'){out.deletedProjectIds=[...new Set([...(a.deletedProjectIds||[]),...(b.deletedProjectIds||[])].map(String))];out.projects=mergeProjects(a.projects,b.projects,out.deletedProjectIds);}
   else if(k==='deletedMusicIds'){out[k]=[...new Set([...(a[k]||[]),...(b[k]||[])].filter(id=>id!=null&&String(id)!=='').map(String))];}
+  else if(k==='musicDeletionState')out[k]=mergeMusicDeletionStates(a[k],b[k]);
   else if(k==='futureLists'){const deleted=new Set([...(a.deletedFutureListIds||[]),...(b.deletedFutureListIds||[])].map(String));out[k]=mergeArrays(a[k],b[k],'futureLists').filter(x=>!deleted.has(String(x.id)));}
   else if(k==='habits')out[k]=mergeHabits(a[k],b[k]);
   else if(k==='languageWords'){out[k]={};for(const lang of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})]))out[k][lang]=mergeArrays(a[k]?.[lang],b[k]?.[lang],'words');}
@@ -3030,7 +3068,7 @@ initMusicTab(window.__stardustMusicApi);
   const musicRows=await readStore('StardustMusic','audio');
   const jobs=[];
   for(const row of thoughtRows){if(!referenced.has(row.id)||!row.value)continue;jobs.push({kind:'thought',id:row.id,blob:row.value});}
-  const deletedMusicIds=new Set((snapshot.deletedMusicIds||[]).map(String));
+  const deletedMusicIds=new Set(effectiveDeletedMusicIds(snapshot.deletedMusicIds,snapshot.musicDeletionState));
   for(const row of musicRows){if(!row.value||deletedMusicIds.has(String(row.id)))continue;jobs.push({kind:'music',id:row.id,item:row.value,blob:row.value.blob instanceof Blob?row.value.blob:null});}
   say('Подготовка файлов к загрузке: '+jobs.length+' шт.');
   await mapLimit(jobs,4,async job=>{
@@ -3055,7 +3093,7 @@ initMusicTab(window.__stardustMusicApi);
  }
  async function restoreAssets(manifest,uid,reconcile=true){
   const {filterDeletedMusicEntries}=await import('./music-sync-policy.mjs');
-  const deletedMusicIds=[...(data.deletedMusicIds||[])].map(String);
+  const deletedMusicIds=effectiveDeletedMusicIds(data.deletedMusicIds,data.musicDeletionState);
   const list=filterDeletedMusicEntries(manifest||[],deletedMusicIds);
   const thoughtIds=new Set(list.filter(x=>x.kind==='thought').map(x=>x.id));
   const musicIds=new Set(list.filter(x=>x.kind==='music').map(x=>x.id));
@@ -3173,7 +3211,7 @@ initMusicTab(window.__stardustMusicApi);
    if(session){localRevision++;pending=true;clearTimeout(timer);if(!syncing)timer=setTimeout(()=>push(),350);}
   }catch(error){console.warn('Stardust cross-window sync',error);}
  });
- window.__stardustCloudSync={schedule,now:push,markMusicDeleted(ids){const next=[...(data.deletedMusicIds||[]),...(ids||[])].filter(id=>id!=null&&String(id)!=='').map(String);data.deletedMusicIds=[...new Set(next)];suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}finally{suppress=false;}schedule();},allowMusicIds(ids){const allowed=new Set((ids||[]).map(String));data.deletedMusicIds=(data.deletedMusicIds||[]).filter(id=>!allowed.has(String(id)));suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}finally{suppress=false;}}};
+ window.__stardustCloudSync={schedule,now:push,markMusicDeleted(ids){setMusicDeletionState(ids,true);suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}finally{suppress=false;}schedule();},allowMusicIds(ids){setMusicDeletionState(ids,false);suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}finally{suppress=false;}}};
  window.addEventListener('online',schedule);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullIfChanged()});
  setInterval(pullIfChanged,12000);
