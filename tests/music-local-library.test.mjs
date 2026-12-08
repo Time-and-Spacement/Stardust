@@ -29,9 +29,10 @@ test('treats file handles as playable but never treats metadata-only tracks as p
   assert.equal(isPlayableMusicItem({ title: 'Song', lyrics: 'words' }), false);
 });
 
-test('stores browser file handles locally and strips them from cloud metadata', () => {
+test('keeps legacy handle playback but strips device-local fields from cloud metadata', () => {
   assert.ok(html.includes("indexedDB.open('StardustMusic',3)"));
-  assert.ok(html.includes("objectStore('handles').put({id,handle})"));
+  assert.ok(html.includes('async function musicHandleGet(id)'));
+  assert.ok(html.includes('async function musicGet(id)'));
   assert.match(html, /function cleanMusic\(item\).*delete out\.localHandle;delete out\.relativePath/);
 });
 
