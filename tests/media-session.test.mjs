@@ -32,7 +32,7 @@ test('keeps system playback state synchronized and clears it on close', () => {
 });
 
 test('bumps the PWA cache so installed copies refresh the player code', () => {
-  assert.ok(serviceWorker.includes('stardust-pwa-v96'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v97'));
 });
 
 test('keeps one audio element and valid inline JavaScript', () => {
@@ -103,7 +103,7 @@ test('renders mood illustrations instead of emoji in check-in, history and mood 
 
 test('pre-caches the illustration sprite for installed PWA copies', () => {
   assert.ok(serviceWorker.includes('./assets/mood-illustrations.svg'));
-  assert.ok(serviceWorker.includes('stardust-pwa-v96'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v97'));
 });
 
 
@@ -295,4 +295,19 @@ test('opens the Stardust onboarding in the browser top layer when replay is clic
   assert.equal(dialog.closeCalls, 1);
   assert.equal(elements.get('stardustOnboarding').getAttribute('aria-hidden'), 'true');
   assert.ok(!bodyClasses.has('stardust-onboarding-open'));
+});
+
+
+test('closes the task modal before the onboarding dialog so the dialog is not trapped in a hidden ancestor', () => {
+  const taskModalStart = html.indexOf('<div class="modal" id="taskModal">');
+  assert.notEqual(taskModalStart, -1, 'task modal markup exists');
+  const gameScreenStart = html.indexOf('<div class="gameScreen"', taskModalStart);
+  assert.ok(gameScreenStart > taskModalStart, 'game screen follows task modal');
+  const taskModalMarkup = html.slice(taskModalStart, gameScreenStart);
+  const openedDivs = (taskModalMarkup.match(/<div\b/g) || []).length;
+  const closedDivs = (taskModalMarkup.match(/<\/div\s*>/g) || []).length;
+  assert.equal(openedDivs, closedDivs, 'task modal div wrappers must be balanced');
+  const dialogStart = html.indexOf('<dialog id="stardustOnboarding"');
+  assert.ok(dialogStart > gameScreenStart, 'onboarding dialog follows the task modal and app content');
+  assert.match(html.slice(gameScreenStart, dialogStart), /<\/div>\s*<\/div>\s*<\/div>/);
 });
