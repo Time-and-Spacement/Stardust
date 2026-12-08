@@ -322,7 +322,7 @@ test('shows the disabled Back button on the first onboarding slide without allow
 test('shows a clear-all action below the song list and preserves phone files and Focus audio', () => {
   assert.ok(player.includes('data-clear-music'), 'clear-all button must render in the playlist');
   assert.ok(player.includes('getMusicPlaylistClearIds(allItems)'), 'clear-all must use the playlist-specific deletion policy');
-  assert.ok(player.includes("tx.objectStore('audio').delete(id)"), 'playlist metadata must be removed from local storage');
+  assert.ok(player.includes('audioStore.delete(id)'), 'playlist metadata must be removed from local storage');
   assert.ok(player.includes('handlesStore?.delete(id)'), 'per-track folder handles must be removed with playlist entries');
   assert.ok(player.includes('Исходные файлы в папке телефона и записи Focus останутся на месте.'), 'confirmation must explain what is preserved');
   assert.ok(player.includes('window.__stardustCloudSync?.schedule()'), 'playlist removal must sync to the account');
