@@ -31,6 +31,8 @@ window.__stardustBootTimer=setTimeout(()=>{if(document.documentElement.classList
 </script>
 
 <style>
+.file-picker-input{position:fixed!important;left:-10000px!important;top:0!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+
 :root{--bg:#080b18;--panel:rgba(20,26,49,.88);--panel2:rgba(28,35,62,.92);--text:#e9edff;--muted:#a7b1d0;--accent:#b7a4ff;--accent2:#8ad9e8;--line:#64709a}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable="true"],.reader{ -webkit-user-select:text;user-select:text;-webkit-touch-callout:default}body{margin:0;color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);min-height:100vh}
 html.stardust-booting body .app{visibility:hidden!important}
@@ -1512,7 +1514,7 @@ body.stardust-onboarding-open{overflow:hidden!important}#stardustOnboarding .onb
 <button class="btn subtle" id="stardustFriendsToggle" type="button" style="margin-top:12px;width:100%">Прогнать жителей сайта</button>
 <p class="notice theme-footnote">Выбор оформления сохраняется на этом устройстве и не влияет на данные Stardust.</p>
 </div></section>
-<section id="music" class="page"><div class="topline"><h1>♫ Звуки космоса</h1></div><div class="panel"><h2>Перехваченные сигналы</h2><div class="flex" id="musicMainActions"><button class="btn primary fit" id="musicAddOpen">＋ Добавить сигнал</button><button class="btn subtle fit" id="musicConnectFolder" type="button">Импортировать папку</button><button class="btn subtle fit" id="musicShuffle">⤨ Перемешать</button><button class="btn subtle fit" id="musicDeduplicate">Удалить копии</button><select id="musicSort"><option value="asc">Сначала старые</option><option value="desc">Сначала новые</option></select></div><div class="notice">Аудиофайлы копируются в память Stardust на этом устройстве. В облако отправляются только сведения о песнях и тексты.</div><input type="file" id="musicFiles" multiple accept="audio/*" class="hide"><input type="file" id="musicFolder" multiple webkitdirectory directory class="hide"><input id="musicLibrarySearch" class="input" type="search" placeholder="Поиск песни по названию или исполнителю…" autocomplete="off" style="margin-top:14px"><div id="musicList" style="margin-top:12px"></div><div id="musicSearchPane" class="hide"></div><div id="musicSavedPane"></div></div></section>
+<section id="music" class="page"><div class="topline"><h1>♫ Звуки космоса</h1></div><div class="panel"><h2>Перехваченные сигналы</h2><div class="flex" id="musicMainActions"><button class="btn primary fit" id="musicAddOpen">＋ Добавить сигнал</button><button class="btn subtle fit" id="musicConnectFolder" type="button">Импортировать папку</button><button class="btn subtle fit" id="musicShuffle">⤨ Перемешать</button><button class="btn subtle fit" id="musicDeduplicate">Удалить копии</button><select id="musicSort"><option value="asc">Сначала старые</option><option value="desc">Сначала новые</option></select></div><div class="notice">Аудиофайлы копируются в память Stardust на этом устройстве. В облако отправляются только сведения о песнях и тексты.</div><input type="file" id="musicFiles" multiple accept=".mp3,.m4a,audio/*" class="file-picker-input" aria-label="Выбрать аудиофайлы"><input type="file" id="musicFolder" multiple webkitdirectory directory class="file-picker-input" aria-label="Выбрать папку с музыкой"><input id="musicLibrarySearch" class="input" type="search" placeholder="Поиск песни по названию или исполнителю…" autocomplete="off" style="margin-top:14px"><div id="musicList" style="margin-top:12px"></div><div id="musicSearchPane" class="hide"></div><div id="musicSavedPane"></div></div></section>
 </main></div>
 <dialog class="quizScreen" id="quizScreen"><div class="quizCard"><div class="topline"><h2 id="quizTitle">Тест</h2><button class="btn subtle fit" id="closeQuiz" type="button">✕</button></div><div class="muted" id="quizMeta"></div><h2 id="quizQuestion" style="font-size:26px;margin-top:18px"></h2><div id="quizAnswers" class="quizAnswers"></div><div id="quizResult" class="hide"></div></div></dialog>
 <div class="modal" id="taskModal"><div class="panel"><h2>Новая задача</h2><label>Название</label><input class="input" id="taskName" placeholder="Что нужно сделать?"><label style="display:block;margin-top:12px">Категория</label><input class="input" id="taskCategory" placeholder="Учёба, привычки, творчество…"><div id="taskExtraControls"><div style="margin-top:12px"><label>Сложность</label><div id="taskLevel" style="display:flex;flex-direction:column-reverse;gap:6px;margin-top:6px"><button type="button" class="btn primary" data-lvl="1">LV 1 · Лёгкое · 1 балл</button><button type="button" class="btn subtle" data-lvl="2">LV 2 · Среднее · 3 балла</button><button type="button" class="btn subtle" data-lvl="3">LV 3 · Тяжёлое · 5 баллов</button></div><div style="margin-top:12px"><label>Повторение</label><select class="input" id="taskRepeat" style="margin-top:6px"><option value="none">Не повторять</option><option value="daily">Каждый день</option><option value="alternate">Через день</option><option value="weekly">Каждую неделю</option><option value="biweekly">Раз в две недели</option><option value="monthly">Каждый месяц</option><option value="custom">Пользовательское</option></select><div id="repeatCustomWrap" class="hide" style="margin-top:8px"><label for="repeatCustomDays">Повторять через (дней)</label><input class="input" id="repeatCustomDays" type="number" min="1" max="3650" step="1" value="3" inputmode="numeric" style="margin-top:6px"></div></div></div></div><div class="flex" style="margin-top:16px"><button class="btn primary" id="saveTask">Сохранить</button><button class="btn subtle" id="cancelTask">Отмена</button></div></div></div>
@@ -1868,7 +1870,7 @@ function resetMusicLibraryFilters(){
 }
 async function importMusicFileList(fileList){
  const files=Array.from(fileList||[]);
- if(!files.length)return;
+ if(!files.length){toast('Файлов не передано. Возможно, выбор папки не поддерживается этим окном. Попробуй «Добавить сигнал» и выбери несколько аудиофайлов.');return;}
  resetMusicLibraryFilters();
  try{
   const {isAudioFile,prepareLocalMusicItems}=await import('./music-local-library.mjs');
@@ -1906,7 +1908,7 @@ async function importMusicFileList(fileList){
   if(failed)message+=' Не удалось сохранить: '+failed+'. Проверь свободную память телефона.';
   else message+=' Аудиофайлы остаются только на этом устройстве и не загружаются в облако.';
   toast(message);
-  renderMusic();
+  await window.renderMusic?.();
  }catch(error){
   console.error('Ошибка локального импорта музыки:',error);
   toast('Не удалось сохранить песни. Проверь свободную память телефона.');
@@ -1916,9 +1918,13 @@ async function importMusicFileList(fileList){
   if(individual)individual.value='';
  }
 }
-$('#musicFiles').onchange=()=>importMusicFileList($('#musicFiles').files);
-$('#musicFolder').onchange=()=>importMusicFileList($('#musicFolder').files);
-$('#musicConnectFolder').onclick=()=>$('#musicFolder').click();
+$('#musicFiles').addEventListener('change',()=>importMusicFileList($('#musicFiles').files));
+$('#musicFolder').addEventListener('change',()=>importMusicFileList($('#musicFolder').files));
+$('#musicConnectFolder').onclick=()=>{
+ const picker=$('#musicFolder');
+ if(!('webkitdirectory' in picker)){toast('Выбор папки не поддерживается этим браузером. Нажми «Добавить сигнал» и выбери несколько файлов.');return;}
+ picker.click();
+};
 async function renderMusic(){let arr=await musicItems();if(musicShuffleIds){arr=arr.filter(x=>musicShuffleIds.includes(x.id)).sort((a,b)=>musicShuffleIds.indexOf(a.id)-musicShuffleIds.indexOf(b.id));}else arr.sort((a,b)=>$('#musicSort').value==='asc'?a.added-b.added:b.added-a.added);$('#musicList').innerHTML=arr.map(x=>x.source==='youtube-link'?`<div class="thoughtEntry"><strong>${esc(x.title)}</strong><a target="_blank" rel="noopener" href="${esc(x.url)}">Открыть песню</a><button class="btn danger fit" data-mdel="${esc(x.id)}">Удалить</button></div>`:musicCard(x)+`<details class="musicMenu"><summary>⋯</summary><button data-mdel="${esc(x.id)}">Удалить</button></details>`).join('')||'<p class="muted">Песен пока нет.</p>';$$('[data-mdel]').forEach(b=>b.onclick=async()=>{let db=await musicDbOpen;await new Promise(res=>{let tx=db.transaction('audio','readwrite');tx.objectStore('audio').delete(b.dataset.mdel);tx.oncomplete=res});renderMusic()});$('#musicList').querySelectorAll('audio').forEach(a=>a.addEventListener('play',()=>{let entry=a.closest('.thoughtEntry'),title=entry?.querySelector('strong')?.textContent,x=arr.find(y=>(y.title||y.name)===title);if(x)musicRemember(x)}));$('#musicList').querySelectorAll('[data-speed]').forEach(sel=>sel.onchange=()=>{let a=sel.closest('.thoughtEntry').querySelector('audio');a.playbackRate=Number(sel.value)})}
 $('#musicShuffle').onclick=async()=>{let arr=(await musicItems()).filter(x=>x.blob);musicShuffleIds=shuffleArray(arr).map(x=>x.id);renderMusic()};$('#musicSort').onchange=()=>{musicShuffleIds=null;renderMusic()};$('#musicDeduplicate').onclick=async()=>{let arr=await musicItems(),seen=new Set(),dupes=[];for(const x of arr){let key=x.relativePath?String(x.relativePath):(String(x.title||x.name||'').trim().toLowerCase()+'|'+String(x.artist||'').trim().toLowerCase()+'|'+(x.blob?.size||x.fileSize||0));if(seen.has(key))dupes.push(x.id);else seen.add(key)}if(!dupes.length){toast('Одинаковых файлов не найдено.');return}if(!confirm(`Удалить ${dupes.length} копий? По одному экземпляру каждой песни останется.`))return;let db=await musicDbOpen;await new Promise(res=>{let tx=db.transaction('audio','readwrite');dupes.forEach(id=>tx.objectStore('audio').delete(id));tx.oncomplete=res});await Promise.all(dupes.map(musicHandleDelete));dupes.forEach(musicRevokeUrl);window.__stardustCloudSync?.schedule();musicShuffleIds=null;renderMusic();toast('Копии удалены.')};renderLastMusic();
 
@@ -2700,37 +2706,55 @@ renderThoughts();
     renderMusic();
    };
   });
-  const clearButton=host.querySelector('[data-clear-music]');
-  if(clearButton)clearButton.onclick=async()=>{
-   const allItems=await musicItems();
-   const {getMusicPlaylistClearIds}=await import('./music-sync-policy.mjs');
-   const ids=getMusicPlaylistClearIds(allItems);
-   if(!ids.length)return;
-   if(!confirm(`Удалить весь список песен (${ids.length}) из Stardust? Исходные файлы в папке телефона и записи Focus останутся на месте.`))return;
-   try{
-    if(window.__stardustCloudSync?.markMusicDeleted)window.__stardustCloudSync.markMusicDeleted(ids);
-    else{const state=JSON.parse(localStorage.getItem('stardust_data_v1')||'{}');state.deletedMusicIds=[...new Set([...(state.deletedMusicIds||[]),...ids].map(String))];localStorage.setItem('stardust_data_v1',JSON.stringify(state));}
-    const db=await musicDbOpen;
-    await new Promise((resolve,reject)=>{
-     const stores=db.objectStoreNames.contains('handles')?['audio','handles']:['audio'];
-     const tx=db.transaction(stores,'readwrite');
-     const audioStore=tx.objectStore('audio');
-     const handlesStore=stores.includes('handles')?tx.objectStore('handles'):null;
-     ids.forEach(id=>{audioStore.delete(id);handlesStore?.delete(id)});
-     tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Playlist clear was aborted'));
-    });
-    ids.forEach(musicRevokeUrl);
-    try{const last=JSON.parse(localStorage.getItem('stardust_last_music')||'null');if(last&&ids.includes(last.id))localStorage.removeItem('stardust_last_music')}catch{}
-    musicShuffleIds=null;playlistIds=[];
-    if(activeId&&ids.includes(activeId))bar.querySelector('.shp-close').click();
-    window.__stardustCloudSync?.schedule();
-    await window.renderMusic();
-    toast('Список песен очищен. Файлы в папке телефона не удалены.');
-   }catch(error){console.error('Не удалось очистить список песен:',error);toast('Не удалось удалить список песен. Попробуй ещё раз.')}
-  };
   syncRows();
  };
 
+ let clearingMusic=false;
+ async function clearMusicPlaylist(){
+  if(clearingMusic)return;
+  clearingMusic=true;
+  const button=document.querySelector('#musicList [data-clear-music]');
+  if(button)button.disabled=true;
+  try{
+   const allItems=await musicItems();
+   const {getMusicPlaylistClearIds}=await import('./music-sync-policy.mjs');
+   const ids=getMusicPlaylistClearIds(allItems);
+   if(!ids.length){toast('Список песен уже пуст.');return;}
+   if(!confirm(`Удалить весь список песен (${ids.length}) из Stardust? Исходные файлы в папке телефона и записи Focus останутся на месте.`))return;
+   window.__stardustCloudSync?.markMusicDeleted?.(ids);
+   const db=await musicDbOpen;
+   await new Promise((resolve,reject)=>{
+    const stores=db.objectStoreNames.contains('handles')?['audio','handles']:['audio'];
+    const tx=db.transaction(stores,'readwrite');
+    const audioStore=tx.objectStore('audio');
+    const handlesStore=stores.includes('handles')?tx.objectStore('handles'):null;
+    ids.forEach(id=>{audioStore.delete(id);handlesStore?.delete(id)});
+    tx.oncomplete=resolve;
+    tx.onerror=()=>reject(tx.error||new Error('Не удалось удалить список песен.'));
+    tx.onabort=()=>reject(tx.error||new Error('Удаление списка песен прервано.'));
+   });
+   ids.forEach(musicRevokeUrl);
+   try{const last=JSON.parse(localStorage.getItem('stardust_last_music')||'null');if(last&&ids.includes(last.id))localStorage.removeItem('stardust_last_music')}catch{}
+   musicShuffleIds=null;playlistIds=[];
+   if(activeId&&ids.includes(activeId))bar.querySelector('.shp-close')?.click();
+   window.__stardustCloudSync?.schedule();
+   await window.renderMusic?.();
+   toast('Список песен очищен. Файлы в папке телефона не удалены.');
+  }catch(error){
+   console.error('Не удалось очистить список песен:',error);
+   toast('Не удалось удалить список песен. Ошибка: '+(error?.name||'неизвестная'));
+  }finally{
+   clearingMusic=false;
+   const current=document.querySelector('#musicList [data-clear-music]');
+   if(current)current.disabled=false;
+  }
+ }
+ document.querySelector('#musicList').addEventListener('click',event=>{
+  const button=event.target.closest('[data-clear-music]');
+  if(!button)return;
+  event.preventDefault();
+  clearMusicPlaylist();
+ });
  $('#musicLibrarySearch').oninput=()=>renderMusic();
  const oldShuffle=$('#musicShuffle')?.onclick;$('#musicShuffle').onclick=async()=>{let arr=(await musicItems()).filter(x=>x.blob||x.previewUrl||x.localHandle);musicShuffleIds=shuffleArray(arr).map(x=>x.id);await renderMusic()};
  const oldSort=$('#musicSort')?.onchange;$('#musicSort').onchange=()=>{musicShuffleIds=null;renderMusic()};
