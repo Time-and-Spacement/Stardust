@@ -4,6 +4,7 @@ import { isAudioFileName, isAudioFile, makeLocalTrackId, isPlayableMusicItem, pr
 import { readFile } from 'node:fs/promises';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const moduleSource = await readFile(new URL('../music-tab.mjs', import.meta.url), 'utf8');
+const librarySource = await readFile(new URL('../music-local-library.mjs', import.meta.url), 'utf8');
 
 test('recognises common audio extensions regardless of case', () => {
   for (const name of ['song.mp3', 'SONG.M4A', 'voice.ogg', 'track.flac', 'sound.wav', 'audio.aac', 'clip.opus']) {
@@ -55,11 +56,11 @@ test('syncs song lyrics with portable metadata and restores them on another devi
   assert.match(html, /localStorage\.setItem\('stardustLyrics_'/);
   assert.match(html, /item\.lyrics=lyrics/);
   assert.match(moduleSource, /addEventListener\('input', \(\) => \{[\s\S]*saveLyrics/);
-  assert.match(html, /lyricsText'\)\.value=\(x\.lyrics\?\?localStorage\.getItem/);
+  assert.match(moduleSource, /item\.lyrics \?\? localStorage\.getItem\('stardustLyrics_'/);
 });
 
 test('reconnecting the same folder preserves previously saved song lyrics and metadata', () => {
-  assert.match(html, /const saved=\{\.\.\.previous,\.\.\.item,id,added:previous\?\.added\|\|item\.added\|\|Date\.now\(\),lyrics:item\.lyrics\?\?previous\?\.lyrics\}/);
+  assert.match(librarySource, /\.\.\.previous[\s\S]*lyrics: previous\.lyrics/);
 });
 
 test('cloud lyrics win over stale local metadata while device-local handles are preserved', () => {
@@ -74,7 +75,7 @@ test('preserves a newer local lyrics edit when cloud metadata is restored', () =
 
 test('includes folder-backed tracks in shuffle and avoids false duplicate matches by filename', () => {
   assert.match(moduleSource, /items\.filter\(playable\)/);
-  assert.match(html, /x\.relativePath\?String\(x\.relativePath\)/);
+  assert.match(moduleSource, /item\.relativePath[\s\S]*path:/);
   assert.match(html, /delete out\.relativePath/);
 });
 
@@ -82,11 +83,12 @@ test('pre-caches the local music helper for offline PWA use', async () => {
   const sw = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
   assert.match(sw, /stardust-pwa-v109/);
   assert.match(sw, /\.\/music-local-library\.mjs/);
+  assert.match(sw, /\.\/music-tab\.mjs/);
 });
 
 test('deleting a folder-backed track removes only its stored handle, not the original file', () => {
   assert.match(html, /musicHandleDelete\(id\)/);
-  assert.match(html, /await Promise\.all\(dupes\.map\(musicHandleDelete\)\)/);
+  assert.match(moduleSource, /tx\.objectStore\('handles'\)\.delete\(id\)/);
 });
 
 test('bulk music deletion is recorded before cloud restore and filters stale cloud entries', () => {
@@ -126,7 +128,7 @@ test('folder and individual-file imports share one local importer', () => {
   assert.ok(html.includes("$('#musicFolder').addEventListener('change',()=>importMusicFileList($('#musicFolder').files))"));
   assert.match(moduleSource, /prepareLocalMusicItems\(audioFiles, existing\)/);
   assert.match(moduleSource, /const batchSize = 10/);
-  assert.ok(html.includes('window.__stardustCloudSync?.schedule()'));
+  assert.match(moduleSource, /window\.__stardustCloudSync\?\.schedule\?\.\(\)/);
 });
 
 test('folder imports do not create or persist new file-system handles', () => {
@@ -140,7 +142,7 @@ test('folder imports do not create or persist new file-system handles', () => {
 test('playlist clear is delegated from the stable music list container', () => {
   assert.match(moduleSource, /list\.addEventListener\('click'/);
   assert.match(moduleSource, /async function clearPlaylist\(\)/);
-  assert.match(moduleSource, /data-music-action.*clear/);
+  assert.match(moduleSource, /makeButton\('Удалить весь список песен', 'clear'/);
 });
 
 test('mobile file selection stays actionable and reports an empty picker result', () => {
