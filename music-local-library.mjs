@@ -67,7 +67,7 @@ export async function scanAudioDirectory(root, { maxRetries = 2, onError } = {})
             await walk(entry, relativePath + '/');
             continue;
           }
-          if (entry.kind !== 'file' || !isAudioFileName(name)) continue;
+          if (entry.kind !== 'file') continue;
 
           let file = null;
           let lastError = null;
@@ -82,8 +82,12 @@ export async function scanAudioDirectory(root, { maxRetries = 2, onError } = {})
               report('file', relativePath, error, fileAttempt, recovered);
             }
           }
-          if (file) files.push({ name, relativePath, file, handle: entry });
-          else if (!lastError) report('file', relativePath, new Error('Unable to read file'), 1, false);
+          if (file && (isAudioFile(file) || isAudioFileName(name))) {
+            const fileName = file.name || name;
+            files.push({ name: fileName, relativePath: prefix + fileName, file, handle: entry });
+          } else if (!file && !lastError) {
+            report('file', relativePath, new Error('Unable to read file'), 1, false);
+          }
         }
         complete = true;
       } catch (error) {
