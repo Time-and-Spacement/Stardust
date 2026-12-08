@@ -210,3 +210,88 @@ test('lets users hide optional navigation tabs without touching their stored dat
   assert.ok(html.includes('Скрытие вкладки не удаляет её записи и настройки'), 'the UI must explain that hiding a tab does not delete its data');
   assert.ok(html.includes("if(!target||!pageOrder.includes(id))return;"), 'hidden tabs must not open through navigation or swipes');
 });
+
+
+import { runInNewContext } from 'node:vm';
+
+function makeOnboardingDom() {
+  const elements = new Map();
+  let document;
+  class FakeElement {
+    constructor(id='') {
+      this.id = id;
+      this.listeners = new Map();
+      this.attributes = new Map();
+      this.children = [];
+      this.classList = { values: new Set(), add: value => this.classList.values.add(value), remove: value => this.classList.values.delete(value) };
+      this.textContent = '';
+      this.hidden = false;
+      this.disabled = false;
+    }
+    addEventListener(type, listener) {
+      if (!this.listeners.has(type)) this.listeners.set(type, []);
+      this.listeners.get(type).push(listener);
+    }
+    dispatch(type, event = {}) {
+      for (const listener of this.listeners.get(type) || []) {
+        listener({ target: this, key: event.key, preventDefault() { this.defaultPrevented = true; } });
+      }
+    }
+    setAttribute(name, value) { this.attributes.set(name, String(value)); }
+    getAttribute(name) { return this.attributes.get(name) ?? null; }
+    replaceChildren() { this.children = []; }
+    appendChild(child) { this.children.push(child); return child; }
+    focus() { document.activeElement = this; }
+  }
+  class FakeDialog extends FakeElement {
+    constructor(id) { super(id); this.open = false; this.showModalCalls = 0; this.closeCalls = 0; }
+    showModal() { this.open = true; this.showModalCalls++; }
+    close() { this.open = false; this.closeCalls++; }
+  }
+  const ids = ['stardustOnboarding','onboardingTitle','onboardingCopy','onboardingSymbol','onboardingDots','onboardingBack','onboardingNext','onboardingSkip','onboardingClose','replayOnboarding'];
+  for (const id of ids) elements.set(id, id === 'stardustOnboarding' ? new FakeDialog(id) : new FakeElement(id));
+  const bodyClasses = new Set();
+  document = {
+    body: { classList: { add: value => bodyClasses.add(value), remove: value => bodyClasses.delete(value) } },
+    activeElement: elements.get('replayOnboarding'),
+    getElementById(id) { return elements.get(id) || null; },
+    createElement() { return new FakeElement(); },
+    addEventListener(type, listener) {
+      if (!this.listeners) this.listeners = new Map();
+      if (!this.listeners.has(type)) this.listeners.set(type, []);
+      this.listeners.get(type).push(listener);
+    },
+  };
+  return { document, elements, bodyClasses };
+}
+
+test('opens the Stardust onboarding in the browser top layer when replay is clicked', () => {
+  const dialogStart = html.indexOf('<dialog id="stardustOnboarding"');
+  assert.notEqual(dialogStart, -1, 'onboarding root must be a native dialog');
+  const dialogEnd = html.indexOf('</dialog>', dialogStart);
+  assert.notEqual(dialogEnd, -1, 'onboarding dialog markup must close');
+  const scriptStart = html.indexOf('<script>', dialogEnd);
+  const scriptEnd = html.indexOf('</script>', scriptStart);
+  assert.ok(scriptStart > dialogEnd && scriptEnd > scriptStart, 'onboarding controller must follow its dialog markup');
+  assert.match(html, /#stardustOnboarding:not\(\[open\]\)\s*\{\s*display:\s*none/);
+  assert.match(html, /#stardustOnboarding::backdrop/);
+
+  const script = html.slice(scriptStart + '<script>'.length, scriptEnd);
+  const { document, elements, bodyClasses } = makeOnboardingDom();
+  runInNewContext(script, { document, window: {}, console });
+
+  elements.get('replayOnboarding').dispatch('click');
+  const dialog = elements.get('stardustOnboarding');
+  assert.equal(dialog.open, true, 'replay click must open the native dialog');
+  assert.equal(dialog.showModalCalls, 1, 'dialog must be opened with showModal()');
+  assert.equal(dialog.getAttribute('aria-hidden'), 'false');
+  assert.ok(bodyClasses.has('stardust-onboarding-open'));
+
+  elements.get('onboardingNext').dispatch('click');
+  assert.equal(elements.get('onboardingTitle').textContent, 'Планируй и выполняй');
+  elements.get('onboardingClose').dispatch('click');
+  assert.equal(dialog.open, false, 'close button must close the dialog');
+  assert.equal(dialog.closeCalls, 1);
+  assert.equal(elements.get('stardustOnboarding').getAttribute('aria-hidden'), 'true');
+  assert.ok(!bodyClasses.has('stardust-onboarding-open'));
+});
