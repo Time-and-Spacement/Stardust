@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - feature/supabase-free-premium-design
   pull_request:
     branches:
       - main
@@ -12,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  media-session-tests:
+  web-tests:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -21,5 +22,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run media session regression tests
-        run: node --test tests/media-session.test.mjs
+      - name: Run web regression tests
+        run: node --test tests/*.test.mjs
