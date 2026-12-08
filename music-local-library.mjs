@@ -5,6 +5,11 @@ export function isAudioFileName(name) {
   return typeof name === 'string' && AUDIO_EXTENSION.test(name);
 }
 
+// Browser folder pickers can return empty or non-standard MIME types for valid audio files.
+export function isAudioFile(file) {
+  return Boolean(file && isAudioFileName(file.name));
+}
+
 export function makeLocalTrackId(relativePath, file = {}) {
   const identity = [
     String(relativePath || '').replace(/\\/g, '/'),
