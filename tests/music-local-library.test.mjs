@@ -37,8 +37,8 @@ test('keeps legacy handle playback but strips device-local fields from cloud met
 });
 
 test('uses one browser folder picker without FileSystemHandle enumeration', () => {
-  assert.ok(html.includes("$('#musicConnectFolder').onclick=()=>$('#musicFolder').click()"));
-  assert.ok(html.includes("$('#musicFolder').onchange=()=>importMusicFileList($('#musicFolder').files)"));
+  assert.ok(html.includes("$('#musicConnectFolder').onclick=()=>"));
+  assert.ok(html.includes("$('#musicFolder').addEventListener('change',()=>importMusicFileList($('#musicFolder').files))"));
   assert.ok(html.includes('webkitdirectory'));
   assert.ok(html.includes('Аудиофайлы копируются в память Stardust на этом устройстве'));
   assert.ok(!html.includes('showDirectoryPicker'));
@@ -121,8 +121,8 @@ test('prepares local Blob-backed MP3 and M4A records independent of MIME type', 
 
 test('folder and individual-file imports share one local importer', () => {
   assert.ok(html.includes('async function importMusicFileList(fileList)'));
-  assert.ok(html.includes("$('#musicFiles').onchange=()=>importMusicFileList($('#musicFiles').files)"));
-  assert.ok(html.includes("$('#musicFolder').onchange=()=>importMusicFileList($('#musicFolder').files)"));
+  assert.ok(html.includes("$('#musicFiles').addEventListener('change',()=>importMusicFileList($('#musicFiles').files))"));
+  assert.ok(html.includes("$('#musicFolder').addEventListener('change',()=>importMusicFileList($('#musicFolder').files))"));
   assert.ok(html.includes('prepareLocalMusicItems(files,existing)'));
   assert.ok(html.includes('const BATCH_SIZE=20'));
   assert.ok(html.includes('window.__stardustCloudSync?.schedule()'));
@@ -147,4 +147,6 @@ test('mobile file selection stays actionable and reports an empty picker result'
   assert.ok(html.includes('accept=".mp3,.m4a,audio/*"'));
   assert.ok(html.includes('if(!files.length){toast('));
   assert.ok(html.includes('Файлов не передано'));
+  assert.ok(html.includes('file-picker-input{position:fixed'));
+  assert.ok(html.includes('Выбор папки не поддерживается этим браузером'));
 });
