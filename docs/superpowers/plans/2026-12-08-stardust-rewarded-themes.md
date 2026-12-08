@@ -94,6 +94,7 @@
   - Valid signed callback grants exactly one selected theme for 24 hours.
   - Invalid signature, unknown key ID, stale timestamp, expired nonce, wrong theme, wrong ad unit, mismatched identity, and duplicate transaction ID grant nothing.
   - Callback retries return success without extending or duplicating the reward.
+  - Advancing or rolling back the browser clock does not change the server-calculated 24-hour expiry.
   - Client-side completion without a server callback grants nothing.
 - [ ] **Step 3: Run tests to confirm failure**
   - Run: `deno test supabase/functions/ad-reward-webhook/index.test.ts supabase/functions/_shared/reward-provider.test.ts`
