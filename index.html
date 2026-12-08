@@ -4133,7 +4133,6 @@ body.stardust-onboarding-open{overflow:hidden!important}
  const next=document.getElementById('onboardingNext');
  const skip=document.getElementById('onboardingSkip');
  const closeButton=document.getElementById('onboardingClose');
- const replay=document.getElementById('replayOnboarding');
  const slides=[
   {icon:'✦',title:'Добро пожаловать в Stardust',copy:'Твоё личное пространство для планов, привычек, идей и обучения. Здесь можно двигаться к своим целям маленькими шагами.'},
   {icon:'☄',title:'Планируй и выполняй',copy:'Добавляй задачи на каждый день, отмечай выполненное и получай звёздные баллы за свои усилия.'},
@@ -4180,7 +4179,13 @@ body.stardust-onboarding-open{overflow:hidden!important}
  back.addEventListener('click',()=>{if(current>0){current--;render()}});
  skip.addEventListener('click',finish);
  closeButton.addEventListener('click',finish);
- replay?.addEventListener('click',open);
+  window.openStardustOnboarding=open;
+  document.addEventListener('click',event=>{
+   const replayButton=event.target.closest?.('#replayOnboarding');
+   if(!replayButton)return;
+   event.preventDefault();
+   open();
+  },true);
  document.addEventListener('keydown',event=>{
   if(root.hidden)return;
   if(event.key==='Escape'){event.preventDefault();finish()}
