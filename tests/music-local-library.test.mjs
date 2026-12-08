@@ -76,7 +76,7 @@ test('includes folder-backed tracks in shuffle and avoids false duplicate matche
 
 test('pre-caches the local music helper for offline PWA use', async () => {
   const sw = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
-  assert.match(sw, /stardust-pwa-v103/);
+  assert.match(sw, /stardust-pwa-v104/);
   assert.match(sw, /\.\/music-local-library\.mjs/);
 });
 
@@ -130,7 +130,8 @@ test('retries a directory enumeration that fails midway and resumes without losi
   const result = await scanAudioDirectory(root);
   assert.deepEqual(result.files.map(item => item.relativePath), ['first.mp3', 'second.m4a']);
   assert.ok(passes >= 2, 'directory should be enumerated again after a transient failure');
-  assert.equal(result.errors.length, 1);
+  assert.equal(result.retries, 1);
+  assert.equal(result.errors.length, 0);
 });
 
 test('folder scan identifies audio by directory entry name when File.name is unreliable', async () => {
