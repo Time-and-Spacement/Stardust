@@ -39,6 +39,7 @@ export function initMusicTab(api) {
   let importRunning = false;
   let deleteRunning = false;
   let lyricsId = null;
+  let lyricsTitle = '';
   let lyricsSaveTimer = null;
   let lyricsModal = null;
   const audio = document.createElement('audio');
@@ -277,6 +278,15 @@ export function initMusicTab(api) {
     } catch (error) {
       toastError('Не удалось воспроизвести песню:', error);
     }
+  }
+
+  async function toggleTrack(id) {
+    if (String(activeId) === String(id)) {
+      if (audio.paused) audio.play().catch(error => toastError('Не удалось продолжить песню:', error));
+      else audio.pause();
+      return;
+    }
+    await setTrack(id, true);
   }
 
   function rememberTrack(item) {
@@ -571,7 +581,7 @@ export function initMusicTab(api) {
     if (!lyricsModal || !lyricsModal.classList.contains('open')) return;
     const $l = id => $('#' + id, lyricsModal);
     const title = $('#lyricsTrackTitle', lyricsModal);
-    if (title) title.textContent = currentTrack ? displayTitle(currentTrack) : 'Текст песни';
+    if (title) title.textContent = lyricsTitle || (currentTrack ? displayTitle(currentTrack) : 'Текст песни');
     const play = $l('lyricsPlay');
     if (play) play.textContent = audio.paused ? '▶' : 'Ⅱ';
     const seek = $l('lyricsSeek');
@@ -582,16 +592,17 @@ export function initMusicTab(api) {
   }
 
   async function saveLyrics() {
-    if (!lyricsId || !lyricsModal) return;
+    const id = lyricsId;
+    if (!id || !lyricsModal) return;
     clearTimeout(lyricsSaveTimer);
     const text = $('#lyricsText', lyricsModal).value;
     try {
       const items = await api.musicItems();
-      const item = items.find(track => String(track.id) === String(lyricsId));
+      const item = items.find(track => String(track.id) === String(id));
       if (!item) return;
       const updated = { ...item, lyrics: text, lyricsUpdatedAt: Date.now() };
       await api.musicStore(updated);
-      try { localStorage.setItem('stardustLyrics_' + lyricsId, text); } catch (error) {}
+      try { localStorage.setItem('stardustLyrics_' + id, text); } catch (error) {}
     } catch (error) {
       toastError('Не удалось сохранить текст песни:', error);
     }
@@ -603,6 +614,8 @@ export function initMusicTab(api) {
     if (!item) { notify('Не удалось найти эту песню.'); return; }
     const modal = openLyricsModal();
     lyricsId = String(id);
+    lyricsTitle = displayTitle(item);
+    if (playable(item) && String(activeId) !== String(id)) await setTrack(id, false);
     $('#lyricsText', modal).value = item.lyrics ?? localStorage.getItem('stardustLyrics_' + id) ?? '';
     $('#lyricsText', modal).scrollTop = 0;
     modal.classList.add('open');
@@ -623,6 +636,7 @@ export function initMusicTab(api) {
     const items = await api.musicItems();
     const item = items.find(track => String(track.id) === id);
     lyricsId = id;
+    lyricsTitle = item ? displayTitle(item) : 'Текст песни';
     if (lyricsModal) {
       $('#lyricsText', lyricsModal).value = item?.lyrics ?? localStorage.getItem('stardustLyrics_' + id) ?? '';
       $('#lyricsText', lyricsModal).scrollTop = 0;
@@ -634,6 +648,7 @@ export function initMusicTab(api) {
     saveLyrics();
     if (lyricsModal) lyricsModal.classList.remove('open');
     lyricsId = null;
+    lyricsTitle = '';
   }
 
   list.addEventListener('click', async event => {
@@ -642,7 +657,7 @@ export function initMusicTab(api) {
     const action = target.dataset.musicAction;
     const id = target.dataset.trackId || target.closest('[data-mtrack]')?.dataset.mtrack;
     if (action === 'clear') { await clearPlaylist(); return; }
-    if (action === 'play' && id) { await setTrack(id, true); return; }
+    if (action === 'play' && id) { await toggleTrack(id); return; }
     if (action === 'previous') { await step(-1); return; }
     if (action === 'next') { await step(1); return; }
     if (action === 'menu' && id) { buildMenu(target.closest('.musicTrack'), id); return; }
@@ -682,7 +697,7 @@ export function initMusicTab(api) {
   });
 
   window.renderMusic = renderMusic;
-  window.playMusicTrack = id => setTrack(id, true);
+  window.playMusicTrack = toggleTrack;
   window.loadMusicTrack = id => setTrack(id, false);
   window.openStardustLyrics = openLyrics;
   window.__stardustMusicAudio = audio;
