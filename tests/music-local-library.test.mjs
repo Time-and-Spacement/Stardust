@@ -84,3 +84,14 @@ test('deleting a folder-backed track removes only its stored handle, not the ori
   assert.match(html, /musicHandleDelete\(id\)/);
   assert.match(html, /await Promise\.all\(dupes\.map\(musicHandleDelete\)\)/);
 });
+
+test('bulk music deletion is recorded before cloud restore and filters stale cloud entries', () => {
+  assert.match(html, /markMusicDeleted\(ids\)/);
+  assert.match(html, /deletedMusicIds/);
+  assert.match(html, /filterDeletedMusicEntries\(manifest\|\|\[],deletedMusicIds\)/);
+  assert.match(html, /data=mergeData\(data\|\|\{\},remote\.data\|\|\{\}\);await restoreAssets/);
+});
+
+test('explicitly re-importing a song clears its deletion tombstone', () => {
+  assert.match(html, /allowMusicIds\?\.\(\[id\]\)/);
+});
