@@ -16,7 +16,7 @@ test('registers Android play, pause, previous, and next actions', () => {
 
 test('publishes the selected track metadata', () => {
   assert.ok(player.includes('new MediaMetadata('));
-  assert.ok(player.includes('updateMediaMetadata(x)'));
+  assert.ok(player.includes('updateMediaMetadata(item)'));
   assert.ok(player.includes('navigator.mediaSession'));
 });
 
