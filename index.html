@@ -3049,9 +3049,10 @@ renderThoughts();
   await Promise.all(runners);return results;
  }
  async function gatherAssets(uid,oldManifest=[],snapshot=data){
+  const {getMusicSyncDecision}=await import('./music-sync-policy.mjs');
   const old=new Map(oldManifest.map(x=>[x.kind+'|'+x.id,x]));
   const entries=[];
-  const referenced=new Set((data.thoughts||[]).flatMap(t=>(t.files||[]).map(f=>f.id).filter(Boolean)));
+  const referenced=new Set((snapshot.thoughts||[]).flatMap(t=>(t.files||[]).map(f=>f.id).filter(Boolean)));
   const thoughtRows=await readStore('StardustThoughtMedia','files');
   const musicRows=await readStore('StardustMusic','audio');
   const jobs=[];
@@ -3061,13 +3062,16 @@ renderThoughts();
   await mapLimit(jobs,4,async job=>{
    const prev=old.get(job.kind+'|'+job.id);
    let path=null,size=0,type='';
-   if(job.blob){
+   const musicDecision=job.kind==='music'?getMusicSyncDecision(job.item,Boolean(job.blob),prev):null;
+   if(job.blob&&(job.kind!=='music'||musicDecision.uploadBlob)){
     path=uid+'/'+job.kind+'/'+encodeURIComponent(job.id);
     size=job.blob.size||0;type=job.blob.type||'application/octet-stream';
     if(!prev||prev.size!==size||prev.type!==type){
      const {error}=await client.storage.from(BUCKET).upload(path,job.blob,{upsert:true,contentType:type});
      if(error)throw error;
     }
+   }else if(job.kind==='music'&&musicDecision?.legacyPath){
+    path=musicDecision.legacyPath;size=prev.size||0;type=prev.type||'';
    }
    entries.push(job.kind==='thought'
     ?{kind:'thought',id:job.id,path,size,type}
