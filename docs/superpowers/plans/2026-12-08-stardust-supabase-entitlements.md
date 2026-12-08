@@ -65,6 +65,7 @@
 - Produces:
   - `public.stardust_entitlements`: one row per Auth user, with immutable one-time trial start/end and future subscription metadata.
   - `public.stardust_roles`: server-managed role assignments such as `developer`.
+  - `public.stardust_reward_sessions`: short-lived, single-use sessions bound to Auth user, theme, provider, hashed nonce, expiry, and consumption state.
   - `public.stardust_theme_unlocks`: selected theme, start/end timestamps, provider, and unique provider transaction ID.
   - SQL helpers `public.stardust_has_premium_access(p_user_id uuid, p_now timestamptz)` and `public.stardust_effective_plan(p_user_id uuid, p_now timestamptz)`.
 
@@ -156,6 +157,35 @@
   - Expected: Premium fields remain unchanged for Free users while Free sync fields continue to update.
 - [ ] **Step 5: Commit**
   - Commit message: `fix: protect Stardust premium data in cloud sync`.
+
+
+### Task 5: Publish a server-controlled minimum client version policy
+
+**Files:**
+- Create: `supabase/functions/get-app-policy/index.ts`
+- Create: `supabase/functions/get-app-policy/index.test.ts`
+- Configure: Supabase function environment values `MIN_WEB_VERSION`, `CURRENT_WEB_VERSION`, and `WEB_UPDATE_URL`.
+
+**Interfaces:**
+- Consumes: server-managed Supabase function configuration.
+- Produces: public read-only Edge Function `get-app-policy` returning `{ minimumWebVersion: string, currentWebVersion: string, updateUrl: string }`. It accepts no user-supplied policy values and grants no elevated access.
+
+- [ ] **Step 1: Write failing Deno tests**
+  - Configured valid versions and update URL are returned unchanged.
+  - Missing or malformed configuration returns a safe error response and never silently lowers the minimum version.
+  - Request parameters cannot override any policy field.
+  - The endpoint exposes no secrets or user-specific data.
+- [ ] **Step 2: Run tests to confirm failure**
+  - Run: `deno test supabase/functions/get-app-policy/index.test.ts`
+  - Expected: FAIL because the policy endpoint does not exist.
+- [ ] **Step 3: Implement the public policy endpoint**
+  - Read only the three server-side environment values.
+  - Keep the function read-only and do not require a user session; the stale client must be able to learn where to update.
+  - Validate version strings and HTTPS update URL before responding.
+- [ ] **Step 4: Run tests and commit**
+  - Run: `deno test supabase/functions/get-app-policy/index.test.ts`
+  - Expected: all configuration, validation, and no-client-override tests pass.
+  - Commit message: `feat: publish Stardust minimum client version policy`.
 
 ## Execution gates
 
