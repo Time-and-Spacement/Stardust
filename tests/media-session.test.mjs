@@ -304,10 +304,10 @@ test('closes the task modal before the onboarding dialog so the dialog is not tr
   const gameScreenStart = html.indexOf('<div class="gameScreen"', taskModalStart);
   assert.ok(gameScreenStart > taskModalStart, 'game screen follows task modal');
   const taskModalMarkup = html.slice(taskModalStart, gameScreenStart);
-  const openedDivs = (taskModalMarkup.match(/<div\\b/g) || []).length;
-  const closedDivs = (taskModalMarkup.match(/<\\/div\\s*>/g) || []).length;
+  const openedDivs = (taskModalMarkup.match(/<div\b/g) || []).length;
+  const closedDivs = (taskModalMarkup.match(/<\/div\s*>/g) || []).length;
   assert.equal(openedDivs, closedDivs, 'task modal div wrappers must be balanced');
   const dialogStart = html.indexOf('<dialog id="stardustOnboarding"');
   assert.ok(dialogStart > gameScreenStart, 'onboarding dialog follows the task modal and app content');
-  assert.match(html.slice(gameScreenStart, dialogStart), /<\\/div>\\s*<\\/div>\\s*<\\/div>/);
+  assert.match(html.slice(gameScreenStart, dialogStart), /<\/div>\s*<\/div>\s*<\/div>/);
 });
