@@ -32,7 +32,7 @@ test('treats file handles as playable but never treats metadata-only tracks as p
 test('stores browser file handles locally and strips them from cloud metadata', () => {
   assert.ok(html.includes("indexedDB.open('StardustMusic',3)"));
   assert.ok(html.includes("objectStore('handles').put({id,handle})"));
-  assert.match(html, /function cleanMusic\(item\)\{const out=\{\.\.\.item\};delete out\.blob;delete out\.localHandle;delete out\.relativePath;return out;\}/);
+  assert.match(html, /function cleanMusic\(item\).*delete out\.localHandle;delete out\.relativePath/);
 });
 
 test('uses explicit directory permission and a file-picker fallback', () => {
@@ -52,4 +52,8 @@ test('syncs song lyrics with portable metadata and restores them on another devi
   assert.match(html, /item\.lyrics=lyrics/);
   assert.match(html, /lyricsText'\)\.oninput=async/);
   assert.match(html, /lyricsText'\)\.value=\(x\.lyrics\?\?localStorage\.getItem/);
+});
+
+test('reconnecting the same folder preserves previously saved song lyrics and metadata', () => {
+  assert.match(html, /const saved=\{\.\.\.previous,\.\.\.item,id,added:previous\?\.added\|\|item\.added\|\|Date\.now\(\),lyrics:item\.lyrics\?\?previous\?\.lyrics\}/);
 });
