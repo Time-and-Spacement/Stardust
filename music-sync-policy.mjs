@@ -1,0 +1,15 @@
+// Portable policy for syncing music metadata without uploading ordinary song audio.
+export function getMusicSyncDecision(item = {}, hasBlob = false, previousEntry = null) {
+  const source = typeof item.source === 'string' ? item.source : '';
+  const isFocusRecording = source === 'focus-loop';
+  const legacyPath = typeof previousEntry?.path === 'string' && previousEntry.path
+    ? previousEntry.path
+    : null;
+
+  return {
+    uploadBlob: Boolean(hasBlob && isFocusRecording),
+    includeMetadata: true,
+    // Preserve old cloud objects for compatibility, but never create new ordinary-song uploads.
+    legacyPath,
+  };
+}

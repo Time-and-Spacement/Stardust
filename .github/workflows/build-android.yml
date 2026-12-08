@@ -1,9 +1,8 @@
 name: Build Stardust Android APK
 
 on:
-  pull_request:
-    branches:
-      - main
+  # This repository's main branch is the website source, not the Capacitor wrapper.
+  # Build Android only on its dedicated native branch or by explicit manual dispatch.
   push:
     branches:
       - android-native-app
