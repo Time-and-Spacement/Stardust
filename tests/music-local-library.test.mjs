@@ -149,7 +149,8 @@ test('folder scan identifies audio by directory entry name when File.name is unr
 
 test('folder scan integration uses the resilient directory scanner', () => {
   assert.ok(html.includes('scanAudioDirectory(root'));
-  assert.ok(html.includes('Ошибок чтения:'));
+  assert.ok(html.includes('Ошибок:'));
+  assert.ok(html.includes('scanned.files.length'));
 });
 
 
