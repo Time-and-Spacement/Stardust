@@ -132,7 +132,7 @@ test('folder imports do not create or persist new file-system handles', () => {
   assert.ok(!html.includes('await musicHandlePut(id,item.handle)'));
   assert.ok(!html.includes("musicHandlePut('__root__',root)"));
   assert.ok(html.includes('delete out.blob;delete out.localHandle;delete out.relativePath'));
-  assert.equal((html.match(/\$\('#musicFiles'\)\.onchange=/g)||[]).length,1);
+  assert.equal((html.match(/\$\('#musicFiles'\)\.addEventListener\('change'/g)||[]).length,1);
   assert.ok(!html.includes("let fileInput=document.getElementById('musicFiles')"));
 });
 
