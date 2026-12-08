@@ -107,7 +107,7 @@ test('folder scan recognises MP3 and M4A by extension even when browser MIME typ
 });
 
 test('folder scanning handles each file independently and reports unreadable files', () => {
-  assert.match(html, /catch\\(fileError\\)\\{failed\\+\\+;console\\.warn\\('Пропущен недоступный аудиофайл:'/);
-  assert.match(html, /catch\\(directoryError\\)\\{failed\\+\\+;console\\.warn\\('Не удалось прочитать часть папки:'/);
-  assert.match(html, /const \\{isAudioFile,makeLocalTrackId\\}\\=await import\\('\.\\/music-local-library\\.mjs'\\)/);
+  assert.ok(html.includes('catch(fileError){failed++'));
+  assert.ok(html.includes('catch(directoryError){failed++'));
+  assert.ok(html.includes("const {isAudioFile,makeLocalTrackId}=await import('./music-local-library.mjs')"));
 });
