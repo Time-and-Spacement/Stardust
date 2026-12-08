@@ -32,7 +32,7 @@ test('keeps system playback state synchronized and clears it on close', () => {
 });
 
 test('bumps the PWA cache so installed copies refresh the player code', () => {
-  assert.ok(serviceWorker.includes('stardust-pwa-v97'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v98'));
 });
 
 test('keeps one audio element and valid inline JavaScript', () => {
@@ -103,7 +103,7 @@ test('renders mood illustrations instead of emoji in check-in, history and mood 
 
 test('pre-caches the illustration sprite for installed PWA copies', () => {
   assert.ok(serviceWorker.includes('./assets/mood-illustrations.svg'));
-  assert.ok(serviceWorker.includes('stardust-pwa-v97'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v98'));
 });
 
 
@@ -310,4 +310,11 @@ test('closes the task modal before the onboarding dialog so the dialog is not tr
   const dialogStart = html.indexOf('<dialog id="stardustOnboarding"');
   assert.ok(dialogStart > gameScreenStart, 'onboarding dialog follows the task modal and app content');
   assert.match(html.slice(gameScreenStart, dialogStart), /<\/div>\s*<\/div>\s*<\/div>/);
+});
+
+
+test('shows the disabled Back button on the first onboarding slide without allowing activation', () => {
+  assert.ok(html.includes('<button class="onboarding-back" id="onboardingBack" type="button" disabled>Назад</button>'));
+  assert.ok(html.includes('#stardustOnboarding .onboarding-back:disabled{visibility:visible;opacity:.38;cursor:not-allowed}'));
+  assert.ok(html.includes('back.disabled=current===0'));
 });
