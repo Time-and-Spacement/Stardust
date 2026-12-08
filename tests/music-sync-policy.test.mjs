@@ -70,6 +70,6 @@ test('deleted music IDs merge as durable unique string tombstones', async () => 
 test('cloud music restoration filters every tombstoned track', async () => {
   const { filterDeletedMusicEntries } = await import('../music-sync-policy.mjs');
   assert.deepEqual(filterDeletedMusicEntries([
-    { id: 'song-1' }, { id: 'song-2' }, { id: 'focus-1' },
-  ], ['song-1', 'song-2']), [{ id: 'focus-1' }]);
+    { kind: 'music', id: 'song-1' }, { kind: 'music', id: 'song-2' }, { kind: 'music', id: 'focus-1' }, { kind: 'thought', id: 'song-1' },
+  ], ['song-1', 'song-2']), [{ kind: 'music', id: 'focus-1' }, { kind: 'thought', id: 'song-1' }]);
 });
