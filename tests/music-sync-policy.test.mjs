@@ -45,3 +45,19 @@ test('folder-backed ordinary songs remain local and metadata-only', () => {
     uploadBlob: false, includeMetadata: true, legacyPath: null,
   });
 });
+
+
+test('clearing the song list excludes Focus-loop recordings', async () => {
+  const { getMusicPlaylistClearIds } = await import('../music-sync-policy.mjs');
+  assert.deepEqual(getMusicPlaylistClearIds([
+    { id: 'song-1', source: 'local' },
+    { id: 'focus-1', source: 'focus-loop' },
+    { id: 'song-2', source: 'local-folder' },
+    { id: 'link-1', source: 'youtube-link' },
+  ]), ['song-1', 'song-2', 'link-1']);
+});
+
+test('clearing an empty song list returns no ids', async () => {
+  const { getMusicPlaylistClearIds } = await import('../music-sync-policy.mjs');
+  assert.deepEqual(getMusicPlaylistClearIds([]), []);
+});

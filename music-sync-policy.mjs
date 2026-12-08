@@ -13,3 +13,10 @@ export function getMusicSyncDecision(item = {}, hasBlob = false, previousEntry =
     legacyPath,
   };
 }
+
+// The visible song playlist excludes Focus-loop recordings, which must survive playlist cleanup.
+export function getMusicPlaylistClearIds(items = []) {
+  return items
+    .filter(item => item && item.id != null && item.source !== 'focus-loop')
+    .map(item => item.id);
+}

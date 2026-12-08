@@ -32,7 +32,7 @@ test('keeps system playback state synchronized and clears it on close', () => {
 });
 
 test('bumps the PWA cache so installed copies refresh the player code', () => {
-  assert.ok(serviceWorker.includes('stardust-pwa-v100'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v101'));
 });
 
 test('keeps one audio element and valid inline JavaScript', () => {
@@ -103,7 +103,7 @@ test('renders mood illustrations instead of emoji in check-in, history and mood 
 
 test('pre-caches the illustration sprite for installed PWA copies', () => {
   assert.ok(serviceWorker.includes('./assets/mood-illustrations.svg'));
-  assert.ok(serviceWorker.includes('stardust-pwa-v100'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v101'));
 });
 
 
@@ -317,4 +317,13 @@ test('shows the disabled Back button on the first onboarding slide without allow
   assert.ok(html.includes('<button class="onboarding-back" id="onboardingBack" type="button" disabled>Назад</button>'));
   assert.ok(html.includes('#stardustOnboarding .onboarding-back:disabled{visibility:visible;opacity:.38;cursor:not-allowed}'));
   assert.ok(html.includes('back.disabled=current===0'));
+});
+
+test('shows a clear-all action below the song list and preserves phone files and Focus audio', () => {
+  assert.ok(player.includes('data-clear-music'), 'clear-all button must render in the playlist');
+  assert.ok(player.includes('getMusicPlaylistClearIds(allItems)'), 'clear-all must use the playlist-specific deletion policy');
+  assert.ok(player.includes('audioStore.delete(id)'), 'playlist metadata must be removed from local storage');
+  assert.ok(player.includes('handlesStore?.delete(id)'), 'per-track folder handles must be removed with playlist entries');
+  assert.ok(player.includes('Исходные файлы в папке телефона и записи Focus останутся на месте.'), 'confirmation must explain what is preserved');
+  assert.ok(player.includes('window.__stardustCloudSync?.schedule()'), 'playlist removal must sync to the account');
 });
