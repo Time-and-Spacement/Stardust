@@ -215,3 +215,9 @@ test('legacy music card no longer offers discrete speed choices', () => {
 test('PWA cache is bumped for music persistence and layout fixes', () => {
   assert.match(sw, /stardust-pwa-v111/);
 });
+
+test('legacy music player speed slider changes the associated audio playback rate', () => {
+  assert.match(html, /data-legacy-music-speed/);
+  assert.match(html, /player\.playbackRate=Number\(slider\.value\)\|\|1/);
+  assert.match(html, /output\.value=\(Number\(slider\.value\)\|\|1\)/);
+});
