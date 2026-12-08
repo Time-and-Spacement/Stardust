@@ -2,15 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [html, serviceWorker] = await Promise.all([
+const [html, serviceWorker, player] = await Promise.all([
   readFile(new URL('../index.html', import.meta.url), 'utf8'),
   readFile(new URL('../sw.js', import.meta.url), 'utf8'),
+  readFile(new URL('../music-tab.mjs', import.meta.url), 'utf8'),
 ]);
-const start = html.indexOf('// Unified music playback: one persistent audio instance shared by header and playlist rows.');
-assert.notEqual(start, -1, 'unified music player block exists');
-const end = html.indexOf('</script>', start);
-assert.notEqual(end, -1, 'unified music player script closes');
-const player = html.slice(start, end);
 
 test('registers Android play, pause, previous, and next actions', () => {
   for (const action of ['play', 'pause', 'previoustrack', 'nexttrack']) {
@@ -20,24 +16,24 @@ test('registers Android play, pause, previous, and next actions', () => {
 
 test('publishes the selected track metadata', () => {
   assert.ok(player.includes('new MediaMetadata('));
-  assert.ok(player.includes('updateMediaMetadata(x)'));
+  assert.ok(player.includes('updateMediaMetadata(item)'));
   assert.ok(player.includes('navigator.mediaSession'));
 });
 
 test('keeps system playback state synchronized and clears it on close', () => {
-  assert.ok(player.includes('playbackState='));
-  assert.ok(player.includes('audio.onplay'));
-  assert.ok(player.includes('audio.onpause'));
-  assert.ok(player.includes('mediaSession.metadata=null'));
+  assert.ok(player.includes('session.playbackState ='));
+  assert.ok(player.includes("audio.addEventListener('play', () => { syncRows(); syncMediaPlaybackState(); })"));
+  assert.ok(player.includes("audio.addEventListener('pause', () => { syncRows(); syncMediaPlaybackState(); })"));
+  assert.ok(player.includes("navigator.mediaSession.metadata = null"));
 });
 
 test('bumps the PWA cache so installed copies refresh the player code', () => {
-  assert.ok(serviceWorker.includes('stardust-pwa-v108'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v109'));
 });
 
 test('keeps one audio element and valid inline JavaScript', () => {
   assert.equal(player.split("createElement('audio')").length - 1, 1);
-  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(source => source.trim());
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(match => !/\btype\s*=\s*["']module["']/i.test(match[1])).map(match => match[2]).filter(source => source.trim());
   for (const [index, source] of scripts.entries()) {
     assert.doesNotThrow(() => new Function(source), 'inline script ' + (index + 1) + ' must parse');
   }
@@ -103,7 +99,7 @@ test('renders mood illustrations instead of emoji in check-in, history and mood 
 
 test('pre-caches the illustration sprite for installed PWA copies', () => {
   assert.ok(serviceWorker.includes('./assets/mood-illustrations.svg'));
-  assert.ok(serviceWorker.includes('stardust-pwa-v108'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v109'));
 });
 
 
@@ -320,10 +316,10 @@ test('shows the disabled Back button on the first onboarding slide without allow
 });
 
 test('shows a clear-all action below the song list and preserves phone files and Focus audio', () => {
-  assert.ok(player.includes('data-clear-music'), 'clear-all button must render in the playlist');
-  assert.ok(player.includes('getMusicPlaylistClearIds(allItems)'), 'clear-all must use the playlist-specific deletion policy');
-  assert.ok(player.includes('audioStore.delete(id)'), 'playlist metadata must be removed from local storage');
-  assert.ok(player.includes('handlesStore?.delete(id)'), 'per-track folder handles must be removed with playlist entries');
+  assert.ok(player.includes("makeButton('Удалить весь список песен', 'clear'"), 'clear-all button must render in the playlist');
+  assert.ok(player.includes('getMusicPlaylistClearIds(all)'), 'clear-all must use the playlist-specific deletion policy');
+  assert.ok(player.includes("tx.objectStore('audio').delete(id)"), 'playlist metadata must be removed from local storage');
+  assert.ok(player.includes("tx.objectStore('handles').delete(id)"), 'per-track folder handles must be removed with playlist entries');
   assert.ok(player.includes('Исходные файлы в папке телефона и записи Focus останутся на месте.'), 'confirmation must explain what is preserved');
-  assert.ok(player.includes('window.__stardustCloudSync?.schedule()'), 'playlist removal must sync to the account');
+  assert.ok(player.includes('window.__stardustCloudSync?.schedule?.()'), 'playlist removal must sync to the account');
 });
