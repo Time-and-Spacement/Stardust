@@ -165,7 +165,7 @@ test('ordinary song audio stays local while Focus-loop audio keeps its existing 
 });
 
 test('PWA caches the new music tab module and refreshes installed copies', () => {
-  assert.match(sw, /stardust-pwa-v109/);
+  assert.match(sw, /stardust-pwa-v110/);
   assert.match(sw, /\.\/music-local-library\.mjs/);
   assert.match(sw, /\.\/music-tab\.mjs/);
 });
@@ -174,4 +174,20 @@ test('lyrics, search and online links remain available', () => {
   assert.match(moduleSource, /window\.openStardustLyrics = openLyrics/);
   assert.match(html, /async function musicSearch\(\)/);
   assert.match(html, /function playYt\(\)/);
+});
+
+
+test('track menu uses a continuous speed slider and closes on outside or repeated taps', () => {
+  assert.match(moduleSource, /data-speed-slider/);
+  assert.match(moduleSource, /min = '0\.5'|min = "0\.5"/);
+  assert.match(moduleSource, /max = '2'|max = "2"/);
+  assert.match(moduleSource, /document\.addEventListener\('pointerdown'/);
+  assert.match(moduleSource, /closeOpenMenu/);
+  assert.match(moduleSource, /existingMenu/);
+});
+
+test('lyrics player seek bar occupies its own full-width row', () => {
+  assert.match(moduleSource, /lyricsTransport/);
+  assert.match(moduleSource, /#lyricsSeek\{[^}]*width:100%/);
+  assert.match(moduleSource, /grid-column:1\/-1/);
 });
