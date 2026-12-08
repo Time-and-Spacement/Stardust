@@ -67,3 +67,9 @@ test('preserves a newer local lyrics edit when cloud metadata is restored', () =
   assert.match(html, /Number\(existing\?\.lyricsUpdatedAt\)\s*>\s*Number\(entry\.meta\?\.lyricsUpdatedAt\)/);
   assert.match(html, /item\.lyricsUpdatedAt=Date\.now\(\)/);
 });
+
+test('includes folder-backed tracks in shuffle and avoids false duplicate matches by filename', () => {
+  assert.match(html, /filter\(x=>x\.blob\|\|x\.previewUrl\|\|x\.localHandle\)/);
+  assert.match(html, /source==='local-folder'\?String\(x\.relativePath\|\|x\.id\)/);
+  assert.match(html, /delete out\.relativePath/);
+});
