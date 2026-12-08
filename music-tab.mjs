@@ -378,7 +378,8 @@ export function initMusicTab(api) {
     if (!normalized.length) return;
     await markDeleted(normalized);
     const db = await api.dbOpen;
-    await new Promise((resolve, reject) => {
+    try {
+      await new Promise((resolve, reject) => {
       const stores = db.objectStoreNames.contains('handles') ? ['audio', 'handles'] : ['audio'];
       const tx = db.transaction(stores, 'readwrite');
       normalized.forEach(id => {
@@ -388,7 +389,11 @@ export function initMusicTab(api) {
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error || new Error('IndexedDB deletion failed.'));
       tx.onabort = () => reject(tx.error || new Error('IndexedDB deletion aborted.'));
-    });
+      });
+    } catch (error) {
+      await window.__stardustCloudSync?.allowMusicIds?.(normalized);
+      throw error;
+    }
     normalized.forEach(id => api.musicRevokeUrl(id));
     try {
       const last = JSON.parse(localStorage.getItem('stardust_last_music') || 'null');
@@ -662,7 +667,8 @@ export function initMusicTab(api) {
     if (action === 'next') { await step(1); return; }
     if (action === 'menu' && id) { buildMenu(target.closest('.musicTrack'), id); return; }
     if (action === 'speed') {
-      audio.playbackRate = Number(target.dataset.speed) || 1;
+      window.__stardustPlaybackRate = Number(target.dataset.speed) || 1;
+      audio.playbackRate = window.__stardustPlaybackRate;
       notify('Скорость воспроизведения: ' + (audio.playbackRate.toLocaleString('ru-RU')) + '×');
       target.closest('.musicMenuBox')?.remove();
       return;
