@@ -1481,7 +1481,7 @@ body.stardust-onboarding-open{overflow:hidden!important}#stardustOnboarding .onb
 <div id="removedCalendarCompat" class="hide" aria-hidden="true"><button id="extraPrev"></button><button id="extraNext"></button><span id="extraMonth"></span><table id="extraCalendar"></table><span id="extraDayTitle"></span><span id="extraDayInfo"></span></div>
 <section id="stats" class="page"><div class="topline"><h1>✧ Статистика</h1><span class="muted">Обзор твоего пути</span></div><div class="grid2" id="statsCards"></div><div class="panel" style="margin-top:14px"><h2>Активность за последние 14 дней</h2><div id="statsBars" style="display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;min-height:150px"></div><div class="notice">Высота столбца отражает количество записей, занятий и выполненных задач.</div></div><div class="panel" style="margin-top:14px"><h2>Твои категории мыслей</h2><div id="statsThoughts"></div></div></section>
 <section id="projects" class="page"><div class="topline"><h1>🚀 Проекты</h1><span class="muted">Большие цели по маленьким этапам</span></div><div class="panel"><h2>Новый проект</h2><input class="input" id="projectName" placeholder="Название проекта"><textarea class="input" id="projectDesc" rows="3" placeholder="Описание или цель" style="margin-top:8px"></textarea><div class="flex" style="margin-top:8px"><input class="input" id="projectStage" placeholder="Первый этап"><button class="btn primary fit" id="projectAdd">＋ Создать</button></div></div><div id="projectsList" style="display:grid;gap:12px;margin-top:14px"></div></section>
-<section id="settings" class="page"><div class="topline"><h1>⚙ Настройки Stardust</h1></div><div class="panel" id="onboardingSettingsPanel" style="margin-bottom:14px"><h2>Знакомство со Stardust</h2><p class="muted">Хочешь освежить в памяти основные возможности приложения?</p><button class="btn subtle" id="replayOnboarding" type="button" style="margin-top:12px">Повторить знакомство</button></div><div class="panel" id="navPreferencesPanel" style="margin-bottom:14px">
+<section id="settings" class="page"><div class="topline"><h1>⚙ Настройки Stardust</h1></div><div class="panel" id="onboardingSettingsPanel" style="margin-bottom:14px"><h2>Знакомство со Stardust</h2><p class="muted">Хочешь освежить в памяти основные возможности приложения?</p><button class="btn subtle" id="replayOnboarding" type="button" onclick="window.openStardustOnboarding && window.openStardustOnboarding()" style="margin-top:12px">Повторить знакомство</button></div><div class="panel" id="navPreferencesPanel" style="margin-bottom:14px">
 <h2>Вкладки</h2>
 <p class="muted">Выбери, какие разделы показывать на этом устройстве. Обязательные вкладки нельзя отключить. Порядок можно менять стрелками.</p>
 <div id="navPreferencesList" style="display:grid;gap:8px;margin-top:12px"></div>
@@ -4164,11 +4164,15 @@ if(stars&&starsButton){
   previousFocus=document.activeElement;
   render();
   root.hidden=false;
+  root.style.display='grid';
+  root.setAttribute('aria-hidden','false');
   document.body.classList.add('stardust-onboarding-open');
   next.focus();
  }
  function close(){
   root.hidden=true;
+  root.style.display='none';
+  root.setAttribute('aria-hidden','true');
   document.body.classList.remove('stardust-onboarding-open');
   if(previousFocus&&typeof previousFocus.focus==='function')previousFocus.focus();
  }
@@ -4179,12 +4183,7 @@ if(stars&&starsButton){
  back.addEventListener('click',()=>{if(current>0){current--;render()}});
  skip.addEventListener('click',close);
  closeButton.addEventListener('click',close);
- document.addEventListener('click',event=>{
-  const button=event.target.closest?.('#replayOnboarding');
-  if(!button)return;
-  event.preventDefault();
-  open();
- },true);
+ window.openStardustOnboarding=open;
  document.addEventListener('keydown',event=>{
   if(root.hidden)return;
   if(event.key==='Escape'){event.preventDefault();close()}
