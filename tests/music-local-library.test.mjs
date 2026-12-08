@@ -76,7 +76,7 @@ test('includes folder-backed tracks in shuffle and avoids false duplicate matche
 
 test('pre-caches the local music helper for offline PWA use', async () => {
   const sw = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
-  assert.match(sw, /stardust-pwa-v105/);
+  assert.match(sw, /stardust-pwa-v106/);
   assert.match(sw, /\.\/music-local-library\.mjs/);
 });
 
