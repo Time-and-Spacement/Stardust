@@ -135,3 +135,16 @@ test('folder imports do not create or persist new file-system handles', () => {
   assert.equal((html.match(/\$\('#musicFiles'\)\.onchange=/g)||[]).length,1);
   assert.ok(!html.includes("let fileInput=document.getElementById('musicFiles')"));
 });
+
+test('playlist clear is delegated from the stable music list container', () => {
+  assert.ok(html.includes("document.querySelector('#musicList').addEventListener('click'"));
+  assert.ok(html.includes('async function clearMusicPlaylist()'));
+  assert.ok(!html.includes("const clearButton=host.querySelector('[data-clear-music]')"));
+});
+
+test('mobile file selection stays actionable and reports an empty picker result', () => {
+  assert.ok(html.includes('class="file-picker-input"'));
+  assert.ok(html.includes('accept=".mp3,.m4a,audio/*"'));
+  assert.ok(html.includes('if(!files.length){toast('));
+  assert.ok(html.includes('Файлов не передано'));
+});
