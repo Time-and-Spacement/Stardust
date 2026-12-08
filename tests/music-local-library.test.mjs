@@ -128,8 +128,8 @@ test('bulk deletion leaves Focus recordings out of the visible playlist', () => 
 });
 
 test('explicit re-import clears the song deletion marker through the existing sync API', () => {
-  assert.match(html, /allowMusicIds\?\.\\(\[id\]\\)/);
-  assert.match(moduleSource, /allowMusicIds\?\.\\(batch\.map/);
+  assert.ok(html.includes('allowMusicIds?.([id])'));
+  assert.ok(moduleSource.includes('allowMusicIds?.(batch.map'));
 });
 
 test('lyrics are saved to IndexedDB metadata and retain their update timestamp', () => {
