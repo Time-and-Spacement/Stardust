@@ -45,3 +45,11 @@ test('does not silently remove metadata-only tracks when local audio is unavaila
   assert.ok(html.includes('Аудиофайл не подключён на этом устройстве'));
   assert.ok(html.includes("meta:cleanMusic(job.item)"));
 });
+
+test('syncs song lyrics with portable metadata and restores them on another device', () => {
+  assert.match(html, /if\(out\.lyrics==null\).*stardustLyrics_/);
+  assert.match(html, /localStorage\.setItem\('stardustLyrics_'/);
+  assert.match(html, /musicStore\(\{\.\.\.item,lyrics:/);
+  assert.match(html, /lyricsText'\)\.oninput=async/);
+  assert.match(html, /lyricsText'\)\.value=\(x\.lyrics\|\|localStorage\.getItem/);
+});
