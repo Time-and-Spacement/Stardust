@@ -1865,30 +1865,22 @@ $('#musicFiles').onchange=async()=>{let files=[...$('#musicFiles').files];if(!fi
 async function connectMusicFolder(){
  if(!('showDirectoryPicker' in window)){ $('#musicFolder').click(); return; }
  try{
-  const {isAudioFile,makeLocalTrackId}=await import('./music-local-library.mjs');
+  const {scanAudioDirectory,makeLocalTrackId}=await import('./music-local-library.mjs');
   const root=await window.showDirectoryPicker({mode:'read'});
   const permission=await root.requestPermission({mode:'read'});
   if(permission!=='granted'){toast('Нет разрешения на чтение выбранной папки.');return;}
   await musicHandlePut('__root__',root);
-  let added=0,failed=0;
-  async function scan(dir,prefix=''){
+  const scanned=await scanAudioDirectory(root,{onError:detail=>console.warn('Повторное чтение музыкальной папки:',detail)});
+  let added=0,failed=scanned.errors.length;
+  for(const item of scanned.files){
    try{
-    for await(const [name,entry] of dir.entries()){
-     if(entry.kind==='directory'){await scan(entry,prefix+name+'/');continue;}
-     if(entry.kind!=='file')continue;
-     try{
-      const file=await entry.getFile();
-      if(!isAudioFile(file))continue;
-      const relativePath=prefix+name,id=makeLocalTrackId(relativePath,file);
-      await musicHandlePut(id,entry);
-      await musicStore({id,name,title:name.replace(/\.[^.]+$/,''),artist:'',added:file.lastModified||Date.now(),source:'local-folder',localHandle:true,relativePath,fileSize:file.size,lastModified:file.lastModified});
-      added++;
-     }catch(fileError){failed++;console.warn('Пропущен недоступный аудиофайл:',prefix+name,fileError);}
-    }
-   }catch(directoryError){failed++;console.warn('Не удалось прочитать часть папки:',prefix,directoryError);}
+    const id=makeLocalTrackId(item.relativePath,item.file);
+    await musicHandlePut(id,item.handle);
+    await musicStore({id,name:item.name,title:item.name.replace(/\.[^.]+$/,''),artist:'',added:item.file.lastModified||Date.now(),source:'local-folder',localHandle:true,relativePath:item.relativePath,fileSize:item.file.size,lastModified:item.file.lastModified});
+    added++;
+   }catch(fileError){failed++;console.warn('Не удалось подключить аудиофайл:',item.relativePath,fileError);}
   }
-  await scan(root);
-  toast(added?'Найдено и подключено песен: '+added+(failed?'. Не удалось прочитать: '+failed+'.':'.')+' Файлы остаются в папке телефона.':failed?'Не удалось прочитать содержимое папки. Ошибок: '+failed+'.':'В выбранной папке не найдено файлов MP3 или M4A.');
+  toast(added?'Найдено и подключено песен: '+added+'. Ошибок чтения: '+failed+'. Проверено папок: '+scanned.scannedDirectories+'. Файлы остаются в папке телефона.':failed?'Не удалось прочитать часть папки. Ошибок чтения: '+failed+'.':'В выбранной папке не найдено файлов MP3 или M4A.');
   renderMusic();
  }catch(error){if(error?.name!=='AbortError'){console.error('Не удалось подключить музыкальную папку:',error);toast('Не удалось прочитать папку. Проверь разрешение и попробуй ещё раз.')}} 
 }
