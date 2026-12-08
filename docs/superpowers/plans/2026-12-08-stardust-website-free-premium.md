@@ -52,6 +52,8 @@
 - [ ] **Step 1: Write failing Node tests**
   - Mock the existing Supabase client boundary and assert `refresh()` invokes `get-entitlements`.
   - Assert a failed/expired/missing response never returns Premium.
+  - Assert an already-open page refreshes entitlement at expiry and immediately removes Premium access using server time.
+  - Assert two browser contexts for the same registered account receive the same plan and trial dates.
   - Assert `can("theme:<id>")` recognizes only an active selected theme reward; `can("statistics")`, `can("emotion-tracker")`, and other Premium features remain false for a theme-only reward.
   - Assert developer, active trial, active Premium, and Free states resolve in the agreed precedence.
 - [ ] **Step 2: Run the tests and confirm failure**
