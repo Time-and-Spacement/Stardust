@@ -17,7 +17,7 @@ try{
  const raw=localStorage.getItem('stardust_data_v1');
  if(raw){
   const local=JSON.parse(raw);
-  const keys=['tasks','untimedTasks','words','focus','thoughts','ideas','habits','wishes','projects','moodEntries','health','diary','recentActivities','recurringTemplates','bonusDays','bonusDayState','habitRewards','focusCategories','thoughtTypes','thoughtTypeOrder','deletedTaskIds','deletedTaskRefs','deletedTaskKeys','deletedUntimedTaskIds','deletedIdeaIds','deletedThoughtIds','deletedProjectIds','deletedRecurringTemplateIds','deletedWishIds','deletedHabitIds','deletedHabitRecords','futureLists','deletedFutureListIds','pointEvents','readerDocument'];
+  const keys=['tasks','untimedTasks','words','focus','thoughts','ideas','habits','wishes','projects','moodEntries','health','diary','recentActivities','recurringTemplates','bonusDays','bonusDayState','habitRewards','focusCategories','thoughtTypes','thoughtTypeOrder','deletedMusicIds','deletedTaskIds','deletedTaskRefs','deletedTaskKeys','deletedUntimedTaskIds','deletedIdeaIds','deletedThoughtIds','deletedProjectIds','deletedRecurringTemplateIds','deletedWishIds','deletedHabitIds','deletedHabitRecords','futureLists','deletedFutureListIds','pointEvents','readerDocument'];
   window.__stardustBootState.cloud=keys.some(k=>{const v=local?.[k];return Array.isArray(v)?v.length>0:v&&typeof v==='object'?Object.keys(v).length>0:typeof v==='number'?v!==0:typeof v==='string'?v.length>0:false})||Number(local?.points)!==0;
  }
 }catch{}
