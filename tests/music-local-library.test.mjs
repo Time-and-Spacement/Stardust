@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { isAudioFileName, isAudioFile, makeLocalTrackId, isPlayableMusicItem, prepareLocalMusicItems } from '../music-local-library.mjs';
 import { readFile } from 'node:fs/promises';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const moduleSource = await readFile(new URL('../music-tab.mjs', import.meta.url), 'utf8');
 
 test('recognises common audio extensions regardless of case', () => {
   for (const name of ['song.mp3', 'SONG.M4A', 'voice.ogg', 'track.flac', 'sound.wav', 'audio.aac', 'clip.opus']) {
@@ -37,7 +38,7 @@ test('keeps legacy handle playback but strips device-local fields from cloud met
 });
 
 test('uses one browser folder picker without FileSystemHandle enumeration', () => {
-  assert.ok(html.includes("$('#musicConnectFolder').onclick=()=>"));
+  assert.ok(moduleSource.includes("folderButton?.addEventListener('click', openFolderPicker)"));
   assert.ok(html.includes("$('#musicFolder').addEventListener('change',()=>importMusicFileList($('#musicFolder').files))"));
   assert.ok(html.includes('webkitdirectory'));
   assert.ok(html.includes('Аудиофайлы копируются в память Stardust на этом устройстве'));
@@ -53,7 +54,7 @@ test('syncs song lyrics with portable metadata and restores them on another devi
   assert.match(html, /if\(out\.lyrics==null\).*stardustLyrics_/);
   assert.match(html, /localStorage\.setItem\('stardustLyrics_'/);
   assert.match(html, /item\.lyrics=lyrics/);
-  assert.match(html, /lyricsText'\)\.oninput=async/);
+  assert.match(moduleSource, /addEventListener\('input', \(\) => \{[\s\S]*saveLyrics/);
   assert.match(html, /lyricsText'\)\.value=\(x\.lyrics\?\?localStorage\.getItem/);
 });
 
@@ -68,18 +69,18 @@ test('cloud lyrics win over stale local metadata while device-local handles are 
 
 test('preserves a newer local lyrics edit when cloud metadata is restored', () => {
   assert.match(html, /Number\(existing\?\.lyricsUpdatedAt\|\|0\)\s*>\s*Number\(entry\.meta\?\.lyricsUpdatedAt\|\|0\)/);
-  assert.match(html, /item\.lyricsUpdatedAt=Date\.now\(\)/);
+  assert.match(moduleSource, /lyricsUpdatedAt: Date\.now\(\)/);
 });
 
 test('includes folder-backed tracks in shuffle and avoids false duplicate matches by filename', () => {
-  assert.match(html, /filter\(x=>x\.blob\|\|x\.previewUrl\|\|x\.localHandle\)/);
+  assert.match(moduleSource, /items\.filter\(playable\)/);
   assert.match(html, /x\.relativePath\?String\(x\.relativePath\)/);
   assert.match(html, /delete out\.relativePath/);
 });
 
 test('pre-caches the local music helper for offline PWA use', async () => {
   const sw = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
-  assert.match(sw, /stardust-pwa-v108/);
+  assert.match(sw, /stardust-pwa-v109/);
   assert.match(sw, /\.\/music-local-library\.mjs/);
 });
 
@@ -120,11 +121,11 @@ test('prepares local Blob-backed MP3 and M4A records independent of MIME type', 
 });
 
 test('folder and individual-file imports share one local importer', () => {
-  assert.ok(html.includes('async function importMusicFileList(fileList)'));
+  assert.match(moduleSource, /async function importFiles\(fileList\)/);
   assert.ok(html.includes("$('#musicFiles').addEventListener('change',()=>importMusicFileList($('#musicFiles').files))"));
   assert.ok(html.includes("$('#musicFolder').addEventListener('change',()=>importMusicFileList($('#musicFolder').files))"));
-  assert.ok(html.includes('prepareLocalMusicItems(files,existing)'));
-  assert.ok(html.includes('const BATCH_SIZE=20'));
+  assert.match(moduleSource, /prepareLocalMusicItems\(audioFiles, existing\)/);
+  assert.match(moduleSource, /const batchSize = 10/);
   assert.ok(html.includes('window.__stardustCloudSync?.schedule()'));
 });
 
@@ -132,21 +133,21 @@ test('folder imports do not create or persist new file-system handles', () => {
   assert.ok(!html.includes('await musicHandlePut(id,item.handle)'));
   assert.ok(!html.includes("musicHandlePut('__root__',root)"));
   assert.ok(html.includes('delete out.blob;delete out.localHandle;delete out.relativePath'));
-  assert.equal((html.match(/\$\('#musicFiles'\)\.addEventListener\('change'/g)||[]).length,1);
+  assert.match(moduleSource, /filesInput\.addEventListener\('change'/);
   assert.ok(!html.includes("let fileInput=document.getElementById('musicFiles')"));
 });
 
 test('playlist clear is delegated from the stable music list container', () => {
-  assert.ok(html.includes("document.querySelector('#musicList').addEventListener('click'"));
-  assert.ok(html.includes('async function clearMusicPlaylist()'));
-  assert.ok(!html.includes("const clearButton=host.querySelector('[data-clear-music]')"));
+  assert.match(moduleSource, /list\.addEventListener\('click'/);
+  assert.match(moduleSource, /async function clearPlaylist\(\)/);
+  assert.match(moduleSource, /data-music-action.*clear/);
 });
 
 test('mobile file selection stays actionable and reports an empty picker result', () => {
   assert.ok(html.includes('class="file-picker-input"'));
   assert.ok(html.includes('accept=".mp3,.m4a,audio/*"'));
-  assert.ok(html.includes('if(!files.length){toast('));
-  assert.ok(html.includes('Файлов не передано'));
+  assert.match(moduleSource, /if \(!files\.length\)/);
+  assert.match(moduleSource, /Файлы не выбраны/);
   assert.ok(html.includes('file-picker-input{position:fixed'));
-  assert.ok(html.includes('Выбор папки не поддерживается этим браузером'));
+  assert.match(moduleSource, /Этот браузер не умеет выбирать папку целиком/);
 });
