@@ -7,7 +7,7 @@ import {
   isPlayableMusicItem,
   prepareLocalMusicItems
 } from '../music-local-library.mjs';
-import { getMusicPlaylistClearIds } from '../music-sync-policy.mjs';
+import { getMusicPlaylistClearIds, mergeMusicDeletionStates, effectiveDeletedMusicIdsForTest } from '../music-sync-policy.mjs';
 import { initMusicTab } from '../music-tab.mjs';
 import { readFile } from 'node:fs/promises';
 
@@ -211,4 +211,33 @@ test('track playback falls back to string-matched IndexedDB records and requests
 test('lyrics workspace uses almost the full mobile viewport and a larger full-width seek control', () => {
   assert.match(moduleSource, /height:96dvh/);
   assert.match(moduleSource, /#lyricsSeek\{[^}]*width:100%[^}]*height:42px/);
+});
+
+
+test('explicit re-import overrides legacy cloud deletion tombstones across later merges', () => {
+  const legacy = ['song-a', 'song-b'];
+  const restored = { 'song-a': { deleted: false, updatedAt: 200 } };
+  const effective = effectiveDeletedMusicIdsForTest(legacy, restored);
+  assert.deepEqual(effective, ['song-b']);
+  const mergedState = mergeMusicDeletionStates(restored, { 'song-a': { deleted: true, updatedAt: 100 } });
+  assert.equal(mergedState['song-a'].deleted, false);
+  assert.deepEqual(effectiveDeletedMusicIdsForTest(legacy, mergedState), ['song-b']);
+});
+
+test('a later explicit deletion wins over an earlier re-import state on every device', () => {
+  const restored = { 'song-a': { deleted: false, updatedAt: 200 } };
+  const deleted = { 'song-a': { deleted: true, updatedAt: 300 } };
+  const mergedState = mergeMusicDeletionStates(restored, deleted);
+  assert.equal(mergedState['song-a'].deleted, true);
+  assert.deepEqual(effectiveDeletedMusicIdsForTest([], mergedState), ['song-a']);
+});
+
+test('legacy deletion tombstones still apply when no explicit restore state exists', () => {
+  assert.deepEqual(effectiveDeletedMusicIdsForTest(['song-a', 'song-b'], {}), ['song-a', 'song-b']);
+});
+
+test('music deletion state merges by newest timestamp independent of device order', () => {
+  const older = { 'song-a': { deleted: true, updatedAt: 10 } };
+  const newer = { 'song-a': { deleted: false, updatedAt: 20 } };
+  assert.deepEqual(mergeMusicDeletionStates(older, newer), mergeMusicDeletionStates(newer, older));
 });
