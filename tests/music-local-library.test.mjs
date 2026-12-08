@@ -167,3 +167,22 @@ test('folder imports clear stale shuffle and search filters before rendering the
   assert.ok(fallbackStart >= 0 && renderStart > fallbackStart, 'folder input fallback should exist');
   assert.match(fallbackHandler, /resetMusicLibraryFilters\(\)/);
 });
+
+
+test('folder scan checks the actual File.name when directory entry name has no audio extension', async () => {
+  const { scanAudioDirectory } = await import('../music-local-library.mjs');
+  const root = {
+    kind: 'directory',
+    async *entries() {
+      yield ['content-provider-item-001', {
+        kind: 'file',
+        name: 'content-provider-item-001',
+        getFile: async () => ({ name: 'song-from-phone.MP3', size: 10, lastModified: 1 })
+      }];
+    }
+  };
+  const result = await scanAudioDirectory(root);
+  assert.equal(result.files.length, 1);
+  assert.equal(result.files[0].name, 'song-from-phone.MP3');
+  assert.equal(result.files[0].relativePath, 'song-from-phone.MP3');
+});
