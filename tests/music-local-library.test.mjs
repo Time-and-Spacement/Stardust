@@ -99,10 +99,10 @@ test('explicitly re-importing a song clears its deletion tombstone', () => {
 });
 
 test('prepares local Blob-backed MP3 and M4A records independent of MIME type', () => {
-  const mp3 = { name:'song.mp3', type:'application/octet-stream', size:123, lastModified:100, webkitRelativePath:'Albums/song.mp3' };
-  const m4a = { name:'TRACK.M4A', type:'', size:456, lastModified:200, webkitRelativePath:'Albums/TRACK.M4A' };
+  const mp3 = { name:'song.mp3', type:'application/octet-stream', size:123, lastModified:100, webkitRelativePath:'MyMusic/Albums/song.mp3' };
+  const m4a = { name:'TRACK.M4A', type:'', size:456, lastModified:200, webkitRelativePath:'MyMusic/Albums/TRACK.M4A' };
   const cover = { name:'cover.jpg', type:'application/octet-stream', size:10, lastModified:300, webkitRelativePath:'Albums/cover.jpg' };
-  const id = makeLocalTrackId(mp3.webkitRelativePath, mp3);
+  const id = makeLocalTrackId('Albums/song.mp3', mp3);
   const existing = { id, added:50, lyrics:'saved lyrics', lyricsUpdatedAt:75, localHandle:true };
   const prepared = prepareLocalMusicItems([mp3, mp3, m4a, cover], [existing]);
   assert.equal(prepared.length,2);
