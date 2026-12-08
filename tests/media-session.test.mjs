@@ -32,7 +32,7 @@ test('keeps system playback state synchronized and clears it on close', () => {
 });
 
 test('bumps the PWA cache so installed copies refresh the player code', () => {
-  assert.ok(serviceWorker.includes('stardust-pwa-v96'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v97'));
 });
 
 test('keeps one audio element and valid inline JavaScript', () => {
@@ -103,7 +103,7 @@ test('renders mood illustrations instead of emoji in check-in, history and mood 
 
 test('pre-caches the illustration sprite for installed PWA copies', () => {
   assert.ok(serviceWorker.includes('./assets/mood-illustrations.svg'));
-  assert.ok(serviceWorker.includes('stardust-pwa-v96'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v97'));
 });
 
 
