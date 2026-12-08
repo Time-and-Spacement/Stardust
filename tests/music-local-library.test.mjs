@@ -72,7 +72,7 @@ test('preserves a newer local lyrics edit when cloud metadata is restored', () =
 
 test('includes folder-backed tracks in shuffle and avoids false duplicate matches by filename', () => {
   assert.match(html, /filter\(x=>x\.blob\|\|x\.previewUrl\|\|x\.localHandle\)/);
-  assert.match(html, /source==='local-folder'\?String\(x\.relativePath\|\|x\.id\)/);
+  assert.match(html, /x\.relativePath\?String\(x\.relativePath\)/);
   assert.match(html, /delete out\.relativePath/);
 });
 
@@ -131,5 +131,6 @@ test('folder imports do not create or persist new file-system handles', () => {
   assert.ok(!html.includes('await musicHandlePut(id,item.handle)'));
   assert.ok(!html.includes("musicHandlePut('__root__',root)"));
   assert.ok(html.includes('delete out.blob;delete out.localHandle;delete out.relativePath'));
-  assert.equal((html.match(/(?:\$\('#musicFiles'\)|fileInput)\.onchange=/g)||[]).length,1);
+  assert.equal((html.match(/\$\('#musicFiles'\)\.onchange=/g)||[]).length,1);
+  assert.ok(!html.includes("let fileInput=document.getElementById('musicFiles')"));
 });
