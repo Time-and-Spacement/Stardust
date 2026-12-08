@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isAudioFileName, makeLocalTrackId, isPlayableMusicItem } from '../music-local-library.mjs';
+import { isAudioFileName, isAudioFile, makeLocalTrackId, isPlayableMusicItem } from '../music-local-library.mjs';
 import { readFile } from 'node:fs/promises';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
@@ -94,4 +94,20 @@ test('bulk music deletion is recorded before cloud restore and filters stale clo
 
 test('explicitly re-importing a song clears its deletion tombstone', () => {
   assert.match(html, /allowMusicIds\?\.\(\[id\]\)/);
+});
+
+test('folder scan recognises MP3 and M4A by extension even when browser MIME type is missing', () => {
+  for (const name of ['track.mp3', 'TRACK.MP3', 'track.m4a', 'TRACK.M4A']) {
+    assert.equal(isAudioFile({ name, type: '' }), true, name);
+    assert.equal(isAudioFile({ name, type: 'application/octet-stream' }), true, name);
+  }
+  for (const name of ['cover.jpg', 'lyrics.txt', 'playlist.m3u']) {
+    assert.equal(isAudioFile({ name, type: 'application/octet-stream' }), false, name);
+  }
+});
+
+test('folder scanning handles each file independently and reports unreadable files', () => {
+  assert.match(html, /catch\\(fileError\\)\\{failed\\+\\+;console\\.warn\\('Пропущен недоступный аудиофайл:'/);
+  assert.match(html, /catch\\(directoryError\\)\\{failed\\+\\+;console\\.warn\\('Не удалось прочитать часть папки:'/);
+  assert.match(html, /const \\{isAudioFile,makeLocalTrackId\\}\\=await import\\('\.\\/music-local-library\\.mjs'\\)/);
 });
