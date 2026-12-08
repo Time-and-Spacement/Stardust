@@ -64,7 +64,7 @@ test('cloud lyrics win over stale local metadata while device-local handles are 
 });
 
 test('preserves a newer local lyrics edit when cloud metadata is restored', () => {
-  assert.match(html, /Number\(existing\?\.lyricsUpdatedAt\)\s*>\s*Number\(entry\.meta\?\.lyricsUpdatedAt\)/);
+  assert.match(html, /Number\(existing\?\.lyricsUpdatedAt\|\|0\)\s*>\s*Number\(entry\.meta\?\.lyricsUpdatedAt\|\|0\)/);
   assert.match(html, /item\.lyricsUpdatedAt=Date\.now\(\)/);
 });
 
