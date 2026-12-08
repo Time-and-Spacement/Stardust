@@ -61,3 +61,15 @@ test('clearing an empty song list returns no ids', async () => {
   const { getMusicPlaylistClearIds } = await import('../music-sync-policy.mjs');
   assert.deepEqual(getMusicPlaylistClearIds([]), []);
 });
+
+test('deleted music IDs merge as durable unique string tombstones', async () => {
+  const { mergeDeletedMusicIds } = await import('../music-sync-policy.mjs');
+  assert.deepEqual(mergeDeletedMusicIds(['song-1', 2], ['song-1', 'song-3'], null), ['song-1', '2', 'song-3']);
+});
+
+test('cloud music restoration filters every tombstoned track', async () => {
+  const { filterDeletedMusicEntries } = await import('../music-sync-policy.mjs');
+  assert.deepEqual(filterDeletedMusicEntries([
+    { id: 'song-1' }, { id: 'song-2' }, { id: 'focus-1' },
+  ], ['song-1', 'song-2']), [{ id: 'focus-1' }]);
+});
