@@ -191,3 +191,27 @@ test('lyrics player seek bar occupies its own full-width row', () => {
   assert.match(moduleSource, /#lyricsSeek\{[^}]*width:100%/);
   assert.match(moduleSource, /grid-column:1\/-1/);
 });
+
+
+test('cloud reconciliation never deletes device-local ordinary songs just because the manifest omits them', () => {
+  const restore = html.slice(html.indexOf('async function restoreAssets('), html.indexOf('function localPrefs()'));
+  assert.ok(restore.includes('ordinary music is device-local'));
+  assert.ok(restore.includes('Music is removed only by the explicit deletedMusicIds tombstones'));
+  assert.doesNotMatch(restore, /for\(const x of musicCurrent\).*deleteStoreItem\('StardustMusic','audio'/);
+});
+
+test('lyrics window fills the available mobile viewport and its seek bar spans the full width', () => {
+  assert.match(moduleSource, /height:calc\(100dvh - 16px\)/);
+  assert.match(moduleSource, /width:min\(1000px,calc\(100vw - 16px\)\)/);
+  assert.match(moduleSource, /#lyricsSeek\{[^}]*width:100%!important/);
+  assert.match(moduleSource, /height:calc\(100dvh - 12px\)/);
+});
+
+test('legacy music card no longer offers discrete speed choices', () => {
+  assert.doesNotMatch(html, /<select class="fit" data-speed>/);
+  assert.match(html, /type="range" min="0\.5" max="2" step="0\.05"/);
+});
+
+test('PWA cache is bumped for music persistence and layout fixes', () => {
+  assert.match(sw, /stardust-pwa-v111/);
+});
