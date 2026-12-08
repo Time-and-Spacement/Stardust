@@ -3132,13 +3132,13 @@ renderThoughts();
    const {data:blob,error}=await client.storage.from(BUCKET).download(entry.path);
    if(error)throw error;
    if(entry.kind==='thought')await writeThoughtBlob(entry.id,blob);
-   else await writeMusicItem({...(entry.meta||{}),id:entry.id,blob});
+   else await writeMusicItem({...musicExisting.get(entry.id),...(entry.meta||{}),id:entry.id,blob});
   },(done,total)=>say('Загрузка файлов на устройство: '+done+' из '+total));
   // Keep metadata for music entries that have no binary attachment.
   for(const entry of list)if(entry.kind==='music'){
    const existing=musicExisting.get(entry.id);
    if(typeof entry.meta?.lyrics==='string'){try{localStorage.setItem('stardustLyrics_'+entry.id,entry.meta.lyrics)}catch{}}
-   if(!existing||(!existing.blob&&!entry.path))await writeMusicItem({...(entry.meta||{}),id:entry.id,...(existing||{})});
+   if(!existing||(!existing.blob&&!entry.path))await writeMusicItem({...(existing||{}),...(entry.meta||{}),id:entry.id});
   }
  }
  function localPrefs(){const out={};for(const k of ['stardust_last_music','stardust_stars_enabled','stardust_celestial_effect','stardust_focus_session']){try{out[k]=localStorage.getItem(k)}catch{out[k]=null}}return out;}
