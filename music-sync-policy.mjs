@@ -34,44 +34,27 @@ export function filterDeletedMusicEntries(items = [], deletedIds = []) {
 
 // Per-track deletion state lets an explicit re-import override legacy cloud tombstones.
 // The newest state wins across devices; ties prefer deletion to avoid accidental resurrection.
-function mergeMusicDeletionStates(...groups){
- const out={};
- for(const group of groups){
-  if(!group||typeof group!=='object'||Array.isArray(group))continue;
-  for(const [id,value] of Object.entries(group)){
-   if(!value||typeof value!=='object')continue;
-   const next={deleted:Boolean(value.deleted),updatedAt:Number(value.updatedAt)||0};
-   const previous=out[id];
-   if(!previous||next.updatedAt>previous.updatedAt||(next.updatedAt===previous.updatedAt&&next.deleted&&!previous.deleted))out[id]=next;
+export function mergeMusicDeletionStates(...groups) {
+  const out = {};
+  for (const group of groups) {
+    if (!group || typeof group !== 'object' || Array.isArray(group)) continue;
+    for (const [id, value] of Object.entries(group)) {
+      if (!value || typeof value !== 'object') continue;
+      const next = { deleted: Boolean(value.deleted), updatedAt: Number(value.updatedAt) || 0 };
+      const previous = out[id];
+      if (!previous || next.updatedAt > previous.updatedAt ||
+          (next.updatedAt === previous.updatedAt && next.deleted && !previous.deleted)) out[id] = next;
+    }
   }
- }
- return out;
+  return out;
 }
-function effectiveDeletedMusicIds(legacyIds=[],state={}){
- const deleted=new Set((legacyIds||[]).filter(id=>id!=null&&String(id)!=='').map(String));
- for(const [id,value] of Object.entries(state||{})){
-  if(!value||typeof value!=='object'||!(Number(value.updatedAt)>0))continue;
-  if(value.deleted)deleted.add(String(id));else deleted.delete(String(id));
- }
- return [...deleted];
-}
-function setMusicDeletionState(ids,deleted){
- const state={...(snapshot.musicDeletionState||{})};
- for(const rawId of ids||[]){
-  if(rawId==null||String(rawId)==='')continue;
-  const id=String(rawId),previous=state[id];
-  state[id]={deleted:Boolean(deleted),updatedAt:Math.max(Date.now(),(Number(previous?.updatedAt)||0)+1)};
- }
- snapshot.musicDeletionState=state;
- const selected=new Set((ids||[]).filter(id=>id!=null).map(String));
- const legacy=(snapshot.deletedMusicIds||[]).filter(id=>!selected.has(String(id)));
- snapshot.deletedMusicIds=deleted?[...new Set([...legacy,...selected])]:legacy;
-}
-export function effectiveDeletedMusicIdsForTest(legacyIds = [], state = {}) {
+
+export function effectiveDeletedMusicIds(legacyIds = [], state = {}) {
   const deleted = new Set((legacyIds || []).filter(id => id != null && String(id) !== '').map(String));
   for (const [id, value] of Object.entries(state || {})) {
     if (!value || typeof value !== 'object' || !(Number(value.updatedAt) > 0)) continue;
-    if (value.deleted) deleted.add(String(id)); else deleted.delete(String(id));
+    if (value.deleted) deleted.add(String(id));
+    else deleted.delete(String(id));
   }
   return [...deleted];
 }
