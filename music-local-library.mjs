@@ -11,7 +11,14 @@ export function makeLocalTrackId(relativePath, file = {}) {
     Number(file.size) || 0,
     Number(file.lastModified) || 0,
   ].join('|');
-  return 'folder_' + encodeURIComponent(identity);
+  // Opaque deterministic ID: never place a device folder path in synced metadata.
+  let a = 2166136261, b = 0x9e3779b9;
+  for (let i = 0; i < identity.length; i++) {
+    const code = identity.charCodeAt(i);
+    a = Math.imul(a ^ code, 16777619);
+    b = Math.imul(b ^ code, 2246822519);
+  }
+  return 'folder_' + (a >>> 0).toString(16) + (b >>> 0).toString(16);
 }
 
 export function isPlayableMusicItem(item) {
