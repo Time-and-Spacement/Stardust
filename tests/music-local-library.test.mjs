@@ -59,6 +59,11 @@ test('reconnecting the same folder preserves previously saved song lyrics and me
 });
 
 test('cloud lyrics win over stale local metadata while device-local handles are preserved', () => {
-  assert.match(html, /writeMusicItem\(\{\.\.\.\(existing\|\|\{\}\),\.\.\.\(entry\.meta\|\|\{\}\),id:entry\.id\}\)/);
+  assert.match(html, /const merged=\{\.\.\.existing,\.\.\.\(entry\.meta\|\|\{\}\),id:entry\.id\}/);
   assert.match(html, /writeMusicItem\(\{\.\.\.musicExisting\.get\(entry\.id\),\.\.\.\(entry\.meta\|\|\{\}\),id:entry\.id,blob\}\)/);
+});
+
+test('preserves a newer local lyrics edit when cloud metadata is restored', () => {
+  assert.match(html, /Number\(existing\?\.lyricsUpdatedAt\)\s*>\s*Number\(entry\.meta\?\.lyricsUpdatedAt\)/);
+  assert.match(html, /item\.lyricsUpdatedAt=Date\.now\(\)/);
 });
