@@ -2636,7 +2636,68 @@ renderThoughts();
  bar.querySelector('.shp-prev').onclick=()=>step(-1);bar.querySelector('.shp-next').onclick=()=>step(1);bar.querySelector('.shp-play').onclick=()=>audio.paused?audio.play():audio.pause();bar.querySelector('.shp-close').onclick=()=>{audio.pause();audio.removeAttribute('src');audio.load();activeId=null;paused=true;bar.classList.remove('show');if(mediaSession){try{mediaSession.metadata=null}catch(error){}}syncMediaPlaybackState();syncRows()};audio.onplay=()=>{paused=false;updateButtons();syncMediaPlaybackState()};audio.onpause=()=>{paused=true;updateButtons();syncMediaPlaybackState()};audio.onended=()=>step(1);
  window.loadMusicTrack=async function(id,knownTrack=null){if(activeId===id)return;await setTrack(id,false,knownTrack)};
  window.playMusicTrack=async function(id){if(activeId===id&& !audio.paused){audio.pause();return}if(activeId===id&&audio.paused){await audio.play();return}await setTrack(id,true)};
- window.renderMusic=async function(){let arr=(await musicItems()).filter(x=>x.source!=='focus-loop');if(musicShuffleIds)arr=arr.filter(x=>musicShuffleIds.includes(x.id)).sort((a,b)=>musicShuffleIds.indexOf(a.id)-musicShuffleIds.indexOf(b.id));else arr.sort((a,b)=>$('#musicSort')?.value==='asc'?a.added-b.added:b.added-a.added);let q=($('#musicLibrarySearch')?.value||'').trim().toLocaleLowerCase();if(q)arr=arr.filter(x=>[x.title,x.name,x.artist].filter(Boolean).join(' ').toLocaleLowerCase().includes(q));let host=$('#musicList');if(!host)return;playlistIds=arr.filter(x=>x.blob||x.previewUrl||x.localHandle).map(x=>x.id);const heading=document.querySelector('#music h2');if(heading)heading.textContent=(document.documentElement.dataset.stardustTheme?.startsWith('nature')?'Звуковая поляна':'Перехваченные сигналы')+' · '+arr.length;host.innerHTML=arr.map(x=>`<div class="musicTrack ${x.id===activeId?'active':''}" data-mtrack="${esc(x.id)}"><div class="musicArt" data-mplay="${esc(x.id)}">♫</div><div class="musicMain" data-mplay="${esc(x.id)}"><div class="musicTrackTitle">${esc(displayTitle(x))}</div><div class="musicTrackArtist">${esc(musicArtist(x))}</div></div><div class="musicRight"><span class="musicDuration">${x.id===activeId?'●':''}</span><button class="musicDots" data-mdots="${esc(x.id)}">⋯</button></div><div class="musicInlineControls"><button data-inlineprev="${esc(x.id)}" aria-label="Предыдущая">⏮</button><button class="inlinePlay" data-inlineplay="${esc(x.id)}">${x.id===activeId&&!audio.paused?'Ⅱ':'▶'}</button><button data-inlinenext="${esc(x.id)}" aria-label="Следующая">⏭</button></div></div>`).join('')||'<p class="muted">Песен пока нет.</p>';host.querySelectorAll('[data-mplay]').forEach(b=>b.onclick=()=>playMusicTrack(b.dataset.mplay));host.querySelectorAll('[data-inlineplay]').forEach(b=>b.onclick=()=>playMusicTrack(b.dataset.inlineplay));host.querySelectorAll('[data-inlineprev]').forEach(b=>b.onclick=()=>step(-1));host.querySelectorAll('[data-inlinenext]').forEach(b=>b.onclick=()=>step(1));host.querySelectorAll('[data-mdots]').forEach(b=>b.onclick=e=>{e.stopPropagation();host.querySelectorAll('.musicMenuBox').forEach(m=>m.remove());let row=b.closest('.musicTrack'),menu=document.createElement('div');menu.className='musicMenuBox';menu.innerHTML='<button data-mspeed="1">Скорость · 1×</button><button data-mspeed="1.25">Скорость · 1,25×</button><button data-mspeed="1.5">Скорость · 1,5×</button><button data-mspeed="2">Скорость · 2×</button><button data-mlyrics>Текст песни</button><button data-mdelete>Удалить трек</button>';row.appendChild(menu);menu.querySelectorAll('[data-mspeed]').forEach(m=>m.onclick=()=>{audio.playbackRate=Number(m.dataset.mspeed);menu.remove()});menu.querySelector('[data-mlyrics]').onclick=e=>{e.stopPropagation();menu.remove();if(typeof window.openStardustLyrics==='function')window.openStardustLyrics(x.id)};menu.querySelector('[data-mdelete]').onclick=async()=>{if(!confirm('Удалить этот трек?'))return;let db=await musicDbOpen;await new Promise(res=>{let tx=db.transaction('audio','readwrite');tx.objectStore('audio').delete(x.id);tx.oncomplete=res});if(activeId===x.id)bar.querySelector('.shp-close').click();renderMusic()}});syncRows()};
+ window.renderMusic=async function(){
+  const allSongs=(await musicItems()).filter(x=>x.source!=='focus-loop');
+  let arr=[...allSongs];
+  if(musicShuffleIds)arr=arr.filter(x=>musicShuffleIds.includes(x.id)).sort((a,b)=>musicShuffleIds.indexOf(a.id)-musicShuffleIds.indexOf(b.id));
+  else arr.sort((a,b)=>$('#musicSort')?.value==='asc'?a.added-b.added:b.added-a.added);
+  let q=($('#musicLibrarySearch')?.value||'').trim().toLocaleLowerCase();
+  if(q)arr=arr.filter(x=>[x.title,x.name,x.artist].filter(Boolean).join(' ').toLocaleLowerCase().includes(q));
+  let host=$('#musicList');if(!host)return;
+  playlistIds=arr.filter(x=>x.blob||x.previewUrl||x.localHandle).map(x=>x.id);
+  const heading=document.querySelector('#music h2');
+  if(heading)heading.textContent=(document.documentElement.dataset.stardustTheme?.startsWith('nature')?'Звуковая поляна':'Перехваченные сигналы')+' · '+arr.length;
+  host.innerHTML=(arr.map(x=>`<div class="musicTrack ${x.id===activeId?'active':''}" data-mtrack="${esc(x.id)}"><div class="musicArt" data-mplay="${esc(x.id)}">♫</div><div class="musicMain" data-mplay="${esc(x.id)}"><div class="musicTrackTitle">${esc(displayTitle(x))}</div><div class="musicTrackArtist">${esc(musicArtist(x))}</div></div><div class="musicRight"><span class="musicDuration">${x.id===activeId?'●':''}</span><button class="musicDots" data-mdots="${esc(x.id)}">⋯</button></div><div class="musicInlineControls"><button data-inlineprev="${esc(x.id)}" aria-label="Предыдущая">⏮</button><button class="inlinePlay" data-inlineplay="${esc(x.id)}">${x.id===activeId&&!audio.paused?'Ⅱ':'▶'}</button><button data-inlinenext="${esc(x.id)}" aria-label="Следующая">⏭</button></div></div>`).join('')||'<p class="muted">Песен пока нет.</p>')+(allSongs.length?'<div style="display:flex;justify-content:center;margin-top:14px"><button type="button" class="btn danger" data-clear-music style="width:100%">Удалить весь список песен</button></div>':'');
+  host.querySelectorAll('[data-mplay]').forEach(b=>b.onclick=()=>playMusicTrack(b.dataset.mplay));
+  host.querySelectorAll('[data-inlineplay]').forEach(b=>b.onclick=()=>playMusicTrack(b.dataset.inlineplay));
+  host.querySelectorAll('[data-inlineprev]').forEach(b=>b.onclick=()=>step(-1));
+  host.querySelectorAll('[data-inlinenext]').forEach(b=>b.onclick=()=>step(1));
+  host.querySelectorAll('[data-mdots]').forEach(b=>b.onclick=e=>{
+   e.stopPropagation();host.querySelectorAll('.musicMenuBox').forEach(m=>m.remove());
+   let row=b.closest('.musicTrack'),menu=document.createElement('div');menu.className='musicMenuBox';
+   menu.innerHTML='<button data-mspeed="1">Скорость · 1×</button><button data-mspeed="1.25">Скорость · 1,25×</button><button data-mspeed="1.5">Скорость · 1,5×</button><button data-mspeed="2">Скорость · 2×</button><button data-mlyrics>Текст песни</button><button data-mdelete>Удалить трек</button>';
+   row.appendChild(menu);
+   menu.querySelectorAll('[data-mspeed]').forEach(m=>m.onclick=()=>{audio.playbackRate=Number(m.dataset.mspeed);menu.remove()});
+   menu.querySelector('[data-mlyrics]').onclick=e=>{e.stopPropagation();menu.remove();if(typeof window.openStardustLyrics==='function')window.openStardustLyrics(b.dataset.mdots)};
+   menu.querySelector('[data-mdelete]').onclick=async()=>{
+    if(!confirm('Удалить этот трек?'))return;
+    let db=await musicDbOpen;
+    await new Promise((resolve,reject)=>{let tx=db.transaction(['audio','handles'],'readwrite');tx.objectStore('audio').delete(b.dataset.mdots);tx.objectStore('handles').delete(b.dataset.mdots);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});
+    musicRevokeUrl(b.dataset.mdots);
+    window.__stardustCloudSync?.schedule();
+    if(activeId===b.dataset.mdots)bar.querySelector('.shp-close').click();
+    renderMusic();
+   };
+  });
+  const clearButton=host.querySelector('[data-clear-music]');
+  if(clearButton)clearButton.onclick=async()=>{
+   const allItems=await musicItems();
+   const {getMusicPlaylistClearIds}=await import('./music-sync-policy.mjs');
+   const ids=getMusicPlaylistClearIds(allItems);
+   if(!ids.length)return;
+   if(!confirm(`Удалить весь список песен (${ids.length}) из Stardust? Исходные файлы в папке телефона и записи Focus останутся на месте.`))return;
+   try{
+    const db=await musicDbOpen;
+    await new Promise((resolve,reject)=>{
+     const stores=db.objectStoreNames.contains('handles')?['audio','handles']:['audio'];
+     const tx=db.transaction(stores,'readwrite');
+     const audioStore=tx.objectStore('audio');
+     const handlesStore=stores.includes('handles')?tx.objectStore('handles'):null;
+     ids.forEach(id=>{audioStore.delete(id);handlesStore?.delete(id)});
+     tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Playlist clear was aborted'));
+    });
+    ids.forEach(musicRevokeUrl);
+    try{const last=JSON.parse(localStorage.getItem('stardust_last_music')||'null');if(last&&ids.includes(last.id))localStorage.removeItem('stardust_last_music')}catch{}
+    musicShuffleIds=null;playlistIds=[];
+    if(activeId&&ids.includes(activeId))bar.querySelector('.shp-close').click();
+    window.__stardustCloudSync?.schedule();
+    await window.renderMusic();
+    toast('Список песен очищен. Файлы в папке телефона не удалены.');
+   }catch(error){console.error('Не удалось очистить список песен:',error);toast('Не удалось удалить список песен. Попробуй ещё раз.')}
+  };
+  syncRows();
+ };
+
  $('#musicLibrarySearch').oninput=()=>renderMusic();
  const oldShuffle=$('#musicShuffle')?.onclick;$('#musicShuffle').onclick=async()=>{let arr=(await musicItems()).filter(x=>x.blob||x.previewUrl||x.localHandle);musicShuffleIds=shuffleArray(arr).map(x=>x.id);await renderMusic()};
  const oldSort=$('#musicSort')?.onchange;$('#musicSort').onchange=()=>{musicShuffleIds=null;renderMusic()};
