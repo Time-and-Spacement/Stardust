@@ -28,5 +28,5 @@ export function mergeDeletedMusicIds(...groups) {
 
 export function filterDeletedMusicEntries(items = [], deletedIds = []) {
   const deleted = new Set(mergeDeletedMusicIds(deletedIds));
-  return items.filter(item => item && !deleted.has(String(item.id)));
+  return items.filter(item => item && (item.kind !== 'music' || !deleted.has(String(item.id))));
 }
