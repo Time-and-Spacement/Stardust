@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isAudioFileName, makeLocalTrackId, isPlayableMusicItem } from '../music-local-library.mjs';
+import { isAudioFileName, makeLocalTrackId, isPlayableMusicItem } from '../music-local-library.mjs';\nimport { readFile } from 'node:fs/promises';\nconst html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
 test('recognises common audio extensions regardless of case', () => {
   for (const name of ['song.mp3', 'SONG.M4A', 'voice.ogg', 'track.flac', 'sound.wav', 'audio.aac', 'clip.opus']) {
@@ -23,4 +23,21 @@ test('treats file handles as playable but never treats metadata-only tracks as p
   assert.equal(isPlayableMusicItem({ blob: {} }), true);
   assert.equal(isPlayableMusicItem({ previewUrl: 'https://example.test/audio.mp3' }), true);
   assert.equal(isPlayableMusicItem({ title: 'Song', lyrics: 'words' }), false);
+});
+
+test('stores browser file handles locally and strips them from cloud metadata', () => {
+  assert.ok(html.includes("indexedDB.open('StardustMusic',3)"));
+  assert.ok(html.includes("objectStore('handles').put({id,handle})"));
+  assert.match(html, /function cleanMusic\(item\)\{const out=\{\.\.\.item\};delete out\.blob;delete out\.localHandle;delete out\.relativePath;return out;\}/);
+});
+
+test('uses explicit directory permission and a file-picker fallback', () => {
+  assert.ok(html.includes('window.showDirectoryPicker({mode:\'read\'})'));
+  assert.ok(html.includes("if(!('showDirectoryPicker' in window)){ $('#musicFolder').click(); return; }"));
+  assert.ok(html.includes("$('#musicFolder').onchange=async()=>"));
+});
+
+test('does not silently remove metadata-only tracks when local audio is unavailable', () => {
+  assert.ok(html.includes('Аудиофайл не подключён на этом устройстве'));
+  assert.ok(html.includes("meta:cleanMusic(job.item)"));
 });
