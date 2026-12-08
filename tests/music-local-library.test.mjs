@@ -57,3 +57,8 @@ test('syncs song lyrics with portable metadata and restores them on another devi
 test('reconnecting the same folder preserves previously saved song lyrics and metadata', () => {
   assert.match(html, /const saved=\{\.\.\.previous,\.\.\.item,id,added:previous\?\.added\|\|item\.added\|\|Date\.now\(\),lyrics:item\.lyrics\?\?previous\?\.lyrics\}/);
 });
+
+test('cloud lyrics win over stale local metadata while device-local handles are preserved', () => {
+  assert.match(html, /writeMusicItem\(\{\.\.\.\(existing\|\|\{\}\),\.\.\.\(entry\.meta\|\|\{\}\),id:entry\.id\}\)/);
+  assert.match(html, /writeMusicItem\(\{\.\.\.musicExisting\.get\(entry\.id\),\.\.\.\(entry\.meta\|\|\{\}\),id:entry\.id,blob\}\)/);
+});
