@@ -32,7 +32,7 @@ test('keeps system playback state synchronized and clears it on close', () => {
 });
 
 test('bumps the PWA cache so installed copies refresh the player code', () => {
-  assert.ok(serviceWorker.includes('stardust-pwa-v98'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v99'));
 });
 
 test('keeps one audio element and valid inline JavaScript', () => {
