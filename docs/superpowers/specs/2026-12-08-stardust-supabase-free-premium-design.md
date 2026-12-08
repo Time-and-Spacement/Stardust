@@ -45,6 +45,7 @@ Add private tables through versioned SQL migrations:
 
 - `stardust_entitlements`: one row per Supabase Auth user. Stores the one-time trial start/end, subscription source/status/expiry placeholders for later billing, and timestamps.
 - `stardust_roles`: server-managed role assignments such as `developer`. Client users may read only their own effective role if needed; they cannot insert, update, or delete role records.
+- `stardust_reward_sessions`: short-lived, single-use reward attempts bound to a verified Auth identity (registered or anonymous), selected theme, provider, and hashed nonce. Expired/consumed sessions cannot be reused.
 - `stardust_theme_unlocks`: records a theme ID, start/end timestamps, provider, and unique provider transaction ID for each verified rewarded-ad grant. A replayed provider transaction must never grant a second reward.
 
 All client writes to entitlement and role tables are denied by RLS. A user can never set `is_premium`, `developer`, a trial date, or an ad reward by editing local storage, JavaScript, or their normal `stardust_data` JSON.
@@ -54,7 +55,7 @@ All client writes to entitlement and role tables are denied by RLS. A user can n
 Use authenticated Supabase Edge Functions and narrowly scoped database functions:
 
 - `get-entitlements`: returns the caller's effective plan, developer flag, trial dates, active subscription state, active theme unlock, and server time. It may initialize an eligible account's trial exactly once.
-- `create-theme-reward-session`: creates a short-lived, single-use reward attempt bound to the selected theme and either a registered user's verified identity or a server-issued guest identity. Guest users must not be forced to register to claim a theme reward.
+- `create-theme-reward-session`: creates a short-lived, single-use reward attempt bound to the selected theme and either a registered user's verified identity or a Supabase anonymous Auth identity created only when a guest requests a reward. Guest users must not be forced to register to claim a theme reward. The anonymous identity must remain separate from local guest data and must never initialize a Premium trial.
 - `ad-reward-webhook`: provider-specific callback. It verifies the provider's signature, timestamp, transaction ID, expected ad unit and reward-session nonce before recording a 24-hour theme unlock. It is not callable as a client-side grant endpoint.
 - `get-app-policy`: returns the minimum supported client version/build and update policy.
 - Future billing webhook/verification functions can update subscription fields only after Google Play purchase validation is designed and approved.
@@ -109,7 +110,7 @@ The precise mapping between these feature names and the current data fields/UI c
 - A completed 30-second rewarded video may unlock one chosen Premium theme for 24 hours.
 - A client-side callback alone is not sufficient proof of a reward. The chosen provider must offer a server-verifiable signed callback for the relevant platform. Android AdMob supports server-side verification; the web provider must also provide a verifiable server callback or the web reward feature must remain disabled until a suitable provider is chosen.
 - Every callback is signature-checked and idempotent by provider transaction ID. No reward is granted for an ad that was skipped, failed, or whose callback cannot be verified.
-- Guest rewards require a server-verifiable guest identity that does not depend on a client-supplied user ID. Evaluate Supabase anonymous Auth (or an equivalent server-issued, scoped guest identity) against the current guest-mode implementation. Apply rate limits and one-active-reward rules so clearing browser storage or repeatedly creating guest identities cannot trivially mint unlimited rewards. Do not merge guest data into a registered account as a side effect of claiming a theme.
+- Guest rewards use Supabase anonymous Auth, created only when a guest requests a reward; the verified anonymous Auth subject is the reward owner. Do not upload or merge local guest data into the anonymous account or a later registered account. Apply server-side per-identity limits and provider fraud controls. Clearing browser storage can create a new anonymous identity, so do not claim that identity resets can be made impossible.
 - Provider account setup, publisher approval, ad-unit IDs, privacy/consent configuration, and age/audience treatment are external prerequisites. These values must be supplied through provider dashboards/Supabase secrets, never hardcoded as credentials.
 - No ad provider is treated as approved merely because the integration code exists.
 
