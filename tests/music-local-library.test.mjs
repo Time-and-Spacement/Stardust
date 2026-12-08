@@ -79,3 +79,8 @@ test('pre-caches the local music helper for offline PWA use', async () => {
   assert.match(sw, /stardust-pwa-v100/);
   assert.match(sw, /\.\/music-local-library\.mjs/);
 });
+
+test('deleting a folder-backed track removes only its stored handle, not the original file', () => {
+  assert.match(html, /musicHandleDelete\(id\)/);
+  assert.match(html, /await Promise\.all\(dupes\.map\(musicHandleDelete\)\)/);
+});
