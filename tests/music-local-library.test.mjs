@@ -111,3 +111,42 @@ test('folder scanning handles each file independently and reports unreadable fil
   assert.ok(html.includes('catch(directoryError){failed++'));
   assert.ok(html.includes("const {isAudioFile,makeLocalTrackId}=await import('./music-local-library.mjs')"));
 });
+
+
+test('retries a directory enumeration that fails midway and resumes without losing later songs', async () => {
+  const { scanAudioDirectory } = await import('../music-local-library.mjs');
+  let passes = 0;
+  const song = name => ({ kind: 'file', name, getFile: async () => ({ name, size: 10, lastModified: 1 }) });
+  const root = {
+    kind: 'directory',
+    async *entries() {
+      passes++;
+      yield ['first.mp3', song('first.mp3')];
+      if (passes === 1) throw new Error('temporary provider enumeration failure');
+      yield ['second.m4a', song('second.m4a')];
+      yield ['notes.txt', song('notes.txt')];
+    }
+  };
+  const result = await scanAudioDirectory(root);
+  assert.deepEqual(result.files.map(item => item.relativePath), ['first.mp3', 'second.m4a']);
+  assert.ok(passes >= 2, 'directory should be enumerated again after a transient failure');
+  assert.equal(result.errors.length, 1);
+});
+
+test('folder scan identifies audio by directory entry name when File.name is unreliable', async () => {
+  const { scanAudioDirectory } = await import('../music-local-library.mjs');
+  const root = {
+    kind: 'directory',
+    async *entries() {
+      yield ['track.mp3', { kind: 'file', name: 'unknown', getFile: async () => ({ name: '', size: 10, lastModified: 1 }) }];
+    }
+  };
+  const result = await scanAudioDirectory(root);
+  assert.equal(result.files.length, 1);
+  assert.equal(result.files[0].name, 'track.mp3');
+});
+
+test('folder scan integration uses the resilient directory scanner', () => {
+  assert.ok(html.includes('scanAudioDirectory(root'));
+  assert.ok(html.includes('Ошибок чтения:'));
+});
