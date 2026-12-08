@@ -195,7 +195,7 @@ test('lyrics player seek bar occupies its own full-width row', () => {
 
 test('cloud reconciliation never deletes device-local ordinary songs just because the manifest omits them', () => {
   const restore = html.slice(html.indexOf('async function restoreAssets('), html.indexOf('function localPrefs()'));
-  assert.ok(restore.includes('ordinary music is device-local'));
+  assert.ok(restore.includes('Ordinary music is device-local'));
   assert.ok(restore.includes('Music is removed only by the explicit deletedMusicIds tombstones'));
   assert.doesNotMatch(restore, /for\(const x of musicCurrent\).*deleteStoreItem\('StardustMusic','audio'/);
 });
