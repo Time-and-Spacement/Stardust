@@ -40,6 +40,7 @@ test('uses one browser folder picker without FileSystemHandle enumeration', () =
   assert.ok(html.includes("$('#musicConnectFolder').onclick=()=>$('#musicFolder').click()"));
   assert.ok(html.includes("$('#musicFolder').onchange=()=>importMusicFileList($('#musicFolder').files)"));
   assert.ok(html.includes('webkitdirectory'));
+  assert.ok(html.includes('Аудиофайлы копируются в память Stardust на этом устройстве'));
   assert.ok(!html.includes('showDirectoryPicker'));
   assert.ok(!html.includes('scanAudioDirectory'));
 });
