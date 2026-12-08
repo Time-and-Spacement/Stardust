@@ -151,3 +151,18 @@ test('folder scan integration uses the resilient directory scanner', () => {
   assert.ok(html.includes('scanAudioDirectory(root'));
   assert.ok(html.includes('Ошибок чтения:'));
 });
+
+
+test('folder imports clear stale shuffle and search filters before rendering the full library', () => {
+  const handlerStart = html.indexOf('async function connectMusicFolder(){');
+  const handlerEnd = html.indexOf("$('#musicConnectFolder').onclick", handlerStart);
+  const directoryHandler = html.slice(handlerStart, handlerEnd);
+  assert.ok(handlerStart >= 0 && handlerEnd > handlerStart, 'directory import handler should exist');
+  assert.match(directoryHandler, /resetMusicLibraryFilters\(\)/);
+
+  const fallbackStart = html.indexOf("$('#musicFolder').onchange=async()=>", handlerEnd);
+  const renderStart = html.indexOf('async function renderMusic(){', fallbackStart);
+  const fallbackHandler = html.slice(fallbackStart, renderStart);
+  assert.ok(fallbackStart >= 0 && renderStart > fallbackStart, 'folder input fallback should exist');
+  assert.match(fallbackHandler, /resetMusicLibraryFilters\(\)/);
+});
