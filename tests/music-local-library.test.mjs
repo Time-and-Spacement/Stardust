@@ -13,7 +13,7 @@ test('recognises common audio extensions regardless of case', () => {
 
 test('creates stable IDs from relative path and file identity metadata', () => {
   const file = { size: 12345, lastModified: 1700000000000 };
-  assert.equal(makeLocalTrackId('Albums/One/song.mp3', file), makeLocalTrackId('Albums/One/song.mp3', file));
+  const id = makeLocalTrackId('Albums/One/song.mp3', file);\n  assert.equal(id, makeLocalTrackId('Albums/One/song.mp3', file));\n  assert.ok(!id.includes('Albums') && !id.includes('song.mp3'), 'synced ID must not reveal a local path or filename');
   assert.notEqual(makeLocalTrackId('Albums/One/song.mp3', file), makeLocalTrackId('Albums/Two/song.mp3', file));
   assert.notEqual(makeLocalTrackId('Albums/One/song.mp3', file), makeLocalTrackId('Albums/One/song.mp3', { ...file, size: 12346 }));
 });
