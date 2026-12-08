@@ -52,7 +52,7 @@
 **Interfaces:**
 - `musicConnectFolder` always opens the existing `webkitdirectory` input.
 - `musicFolder.onchange` calls one shared import function.
-- The shared function writes prepared records to `StardustMusic.audio` in batches of 20, calls `allowMusicIds` before each batch, and schedules cloud sync once after successful writes.
+- The shared function writes prepared records to `StardustMusic.audio` in batches of 20, calls `allowMusicIds` after each successfully committed batch, and schedules cloud sync once after successful writes.
 - The standalone file picker uses the same importer; remove the later duplicate `musicFiles.onchange` override.
 - Keep `musicHandleGet` for legacy records, but remove new folder scanner/handle persistence calls.
 
