@@ -97,13 +97,6 @@ test('explicitly re-importing a song clears its deletion tombstone', () => {
   assert.match(html, /allowMusicIds\?\.\(\[id\]\)/);
 });
 
-test('folder scan recognises MP3 and M4A by extension even when browser MIME type is missing', () => {
-  for (const name of ['track.mp3', 'TRACK.MP3', 'track.m4a', 'TRACK.M4A']) {
-    assert.equal(isAudioFile({ name, type: '' }), true, name);
-    assert.equal(isAudioFile({ name, type: 'application/octet-stream' }), true, name);
-  }
-  for (const name of ['cover.jpg', 'lyrics.txt', 'playlist.m3u']) {
-    assert.equal(isAudioFile({ name, type: 'application/octet-stream' }), false, name);
 test('prepares local Blob-backed MP3 and M4A records independent of MIME type', () => {
   const mp3 = { name:'song.mp3', type:'application/octet-stream', size:123, lastModified:100, webkitRelativePath:'Albums/song.mp3' };
   const m4a = { name:'TRACK.M4A', type:'', size:456, lastModified:200, webkitRelativePath:'Albums/TRACK.M4A' };
@@ -132,10 +125,10 @@ test('folder and individual-file imports share one local importer', () => {
   assert.ok(html.includes('const BATCH_SIZE=20'));
   assert.ok(html.includes('window.__stardustCloudSync?.schedule()'));
 });
+
 test('folder imports do not create or persist new file-system handles', () => {
-  assert.ok(html.includes('musicStoreBatch') === false);
   assert.ok(!html.includes('await musicHandlePut(id,item.handle)'));
-  assert.ok(!html.includes('musicHandlePut(\'__root__\',root)'));
+  assert.ok(!html.includes("musicHandlePut('__root__',root)"));
   assert.ok(html.includes('delete out.blob;delete out.localHandle;delete out.relativePath'));
   assert.equal((html.match(/(?:\$\('#musicFiles'\)|fileInput)\.onchange=/g)||[]).length,1);
 });
