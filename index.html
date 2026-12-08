@@ -2582,7 +2582,7 @@ renderThoughts();
 
 
 <script type="module">
-import { initMusicTab } from './music-tab.mjs';
+import { initMusicTab } from './music-tab.mjs?v=111';
 initMusicTab(window.__stardustMusicApi);
 </script>
 <script>
@@ -3069,7 +3069,8 @@ initMusicTab(window.__stardustMusicApi);
   // Reconcile only when the cloud is authoritative; during a first merge preserve local-only files.
   if(reconcile){
    for(const x of thoughtCurrent)if(!thoughtIds.has(x.id))await deleteStoreItem('StardustThoughtMedia','files',x.id);
-   for(const x of musicCurrent)if(!musicIds.has(x.id))await deleteStoreItem('StardustMusic','audio',x.id);
+   // Ordinary song audio is device-local and may not exist in the cloud manifest.
+   // Never erase a local Blob merely because another device has not synced its metadata yet.
   }
   const thoughtExisting=new Set(thoughtCurrent.map(x=>x.id));
   const musicExisting=new Map(musicCurrent.map(x=>[x.id,x.value]));
