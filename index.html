@@ -3137,9 +3137,9 @@ renderThoughts();
   // Keep metadata for music entries that have no binary attachment.
   for(const entry of list)if(entry.kind==='music'){
    const existing=musicExisting.get(entry.id);
-   if(typeof entry.meta?.lyrics==='string'){try{localStorage.setItem('stardustLyrics_'+entry.id,entry.meta.lyrics)}catch{}}
    const merged={...existing,...(entry.meta||{}),id:entry.id};
-   if(Number(existing?.lyricsUpdatedAt)>Number(entry.meta?.lyricsUpdatedAt)){merged.lyrics=existing.lyrics;merged.lyricsUpdatedAt=existing.lyricsUpdatedAt;}
+   if(Number(existing?.lyricsUpdatedAt||0)>Number(entry.meta?.lyricsUpdatedAt||0)){merged.lyrics=existing.lyrics;merged.lyricsUpdatedAt=existing.lyricsUpdatedAt;}
+   if(typeof merged.lyrics==='string'){try{localStorage.setItem('stardustLyrics_'+entry.id,merged.lyrics)}catch{}}
    await writeMusicItem(merged);
   }
  }
