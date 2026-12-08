@@ -1847,7 +1847,7 @@ let musicDB;const musicDbOpen=new Promise((resolve,reject)=>{let r=indexedDB.ope
 async function musicStore(item){let db=await musicDbOpen,id=item.id||('m'+Date.now()+Math.random().toString(16).slice(2));const previous=await new Promise((resolve,reject)=>{const request=db.transaction('audio').objectStore('audio').get(id);request.onsuccess=()=>resolve(request.result||{});request.onerror=()=>reject(request.error)});const saved={...previous,...item,id,added:previous?.added||item.added||Date.now(),lyrics:item.lyrics??previous?.lyrics};await window.__stardustCloudSync?.allowMusicIds?.([id]);await new Promise((res,rej)=>{let tx=db.transaction('audio','readwrite');tx.objectStore('audio').put(saved);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});window.__stardustCloudSync?.schedule();return id}
 async function musicItems(){let db=await musicDbOpen;return new Promise((res,rej)=>{let r=db.transaction('audio').objectStore('audio').getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function musicHandleGet(id){let db=await musicDbOpen;return new Promise((res,rej)=>{let r=db.transaction('handles').objectStore('handles').get(id);r.onsuccess=()=>res(r.result?.handle||null);r.onerror=()=>rej(r.error)})}
-async function musicHandlePut(id,handle){let db=await musicDbOpen;return new Promise((res,rej)=>{let tx=db.transaction('handles','readwrite');tx.objectStore('handles').put({id,handle});tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+
 async function musicHandleDelete(id){let db=await musicDbOpen;return new Promise((res,rej)=>{let tx=db.transaction('handles','readwrite');tx.objectStore('handles').delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
 async function musicGet(id){let db=await musicDbOpen;let item=await new Promise((res,rej)=>{let r=db.transaction('audio').objectStore('audio').get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});if(item?.localHandle){const handle=await musicHandleGet(id);if(handle){let permission=await handle.queryPermission({mode:'read'});if(permission!=='granted'&&handle.requestPermission)permission=await handle.requestPermission({mode:'read'});if(permission==='granted'){try{item={...item,blob:await handle.getFile()}}catch(error){console.warn('Локальный аудиофайл недоступен:',error)}}}}return item}
 const musicObjectUrls=new Map();
@@ -1861,40 +1861,66 @@ function ytId(url){try{let u=new URL(url);if(u.hostname.includes('youtu.be'))ret
 function playYt(){let url=$('#ytMusicUrl').value.trim(),id=ytId(url);if(!id){toast('Вставь корректную ссылку на YouTube.');return}$('#ytMusicPlayer').innerHTML=`<div class="thoughtEntry"><iframe width="100%" height="315" style="max-width:100%;border-radius:14px" src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1" title="YouTube music" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><p class="notice">Управление скоростью доступно в меню настроек плеера, если YouTube разрешает его для этого видео.</p><button class="btn subtle fit" id="ytSaveLink">Сохранить ссылку в Stardust</button></div>`;$('#ytSaveLink').onclick=async()=>{await musicStore({id:'yt'+id,title:'YouTube · '+id,artist:'Сохранённая ссылка',url:url,source:'youtube-link',added:Date.now()});toast('Ссылка сохранена в библиотеке.');renderMusic()}}
 async function musicSearch(){let q=$('#musicQuery').value.trim();if(!q)return toast('Введи название или исполнителя.');let host=$('#musicSearchResults');host.innerHTML='<p class="muted">Ищу записи…</p>';try{let api='https://archive.org/advancedsearch.php?q='+encodeURIComponent('('+q+') AND mediatype:audio')+'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=description&rows=12&page=1&output=json';let res=await fetch(api);if(!res.ok)throw Error('search');let data=await res.json(),docs=data.response?.docs||[];if(!docs.length){host.innerHTML='<p class="muted">Ничего не найдено. Попробуй другой запрос.</p>';return}host.innerHTML='<div class="muted">Результаты каталога Internet Archive. Проверяй исполнителя и название: каталог включает разные типы аудио.</div>'+docs.map(d=>`<div class="thoughtEntry" data-ia="${esc(d.identifier)}"><strong>${esc(d.title||d.identifier)}</strong><div class="muted">${esc(Array.isArray(d.creator)?d.creator.join(', '):(d.creator||''))}</div><div class="notice" data-ia-status>Проверяю доступные файлы…</div></div>`).join('');for(let d of docs){let card=host.querySelector(`[data-ia="${CSS.escape(d.identifier)}"]`);if(!card)continue;try{let mr=await fetch('https://archive.org/metadata/'+encodeURIComponent(d.identifier));if(!mr.ok)throw Error();let md=await mr.json(),files=(md.files||[]).filter(f=>!f['private']&&!f['source']&&/\.(mp3|ogg|flac|wav|m4a)$/i.test(f.name||'')&&!f['format']?.includes('Metadata'));let f=files.find(x=>/mp3/i.test(x.name))||files.find(x=>/ogg/i.test(x.name))||files[0];let st=card.querySelector('[data-ia-status]');if(!f){st.textContent='Не найден доступный аудиофайл для скачивания.';continue}let direct='https://archive.org/download/'+encodeURIComponent(d.identifier)+'/'+f.name.split('/').map(encodeURIComponent).join('/');let title=d.title||d.identifier,artist=Array.isArray(d.creator)?d.creator.join(', '):(d.creator||'Internet Archive');st.innerHTML=`<div class="muted">Файл: ${esc(f.name)} · ${f.size?Math.round(Number(f.size)/1024/1024*10)/10+' МБ':''}</div><div class="flex"><button class="btn primary fit" data-ia-play>Слушать</button><button class="btn subtle fit" data-ia-save>Сохранить офлайн</button><a href="https://archive.org/details/${encodeURIComponent(d.identifier)}" target="_blank" rel="noopener">Источник</a></div><audio data-ia-audio controls preload="none" style="width:100%;margin-top:8px" src="${direct}"></audio>`;card.querySelector('[data-ia-play]').onclick=()=>card.querySelector('audio').play();card.querySelector('[data-ia-save]').onclick=async(btn)=>{let b=card.querySelector('[data-ia-save]');b.disabled=true;b.textContent='Скачиваю…';try{let fr=await fetch(direct);if(!fr.ok)throw Error();let blob=await fr.blob();await musicStore({id:'ia_'+d.identifier+'_'+f.name,title,artist,blob,added:Date.now(),source:'ia',art:'',fileName:f.name,identifier:d.identifier});b.textContent='Сохранено офлайн';toast('Трек сохранён в Stardust.');renderMusic()}catch(e){b.disabled=false;b.textContent='Скачать файл';let fallback=card.querySelector('[data-ia-fallback]');if(!fallback){fallback=document.createElement('a');fallback.dataset.iaFallback='';fallback.target='_blank';fallback.rel='noopener';fallback.href=direct;fallback.textContent='Открыть/скачать аудиофайл';fallback.style.display='inline-block';fallback.style.marginTop='8px';b.parentElement.appendChild(fallback)}toast('Автоматическое сохранение не поддерживается источником. Скачай файл по ссылке, затем добавь его через «Добавить собственные офлайн-файлы».')}};card.querySelector('audio').addEventListener('play',()=>musicRemember({id:'ia_'+d.identifier+'_'+f.name,title,artist,previewUrl:direct}));}catch(e){let st=card.querySelector('[data-ia-status]');if(st)st.textContent='Не удалось проверить файл этого результата.'}}}catch(e){host.innerHTML='<p class="notice">Не удалось связаться с каталогом. Проверь интернет-соединение или попробуй позже.</p>'}}
 $('#musicAddOpen').onclick=()=>$('#musicFiles').click();
-$('#musicFiles').onchange=async()=>{let files=[...$('#musicFiles').files];if(!files.length)return toast('Выбери аудиофайлы.');try{for(let f of files)if(f.type.startsWith('audio/'))await musicStore({id:'local'+Date.now()+Math.random().toString(16).slice(2),name:f.name,title:f.name,artist:'',blob:f,added:Date.now(),source:'local'});$('#musicFiles').value='';toast('Сигнал сохранён офлайн.');renderMusic()}catch(e){toast('Не удалось сохранить: возможно, память браузера заполнена.')}};
 function resetMusicLibraryFilters(){
  musicShuffleIds=null;
  const search=$('#musicLibrarySearch');
  if(search)search.value='';
 }
-async function connectMusicFolder(){
- if(!('showDirectoryPicker' in window)){ $('#musicFolder').click(); return; }
+async function importMusicFileList(fileList){
+ const files=Array.from(fileList||[]);
+ if(!files.length)return;
+ resetMusicLibraryFilters();
  try{
-  const {scanAudioDirectory,makeLocalTrackId}=await import('./music-local-library.mjs');
-  const root=await window.showDirectoryPicker({mode:'read'});
-  const permission=await root.requestPermission({mode:'read'});
-  if(permission!=='granted'){toast('Нет разрешения на чтение выбранной папки.');return;}
-  resetMusicLibraryFilters();
-  await musicHandlePut('__root__',root);
-  const scanned=await scanAudioDirectory(root,{onError:detail=>console.warn('Повторное чтение музыкальной папки:',detail)});
-  let added=0,failed=scanned.errors.length;
-  for(const item of scanned.files){
+  const {isAudioFile,prepareLocalMusicItems}=await import('./music-local-library.mjs');
+  const existing=await musicItems();
+  const audioCount=files.filter(isAudioFile).length;
+  const items=prepareLocalMusicItems(files,existing);
+  if(!audioCount){toast('В выбранном наборе не найдено аудиофайлов.');return;}
+  if(!items.length){toast('Не удалось подготовить аудиофайлы для сохранения.');return;}
+  const db=await musicDbOpen;
+  const BATCH_SIZE=20;
+  let added=0,failed=0;
+  for(let offset=0;offset<items.length;offset+=BATCH_SIZE){
+   const batch=items.slice(offset,offset+BATCH_SIZE);
    try{
-    const id=makeLocalTrackId(item.relativePath,item.file);
-    await musicHandlePut(id,item.handle);
-    await musicStore({id,name:item.name,title:item.name.replace(/\.[^.]+$/,''),artist:'',added:item.file.lastModified||Date.now(),source:'local-folder',localHandle:true,relativePath:item.relativePath,fileSize:item.file.size,lastModified:item.file.lastModified});
-    added++;
-   }catch(fileError){failed++;console.warn('Не удалось подключить аудиофайл:',item.relativePath,fileError);}
+    await new Promise((resolve,reject)=>{
+     const tx=db.transaction('audio','readwrite');
+     const store=tx.objectStore('audio');
+     batch.forEach(item=>store.put(item));
+     tx.oncomplete=resolve;
+     tx.onerror=()=>reject(tx.error||new Error('Не удалось сохранить аудиофайлы.'));
+     tx.onabort=()=>reject(tx.error||new Error('Сохранение аудиофайлов прервано.'));
+    });
+    window.__stardustCloudSync?.allowMusicIds?.(batch.map(item=>item.id));
+    added+=batch.length;
+   }catch(error){
+    failed=items.length-offset;
+    console.error('Не удалось сохранить пакет аудиофайлов:',error);
+    break;
+   }
   }
-  toast(added?'Найдено аудиофайлов: '+scanned.files.length+'. Добавлено в Stardust: '+added+'. Ошибок: '+failed+'. Проверено папок: '+scanned.scannedDirectories+'. Файлы остаются в папке телефона.':failed?'Не удалось добавить аудиофайлы. Найдено: '+scanned.files.length+'. Ошибок: '+failed+'.':'В выбранной папке не найдено файлов MP3 или M4A.');
+  if(added)window.__stardustCloudSync?.schedule();
+  const skipped=files.length-audioCount+(audioCount-items.length);
+  let message='Сохранено на устройстве: '+added+'.';
+  if(skipped)message+=' Пропущено: '+skipped+'.';
+  if(failed)message+=' Не удалось сохранить: '+failed+'. Проверь свободную память телефона.';
+  else message+=' Аудиофайлы остаются только на этом устройстве и не загружаются в облако.';
+  toast(message);
   renderMusic();
- }catch(error){if(error?.name!=='AbortError'){console.error('Не удалось подключить музыкальную папку:',error);toast('Не удалось прочитать папку. Проверь разрешение и попробуй ещё раз.')}} 
+ }catch(error){
+  console.error('Ошибка локального импорта музыки:',error);
+  toast('Не удалось сохранить песни. Проверь свободную память телефона.');
+ }finally{
+  const folder=$('#musicFolder'),individual=$('#musicFiles');
+  if(folder)folder.value='';
+  if(individual)individual.value='';
+ }
 }
-$('#musicConnectFolder').onclick=connectMusicFolder;
-$('#musicFolder').onchange=async()=>{const files=[...($('#musicFolder').files||[])];if(!files.length)return;resetMusicLibraryFilters();try{const {isAudioFile,makeLocalTrackId}=await import('./music-local-library.mjs');let added=0;for(const file of files){if(!isAudioFile(file))continue;const relativePath=file.webkitRelativePath||file.name,id=makeLocalTrackId(relativePath,file);await musicStore({id,name:file.name,title:file.name.replace(/\.[^.]+$/,''),artist:'',blob:file,added:file.lastModified||Date.now(),source:'local',relativePath});added++;}$('#musicFolder').value='';toast(added?'Добавлено аудиофайлов: '+added+'. Файлы сохранены только на этом устройстве.':'В папке не найдено файлов MP3 или M4A.');renderMusic()}catch(error){console.error(error);toast('Не удалось добавить файлы из папки.')}};
-
+$('#musicFiles').onchange=()=>importMusicFileList($('#musicFiles').files);
+$('#musicFolder').onchange=()=>importMusicFileList($('#musicFolder').files);
+$('#musicConnectFolder').onclick=()=>$('#musicFolder').click();
 async function renderMusic(){let arr=await musicItems();if(musicShuffleIds){arr=arr.filter(x=>musicShuffleIds.includes(x.id)).sort((a,b)=>musicShuffleIds.indexOf(a.id)-musicShuffleIds.indexOf(b.id));}else arr.sort((a,b)=>$('#musicSort').value==='asc'?a.added-b.added:b.added-a.added);$('#musicList').innerHTML=arr.map(x=>x.source==='youtube-link'?`<div class="thoughtEntry"><strong>${esc(x.title)}</strong><a target="_blank" rel="noopener" href="${esc(x.url)}">Открыть песню</a><button class="btn danger fit" data-mdel="${esc(x.id)}">Удалить</button></div>`:musicCard(x)+`<details class="musicMenu"><summary>⋯</summary><button data-mdel="${esc(x.id)}">Удалить</button></details>`).join('')||'<p class="muted">Песен пока нет.</p>';$$('[data-mdel]').forEach(b=>b.onclick=async()=>{let db=await musicDbOpen;await new Promise(res=>{let tx=db.transaction('audio','readwrite');tx.objectStore('audio').delete(b.dataset.mdel);tx.oncomplete=res});renderMusic()});$('#musicList').querySelectorAll('audio').forEach(a=>a.addEventListener('play',()=>{let entry=a.closest('.thoughtEntry'),title=entry?.querySelector('strong')?.textContent,x=arr.find(y=>(y.title||y.name)===title);if(x)musicRemember(x)}));$('#musicList').querySelectorAll('[data-speed]').forEach(sel=>sel.onchange=()=>{let a=sel.closest('.thoughtEntry').querySelector('audio');a.playbackRate=Number(sel.value)})}
-$('#musicShuffle').onclick=async()=>{let arr=(await musicItems()).filter(x=>x.blob);musicShuffleIds=shuffleArray(arr).map(x=>x.id);renderMusic()};$('#musicSort').onchange=()=>{musicShuffleIds=null;renderMusic()};$('#musicDeduplicate').onclick=async()=>{let arr=await musicItems(),seen=new Set(),dupes=[];for(const x of arr){let key=x.source==='local-folder'?String(x.relativePath||x.id):(String(x.title||x.name||'').trim().toLowerCase()+'|'+String(x.artist||'').trim().toLowerCase()+'|'+(x.blob?.size||x.fileSize||0));if(seen.has(key))dupes.push(x.id);else seen.add(key)}if(!dupes.length){toast('Одинаковых файлов не найдено.');return}if(!confirm(`Удалить ${dupes.length} копий? По одному экземпляру каждой песни останется.`))return;let db=await musicDbOpen;await new Promise(res=>{let tx=db.transaction('audio','readwrite');dupes.forEach(id=>tx.objectStore('audio').delete(id));tx.oncomplete=res});await Promise.all(dupes.map(musicHandleDelete));dupes.forEach(musicRevokeUrl);window.__stardustCloudSync?.schedule();musicShuffleIds=null;renderMusic();toast('Копии удалены.')};renderLastMusic();
+$('#musicShuffle').onclick=async()=>{let arr=(await musicItems()).filter(x=>x.blob);musicShuffleIds=shuffleArray(arr).map(x=>x.id);renderMusic()};$('#musicSort').onchange=()=>{musicShuffleIds=null;renderMusic()};$('#musicDeduplicate').onclick=async()=>{let arr=await musicItems(),seen=new Set(),dupes=[];for(const x of arr){let key=x.relativePath?String(x.relativePath):(String(x.title||x.name||'').trim().toLowerCase()+'|'+String(x.artist||'').trim().toLowerCase()+'|'+(x.blob?.size||x.fileSize||0));if(seen.has(key))dupes.push(x.id);else seen.add(key)}if(!dupes.length){toast('Одинаковых файлов не найдено.');return}if(!confirm(`Удалить ${dupes.length} копий? По одному экземпляру каждой песни останется.`))return;let db=await musicDbOpen;await new Promise(res=>{let tx=db.transaction('audio','readwrite');dupes.forEach(id=>tx.objectStore('audio').delete(id));tx.oncomplete=res});await Promise.all(dupes.map(musicHandleDelete));dupes.forEach(musicRevokeUrl);window.__stardustCloudSync?.schedule();musicShuffleIds=null;renderMusic();toast('Копии удалены.')};renderLastMusic();
 
 
 // Reliable thought save/edit handler
@@ -3444,7 +3470,7 @@ window.renderMusic=async function(){await renderLyricsOrig();document.querySelec
 let a=headerAudio();if(a){['timeupdate','durationchange','play','pause','loadedmetadata'].forEach(ev=>a.addEventListener(ev,syncPlayer));}
 document.addEventListener('click',e=>{if(!e.target.closest('.musicMenuBox')&&!e.target.closest('[data-mdots]'))document.querySelectorAll('.musicMenuBox').forEach(m=>m.remove())});
 // Ensure newly imported local files are presented as filename-only title, no artist label.
-let fileInput=document.getElementById('musicFiles');if(fileInput){let old=fileInput.onchange;fileInput.onchange=async function(){let files=[...fileInput.files];if(!files.length)return;try{for(let f of files)if(f.type.startsWith('audio/'))await musicStore({id:'local'+Date.now()+Math.random().toString(16).slice(2),name:f.name,title:f.name.replace(/\.[a-z0-9]{2,5}$/i,''),artist:'',blob:f,added:Date.now(),source:'local'});fileInput.value='';toast('Сигнал сохранён офлайн.');renderMusic()}catch(e){toast('Не удалось сохранить: возможно, память браузера заполнена.')}}}
+// The shared importMusicFileList handler above owns both file inputs.
 })();
 </script>
 
