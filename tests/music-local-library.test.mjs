@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isAudioFileName, isAudioFile, makeLocalTrackId, isPlayableMusicItem } from '../music-local-library.mjs';
+import { isAudioFileName, isAudioFile, makeLocalTrackId, isPlayableMusicItem, prepareLocalMusicItems } from '../music-local-library.mjs';
 import { readFile } from 'node:fs/promises';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
@@ -29,18 +29,21 @@ test('treats file handles as playable but never treats metadata-only tracks as p
   assert.equal(isPlayableMusicItem({ title: 'Song', lyrics: 'words' }), false);
 });
 
-test('stores browser file handles locally and strips them from cloud metadata', () => {
+test('keeps legacy handle playback but strips device-local fields from cloud metadata', () => {
   assert.ok(html.includes("indexedDB.open('StardustMusic',3)"));
-  assert.ok(html.includes("objectStore('handles').put({id,handle})"));
-  assert.match(html, /function cleanMusic\(item\).*delete out\.localHandle;delete out\.relativePath/);
+  assert.ok(html.includes('async function musicHandleGet(id)'));
+  assert.ok(html.includes('async function musicGet(id)'));
+  assert.match(html, /function cleanMusic\(item\).*delete out\.blob;delete out\.localHandle;delete out\.relativePath/);
 });
 
-test('uses explicit directory permission and a file-picker fallback', () => {
-  assert.ok(html.includes('window.showDirectoryPicker({mode:\'read\'})'));
-  assert.ok(html.includes("if(!('showDirectoryPicker' in window)){ $('#musicFolder').click(); return; }"));
-  assert.ok(html.includes("$('#musicFolder').onchange=async()=>"));
+test('uses one browser folder picker without FileSystemHandle enumeration', () => {
+  assert.ok(html.includes("$('#musicConnectFolder').onclick=()=>$('#musicFolder').click()"));
+  assert.ok(html.includes("$('#musicFolder').onchange=()=>importMusicFileList($('#musicFolder').files)"));
+  assert.ok(html.includes('webkitdirectory'));
+  assert.ok(html.includes('Аудиофайлы копируются в память Stardust на этом устройстве'));
+  assert.ok(!html.includes('showDirectoryPicker'));
+  assert.ok(!html.includes('scanAudioDirectory'));
 });
-
 test('does not silently remove metadata-only tracks when local audio is unavailable', () => {
   assert.ok(html.includes('Аудиофайл не подключён на этом устройстве'));
   assert.ok(html.includes("meta:cleanMusic(job.item)"));
@@ -70,13 +73,13 @@ test('preserves a newer local lyrics edit when cloud metadata is restored', () =
 
 test('includes folder-backed tracks in shuffle and avoids false duplicate matches by filename', () => {
   assert.match(html, /filter\(x=>x\.blob\|\|x\.previewUrl\|\|x\.localHandle\)/);
-  assert.match(html, /source==='local-folder'\?String\(x\.relativePath\|\|x\.id\)/);
+  assert.match(html, /x\.relativePath\?String\(x\.relativePath\)/);
   assert.match(html, /delete out\.relativePath/);
 });
 
 test('pre-caches the local music helper for offline PWA use', async () => {
   const sw = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
-  assert.match(sw, /stardust-pwa-v106/);
+  assert.match(sw, /stardust-pwa-v107/);
   assert.match(sw, /\.\/music-local-library\.mjs/);
 });
 
@@ -96,93 +99,39 @@ test('explicitly re-importing a song clears its deletion tombstone', () => {
   assert.match(html, /allowMusicIds\?\.\(\[id\]\)/);
 });
 
-test('folder scan recognises MP3 and M4A by extension even when browser MIME type is missing', () => {
-  for (const name of ['track.mp3', 'TRACK.MP3', 'track.m4a', 'TRACK.M4A']) {
-    assert.equal(isAudioFile({ name, type: '' }), true, name);
-    assert.equal(isAudioFile({ name, type: 'application/octet-stream' }), true, name);
-  }
-  for (const name of ['cover.jpg', 'lyrics.txt', 'playlist.m3u']) {
-    assert.equal(isAudioFile({ name, type: 'application/octet-stream' }), false, name);
-  }
+test('prepares local Blob-backed MP3 and M4A records independent of MIME type', () => {
+  const mp3 = { name:'song.mp3', type:'application/octet-stream', size:123, lastModified:100, webkitRelativePath:'MyMusic/Albums/song.mp3' };
+  const m4a = { name:'TRACK.M4A', type:'', size:456, lastModified:200, webkitRelativePath:'MyMusic/Albums/TRACK.M4A' };
+  const cover = { name:'cover.jpg', type:'application/octet-stream', size:10, lastModified:300, webkitRelativePath:'Albums/cover.jpg' };
+  const id = makeLocalTrackId('Albums/song.mp3', mp3);
+  const existing = { id, added:50, lyrics:'saved lyrics', lyricsUpdatedAt:75, localHandle:true };
+  const prepared = prepareLocalMusicItems([mp3, mp3, m4a, cover], [existing]);
+  assert.equal(prepared.length,2);
+  assert.equal(prepared[0].id,id);
+  assert.equal(prepared[0].blob,mp3);
+  assert.equal(prepared[0].source,'local');
+  assert.equal(prepared[0].added,50);
+  assert.equal(prepared[0].lyrics,'saved lyrics');
+  assert.equal(prepared[0].lyricsUpdatedAt,75);
+  assert.equal(prepared[0].localHandle,undefined);
+  assert.equal(prepared[1].blob,m4a);
+  assert.equal(prepared[1].source,'local');
+  assert.equal(prepared[1].relativePath,'Albums/TRACK.M4A');
 });
 
-test('folder scanning handles each file independently and reports unreadable files', () => {
-  assert.ok(html.includes('catch(fileError){failed++;console.warn'));
-  assert.ok(html.includes('scanned.errors.length'));
-  assert.ok(html.includes("const {scanAudioDirectory,makeLocalTrackId}=await import('./music-local-library.mjs')"));
+test('folder and individual-file imports share one local importer', () => {
+  assert.ok(html.includes('async function importMusicFileList(fileList)'));
+  assert.ok(html.includes("$('#musicFiles').onchange=()=>importMusicFileList($('#musicFiles').files)"));
+  assert.ok(html.includes("$('#musicFolder').onchange=()=>importMusicFileList($('#musicFolder').files)"));
+  assert.ok(html.includes('prepareLocalMusicItems(files,existing)'));
+  assert.ok(html.includes('const BATCH_SIZE=20'));
+  assert.ok(html.includes('window.__stardustCloudSync?.schedule()'));
 });
 
-
-test('retries a directory enumeration that fails midway and resumes without losing later songs', async () => {
-  const { scanAudioDirectory } = await import('../music-local-library.mjs');
-  let passes = 0;
-  const song = name => ({ kind: 'file', name, getFile: async () => ({ name, size: 10, lastModified: 1 }) });
-  const root = {
-    kind: 'directory',
-    async *entries() {
-      passes++;
-      yield ['first.mp3', song('first.mp3')];
-      if (passes === 1) throw new Error('temporary provider enumeration failure');
-      yield ['second.m4a', song('second.m4a')];
-      yield ['notes.txt', song('notes.txt')];
-    }
-  };
-  const result = await scanAudioDirectory(root);
-  assert.deepEqual(result.files.map(item => item.relativePath), ['first.mp3', 'second.m4a']);
-  assert.ok(passes >= 2, 'directory should be enumerated again after a transient failure');
-  assert.equal(result.retries, 1);
-  assert.equal(result.errors.length, 0);
-});
-
-test('folder scan identifies audio by directory entry name when File.name is unreliable', async () => {
-  const { scanAudioDirectory } = await import('../music-local-library.mjs');
-  const root = {
-    kind: 'directory',
-    async *entries() {
-      yield ['track.mp3', { kind: 'file', name: 'unknown', getFile: async () => ({ name: '', size: 10, lastModified: 1 }) }];
-    }
-  };
-  const result = await scanAudioDirectory(root);
-  assert.equal(result.files.length, 1);
-  assert.equal(result.files[0].name, 'track.mp3');
-});
-
-test('folder scan integration uses the resilient directory scanner', () => {
-  assert.ok(html.includes('scanAudioDirectory(root'));
-  assert.ok(html.includes('Ошибок:'));
-  assert.ok(html.includes('scanned.files.length'));
-});
-
-
-test('folder imports clear stale shuffle and search filters before rendering the full library', () => {
-  const handlerStart = html.indexOf('async function connectMusicFolder(){');
-  const handlerEnd = html.indexOf("$('#musicConnectFolder').onclick", handlerStart);
-  const directoryHandler = html.slice(handlerStart, handlerEnd);
-  assert.ok(handlerStart >= 0 && handlerEnd > handlerStart, 'directory import handler should exist');
-  assert.match(directoryHandler, /resetMusicLibraryFilters\(\)/);
-
-  const fallbackStart = html.indexOf("$('#musicFolder').onchange=async()=>", handlerEnd);
-  const renderStart = html.indexOf('async function renderMusic(){', fallbackStart);
-  const fallbackHandler = html.slice(fallbackStart, renderStart);
-  assert.ok(fallbackStart >= 0 && renderStart > fallbackStart, 'folder input fallback should exist');
-  assert.match(fallbackHandler, /resetMusicLibraryFilters\(\)/);
-});
-
-
-test('folder scan checks the actual File.name when directory entry name has no audio extension', async () => {
-  const { scanAudioDirectory } = await import('../music-local-library.mjs');
-  const root = {
-    kind: 'directory',
-    async *entries() {
-      yield ['content-provider-item-001', {
-        kind: 'file',
-        name: 'content-provider-item-001',
-        getFile: async () => ({ name: 'song-from-phone.MP3', size: 10, lastModified: 1 })
-      }];
-    }
-  };
-  const result = await scanAudioDirectory(root);
-  assert.equal(result.files.length, 1);
-  assert.equal(result.files[0].name, 'song-from-phone.MP3');
-  assert.equal(result.files[0].relativePath, 'song-from-phone.MP3');
+test('folder imports do not create or persist new file-system handles', () => {
+  assert.ok(!html.includes('await musicHandlePut(id,item.handle)'));
+  assert.ok(!html.includes("musicHandlePut('__root__',root)"));
+  assert.ok(html.includes('delete out.blob;delete out.localHandle;delete out.relativePath'));
+  assert.equal((html.match(/\$\('#musicFiles'\)\.onchange=/g)||[]).length,1);
+  assert.ok(!html.includes("let fileInput=document.getElementById('musicFiles')"));
 });

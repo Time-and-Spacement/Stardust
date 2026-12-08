@@ -30,76 +30,47 @@ export function isPlayableMusicItem(item) {
   return Boolean(item && (item.blob || item.previewUrl || item.localHandle));
 }
 
-// Android-backed directory providers can interrupt async iteration mid-folder.
-// Re-enumerate the directory, skipping names already processed, so later entries
-// are not silently lost after a transient provider error.
-export async function scanAudioDirectory(root, { maxRetries = 2, onError } = {}) {
-  const retryLimit = Math.max(0, Math.min(5, Number(maxRetries) || 0));
-  const files = [];
-  const errors = [];
-  let retries = 0;
-  let scannedEntries = 0;
-  let scannedDirectories = 0;
+// Prepare browser-selected File objects as device-local Blob-backed tracks.
+// File.name (not MIME type) is authoritative because Android providers often omit MIME.
+export function prepareLocalMusicItems(files = [], existingItems = []) {
+  const existing = new Map(
+    existingItems.filter(item => item && item.id != null).map(item => [String(item.id), item])
+  );
+  const prepared = new Map();
 
-  const report = (type, path, error, attempt, recovered) => {
-    const detail = { type, path, message: String(error?.message || error || 'Unknown error'), attempt, recovered };
-    try { onError?.(detail); } catch {}
-    if (!recovered) errors.push(detail);
-  };
+  for (const file of Array.from(files || [])) {
+    if (!isAudioFile(file)) continue;
 
-  async function walk(directory, prefix = '') {
-    scannedDirectories++;
-    const seenNames = new Set();
-    let attempt = 0;
-    let complete = false;
+    const selectedPath = String(file.webkitRelativePath || file.name || '').replace(/\\/g, '/');
+    // webkitRelativePath includes the selected root folder; the old scanner stored
+    // paths relative to that root, so remove its first segment to preserve track IDs.
+    const pathParts = selectedPath.split('/').filter(Boolean);
+    const relativePath = pathParts.length > 1 ? pathParts.slice(1).join('/') : selectedPath;
+    if (!relativePath) continue;
+    const id = makeLocalTrackId(relativePath, file);
+    if (prepared.has(id)) continue;
 
-    while (!complete && attempt <= retryLimit) {
-      attempt++;
-      try {
-        for await (const [rawName, entry] of directory.entries()) {
-          const name = String(rawName || entry?.name || '');
-          if (!name || seenNames.has(name)) continue;
-          seenNames.add(name);
-          scannedEntries++;
+    const previous = existing.get(id) || {};
+    const item = {
+      ...previous,
+      id,
+      name: file.name,
+      title: previous.title || String(file.name).replace(/\\.[^.]+$/, ''),
+      artist: previous.artist ?? '',
+      blob: file,
+      added: previous.added || Number(file.lastModified) || Date.now(),
+      source: 'local',
+      relativePath,
+      fileSize: Number(file.size) || 0,
+      lastModified: Number(file.lastModified) || 0,
+    };
 
-          const relativePath = prefix + name;
-          if (entry.kind === 'directory') {
-            await walk(entry, relativePath + '/');
-            continue;
-          }
-          if (entry.kind !== 'file') continue;
-
-          let file = null;
-          let lastError = null;
-          for (let fileAttempt = 1; fileAttempt <= retryLimit + 1; fileAttempt++) {
-            try {
-              file = await entry.getFile();
-              break;
-            } catch (error) {
-              lastError = error;
-              const recovered = fileAttempt <= retryLimit;
-              if (recovered) retries++;
-              report('file', relativePath, error, fileAttempt, recovered);
-            }
-          }
-          if (file && (isAudioFile(file) || isAudioFileName(name))) {
-            const fileName = file.name || name;
-            files.push({ name: fileName, relativePath: prefix + fileName, file, handle: entry });
-          } else if (!file && !lastError) {
-            report('file', relativePath, new Error('Unable to read file'), 1, false);
-          }
-        }
-        complete = true;
-      } catch (error) {
-        const recovered = attempt <= retryLimit;
-        if (recovered) retries++;
-        report('directory', prefix, error, attempt, recovered);
-        if (!recovered) complete = true;
-      }
-    }
+    // Old folder imports used persisted FileSystemHandles. New records always
+    // contain a Blob, and never carry a device handle into the new import path.
+    delete item.localHandle;
+    delete item.handle;
+    prepared.set(id, item);
   }
 
-  await walk(root);
-  return { files, errors, retries, scannedEntries, scannedDirectories };
+  return [...prepared.values()];
 }
-
