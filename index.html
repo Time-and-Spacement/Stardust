@@ -17,7 +17,7 @@ try{
  const raw=localStorage.getItem('stardust_data_v1');
  if(raw){
   const local=JSON.parse(raw);
-  const keys=['tasks','untimedTasks','words','focus','thoughts','ideas','habits','wishes','projects','moodEntries','health','diary','recentActivities','recurringTemplates','bonusDays','bonusDayState','habitRewards','focusCategories','thoughtTypes','thoughtTypeOrder','deletedTaskIds','deletedTaskRefs','deletedTaskKeys','deletedUntimedTaskIds','deletedIdeaIds','deletedThoughtIds','deletedProjectIds','deletedRecurringTemplateIds','deletedWishIds','deletedHabitIds','deletedHabitRecords','futureLists','deletedFutureListIds','pointEvents','readerDocument'];
+  const keys=['tasks','untimedTasks','words','focus','thoughts','ideas','habits','wishes','projects','moodEntries','health','diary','recentActivities','recurringTemplates','bonusDays','bonusDayState','habitRewards','focusCategories','thoughtTypes','thoughtTypeOrder','deletedMusicIds','deletedTaskIds','deletedTaskRefs','deletedTaskKeys','deletedUntimedTaskIds','deletedIdeaIds','deletedThoughtIds','deletedProjectIds','deletedRecurringTemplateIds','deletedWishIds','deletedHabitIds','deletedHabitRecords','futureLists','deletedFutureListIds','pointEvents','readerDocument'];
   window.__stardustBootState.cloud=keys.some(k=>{const v=local?.[k];return Array.isArray(v)?v.length>0:v&&typeof v==='object'?Object.keys(v).length>0:typeof v==='number'?v!==0:typeof v==='string'?v.length>0:false})||Number(local?.points)!==0;
  }
 }catch{}
@@ -1844,7 +1844,7 @@ $('#graphRefresh').onclick=renderGraph;$('#graphSearch').oninput=renderGraph;$('
 
 // Music library, YouTube embed, local offline audio
 let musicDB;const musicDbOpen=new Promise((resolve,reject)=>{let r=indexedDB.open('StardustMusic',3);r.onupgradeneeded=()=>{let db=r.result;if(!db.objectStoreNames.contains('audio'))db.createObjectStore('audio',{keyPath:'id'});if(!db.objectStoreNames.contains('handles'))db.createObjectStore('handles',{keyPath:'id'})};r.onsuccess=()=>{musicDB=r.result;resolve(musicDB)};r.onerror=()=>reject(r.error)});
-async function musicStore(item){let db=await musicDbOpen,id=item.id||('m'+Date.now()+Math.random().toString(16).slice(2));const previous=await new Promise((resolve,reject)=>{const request=db.transaction('audio').objectStore('audio').get(id);request.onsuccess=()=>resolve(request.result||{});request.onerror=()=>reject(request.error)});const saved={...previous,...item,id,added:previous?.added||item.added||Date.now(),lyrics:item.lyrics??previous?.lyrics};await new Promise((res,rej)=>{let tx=db.transaction('audio','readwrite');tx.objectStore('audio').put(saved);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});window.__stardustCloudSync?.schedule();return id}
+async function musicStore(item){let db=await musicDbOpen,id=item.id||('m'+Date.now()+Math.random().toString(16).slice(2));const previous=await new Promise((resolve,reject)=>{const request=db.transaction('audio').objectStore('audio').get(id);request.onsuccess=()=>resolve(request.result||{});request.onerror=()=>reject(request.error)});const saved={...previous,...item,id,added:previous?.added||item.added||Date.now(),lyrics:item.lyrics??previous?.lyrics};await window.__stardustCloudSync?.allowMusicIds?.([id]);await new Promise((res,rej)=>{let tx=db.transaction('audio','readwrite');tx.objectStore('audio').put(saved);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});window.__stardustCloudSync?.schedule();return id}
 async function musicItems(){let db=await musicDbOpen;return new Promise((res,rej)=>{let r=db.transaction('audio').objectStore('audio').getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function musicHandleGet(id){let db=await musicDbOpen;return new Promise((res,rej)=>{let r=db.transaction('handles').objectStore('handles').get(id);r.onsuccess=()=>res(r.result?.handle||null);r.onerror=()=>rej(r.error)})}
 async function musicHandlePut(id,handle){let db=await musicDbOpen;return new Promise((res,rej)=>{let tx=db.transaction('handles','readwrite');tx.objectStore('handles').put({id,handle});tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
@@ -2661,6 +2661,7 @@ renderThoughts();
    menu.querySelector('[data-mlyrics]').onclick=e=>{e.stopPropagation();menu.remove();if(typeof window.openStardustLyrics==='function')window.openStardustLyrics(b.dataset.mdots)};
    menu.querySelector('[data-mdelete]').onclick=async()=>{
     if(!confirm('Удалить этот трек?'))return;
+    window.__stardustCloudSync?.markMusicDeleted?.([b.dataset.mdots]);
     let db=await musicDbOpen;
     await new Promise((resolve,reject)=>{let tx=db.transaction(['audio','handles'],'readwrite');tx.objectStore('audio').delete(b.dataset.mdots);tx.objectStore('handles').delete(b.dataset.mdots);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});
     musicRevokeUrl(b.dataset.mdots);
@@ -2677,6 +2678,8 @@ renderThoughts();
    if(!ids.length)return;
    if(!confirm(`Удалить весь список песен (${ids.length}) из Stardust? Исходные файлы в папке телефона и записи Focus останутся на месте.`))return;
    try{
+    if(window.__stardustCloudSync?.markMusicDeleted)window.__stardustCloudSync.markMusicDeleted(ids);
+    else{const state=JSON.parse(localStorage.getItem('stardust_data_v1')||'{}');state.deletedMusicIds=[...new Set([...(state.deletedMusicIds||[]),...ids].map(String))];localStorage.setItem('stardust_data_v1',JSON.stringify(state));}
     const db=await musicDbOpen;
     await new Promise((resolve,reject)=>{
      const stores=db.objectStoreNames.contains('handles')?['audio','handles']:['audio'];
@@ -3072,6 +3075,7 @@ renderThoughts();
   else if(k==='thoughtTypeOrder'){const ta=Number(a.thoughtTypeOrderUpdatedAt)||0,tb=Number(b.thoughtTypeOrderUpdatedAt)||0,hasA=!!(a[k]&&Object.keys(a[k]).length),hasB=!!(b[k]&&Object.keys(b[k]).length);out[k]=ta>tb?(a[k]||{}):tb>ta?(b[k]||{}):hasA&&hasB?(stable(a[k]||{})>stable(b[k]||{})?(a[k]||{}):(b[k]||{})):hasA?(a[k]||{}):(b[k]||{});}
   else if(k==='thoughtTypeOrderUpdatedAt')out[k]=Math.max(Number(a[k])||0,Number(b[k])||0);
   else if(k==='projects'){out.deletedProjectIds=[...new Set([...(a.deletedProjectIds||[]),...(b.deletedProjectIds||[])].map(String))];out.projects=mergeProjects(a.projects,b.projects,out.deletedProjectIds);}
+  else if(k==='deletedMusicIds'){out[k]=[...new Set([...(a[k]||[]),...(b[k]||[])].filter(id=>id!=null&&String(id)!=='').map(String))];}
   else if(k==='futureLists'){const deleted=new Set([...(a.deletedFutureListIds||[]),...(b.deletedFutureListIds||[])].map(String));out[k]=mergeArrays(a[k],b[k],'futureLists').filter(x=>!deleted.has(String(x.id)));}
   else if(k==='habits')out[k]=mergeHabits(a[k],b[k]);
   else if(k==='languageWords'){out[k]={};for(const lang of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})]))out[k][lang]=mergeArrays(a[k]?.[lang],b[k]?.[lang],'words');}
@@ -3149,7 +3153,8 @@ renderThoughts();
   const musicRows=await readStore('StardustMusic','audio');
   const jobs=[];
   for(const row of thoughtRows){if(!referenced.has(row.id)||!row.value)continue;jobs.push({kind:'thought',id:row.id,blob:row.value});}
-  for(const row of musicRows){if(!row.value)continue;jobs.push({kind:'music',id:row.id,item:row.value,blob:row.value.blob instanceof Blob?row.value.blob:null});}
+  const deletedMusicIds=new Set((snapshot.deletedMusicIds||[]).map(String));
+  for(const row of musicRows){if(!row.value||deletedMusicIds.has(String(row.id)))continue;jobs.push({kind:'music',id:row.id,item:row.value,blob:row.value.blob instanceof Blob?row.value.blob:null});}
   say('Подготовка файлов к загрузке: '+jobs.length+' шт.');
   await mapLimit(jobs,4,async job=>{
    const prev=old.get(job.kind+'|'+job.id);
@@ -3172,11 +3177,18 @@ renderThoughts();
   return entries;
  }
  async function restoreAssets(manifest,uid,reconcile=true){
-  const list=manifest||[];
+  const {filterDeletedMusicEntries}=await import('./music-sync-policy.mjs');
+  const deletedMusicIds=[...(data.deletedMusicIds||[])].map(String);
+  const list=filterDeletedMusicEntries(manifest||[],deletedMusicIds);
   const thoughtIds=new Set(list.filter(x=>x.kind==='thought').map(x=>x.id));
   const musicIds=new Set(list.filter(x=>x.kind==='music').map(x=>x.id));
   const thoughtCurrent=await readStore('StardustThoughtMedia','files');
   const musicCurrent=await readStore('StardustMusic','audio');
+  for(const id of deletedMusicIds){
+   await deleteStoreItem('StardustMusic','audio',id);
+   try{await deleteStoreItem('StardustMusic','handles',id)}catch{}
+   try{localStorage.removeItem('stardustLyrics_'+id)}catch{}
+  }
   // Reconcile only when the cloud is authoritative; during a first merge preserve local-only files.
   if(reconcile){
    for(const x of thoughtCurrent)if(!thoughtIds.has(x.id))await deleteStoreItem('StardustThoughtMedia','files',x.id);
@@ -3254,7 +3266,7 @@ renderThoughts();
      else if(hasContent(local)&&!hasContent(remote.data)){data=await saveCloud(local);suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}finally{suppress=false;}refreshViews();say('Локальные данные загружены в облако.');}
      else{await adoptCloudRow(row);say('Данные и вложения загружены из облака.');}
    }catch(e){console.error('Stardust initial sync',e);say('Не удалось синхронизировать: '+(e.message||'проверь таблицу, Storage и политики доступа.'),true);}finally{syncing=false;initialSyncPromise=null;window.__stardustMarkCloudReady?.();}})();return initialSyncPromise;}
- async function push(){if(!session||syncing||suppress)return;return withCloudLock(async()=>{if(!session||syncing||suppress)return;syncing=true;let failed=false;try{const row=await getCloudRow();if(row){const remoteTime=Date.parse(row.updated_at)||0;if(remoteTime>lastRemoteAt||stable(row.data||{})!==lastPayloadSignature){const remote=stripCloudFields(row.data||{});await restoreAssets(remote.assets,session.user.id,false);if(hasContent(remote.data))data=mergeData(data,remote.data);lastRemoteAt=remoteTime;}}const revisionAtSave=localRevision,snapshot=clone(data),committed=await saveCloud(snapshot);data=mergeData(data,committed);if(localRevision===revisionAtSave)pending=false;suppress=true;localStorage.setItem(DATA_KEY,JSON.stringify(data));suppress=false;refreshViews();say('Синхронизировано · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));}catch(e){failed=true;console.error('Stardust cloud push',e);say('Ошибка синхронизации: '+(e.message||'проверь настройки Supabase Storage.'),true);}finally{syncing=false;if(pending){clearTimeout(timer);timer=setTimeout(()=>push(),failed?5000:350);}}});}async function pullIfChanged(){if(!session||syncing||suppress||pending)return;return withCloudLock(async()=>{if(!session||syncing||suppress||pending)return;syncing=true;try{const row=await getCloudRow();if(!row)return;const stamp=Date.parse(row.updated_at)||0;if(stamp>lastRemoteAt||stable(row.data||{})!==lastPayloadSignature){const remote=stripCloudFields(row.data||{});await restoreAssets(remote.assets,session.user.id,false);data=mergeData(data||{},remote.data||{});data.tasks=data.tasks||{};data.untimedTasks=data.untimedTasks||[];data.words=data.words||[];data.focus=data.focus||[];data.thoughts=data.thoughts||[];data.ideas=data.ideas||[];data.habits=data.habits||[];data.wishes=data.wishes||[];data.words.forEach(w=>{if(typeof w.learned!=='boolean')w.learned=false});suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));applyPrefs(remote.prefs);}finally{suppress=false;}lastPayloadSignature='';const committed=await saveCloud(clone(data));data=mergeData(data,committed);suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}finally{suppress=false;}refreshViews();say('Изменения объединены и синхронизированы.');}}catch(e){console.warn('Stardust cloud pull',e);say('Ошибка синхронизации: '+(e.message||'проверь подключение.'),true);}finally{syncing=false;if(pending){clearTimeout(timer);timer=setTimeout(()=>push(),350);}}});}function schedule(){if(!session||suppress)return;localRevision++;pending=true;clearTimeout(timer);timer=setTimeout(()=>push(),1800);}
+ async function push(){if(!session||syncing||suppress)return;return withCloudLock(async()=>{if(!session||syncing||suppress)return;syncing=true;let failed=false;try{const row=await getCloudRow();if(row){const remoteTime=Date.parse(row.updated_at)||0;if(remoteTime>lastRemoteAt||stable(row.data||{})!==lastPayloadSignature){const remote=stripCloudFields(row.data||{});if(hasContent(remote.data))data=mergeData(data,remote.data);await restoreAssets(remote.assets,session.user.id,false);lastRemoteAt=remoteTime;}}const revisionAtSave=localRevision,snapshot=clone(data),committed=await saveCloud(snapshot);data=mergeData(data,committed);if(localRevision===revisionAtSave)pending=false;suppress=true;localStorage.setItem(DATA_KEY,JSON.stringify(data));suppress=false;refreshViews();say('Синхронизировано · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));}catch(e){failed=true;console.error('Stardust cloud push',e);say('Ошибка синхронизации: '+(e.message||'проверь настройки Supabase Storage.'),true);}finally{syncing=false;if(pending){clearTimeout(timer);timer=setTimeout(()=>push(),failed?5000:350);}}});}async function pullIfChanged(){if(!session||syncing||suppress||pending)return;return withCloudLock(async()=>{if(!session||syncing||suppress||pending)return;syncing=true;try{const row=await getCloudRow();if(!row)return;const stamp=Date.parse(row.updated_at)||0;if(stamp>lastRemoteAt||stable(row.data||{})!==lastPayloadSignature){const remote=stripCloudFields(row.data||{});data=mergeData(data||{},remote.data||{});await restoreAssets(remote.assets,session.user.id,false);data.tasks=data.tasks||{};data.untimedTasks=data.untimedTasks||[];data.words=data.words||[];data.focus=data.focus||[];data.thoughts=data.thoughts||[];data.ideas=data.ideas||[];data.habits=data.habits||[];data.wishes=data.wishes||[];data.words.forEach(w=>{if(typeof w.learned!=='boolean')w.learned=false});suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));applyPrefs(remote.prefs);}finally{suppress=false;}lastPayloadSignature='';const committed=await saveCloud(clone(data));data=mergeData(data,committed);suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}finally{suppress=false;}refreshViews();say('Изменения объединены и синхронизированы.');}}catch(e){console.warn('Stardust cloud pull',e);say('Ошибка синхронизации: '+(e.message||'проверь подключение.'),true);}finally{syncing=false;if(pending){clearTimeout(timer);timer=setTimeout(()=>push(),350);}}});}function schedule(){if(!session||suppress)return;localRevision++;pending=true;clearTimeout(timer);timer=setTimeout(()=>push(),1800);}
  function setSignedIn(on,email=''){ const authFields=$id('sdAuthFields'),signedIn=$id('sdSignedIn'),accountEmail=$id('sdAccountEmail');if(authFields)authFields.classList.toggle('hide',on);if(signedIn)signedIn.classList.toggle('hide',!on);if(accountEmail)accountEmail.textContent=on?email:''; }
  function watchCloud(){if(realtimeChannel){client.removeChannel(realtimeChannel);realtimeChannel=null;}if(!session)return;realtimeChannel=client.channel('stardust-sync-'+session.user.id).on('postgres_changes',{event:'*',schema:'public',table:TABLE,filter:'user_id=eq.'+session.user.id},()=>{if(!syncing&&!pending)pullIfChanged()}).subscribe();}
  async function withButton(button,fn){if(button.disabled)return;button.disabled=true;try{await fn()}finally{button.disabled=false;}}
@@ -3283,7 +3295,7 @@ renderThoughts();
    if(session){localRevision++;pending=true;clearTimeout(timer);if(!syncing)timer=setTimeout(()=>push(),350);}
   }catch(error){console.warn('Stardust cross-window sync',error);}
  });
- window.__stardustCloudSync={schedule,now:push};
+ window.__stardustCloudSync={schedule,now:push,markMusicDeleted(ids){const next=[...(data.deletedMusicIds||[]),...(ids||[])].filter(id=>id!=null&&String(id)!=='').map(String);data.deletedMusicIds=[...new Set(next)];suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}finally{suppress=false;}schedule();},allowMusicIds(ids){const allowed=new Set((ids||[]).map(String));data.deletedMusicIds=(data.deletedMusicIds||[]).filter(id=>!allowed.has(String(id)));suppress=true;try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}finally{suppress=false;}}};
  window.addEventListener('online',schedule);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullIfChanged()});
  setInterval(pullIfChanged,12000);

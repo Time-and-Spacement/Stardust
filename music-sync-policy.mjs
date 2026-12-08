@@ -20,3 +20,13 @@ export function getMusicPlaylistClearIds(items = []) {
     .filter(item => item && item.id != null && item.source !== 'focus-loop')
     .map(item => item.id);
 }
+
+// Cloud tombstones make playlist deletions survive merges and stale-device restores.
+export function mergeDeletedMusicIds(...groups) {
+  return [...new Set(groups.flat().filter(id => id != null && String(id) !== '').map(String))];
+}
+
+export function filterDeletedMusicEntries(items = [], deletedIds = []) {
+  const deleted = new Set(mergeDeletedMusicIds(deletedIds));
+  return items.filter(item => item && (item.kind !== 'music' || !deleted.has(String(item.id))));
+}
