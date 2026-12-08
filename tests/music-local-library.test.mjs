@@ -102,7 +102,7 @@ test('music list has one delegated click handler and one renderer', () => {
   assert.match(moduleSource, /list\.addEventListener\('click'/);
   assert.match(moduleSource, /async function renderMusic\(\)/);
   assert.match(moduleSource, /window\.renderMusic = renderMusic/);
-  assert.equal((html.match(/import \{ initMusicTab \} from '\.\/music-tab\.mjs'/g) || []).length, 1);
+  assert.equal((html.match(/import \{ initMusicTab \} from '\.\/music-tab\.mjs\?v=111'/g) || []).length, 1);
   assert.ok(!html.includes('// Unified music playback: one persistent audio instance'));
   assert.ok(!html.includes('// Stardust v21: lyric workspace'));
 });
@@ -165,7 +165,7 @@ test('ordinary song audio stays local while Focus-loop audio keeps its existing 
 });
 
 test('PWA caches the new music tab module and refreshes installed copies', () => {
-  assert.match(sw, /stardust-pwa-v110/);
+  assert.match(sw, /stardust-pwa-v111/);
   assert.match(sw, /\.\/music-local-library\.mjs/);
   assert.match(sw, /\.\/music-tab\.mjs/);
 });
@@ -190,4 +190,25 @@ test('lyrics player seek bar occupies its own full-width row', () => {
   assert.match(moduleSource, /lyricsTransport/);
   assert.match(moduleSource, /#lyricsSeek\{[^}]*width:100%/);
   assert.match(moduleSource, /grid-column:1\/-1/);
+});
+
+
+test('local music blobs are not deleted just because another device has not synced a manifest entry', () => {
+  const start = html.indexOf('async function restoreAssets');
+  const end = html.indexOf('function localPrefs', start);
+  const restore = html.slice(start, end);
+  assert.ok(start >= 0 && end > start);
+  assert.match(restore, /for\(const id of deletedMusicIds\)/);
+  assert.match(restore, /Ordinary song audio is device-local/);
+  assert.doesNotMatch(restore, /for\(const x of musicCurrent\)if\(!musicIds\.has\(x\.id\)\)await deleteStoreItem\('StardustMusic','audio'/);
+});
+
+test('track playback falls back to string-matched IndexedDB records and requests persistent storage after import', () => {
+  assert.match(moduleSource, /String\(candidate\?\.id\) === trackId/);
+  assert.match(moduleSource, /navigator\.storage\?\.persist\?\.\(\)/);
+});
+
+test('lyrics workspace uses almost the full mobile viewport and a larger full-width seek control', () => {
+  assert.match(moduleSource, /height:96dvh/);
+  assert.match(moduleSource, /#lyricsSeek\{[^}]*width:100%[^}]*height:42px/);
 });

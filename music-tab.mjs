@@ -273,6 +273,12 @@ export function initMusicTab(api) {
     let item;
     try { item = await api.musicGet(trackId); }
     catch (error) { toastError('Не удалось открыть аудиофайл:', error); return; }
+    // IndexedDB keys from older releases may have a different primitive type.
+    // Fall back to the full local list and compare IDs as strings before declaring a track missing.
+    if (!item) {
+      try { item = (await api.musicItems()).find(candidate => String(candidate?.id) === trackId) || null; }
+      catch (error) { toastError('Не удалось прочитать локальную библиотеку:', error); return; }
+    }
     if (!item) { notify('Песня не найдена в локальной библиотеке.'); return; }
     if (!item.blob && !item.previewUrl) {
       notify('Аудиофайл не подключён на этом устройстве. Добавь его через «Добавить сигнал».');
@@ -538,6 +544,8 @@ export function initMusicTab(api) {
         }
       }
       if (saved) {
+        // Ask the browser to protect imported audio from routine storage eviction.
+        try { await navigator.storage?.persist?.(); } catch (error) { console.warn('Не удалось закрепить локальное хранилище музыки:', error); }
         window.__stardustCloudSync?.schedule?.();
         shuffleIds = null;
         if (searchInput) searchInput.value = '';
@@ -571,7 +579,7 @@ export function initMusicTab(api) {
   function openLyricsModal() {
     if (lyricsModal) return lyricsModal;
     const style = document.createElement('style');
-    style.textContent = '#lyricsModal{position:fixed;inset:0;z-index:9999;background:#080b16dd;display:none;align-items:center;justify-content:center;padding:3vh 3vw}#lyricsModal.open{display:flex}#lyricsPanel{width:min(900px,96vw);height:90vh;max-height:90vh;background:var(--panel,#171c32);border:1px solid #ffffff20;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px #0009}#lyricsControls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px 10px;border-bottom:1px solid #ffffff18}#lyricsControls button{background:transparent;color:var(--text,#eee);border:0;font-size:20px;padding:4px 8px}#lyricsControls .lyricsTransport{display:flex;align-items:center;gap:8px;min-width:0}#lyricsTrackTitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lyricsSeek{grid-column:1/-1;display:block;width:100%;min-width:0;height:30px;margin:0;padding:0;accent-color:#b7a4ff;touch-action:pan-y}#lyricsTimes{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:0 12px 6px}#lyricsBody{flex:1;min-height:0;overflow-y:auto;padding:14px}#lyricsText{width:100%;height:100%;min-height:100%;resize:none;border:0;outline:0;background:transparent;color:var(--text,#eee);font:inherit;font-size:16px;line-height:1.75;padding:5px}#lyricsFooter{padding:8px 12px;border-top:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center;gap:8px}#lyricsFooter button{border:0;border-radius:10px;padding:8px 12px;background:#ffffff12;color:var(--text,#eee)}@media(max-width:600px){#lyricsModal{padding:2vh 2vw}#lyricsPanel{height:92vh;width:96vw}#lyricsControls{gap:6px;padding:8px}#lyricsControls button{padding:4px;font-size:18px}#lyricsSeek{height:34px}}';
+    style.textContent = '#lyricsModal{position:fixed;inset:0;z-index:9999;background:#080b16dd;display:none;align-items:center;justify-content:center;padding:1vh 1vw}#lyricsModal.open{display:flex}#lyricsPanel{width:min(1100px,98vw);height:96vh;height:96dvh;max-height:96vh;max-height:96dvh;min-height:84vh;background:var(--panel,#171c32);border:1px solid #ffffff20;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px #0009}#lyricsControls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px 10px;border-bottom:1px solid #ffffff18}#lyricsControls button{background:transparent;color:var(--text,#eee);border:0;font-size:20px;padding:4px 8px}#lyricsControls .lyricsTransport{display:flex;align-items:center;gap:8px;min-width:0}#lyricsTrackTitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lyricsSeek{grid-column:1/-1;display:block;width:100%;min-width:0;height:42px;margin:0;padding:0;accent-color:#b7a4ff;touch-action:pan-y}#lyricsTimes{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:0 12px 6px}#lyricsBody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px}#lyricsText{box-sizing:border-box;width:100%;height:100%;min-height:100%;resize:none;border:0;outline:0;background:transparent;color:var(--text,#eee);font:inherit;font-size:16px;line-height:1.75;padding:5px}#lyricsFooter{padding:8px 12px;border-top:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center;gap:8px}#lyricsFooter button{border:0;border-radius:10px;padding:8px 12px;background:#ffffff12;color:var(--text,#eee)}@media(max-width:600px){#lyricsModal{padding:1vh 1vw}#lyricsPanel{height:96vh;height:96dvh;max-height:96vh;max-height:96dvh;min-height:84vh;width:98vw}#lyricsControls{gap:6px;padding:8px}#lyricsControls button{padding:4px;font-size:18px}#lyricsSeek{height:44px}}';
     document.head.appendChild(style);
     const modal = document.createElement('div');
     modal.id = 'lyricsModal';

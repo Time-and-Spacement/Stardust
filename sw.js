@@ -1,5 +1,5 @@
-const CACHE = "stardust-pwa-v110";
-const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.webp", "./icon-512.webp", "./loading-screen.jpg", "./assets/mood-illustrations.svg", "./music-sync-policy.mjs", "./music-local-library.mjs", "./music-tab.mjs"];
+const CACHE = "stardust-pwa-v111";
+const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.webp", "./icon-512.webp", "./loading-screen.jpg", "./assets/mood-illustrations.svg", "./music-sync-policy.mjs", "./music-local-library.mjs", "./music-tab.mjs?v=111"];
 self.addEventListener("install", event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))); self.clients.claim(); });
 self.addEventListener("fetch", event => {
