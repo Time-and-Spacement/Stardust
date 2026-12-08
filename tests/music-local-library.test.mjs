@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isAudioFileName, makeLocalTrackId, isPlayableMusicItem } from '../music-local-library.mjs';\nimport { readFile } from 'node:fs/promises';\nconst html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+import { isAudioFileName, makeLocalTrackId, isPlayableMusicItem } from '../music-local-library.mjs';
+import { readFile } from 'node:fs/promises';
+const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
 test('recognises common audio extensions regardless of case', () => {
   for (const name of ['song.mp3', 'SONG.M4A', 'voice.ogg', 'track.flac', 'sound.wav', 'audio.aac', 'clip.opus']) {
@@ -13,7 +15,9 @@ test('recognises common audio extensions regardless of case', () => {
 
 test('creates stable IDs from relative path and file identity metadata', () => {
   const file = { size: 12345, lastModified: 1700000000000 };
-  const id = makeLocalTrackId('Albums/One/song.mp3', file);\n  assert.equal(id, makeLocalTrackId('Albums/One/song.mp3', file));\n  assert.ok(!id.includes('Albums') && !id.includes('song.mp3'), 'synced ID must not reveal a local path or filename');
+  const id = makeLocalTrackId('Albums/One/song.mp3', file);
+  assert.equal(id, makeLocalTrackId('Albums/One/song.mp3', file));
+  assert.ok(!id.includes('Albums') && !id.includes('song.mp3'), 'synced ID must not reveal a local path or filename');
   assert.notEqual(makeLocalTrackId('Albums/One/song.mp3', file), makeLocalTrackId('Albums/Two/song.mp3', file));
   assert.notEqual(makeLocalTrackId('Albums/One/song.mp3', file), makeLocalTrackId('Albums/One/song.mp3', { ...file, size: 12346 }));
 });
