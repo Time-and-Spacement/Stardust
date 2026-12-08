@@ -39,3 +39,9 @@ test('metadata-only tracks remain synchronizable without a binary upload', () =>
     uploadBlob: false, includeMetadata: true, legacyPath: null,
   });
 });
+
+test('folder-backed ordinary songs remain local and metadata-only', () => {
+  assert.deepEqual(getMusicSyncDecision({ source: 'local-folder', localHandle: true }, false, null), {
+    uploadBlob: false, includeMetadata: true, legacyPath: null,
+  });
+});
