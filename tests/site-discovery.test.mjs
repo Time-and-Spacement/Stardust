@@ -26,10 +26,11 @@ test('public install page contains a usable install prompt and platform guidance
   assert.match(html, /href="\.\/"[^>]*>Открыть Stardust/);
 });
 
-test('robots file points crawlers to the public sitemap', async () => {
-  const robots = await read('robots.txt');
-  assert.match(robots, /^User-agent: \*/m);
-  assert.match(robots, /Sitemap: https:\/\/time-and-spacement\.github\.io\/Stardust\/sitemap\.xml/);
+test('homepage allows indexing and exposes a public sitemap', async () => {
+  const html = await read('index.html');
+  assert.match(html, /<meta name="robots" content="index, follow">/);
+  const sitemap = await read('sitemap.xml');
+  assert.match(sitemap, /time-and-spacement\\.github\\.io\\/Stardust\\//);
 });
 
 test('sitemap lists only canonical public pages', async () => {
