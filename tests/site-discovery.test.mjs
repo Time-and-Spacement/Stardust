@@ -30,7 +30,7 @@ test('homepage allows indexing and exposes a public sitemap', async () => {
   const html = await read('index.html');
   assert.match(html, /<meta name="robots" content="index, follow">/);
   const sitemap = await read('sitemap.xml');
-  assert.match(sitemap, /time-and-spacement\\.github\\.io\\/Stardust\\//);
+  assert.ok(sitemap.includes('time-and-spacement.github.io/Stardust/'));
 });
 
 test('sitemap lists only canonical public pages', async () => {
