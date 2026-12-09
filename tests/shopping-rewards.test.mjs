@@ -61,3 +61,21 @@ test('purchased item history can switch to a compact icon view', () => {
   assert.match(html, /function wirePurchasedCompactToggle\(/);
   assert.match(html, /purchasedWishList\.compact/);
 });
+
+test('wishlist uses a small image picker button instead of a pasted image URL', () => {
+  assert.match(html, /id="wishImageButton"[^>]*>Добавить изображение</);
+  assert.match(html, /id="wishImageFile"[^>]*type="file"[^>]*accept="image\/\*"/);
+  assert.match(html, /id="wishImagePreview"/);
+  assert.doesNotMatch(html, /Ссылка на картинку/);
+  assert.doesNotMatch(html, /Автоматическое заполнение фотографии, описания и цены пока не подключено/);
+});
+
+test('wishlist image upload compresses the selected file and persists it with the wish', () => {
+  assert.match(html, /function readWishImage\(/);
+  assert.match(html, /readAsDataURL\(file\)/);
+  assert.match(html, /toDataURL\('image\/jpeg'/);
+  assert.match(html, /const max=600/);
+  assert.match(html, /compressed\.length>180000/);
+  assert.match(html, /image:.*wishImageData/s);
+  assert.match(html, /wishImageFile.*change/s);
+});
