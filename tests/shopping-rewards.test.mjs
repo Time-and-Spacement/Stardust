@@ -50,6 +50,20 @@ test('lifetime total includes earned points but excludes purchase refunds', () =
   assert.equal(totalEarnedPoints(), 17);
 });
 
+test('lifetime total removes merged baseline reconciliation from the earned baseline', () => {
+  const source = html.match(/function totalEarnedPoints\(\)\{[^\r\n]*\}/)?.[0];
+  const totalEarnedPoints = runInNewContext('(' + source + ')', {
+    data: { pointsBase: 89, pointEvents: [
+      { id: 'pe_baseline_adjust_0_to_89', delta: -89 },
+      { id: 'task-active:earned-70', delta: 70 },
+      { id: 'wish-purchase:spent-70', delta: -70 },
+      { id: 'wish-refund:cancelled-purchase', delta: 70 },
+      { id: 'task-active:earned-1', delta: 1 }
+    ] }
+  });
+  assert.equal(totalEarnedPoints(), 71);
+});
+
 test('lifetime total falls back to the legacy balance before ledger migration', () => {
   const source = html.match(/function totalEarnedPoints\(\)\{[^\r\n]*\}/)?.[0];
   const totalEarnedPoints = runInNewContext('(' + source + ')', { data: { points: 43 } });
