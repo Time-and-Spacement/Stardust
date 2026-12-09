@@ -60,20 +60,20 @@ test('PWA manifest identity stays inside the GitHub Pages project path', async (
 
 test('service worker cache includes the public install guide', async () => {
   const worker = await read('sw.js');
-  assert.match(worker, /stardust-pwa-v119/);
+  assert.match(worker, /stardust-pwa-v120/);
   assert.match(worker, /\.\/install\.html/);
 });
 
-test('completed ideas award one point per completion and revoke it when unchecked', async () => {
+test('completed ideas rebuild one active point reward and revoke it when unchecked', async () => {
   const html = await read('index.html');
   assert.match(html, /idea-active:/);
-  assert.match(html, /ideas\|\|\[\]/);
-  assert.match(html, /idea-completion:/);
+  assert.match(html, /Array\.isArray\(snapshot\.ideas\)/);
+  assert.match(html, /idea-completion:.*idea-revoke:.*idea-active:/);
   assert.match(html, /\$\$\('\[data-ideadone\]'\)/);
-  assert.match(html, /recordPointEvent\('idea-completion:[^;]+,1\)/);
-  assert.match(html, /idea-revoke:/);
-  assert.match(html, /recordPointEvent\('idea-revoke:[^;]+,-1\)/);
   assert.match(html, /i\.pointsAwarded=1/);
+  assert.doesNotMatch(html, /recordPointEvent\('idea-completion:/);
+  assert.doesNotMatch(html, /recordPointEvent\('idea-revoke:/);
+  assert.match(html, /toast\('\+1 балл\. ✦'\)/);
   assert.match(html, /save\(\);renderIdeas\(\);renderHome\(\)/);
 });
 
