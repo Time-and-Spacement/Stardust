@@ -37,10 +37,12 @@ test('statistics renderer loads the tested aggregation module and refreshes char
 
 test('statistics integration script is syntactically valid JavaScript', async () => {
   const html = await read('index.html');
-  const script = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)]
-    .map(match => match[1])
-    .find(source => source.includes("import('./stats-analytics.mjs?v=123')"));
-  assert.ok(script, 'statistics integration script should be present');
+  const marker = "import('./stats-analytics.mjs?v=123')";
+  const importAt = html.indexOf(marker);
+  const scriptStart = html.lastIndexOf('<script>', importAt);
+  const scriptEnd = html.indexOf('</script>', importAt);
+  assert.ok(importAt >= 0 && scriptStart >= 0 && scriptEnd > scriptStart, 'statistics integration script should be present');
+  const script = html.slice(scriptStart + 8, scriptEnd);
   assert.doesNotThrow(() => new Script(script));
 });
 
