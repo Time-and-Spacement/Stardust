@@ -4191,6 +4191,7 @@ if(stars&&starsButton){
   getData:()=>data,
   save:()=>save(),
   renderThoughts:()=>renderThoughts(),
+  toast:(message)=>toast(message),
   getFilter:()=>thoughtFilter,
   setFilter:value=>{thoughtFilter=value},
   setThoughtTypes:fn=>{thoughtTypes=fn},
@@ -4211,9 +4212,10 @@ import {
  if(!api)return;
  const BLOG='Мой блог';
  const NEW='__stardust_new_thought_category__';
- const data=api.getData();
- const visible=()=>getVisibleThoughtCategories(data.thoughts,data.thoughtTypes,{includeBlog:true});
+ const currentData=()=>api.getData();
+ const visible=()=>{const data=currentData();return getVisibleThoughtCategories(data.thoughts,data.thoughtTypes,{includeBlog:true})};
  const clean=()=>{
+  const data=currentData();
   const result=pruneEmptyThoughtCategories(data.thoughts,data.thoughtTypes,data.thoughtTypeOrder);
   const changed=JSON.stringify(data.thoughtTypes||[])!==JSON.stringify(result.customTypes)
    ||JSON.stringify(data.thoughtTypeOrder||{})!==JSON.stringify(result.order);
@@ -4226,6 +4228,7 @@ import {
  api.setRenderTypeButtons(()=>{
   const host=document.querySelector('.thoughtCollections');
   if(!host)return;
+  const data=currentData();
   const categories=sortThoughtCategories(visible(),data.thoughtTypeOrder);
   host.innerHTML=categories.map(name=>'<button type="button" class="btn subtle '+(api.getFilter()===name?'active':'')+'" data-thfilter="'+String(name).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'" draggable="true" title="Зажми и перетащи, чтобы изменить порядок">'+(name===BLOG?'Мой блог':String(name).replace(/&/g,'&amp;').replace(/</g,'&lt;'))+'</button>').join('');
   const select=document.getElementById('thoughtCollection');
@@ -4248,7 +4251,7 @@ import {
     const name=String(raw||'').trim();
     if(!name){select.value=previous;return;}
     const exists=[...select.options].some(option=>option.value!==NEW&&option.value.toLocaleLowerCase()===name.toLocaleLowerCase());
-    if(exists){window.toast?.('Такая категория уже есть.');select.value=previous;return;}
+    if(exists){api.toast('Такая категория уже есть.');select.value=previous;return;}
     const option=document.createElement('option');option.value=name;option.textContent=name;
     select.insertBefore(option,select.querySelector('option[value="'+NEW+'"]'));
     select.value=name;select.dataset.previousCategory=name;
