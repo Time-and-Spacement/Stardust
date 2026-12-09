@@ -4210,6 +4210,7 @@ import {
 (()=>{
  const api=window.__stardustThoughtCategoryApi;
  if(!api)return;
+ const dragStyle=document.createElement('style');dragStyle.textContent='.thoughtCollections [data-dragging="true"]{opacity:.55;transform:scale(.97)}.thoughtCollections [data-drop-target="true"]{outline:2px dashed var(--accent);outline-offset:2px}';document.head.appendChild(dragStyle);
  const BLOG='Мой блог';
  const NEW='__stardust_new_thought_category__';
  const currentData=()=>api.getData();
@@ -4230,7 +4231,7 @@ import {
   if(!host)return;
   const data=currentData();
   const categories=sortThoughtCategories(visible(),data.thoughtTypeOrder);
-  host.innerHTML=categories.map(name=>'<button type="button" class="btn subtle '+(api.getFilter()===name?'active':'')+'" data-thfilter="'+String(name).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'" draggable="true" title="Зажми и перетащи, чтобы изменить порядок">'+(name===BLOG?'Мой блог':String(name).replace(/&/g,'&amp;').replace(/</g,'&lt;'))+'</button>').join('');
+  host.innerHTML=categories.map(name=>{const safe=String(name).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');const label=name===BLOG?'Мой блог<small style="display:block;font-size:10px;opacity:.75">специальная</small>':safe;const style=name===BLOG?'border:1px solid #9b83d9;box-shadow:0 0 8px #8d71c633;background:#373052;color:#e5d9ff;':'';return '<button type="button" class="btn subtle '+(api.getFilter()===name?'active':'')+'" style="'+style+'" data-thfilter="'+safe+'" draggable="true" title="Зажми и перетащи, чтобы изменить порядок">'+label+'</button>'}).join('');
   const select=document.getElementById('thoughtCollection');
   if(!select)return;
   const editorCategories=sortThoughtCategories([...new Set(['Мысли',...categories])],data.thoughtTypeOrder);
