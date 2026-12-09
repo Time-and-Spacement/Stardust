@@ -63,6 +63,19 @@ export function aggregateFocusCategories(entries = [], range = null) {
   })).sort((a, b) => b.seconds - a.seconds || compareNames(a.name, b.name));
 }
 
+export function calculateLifetimeEarnedPoints(pointsBase, pointEvents = [], fallbackBalance = 0) {
+  const hasLedger = pointsBase !== undefined && pointsBase !== null && Array.isArray(pointEvents);
+  const base = Math.max(0, Number(hasLedger ? pointsBase : fallbackBalance) || 0);
+  return Math.max(0, base + (Array.isArray(pointEvents) ? pointEvents : []).reduce((sum, event) => {
+    const id = String(event?.id || '');
+    const delta = Number(event?.delta) || 0;
+    // Baseline reconciliation events adjust duplicated starting balances; they are not spending.
+    if (id.startsWith('pe_baseline_adjust_')) return sum + delta;
+    if (delta <= 0 || id.startsWith('wish-refund:')) return sum;
+    return sum + delta;
+  }, 0));
+}
+
 export function formatPeriodLabel(mode, offset = 0, now = new Date()) {
   if (mode === 'all') return 'Всё время';
   const range = getPeriodRange(mode, offset, now);
