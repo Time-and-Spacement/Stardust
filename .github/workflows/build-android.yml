@@ -1,12 +1,12 @@
-name: Build Stardust Android APK
+name: Test and build Stardust Android debug APK
 
 on:
-  # This repository's main branch is the website source, not the Capacitor wrapper.
-  # Build Android only on its dedicated native branch or by explicit manual dispatch.
   push:
     branches:
-      - android-native-app
-  workflow_dispatch:
+      - build/android-play-release
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -21,7 +21,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -31,20 +30,37 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
-      - name: Install compile SDK
+      - name: Install Android 16 SDK
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Install dependencies
         run: npm install
-      - name: Prepare local web application
+      - name: Run web regression tests
+        run: npm test
+      - name: Stage current Stardust web app
         run: npm run build:web
       - name: Generate Android project
         run: npx cap add android
+      - name: Generate Android launcher icons
+        run: |
+          mkdir -p assets
+          node --input-type=module -e "import sharp from 'sharp'; const art = sharp('icon-512.webp').resize(1088, 1088, { fit: 'cover', position: 'centre' }).extract({ left: 32, top: 32, width: 1024, height: 1024 }); await art.clone().png().toFile('assets/icon.png'); await art.clone().png().toFile('assets/icon-foreground.png'); await sharp({ create: { width: 1024, height: 1024, channels: 4, background: '#080b18' } }).png().toFile('assets/icon-background.png');"
+          npx capacitor-assets generate --android --assetPath assets
       - name: Sync Capacitor
         run: npx cap sync android
+      - name: Verify app identity and Android API level
+        env:
+          ANDROID_VERSION_CODE: ${{ github.run_number }}
+          ANDROID_VERSION_NAME: 1.0.0
+        run: npm run android:configure
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
-      - name: Upload APK
+      - name: Verify built APK package and target API
+        run: |
+          BADGING="$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging android/app/build/outputs/apk/debug/app-debug.apk)"
+          echo "$BADGING" | grep -F "package: name='com.timeandspacement.stardust'"
+          echo "$BADGING" | grep -F "targetSdkVersion:'36'"
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: Stardust-Android-debug

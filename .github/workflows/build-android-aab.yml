@@ -1,0 +1,93 @@
+name: Build signed Stardust Google Play AAB
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: Android version name (for example 1.0.0)
+        required: true
+        default: 1.0.0
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_UPLOAD_KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+      ANDROID_UPLOAD_STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
+      ANDROID_UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+      ANDROID_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+      ANDROID_VERSION_CODE: ${{ github.run_number }}
+      ANDROID_VERSION_NAME: ${{ inputs.version_name }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install Android 16 SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Check upload signing secrets
+        shell: bash
+        run: |
+          for name in ANDROID_UPLOAD_KEYSTORE_BASE64 ANDROID_UPLOAD_STORE_PASSWORD ANDROID_UPLOAD_KEY_ALIAS ANDROID_UPLOAD_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing required GitHub Actions secret: $name. The adult Play publisher must configure all four upload-key secrets."
+              exit 1
+            fi
+          done
+      - name: Install dependencies
+        run: npm install
+      - name: Run web regression tests
+        run: npm test
+      - name: Stage current Stardust web app
+        run: npm run build:web
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Generate Android launcher icons
+        run: |
+          mkdir -p assets
+          node --input-type=module -e "import sharp from 'sharp'; const art = sharp('icon-512.webp').resize(1088, 1088, { fit: 'cover', position: 'centre' }).extract({ left: 32, top: 32, width: 1024, height: 1024 }); await art.clone().png().toFile('assets/icon.png'); await art.clone().png().toFile('assets/icon-foreground.png'); await sharp({ create: { width: 1024, height: 1024, channels: 4, background: '#080b18' } }).png().toFile('assets/icon-background.png');"
+          npx capacitor-assets generate --android --assetPath assets
+      - name: Sync Capacitor
+        run: npx cap sync android
+      - name: Verify app identity, version, and Android API level
+        run: npm run android:configure
+      - name: Restore adult publisher upload keystore
+        shell: bash
+        run: |
+          echo "$ANDROID_UPLOAD_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/stardust-upload.jks"
+          chmod 600 "$RUNNER_TEMP/stardust-upload.jks"
+        env:
+          ANDROID_UPLOAD_KEYSTORE_PATH: ${{ runner.temp }}/stardust-upload.jks
+      - name: Configure release signing from secrets
+        env:
+          ANDROID_UPLOAD_KEYSTORE_PATH: ${{ runner.temp }}/stardust-upload.jks
+        run: node scripts/configure-android-signing.mjs
+      - name: Build signed Android App Bundle
+        working-directory: android
+        run: ./gradlew bundleRelease
+      - name: Verify AAB signature and output
+        run: |
+          test -s android/app/build/outputs/bundle/release/app-release.aab
+          jarsigner -verify -verbose -certs android/app/build/outputs/bundle/release/app-release.aab
+      - name: Upload signed AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: Stardust-Google-Play-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 30
