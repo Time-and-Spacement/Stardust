@@ -6,7 +6,7 @@
 - [x] Включить локальные ES-модули и SVG-ресурсы сайта в `www/`.
 - [x] Настроить проверку Android compile/target SDK 36.
 - [x] Подготовить CI для debug APK и отдельную ручную сборку подписанного AAB.
-- [ ] Успешно собрать debug APK в GitHub Actions.
+- [x] Успешно собрать debug APK в GitHub Actions (CI run 48259622735, artifact Stardust-Android-debug).
 - [ ] Взрослый владелец Play Console настраивает четыре upload-key GitHub secrets.
 - [ ] Успешно собрать и проверить подписанный AAB.
 - [ ] Установить debug/test build на реальное Android-устройство и пройти основные сценарии.
