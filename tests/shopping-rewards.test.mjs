@@ -74,6 +74,8 @@ test('wishlist image upload compresses the selected file and persists it with th
   assert.match(html, /function readWishImage\(/);
   assert.match(html, /readAsDataURL\(file\)/);
   assert.match(html, /toDataURL\('image\/jpeg'/);
+  assert.match(html, /const max=600/);
+  assert.match(html, /compressed\.length>180000/);
   assert.match(html, /image:.*wishImageData/s);
   assert.match(html, /wishImageFile.*change/s);
 });
