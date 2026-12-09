@@ -11,6 +11,11 @@ test('homepage exposes a descriptive title, description and canonical URL', asyn
   assert.match(html, /<link rel="canonical" href="https:\/\/time-and-spacement\.github\.io\/Stardust\/">/);
 });
 
+test('installed app prevents browser pull-to-refresh on the document', async () => {
+  const html = await read('index.html');
+  assert.match(html, /overscroll-behavior-y:\s*none/);
+});
+
 test('homepage advertises the app install guide and registers the service worker', async () => {
   const html = await read('index.html');
   assert.match(html, /href="\.\/install\.html"/);
@@ -55,6 +60,6 @@ test('PWA manifest identity stays inside the GitHub Pages project path', async (
 
 test('service worker cache includes the public install guide', async () => {
   const worker = await read('sw.js');
-  assert.match(worker, /stardust-pwa-v115/);
+  assert.match(worker, /stardust-pwa-v116/);
   assert.match(worker, /\.\/install\.html/);
 });
