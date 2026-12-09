@@ -25,5 +25,5 @@ test('shopping supports marketplace selection and stores purchased items for can
 test('purchased item cancellation restores points and returns the wish to the active list', () => {
   assert.match(html, /wish-refund:/);
   assert.match(html, /Отменить покупку/);
-  assert.match(html, /Отмена покупки/);
+  assert.match(html, /Покупка отменена/);
 });
