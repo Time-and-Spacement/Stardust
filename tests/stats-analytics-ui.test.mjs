@@ -37,7 +37,7 @@ test('statistics renderer loads the tested aggregation module and refreshes char
 
 test('statistics integration script is syntactically valid JavaScript', async () => {
   const html = await read('index.html');
-  const marker = "import('./stats-analytics.mjs?v=123')";
+  const marker = "import('./stats-analytics.mjs?v=124')";
   const importAt = html.indexOf(marker);
   const scriptStart = html.lastIndexOf('<script>', importAt);
   const scriptEnd = html.indexOf('</script>', importAt);
