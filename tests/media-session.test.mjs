@@ -28,7 +28,7 @@ test('keeps system playback state synchronized and clears it on close', () => {
 });
 
 test('bumps the PWA cache so installed copies refresh the player code', () => {
-  assert.ok(serviceWorker.includes('stardust-pwa-v112'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v113'));
 });
 
 test('keeps one audio element and valid inline JavaScript', () => {
@@ -99,7 +99,7 @@ test('renders mood illustrations instead of emoji in check-in, history and mood 
 
 test('pre-caches the illustration sprite for installed PWA copies', () => {
   assert.ok(serviceWorker.includes('./assets/mood-illustrations.svg'));
-  assert.ok(serviceWorker.includes('stardust-pwa-v112'));
+  assert.ok(serviceWorker.includes('stardust-pwa-v113'));
 });
 
 
@@ -322,4 +322,26 @@ test('shows a clear-all action below the song list and preserves phone files and
   assert.ok(player.includes("tx.objectStore('handles').delete(id)"), 'per-track folder handles must be removed with playlist entries');
   assert.ok(player.includes('Исходные файлы в папке телефона и записи Focus останутся на месте.'), 'confirmation must explain what is preserved');
   assert.ok(player.includes('window.__stardustCloudSync?.schedule?.()'), 'playlist removal must sync to the account');
+});
+
+
+test('polls cloud sync using only the revision timestamp before downloading the full account row', () => {
+  const start = html.indexOf('async function getCloudRow()');
+  const end = html.indexOf('function setSignedIn', start);
+  const syncCode = html.slice(start, end);
+  assert.match(syncCode, /async function getCloudRevision\(\)[\s\S]*?select\('updated_at'\)/,
+    'lightweight revision check must select only updated_at');
+  const pollStart = syncCode.indexOf('async function pullIfChanged()');
+  const pollEnd = syncCode.indexOf('function schedule()', pollStart);
+  const poll = syncCode.slice(pollStart, pollEnd);
+  assert.ok(poll.includes('await getCloudRevision()'), 'periodic polling must use the lightweight revision check');
+  assert.ok(poll.indexOf('await getCloudRow()') > poll.indexOf('await getCloudRevision()'),
+    'full cloud data must be fetched only after checking the revision');
+  assert.match(poll, /if\(!revision\)return/);
+  assert.match(poll, /if\(stamp<=lastRemoteAt\)return/);
+});
+
+test('bumps the PWA cache after reducing cloud polling egress', () => {
+  assert.ok(serviceWorker.includes('stardust-pwa-v113'));
+  assert.ok(html.includes('music-tab.mjs?v=113'));
 });
