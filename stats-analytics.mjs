@@ -76,7 +76,7 @@ export function formatPeriodLabel(mode, offset = 0, now = new Date()) {
     return `${month[0].toLocaleUpperCase('ru-RU')}${month.slice(1)} ${start.getFullYear()}`;
   }
   if (start.getMonth() === end.getMonth()) {
-    const month = dayMonth(end).replace(/^\\d+\\s*/, '');
+    const month = dayMonth(end).replace(/^\d+\s*/, '');
     return `${start.getDate()}–${end.getDate()} ${month} ${year}`;
   }
   return `${dayMonth(start)} – ${dayMonth(end)} ${year}`;
