@@ -38,5 +38,5 @@ Approach 1. Keep the existing GitHub Pages URL and app entry point, add a crawla
 - Homepage has title, description, canonical URL, Open Graph metadata and SoftwareApplication structured data.
 - Installation guide works on mobile and desktop, includes Android, iOS and desktop instructions, and does not promise identical native behavior on every browser.
 - Service worker registration fails harmlessly without blocking app startup.
-- Robots and sitemap are valid and use absolute GitHub Pages URLs.
+- Sitemap is valid and uses absolute GitHub Pages URLs; homepage has an index/follow robots directive.
 - Node built-in tests cover the SEO, PWA, robots and sitemap requirements.
