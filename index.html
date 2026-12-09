@@ -1484,12 +1484,12 @@ body.stardust-onboarding-open{overflow:hidden!important}#stardustOnboarding .onb
 <div id="removedCalendarCompat" class="hide" aria-hidden="true"><button id="extraPrev"></button><button id="extraNext"></button><span id="extraMonth"></span><table id="extraCalendar"></table><span id="extraDayTitle"></span><span id="extraDayInfo"></span></div>
 <section id="stats" class="page"><div class="topline"><h1>✧ Статистика</h1><span class="muted">Обзор твоего пути</span></div><div class="grid2" id="statsCards"></div><div class="panel" style="margin-top:14px"><h2>Активность за последние 14 дней</h2><div id="statsBars" style="display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;min-height:150px"></div><div class="notice">Высота столбца отражает количество записей, занятий и выполненных задач.</div></div><div class="panel" style="margin-top:14px"><h2>Твои категории мыслей</h2><div id="statsThoughts"></div></div></section>
 <section id="projects" class="page"><div class="topline"><h1>🚀 Проекты</h1><span class="muted">Большие цели по маленьким этапам</span></div><div class="panel"><h2>Новый проект</h2><input class="input" id="projectName" placeholder="Название проекта"><textarea class="input" id="projectDesc" rows="3" placeholder="Описание или цель" style="margin-top:8px"></textarea><div class="flex" style="margin-top:8px"><input class="input" id="projectStage" placeholder="Первый этап"><button class="btn primary fit" id="projectAdd">＋ Создать</button></div></div><div id="projectsList" style="display:grid;gap:12px;margin-top:14px"></div></section>
-<section id="settings" class="page"><div class="topline"><h1>⚙ Настройки Stardust</h1></div><div class="panel" id="onboardingSettingsPanel" style="margin-bottom:14px"><h2>Знакомство со Stardust</h2><p class="muted">Хочешь освежить в памяти основные возможности приложения?</p><button class="btn subtle" id="replayOnboarding" type="button"  style="margin-top:12px">Повторить знакомство</button></div><div class="panel" id="navPreferencesPanel" style="margin-bottom:14px">
+<section id="settings" class="page"><div class="topline"><h1>⚙ Настройки Stardust</h1></div><div class="panel" id="stardustCloudPanel" style="margin-bottom:14px"><h2>☁ Аккаунт и синхронизация</h2><div id="sdCloudStatus" class="notice" role="status">Подключение к облаку не выполнено.</div><div id="sdAuthFields" style="margin-top:12px"><label for="sdEmail">Электронная почта</label><input class="input" id="sdEmail" type="email" autocomplete="email" placeholder="name@example.com" style="margin-top:5px"><label for="sdPassword" style="display:block;margin-top:10px">Пароль</label><input class="input" id="sdPassword" type="password" autocomplete="current-password" placeholder="Не менее 6 символов" style="margin-top:5px"><div class="flex" style="margin-top:12px"><button class="btn primary" id="sdLogin">Войти</button><button class="btn subtle" id="sdRegister">Создать аккаунт</button></div><button class="btn subtle" id="sdReset" style="margin-top:8px">Восстановить пароль</button></div><div id="sdSignedIn" class="hide" style="margin-top:12px"><div class="muted" id="sdAccountEmail"></div><div class="flex" style="margin-top:10px"><button class="btn primary" id="sdSyncNow">Синхронизировать сейчас</button><button class="btn subtle" id="sdLogout">Выйти</button></div></div><p class="notice">После входа Stardust переносит данные и вложения в личное облачное хранилище. Не закрывай страницу, пока первая синхронизация не завершится.</p></div><div class="panel" id="onboardingSettingsPanel" style="margin-bottom:14px"><h2>Знакомство со Stardust</h2><p class="muted">Хочешь освежить в памяти основные возможности приложения?</p><button class="btn subtle" id="replayOnboarding" type="button"  style="margin-top:12px">Повторить знакомство</button></div><div class="panel" id="navPreferencesPanel" style="margin-bottom:14px">
 <h2>Вкладки</h2>
 <p class="muted">Выбери, какие разделы показывать на этом устройстве. Обязательные вкладки нельзя отключить. Порядок можно менять стрелками.</p>
 <div id="navPreferencesList" style="display:grid;gap:8px;margin-top:12px"></div>
 <p class="notice">Скрытие вкладки не удаляет её записи и настройки. Данные сохраняются и снова появятся после включения вкладки, в том числе на другом устройстве при входе в тот же аккаунт.</p>
-</div><div class="panel" id="stardustCloudPanel" style="margin-bottom:14px"><h2>☁ Аккаунт и синхронизация</h2><div id="sdCloudStatus" class="notice" role="status">Подключение к облаку не выполнено.</div><div id="sdAuthFields" style="margin-top:12px"><label for="sdEmail">Электронная почта</label><input class="input" id="sdEmail" type="email" autocomplete="email" placeholder="name@example.com" style="margin-top:5px"><label for="sdPassword" style="display:block;margin-top:10px">Пароль</label><input class="input" id="sdPassword" type="password" autocomplete="current-password" placeholder="Не менее 6 символов" style="margin-top:5px"><div class="flex" style="margin-top:12px"><button class="btn primary" id="sdLogin">Войти</button><button class="btn subtle" id="sdRegister">Создать аккаунт</button></div><button class="btn subtle" id="sdReset" style="margin-top:8px">Восстановить пароль</button></div><div id="sdSignedIn" class="hide" style="margin-top:12px"><div class="muted" id="sdAccountEmail"></div><div class="flex" style="margin-top:10px"><button class="btn primary" id="sdSyncNow">Синхронизировать сейчас</button><button class="btn subtle" id="sdLogout">Выйти</button></div></div><p class="notice">После входа Stardust переносит данные и вложения в личное облачное хранилище. Не закрывай страницу, пока первая синхронизация не завершится.</p></div><div class="panel"><h2>Резервные копии</h2><p class="muted">Экспорт сохраняет данные сайта в JSON-файл. Храни копии отдельно от браузера.</p><button class="btn primary" id="exportAll">✧ Экспорт данных</button><div class="divider"></div><label>Восстановить данные из копии<input class="input" type="file" id="importAll" accept="application/json" style="margin-top:8px"></label><div class="notice">Восстановление заменит текущие данные. Перед этим рекомендуется сделать экспорт.</div></div><div class="panel themeSettingsPanel" style="margin-top:14px">
+</div><div class="panel"><h2>Резервные копии</h2><p class="muted">Экспорт сохраняет данные сайта в JSON-файл. Храни копии отдельно от браузера.</p><button class="btn primary" id="exportAll">✧ Экспорт данных</button><div class="divider"></div><label>Восстановить данные из копии<input class="input" type="file" id="importAll" accept="application/json" style="margin-top:8px"></label><div class="notice">Восстановление заменит текущие данные. Перед этим рекомендуется сделать экспорт.</div></div><div class="panel themeSettingsPanel" style="margin-top:14px">
 <h2>Оформление</h2>
 <p class="muted theme-intro">Выбери атмосферу Stardust. Каждая тема меняет фон, поверхности, цвета интерфейса и декоративные детали.</p>
 <div class="themePicker" role="group" aria-label="Выбор оформления">
@@ -4181,6 +4181,82 @@ if(stars&&starsButton){
   else if(event.key==='ArrowLeft'&&current>0){current--;render()}
  });
  root.addEventListener('click',event=>{if(event.target===root)close()});
+})();
+</script>
+
+<script>
+/* Stable public bridge for the dedicated thought-category module. */
+(()=>{
+ window.__stardustThoughtCategoryApi={
+  getData:()=>data,
+  save:()=>save(),
+  renderThoughts:()=>renderThoughts(),
+  getFilter:()=>thoughtFilter,
+  setFilter:value=>{thoughtFilter=value},
+  setThoughtTypes:fn=>{thoughtTypes=fn},
+  setRenderTypeButtons:fn=>{renderThoughtTypeButtons=fn},
+  wrapRenderThoughts:wrapper=>{const previous=renderThoughts;renderThoughts=function(...args){return wrapper(previous,args)}}
+ };
+})();
+</script>
+<script type="module">
+import {
+ getVisibleThoughtCategories,
+ sortThoughtCategories,
+ pruneEmptyThoughtCategories
+} from './thought-category-policy.mjs?v=114';
+
+(()=>{
+ const api=window.__stardustThoughtCategoryApi;
+ if(!api)return;
+ const BLOG='Мой блог';
+ const NEW='__stardust_new_thought_category__';
+ const data=api.getData();
+ const visible=()=>getVisibleThoughtCategories(data.thoughts,data.thoughtTypes,{includeBlog:true});
+ const clean=()=>{
+  const result=pruneEmptyThoughtCategories(data.thoughts,data.thoughtTypes,data.thoughtTypeOrder);
+  const changed=JSON.stringify(data.thoughtTypes||[])!==JSON.stringify(result.customTypes)
+   ||JSON.stringify(data.thoughtTypeOrder||{})!==JSON.stringify(result.order);
+  if(changed){data.thoughtTypes=result.customTypes;data.thoughtTypeOrder=result.order;api.save();}
+  const categories=visible();
+  const active=api.getFilter();
+  if(active!=='all'&&!categories.includes(active))api.setFilter(categories.includes('Мысли')?'Мысли':(categories[0]||'Мысли'));
+ };
+ api.setThoughtTypes(()=>[...new Set(['Мысли',...visible()])]);
+ api.setRenderTypeButtons(()=>{
+  const host=document.querySelector('.thoughtCollections');
+  if(!host)return;
+  const categories=sortThoughtCategories(visible(),data.thoughtTypeOrder);
+  host.innerHTML=categories.map(name=>'<button type="button" class="btn subtle '+(api.getFilter()===name?'active':'')+'" data-thfilter="'+String(name).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'" draggable="true" title="Зажми и перетащи, чтобы изменить порядок">'+(name===BLOG?'Мой блог':String(name).replace(/&/g,'&amp;').replace(/</g,'&lt;'))+'</button>').join('');
+  const select=document.getElementById('thoughtCollection');
+  if(!select)return;
+  const editorCategories=sortThoughtCategories([...new Set(['Мысли',...categories])],data.thoughtTypeOrder);
+  const current=select.value||'Мысли';
+  select.innerHTML=editorCategories.map(name=>'<option value="'+String(name).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+String(name).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>').join('')
+   +'<option value="'+NEW+'">＋ Новая категория…</option>';
+  select.value=editorCategories.includes(current)?current:'Мысли';
+  select.dataset.previousCategory=select.value;
+ });
+ api.wrapRenderThoughts((previous,args)=>{clean();return previous.apply(window,args)});
+ const select=document.getElementById('thoughtCollection');
+ if(select&&!select.dataset.categoryCreateBound){
+  select.dataset.categoryCreateBound='true';
+  select.addEventListener('change',()=>{
+   if(select.value===NEW){
+    const previous=select.dataset.previousCategory||'Мысли';
+    const raw=window.prompt('Название новой категории:');
+    const name=String(raw||'').trim();
+    if(!name){select.value=previous;return;}
+    const exists=[...select.options].some(option=>option.value!==NEW&&option.value.toLocaleLowerCase()===name.toLocaleLowerCase());
+    if(exists){window.toast?.('Такая категория уже есть.');select.value=previous;return;}
+    const option=document.createElement('option');option.value=name;option.textContent=name;
+    select.insertBefore(option,select.querySelector('option[value="'+NEW+'"]'));
+    select.value=name;select.dataset.previousCategory=name;
+   }else select.dataset.previousCategory=select.value;
+  });
+ }
+ clean();
+ api.renderThoughts();
 })();
 </script>
 </body></html>
