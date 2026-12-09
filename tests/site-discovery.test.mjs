@@ -60,7 +60,7 @@ test('PWA manifest identity stays inside the GitHub Pages project path', async (
 
 test('service worker cache includes the public install guide', async () => {
   const worker = await read('sw.js');
-  assert.match(worker, /stardust-pwa-v118/);
+  assert.match(worker, /stardust-pwa-v119/);
   assert.match(worker, /\.\/install\.html/);
 });
 
@@ -82,4 +82,12 @@ test('habit history groups all habits under expandable weekly date ranges', asyn
   assert.match(html, /historyHabitRow/);
   assert.match(html, /historyDot/);
   assert.doesNotMatch(html, /all\.map\(\(\{h,start\}\)/);
+});
+
+
+test('points balance is refreshed immediately on every save and after cloud refresh', async () => {
+  const html = await read('index.html');
+  assert.match(html, /function updatePointsBalance\(\)[\s\S]*?#pointsAmount[\s\S]*?#totalPoints[\s\S]*?#shopBalance/);
+  assert.match(html, /localStorage\.setItem\(key,JSON\.stringify\(data\)\);updatePointsBalance\(\);/);
+  assert.match(html, /\['updatePointsBalance','renderHome'/);
 });
