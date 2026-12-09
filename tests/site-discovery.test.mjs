@@ -76,7 +76,7 @@ test('completed ideas award one point per completion and revoke it when unchecke
 
 test('habit history groups all habits under expandable weekly date ranges', async () => {
   const html = await read('index.html');
-  assert.match(html, /const grouped=new Map\(\)/);
+  assert.match(html, /grouped=new Map\(\)/);
   assert.match(html, /<details class="historyWeek"><summary>/);
   assert.match(html, /historyHabitRow/);
   assert.match(html, /historyDot/);
