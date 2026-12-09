@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
+
+test('homepage exposes a descriptive title, description and canonical URL', async () => {
+  const html = await read('index.html');
+  assert.match(html, /<title>Stardust — приложение для планов, привычек и идей<\/title>/);
+  assert.match(html, /<meta name="description" content="[^"]{80,170}">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/time-and-spacement\.github\.io\/Stardust\/">/);
+});
+
+test('homepage advertises the app install guide and registers the service worker', async () => {
+  const html = await read('index.html');
+  assert.match(html, /href="\.\/install\.html"/);
+  assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js'/);
+});
+
+test('public install page contains a usable install prompt and platform guidance', async () => {
+  const html = await read('install.html');
+  assert.match(html, /<link rel="manifest" href="\.\/manifest\.webmanifest">/);
+  assert.match(html, /beforeinstallprompt/);
+  assert.match(html, /Add to Home Screen|На экран «Домой»/);
+  assert.match(html, /Install Stardust|Установить Stardust/);
+  assert.match(html, /href="\.\/"[^>]*>Открыть Stardust/);
+});
+
+test('robots file points crawlers to the public sitemap', async () => {
+  const robots = await read('robots.txt');
+  assert.match(robots, /^User-agent: \*/m);
+  assert.match(robots, /Sitemap: https:\/\/time-and-spacement\.github\.io\/Stardust\/sitemap\.xml/);
+});
+
+test('sitemap lists only canonical public pages', async () => {
+  const sitemap = await read('sitemap.xml');
+  assert.match(sitemap, /<loc>https:\/\/time-and-spacement\.github\.io\/Stardust\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/time-and-spacement\.github\.io\/Stardust\/install\.html<\/loc>/);
+  assert.doesNotMatch(sitemap, /localhost|127\.0\.0\.1/);
+});
+
+test('service worker cache includes the public install guide', async () => {
+  const worker = await read('sw.js');
+  assert.match(worker, /stardust-pwa-v115/);
+  assert.match(worker, /\.\/install\.html/);
+});
