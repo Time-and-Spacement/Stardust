@@ -60,7 +60,7 @@ test('PWA manifest identity stays inside the GitHub Pages project path', async (
 
 test('service worker cache includes the public install guide', async () => {
   const worker = await read('sw.js');
-  assert.match(worker, /stardust-pwa-v117/);
+  assert.match(worker, /stardust-pwa-v118/);
   assert.match(worker, /\.\/install\.html/);
 });
 
@@ -72,6 +72,7 @@ test('completed ideas award one point per completion and revoke it when unchecke
   assert.match(html, /idea-revoke:/);
   assert.match(html, /recordPointEvent\('idea-revoke:[^;]+,-1\)/);
   assert.match(html, /i\.pointsAwarded=1/);
+  assert.match(html, /save\(\);renderIdeas\(\);renderHome\(\)/);
 });
 
 test('habit history groups all habits under expandable weekly date ranges', async () => {
