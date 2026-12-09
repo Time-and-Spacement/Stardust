@@ -102,7 +102,7 @@ test('music list has one delegated click handler and one renderer', () => {
   assert.match(moduleSource, /list\.addEventListener\('click'/);
   assert.match(moduleSource, /async function renderMusic\(\)/);
   assert.match(moduleSource, /window\.renderMusic = renderMusic/);
-  assert.equal((html.match(/import \{ initMusicTab \} from '\.\/music-tab\.mjs\?v=112'/g) || []).length, 1);
+  assert.equal((html.match(/import \{ initMusicTab \} from '\.\/music-tab\.mjs\?v=113'/g) || []).length, 1);
   assert.ok(!html.includes('// Unified music playback: one persistent audio instance'));
   assert.ok(!html.includes('// Stardust v21: lyric workspace'));
 });
