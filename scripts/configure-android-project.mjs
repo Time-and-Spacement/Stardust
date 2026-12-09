@@ -7,19 +7,35 @@ if (appId !== 'com.timeandspacement.stardust') {
 
 const variablesPath = 'android/variables.gradle';
 let variables = await readFile(variablesPath, 'utf8');
-for (const key of ['compileSdkVersion', 'targetSdkVersion']) {
+for (const [key, minimum] of [['minSdkVersion', 24], ['compileSdkVersion', 36], ['targetSdkVersion', 36]]) {
   const pattern = new RegExp(`(\\b${key}\\s*=\\s*)(\\d+)`);
   const match = variables.match(pattern);
   if (!match) throw new Error(`Could not find ${key} in ${variablesPath}`);
-  if (Number(match[2]) < 36) variables = variables.replace(pattern, `$1 36`);
+  if (Number(match[2]) < minimum) variables = variables.replace(pattern, `$1 ${minimum}`);
 }
 await writeFile(variablesPath, variables);
 
 const gradlePath = 'android/app/build.gradle';
 let gradle = await readFile(gradlePath, 'utf8');
-const applicationId = gradle.match(/applicationId\s+["']([^"']+)["']/)?.[1];
+const defaultConfig = gradle.match(/defaultConfig\s*\{/);
+if (!defaultConfig) throw new Error('Could not find defaultConfig block in android/app/build.gradle');
+
+const applicationIdPattern = /(\bapplicationId\s*=?\s*)["'][^"']+["']/;
+if (applicationIdPattern.test(gradle)) {
+  gradle = gradle.replace(applicationIdPattern, `$1"${appId}"`);
+} else {
+  gradle = gradle.replace(defaultConfig[0], `${defaultConfig[0]}\n        applicationId "${appId}"`);
+}
+const applicationId = gradle.match(/\bapplicationId\s*=?\s*["']([^"']+)["']/)?.[1];
 if (applicationId !== appId) {
   throw new Error(`Android applicationId mismatch: expected ${appId}, found ${applicationId ?? 'missing'}`);
+}
+
+const namespacePattern = /(\bnamespace\s*=?\s*)["'][^"']+["']/;
+if (namespacePattern.test(gradle)) {
+  gradle = gradle.replace(namespacePattern, `$1"${appId}"`);
+} else {
+  throw new Error('Could not find Android namespace in android/app/build.gradle');
 }
 
 const versionCode = Number(process.env.ANDROID_VERSION_CODE || process.env.GITHUB_RUN_NUMBER || '1');
@@ -31,8 +47,6 @@ if (!/^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?$/.test(versionName)) {
   throw new Error(`Invalid ANDROID_VERSION_NAME: ${versionName}`);
 }
 
-const defaultConfig = gradle.match(/defaultConfig\s*\{/);
-if (!defaultConfig) throw new Error('Could not find defaultConfig block in android/app/build.gradle');
 if (/versionCode\s+\d+/.test(gradle)) {
   gradle = gradle.replace(/versionCode\s+\d+/, `versionCode ${versionCode}`);
 } else {
@@ -45,9 +59,11 @@ if (/versionName\s+["'][^"']+["']/.test(gradle)) {
 }
 await writeFile(gradlePath, gradle);
 
-const targetSdk = Number(variables.match(/\btargetSdkVersion\s*=\s*(\d+)/)?.[1]);
-const compileSdk = Number(variables.match(/\bcompileSdkVersion\s*=\s*(\d+)/)?.[1]);
-if (targetSdk < 36 || compileSdk < 36) {
-  throw new Error(`Android SDK configuration is too low (compile ${compileSdk}, target ${targetSdk}); API 36 is required`);
+const sdkValue = key => Number(variables.match(new RegExp(`\\b${key}\\s*=\\s*(\\d+)`))?.[1]);
+const minSdk = sdkValue('minSdkVersion');
+const compileSdk = sdkValue('compileSdkVersion');
+const targetSdk = sdkValue('targetSdkVersion');
+if (minSdk < 24 || compileSdk < 36 || targetSdk < 36) {
+  throw new Error(`Android SDK configuration is too low (min ${minSdk}, compile ${compileSdk}, target ${targetSdk})`);
 }
-console.log(`Verified ${appId}; compileSdk=${compileSdk}, targetSdk=${targetSdk}, versionCode=${versionCode}, versionName=${versionName}.`);
+console.log(`Verified ${appId}; minSdk=${minSdk}, compileSdk=${compileSdk}, targetSdk=${targetSdk}, versionCode=${versionCode}, versionName=${versionName}.`);
