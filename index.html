@@ -4372,10 +4372,12 @@ import {
  const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
  const duration=seconds=>{
   const value=Math.max(0,Math.round(Number(seconds)||0)),hours=Math.floor(value/3600),minutes=Math.floor(value%3600/60);
+  if(!value)return '0 мин';
   if(hours)return minutes?hours+' ч '+minutes+' мин':hours+' ч';
   return minutes?minutes+' мин':value+' с';
  };
  const formatNumber=value=>Number(value||0).toLocaleString('ru-RU');
+ const taskWord=value=>{const n=Math.abs(Number(value)||0),lastTwo=n%100,last=n%10;return lastTwo>=11&&lastTwo<=14?'задач':last===1?'задача':last>=2&&last<=4?'задачи':'задач'};
  const themeColors=()=>document.documentElement.dataset.stardustTheme?.startsWith('nature')?palette.nature:palette.cosmic;
  function setDonut(element,totalElement,legendElement,items,kind){
   const valueKey=kind==='tasks'?'count':'seconds';
@@ -4395,7 +4397,7 @@ import {
    return;
   }
   legendElement.innerHTML=items.map((item,index)=>{
-   const amount=kind==='tasks'?formatNumber(item.count)+' '+(item.count===1?'задача':item.count>=2&&item.count<=4?'задачи':'задач'):duration(item.seconds);
+   const amount=kind==='tasks'?formatNumber(item.count)+' '+taskWord(item.count):duration(item.seconds);
    const sub=kind==='focus'&&item.subcategories?.length?'<div class="statsSubcategories">'+item.subcategories.map(child=>'<div><span>'+escapeHtml(child.name)+'</span><span>'+duration(child.seconds)+'</span></div>').join('')+'</div>':'';
    const share=Math.round((Number(item[valueKey])||0)/Math.max(1,total)*100);
    return '<div class="statsLegendItem"><div class="statsLegendRow"><span class="statsLegendSwatch" style="background:'+colors[index%colors.length]+'"></span><span class="statsLegendName">'+escapeHtml(item.name)+'</span><strong class="statsLegendValue">'+amount+'</strong></div><div class="statsLegendShare">'+share+'%'+(kind==='focus'?' времени':' задач')+'</div>'+sub+'</div>';
