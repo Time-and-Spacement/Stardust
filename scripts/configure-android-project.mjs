@@ -17,7 +17,7 @@ await writeFile(variablesPath, variables);
 
 const gradlePath = 'android/app/build.gradle';
 let gradle = await readFile(gradlePath, 'utf8');
-const applicationId = gradle.match(/applicationId\\s+["']([^"']+)["']/)?.[1];
+const applicationId = gradle.match(/applicationId\s+["']([^"']+)["']/)?.[1];
 if (applicationId !== appId) {
   throw new Error(`Android applicationId mismatch: expected ${appId}, found ${applicationId ?? 'missing'}`);
 }
@@ -27,26 +27,26 @@ if (!Number.isSafeInteger(versionCode) || versionCode < 1) {
   throw new Error('ANDROID_VERSION_CODE must be a positive integer');
 }
 const versionName = process.env.ANDROID_VERSION_NAME || '1.0.0';
-if (!/^\\d+\\.\\d+\\.\\d+(?:[-+][A-Za-z0-9.-]+)?$/.test(versionName)) {
+if (!/^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?$/.test(versionName)) {
   throw new Error(`Invalid ANDROID_VERSION_NAME: ${versionName}`);
 }
 
-const defaultConfig = gradle.match(/defaultConfig\\s*\\{/);
+const defaultConfig = gradle.match(/defaultConfig\s*\{/);
 if (!defaultConfig) throw new Error('Could not find defaultConfig block in android/app/build.gradle');
-if (/versionCode\\s+\\d+/.test(gradle)) {
-  gradle = gradle.replace(/versionCode\\s+\\d+/, `versionCode ${versionCode}`);
+if (/versionCode\s+\d+/.test(gradle)) {
+  gradle = gradle.replace(/versionCode\s+\d+/, `versionCode ${versionCode}`);
 } else {
-  gradle = gradle.replace(defaultConfig[0], `${defaultConfig[0]}\\n        versionCode ${versionCode}`);
+  gradle = gradle.replace(defaultConfig[0], `${defaultConfig[0]}\n        versionCode ${versionCode}`);
 }
-if (/versionName\\s+["'][^"']+["']/.test(gradle)) {
-  gradle = gradle.replace(/versionName\\s+["'][^"']+["']/, `versionName "${versionName}"`);
+if (/versionName\s+["'][^"']+["']/.test(gradle)) {
+  gradle = gradle.replace(/versionName\s+["'][^"']+["']/, `versionName "${versionName}"`);
 } else {
-  gradle = gradle.replace(/versionCode\\s+\\d+/, match => `${match}\\n        versionName "${versionName}"`);
+  gradle = gradle.replace(/versionCode\s+\d+/, match => `${match}\n        versionName "${versionName}"`);
 }
 await writeFile(gradlePath, gradle);
 
-const targetSdk = Number(variables.match(/\\btargetSdkVersion\\s*=\\s*(\\d+)/)?.[1]);
-const compileSdk = Number(variables.match(/\\bcompileSdkVersion\\s*=\\s*(\\d+)/)?.[1]);
+const targetSdk = Number(variables.match(/\btargetSdkVersion\s*=\s*(\d+)/)?.[1]);
+const compileSdk = Number(variables.match(/\bcompileSdkVersion\s*=\s*(\d+)/)?.[1]);
 if (targetSdk < 36 || compileSdk < 36) {
   throw new Error(`Android SDK configuration is too low (compile ${compileSdk}, target ${targetSdk}); API 36 is required`);
 }
