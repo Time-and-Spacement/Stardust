@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { Script } from 'node:vm';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -32,6 +33,15 @@ test('statistics renderer loads the tested aggregation module and refreshes char
   assert.match(html, /import\(['"]\.\/stats-analytics\.mjs\?v=123['"]\)/);
   assert.match(html, /window\.renderCategoryAnalytics/);
   assert.match(html, /renderCategoryAnalytics\?\.\(\)/);
+});
+
+test('statistics integration script is syntactically valid JavaScript', async () => {
+  const html = await read('index.html');
+  const script = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)]
+    .map(match => match[1])
+    .find(source => source.includes("import('./stats-analytics.mjs?v=123')"));
+  assert.ok(script, 'statistics integration script should be present');
+  assert.doesNotThrow(() => new Script(script));
 });
 
 test('service worker precaches the analytics module under a new cache version', async () => {
