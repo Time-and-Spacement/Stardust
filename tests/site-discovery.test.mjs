@@ -67,6 +67,7 @@ test('service worker cache includes the public install guide', async () => {
 test('completed ideas award one point per completion and revoke it when unchecked', async () => {
   const html = await read('index.html');
   assert.match(html, /idea-completion:/);
+  assert.match(html, /\$\$\('\[data-ideadone\]'\)/);
   assert.match(html, /recordPointEvent\('idea-completion:[^;]+,1\)/);
   assert.match(html, /idea-revoke:/);
   assert.match(html, /recordPointEvent\('idea-revoke:[^;]+,-1\)/);
