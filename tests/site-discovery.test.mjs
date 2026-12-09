@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
+
+test('homepage exposes a descriptive title, description and canonical URL', async () => {
+  const html = await read('index.html');
+  assert.match(html, /<title>Stardust — приложение для планов, привычек и идей<\/title>/);
+  assert.match(html, /<meta name="description" content="[^"]{80,170}">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/time-and-spacement\.github\.io\/Stardust\/">/);
+});
+
+test('homepage advertises the app install guide and registers the service worker', async () => {
+  const html = await read('index.html');
+  assert.match(html, /href="\.\/install\.html"/);
+  assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js'/);
+});
+
+test('public install page contains a usable install prompt and platform guidance', async () => {
+  const html = await read('install.html');
+  assert.match(html, /<link rel="manifest" href="\.\/manifest\.webmanifest">/);
+  assert.match(html, /beforeinstallprompt/);
+  assert.match(html, /Add to Home Screen|На экран/);
+  assert.match(html, /Install Stardust|Установить Stardust/);
+  assert.match(html, /href="\.\/"[^>]*>Открыть Stardust/);
+});
+
+test('homepage allows indexing and exposes a public sitemap', async () => {
+  const html = await read('index.html');
+  assert.match(html, /<meta name="robots" content="index, follow">/);
+  const sitemap = await read('sitemap.xml');
+  assert.ok(sitemap.includes('time-and-spacement.github.io/Stardust/'));
+});
+
+test('sitemap lists only canonical public pages', async () => {
+  const sitemap = await read('sitemap.xml');
+  assert.match(sitemap, /<loc>https:\/\/time-and-spacement\.github\.io\/Stardust\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/time-and-spacement\.github\.io\/Stardust\/install\.html<\/loc>/);
+  assert.doesNotMatch(sitemap, /localhost|127\.0\.0\.1/);
+});
+
+
+test('PWA manifest identity stays inside the GitHub Pages project path', async () => {
+  const manifest = JSON.parse(await read('manifest.webmanifest'));
+  assert.equal(manifest.id, './');
+  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.scope, './');
+  assert.ok(manifest.icons.some(icon => icon.sizes === '192x192'));
+  assert.ok(manifest.icons.some(icon => icon.sizes === '512x512'));
+});
+
+test('service worker cache includes the public install guide', async () => {
+  const worker = await read('sw.js');
+  assert.match(worker, /stardust-pwa-v115/);
+  assert.match(worker, /\.\/install\.html/);
+});

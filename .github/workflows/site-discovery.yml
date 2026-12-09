@@ -1,0 +1,23 @@
+name: Site discovery checks
+
+on:
+  push:
+    branches: [main, feature/pwa-discovery-and-launch]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  site-discovery:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify SEO and PWA install assets
+        run: node --test tests/site-discovery.test.mjs

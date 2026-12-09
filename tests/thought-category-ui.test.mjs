@@ -21,7 +21,7 @@ test('thought categories support drag and drop and create from the thought form'
   assert.match(html, /thought-category-policy\.mjs\?v=114/);
 });
 
-test('PWA v114 precaches the category policy module', () => {
-  assert.match(serviceWorker, /stardust-pwa-v114/);
+test('PWA v115 precaches the category policy module', () => {
+  assert.match(serviceWorker, /stardust-pwa-v115/);
   assert.match(serviceWorker, /thought-category-policy\.mjs\?v=114/);
 });
