@@ -30,7 +30,7 @@ test('purchased item cancellation restores points and returns the wish to the ac
 });
 
 test('price conversion gives the same rate at different price points', () => {
-  const source = html.match(/function pointsForPrice\\(p\\)\\{[^}]+\\}/)?.[0];
+  const source = html.match(/function pointsForPrice\(p\)\{[^}]+\}/)?.[0];
   const pointsForPrice = runInNewContext('(' + source + ')');
   assert.equal(pointsForPrice(700), 70);
   assert.equal(pointsForPrice(2500), 250);
@@ -39,7 +39,7 @@ test('price conversion gives the same rate at different price points', () => {
 });
 
 test('lifetime total includes earned points but excludes purchase refunds', () => {
-  const source = html.match(/function totalEarnedPoints\\(\\)\\{[^}]+\\}/)?.[0];
+  const source = html.match(/function totalEarnedPoints\(\)\{[^}]+\}/)?.[0];
   const totalEarnedPoints = runInNewContext('(' + source + ')', {
     data: { pointsBase: 10, pointEvents: [
       { id: 'task-active:one', delta: 7 },
@@ -51,13 +51,13 @@ test('lifetime total includes earned points but excludes purchase refunds', () =
 });
 
 test('lifetime total falls back to the legacy balance before ledger migration', () => {
-  const source = html.match(/function totalEarnedPoints\\(\\)\\{[^}]+\\}/)?.[0];
+  const source = html.match(/function totalEarnedPoints\(\)\{[^}]+\}/)?.[0];
   const totalEarnedPoints = runInNewContext('(' + source + ')', { data: { points: 43 } });
   assert.equal(totalEarnedPoints(), 43);
 });
 
 test('purchased item history can switch to a compact icon view', () => {
   assert.match(html, /id="togglePurchasedCompact"/);
-  assert.match(html, /function wirePurchasedCompactToggle\\(/);
-  assert.match(html, /purchasedWishList\\.compact/);
+  assert.match(html, /function wirePurchasedCompactToggle\(/);
+  assert.match(html, /purchasedWishList\.compact/);
 });
