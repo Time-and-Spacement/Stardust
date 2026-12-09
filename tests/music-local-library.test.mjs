@@ -165,7 +165,7 @@ test('ordinary song audio stays local while Focus-loop audio keeps its existing 
 });
 
 test('PWA caches the new music tab module and refreshes installed copies', () => {
-  assert.match(sw, /stardust-pwa-v114/);
+  assert.match(sw, /stardust-pwa-v115/);
   assert.match(sw, /\.\/music-local-library\.mjs/);
   assert.match(sw, /\.\/music-tab\.mjs/);
 });
