@@ -2,7 +2,7 @@ export const DEFAULT_THOUGHT_CATEGORIES = ['Мысли', 'Цитаты', 'Фра
 export const BLOG_THOUGHT_CATEGORY = 'Мой блог';
 
 export function normalizeThoughtCategory(value) {
-  return String(value || 'Мысли').replace(/\\s*—\\s*специальная$/i, '').trim() || 'Мысли';
+  return String(value || 'Мысли').replace(/\s*—\s*специальная$/i, '').trim() || 'Мысли';
 }
 
 export function getVisibleThoughtCategories(thoughts = [], customTypes = [], { includeBlog = true } = {}) {
