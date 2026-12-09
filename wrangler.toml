@@ -1,5 +1,6 @@
 name = "stardust"
 compatibility_date = "2026-11-24"
+previews = {}
 
 [assets]
 directory = "." # Trigger first Cloudflare build
