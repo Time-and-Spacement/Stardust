@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10152c">
+  <meta name="description" content="Открой Stardust в браузере или установи как веб-приложение на Android, iPhone, Windows и Mac. Пошаговая инструкция установки.">
+  <link rel="canonical" href="https://time-and-spacement.github.io/Stardust/install.html">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.webp" type="image/webp">
+  <link rel="apple-touch-icon" href="./icon-192.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Установка Stardust на телефон и компьютер">
+  <meta property="og:description" content="Пользуйся Stardust в браузере или добавь его на главный экран и рабочий стол.">
+  <meta property="og:url" content="https://time-and-spacement.github.io/Stardust/install.html">
+  <meta property="og:image" content="https://time-and-spacement.github.io/Stardust/icon-512.webp">
+  <meta name="twitter:card" content="summary">
+  <title>Как установить Stardust на телефон и компьютер</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Как установить Stardust",
+    "description": "Инструкция по установке Stardust как веб-приложения на поддерживаемых устройствах.",
+    "step": [
+      {"@type":"HowToStep","name":"Открой Stardust","text":"Открой сайт Stardust в браузере на своём устройстве."},
+      {"@type":"HowToStep","name":"Выбери установку","text":"Используй кнопку установки, если браузер её предлагает, или следуй инструкции для своего устройства."}
+    ]
+  }
+  </script>
+  <style>
+    :root{color-scheme:dark;--bg:#080b18;--panel:#151c35;--text:#edf0ff;--muted:#b7c0df;--accent:#b9a7ff;--line:#ffffff20}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 10%,#34345f66,transparent 38%),radial-gradient(ellipse at 85% 85%,#51336b55,transparent 38%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--accent)}
+    .wrap{width:min(900px,calc(100% - 32px));margin:0 auto;padding:36px 0 64px}
+    .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-size:20px;font-weight:750}
+    .brand img{width:38px;height:38px;border-radius:12px}
+    .hero{padding:54px 0 38px}
+    .eyebrow{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    h1{font-size:clamp(34px,7vw,58px);line-height:1.08;letter-spacing:-.04em;margin:12px 0 18px}
+    .lead{max-width:680px;color:var(--muted);font-size:18px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+    .button{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:11px 20px;border-radius:13px;border:1px solid var(--line);font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+    .primary{background:linear-gradient(130deg,#8e7ae2,#547eae);color:white;border-color:transparent}
+    .secondary{background:#202744;color:var(--text)}
+    .hint{color:var(--muted);font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+    .card{padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#19213d,#10172d)}
+    .card h2{margin:0 0 8px;font-size:19px}
+    .card p{margin:8px 0;color:var(--muted)}
+    .card ol{padding-left:22px;margin:10px 0 0}
+    .card li{margin:7px 0}
+    .note{margin-top:24px;padding:18px;border:1px solid #b9a7ff55;border-radius:16px;background:#a18be51a;color:var(--muted)}
+    footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+    @media(max-width:620px){.hero{padding-top:38px}.grid{grid-template-columns:1fr}.actions .button{width:100%}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="brand" href="./" aria-label="Stardust — открыть приложение">
+      <img src="./icon-192.webp" width="38" height="38" alt="">
+      Stardust
+    </a>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow">Твоё личное пространство</div>
+      <h1 id="page-title">Stardust — рядом, на любом устройстве</h1>
+      <p class="lead">Планируй задачи, следи за привычками, сохраняй мысли и идеи, учись и собирай всё важное в одном пространстве. Открой Stardust в браузере или установи его на устройство.</p>
+      <div class="actions">
+        <a class="button primary" href="./">Открыть Stardust</a>
+        <button class="button secondary" id="installButton" type="button" hidden>Установить Stardust</button>
+      </div>
+      <p class="hint" id="installStatus" aria-live="polite">Если браузер поддерживает установку, здесь появится отдельная кнопка. Инструкции для остальных устройств — ниже.</p>
+    </section>
+
+    <section aria-labelledby="instructions-title">
+      <h2 id="instructions-title">Как установить</h2>
+      <div class="grid">
+        <article class="card">
+          <h2>Android</h2>
+          <p>Открой Stardust в Chrome или Samsung Internet.</p>
+          <ol>
+            <li>Нажми меню браузера (⋮).</li>
+            <li>Выбери «Установить приложение» или «Добавить на главный экран».</li>
+            <li>Подтверди действие.</li>
+          </ol>
+        </article>
+        <article class="card">
+          <h2>iPhone и iPad</h2>
+          <p>Открой Stardust в Safari.</p>
+          <ol>
+            <li>Нажми кнопку «Поделиться».</li>
+            <li>Выбери «На экран „Домой“».</li>
+            <li>Нажми «Добавить».</li>
+          </ol>
+        </article>
+        <article class="card">
+          <h2>Windows и Linux</h2>
+          <p>Открой сайт в Chrome или Edge.</p>
+          <ol>
+            <li>Найди значок установки в адресной строке или открой меню браузера.</li>
+            <li>Выбери «Установить Stardust» или «Установить страницу как приложение».</li>
+            <li>Подтверди установку.</li>
+          </ol>
+        </article>
+        <article class="card">
+          <h2>Mac</h2>
+          <p>В Chrome или Edge используй меню установки. В Safari на macOS Sonoma 14 или новее:</p>
+          <ol>
+            <li>Открой Stardust.</li>
+            <li>В меню «Файл» выбери «Добавить в Dock».</li>
+            <li>Подтверди добавление.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <div class="note">
+      <strong>Не хочешь устанавливать?</strong> Stardust можно использовать прямо в браузере. Установка веб-приложения не требует Google Play или App Store. Возможности установки и отдельное окно зависят от браузера и устройства.
+    </div>
+
+    <footer>
+      <a href="./">Открыть Stardust</a>
+      <span aria-hidden="true"> · </span>
+      <span>Личное пространство для планов, привычек, идей и обучения.</span>
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const button = document.getElementById('installButton');
+      const status = document.getElementById('installStatus');
+      let installPrompt = null;
+      window.addEventListener('beforeinstallprompt', event => {
+        event.preventDefault();
+        installPrompt = event;
+        button.hidden = false;
+        status.textContent = 'Браузер поддерживает быструю установку Stardust.';
+      });
+      button.addEventListener('click', async () => {
+        if (!installPrompt) return;
+        button.disabled = true;
+        installPrompt.prompt();
+        const choice = await installPrompt.userChoice;
+        installPrompt = null;
+        button.hidden = true;
+        button.disabled = false;
+        status.textContent = choice.outcome === 'accepted'
+          ? 'Установка подтверждена. Ищи Stardust среди приложений.'
+          : 'Установку можно выполнить позже через меню браузера.';
+      });
+      window.addEventListener('appinstalled', () => {
+        button.hidden = true;
+        status.textContent = 'Stardust установлен.';
+      });
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(error => {
+            console.warn('Stardust offline support is unavailable:', error);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
