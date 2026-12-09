@@ -4,7 +4,8 @@ import {
   getPeriodRange,
   aggregateCompletedTaskCategories,
   aggregateFocusCategories,
-  formatPeriodLabel
+  formatPeriodLabel,
+  calculateLifetimeEarnedPoints
 } from '../stats-analytics.mjs';
 
 test('all-time task distribution counts completed tasks only and preserves uncategorised tasks', () => {
@@ -71,4 +72,18 @@ test('period labels are clear for all-time, weekly and monthly views', () => {
   assert.equal(formatPeriodLabel('week', 0, new Date(2026, 11, 9)), '7–13 декабря 2026');
   assert.equal(formatPeriodLabel('month', -1, new Date(2026, 11, 9)), 'Ноябрь 2026');
   assert.equal(formatPeriodLabel('week', 0, new Date(2027, 0, 1)), '28 декабря 2026 – 3 января 2027');
+});
+
+test('lifetime earned total includes baseline reconciliation but excludes spending and refunds', () => {
+  assert.equal(calculateLifetimeEarnedPoints(89, [
+    { id: 'task-award:first', delta: 70 },
+    { id: 'wish-purchase:item', delta: -70 },
+    { id: 'task-award:second', delta: 1 },
+    { id: 'pe_baseline_adjust_0_to_89', delta: -89 },
+    { id: 'wish-refund:cancelled', delta: 70 }
+  ]), 71);
+});
+
+test('lifetime earned total preserves a legacy starting balance when no ledger exists', () => {
+  assert.equal(calculateLifetimeEarnedPoints(undefined, [], 12), 12);
 });
