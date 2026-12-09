@@ -15,7 +15,7 @@ const path = 'android/app/build.gradle';
 let gradle = await readFile(path, 'utf8');
 if (gradle.includes('playRelease')) throw new Error('playRelease signing config already exists; refusing to patch twice');
 
-const block = /(^[ \\t]*)buildTypes\\s*\\{\\s*release\\s*\\{/m;
+const block = /(^[ \t]*)buildTypes\s*\{\s*release\s*\{/m;
 if (!block.test(gradle)) throw new Error('Could not find the generated Android release buildTypes block');
 
 gradle = gradle.replace(block, (_match, indent) => `${indent}signingConfigs {
