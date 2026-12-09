@@ -51,7 +51,7 @@ test('lifetime total includes earned points but excludes purchase refunds', () =
 });
 
 test('lifetime total removes merged baseline reconciliation from the earned baseline', () => {
-  const source = html.match(/function totalEarnedPoints\\(\\)\\{[^\\r\\n]*\\}/)?.[0];
+  const source = html.match(/function totalEarnedPoints\(\)\{[^\r\n]*\}/)?.[0];
   const totalEarnedPoints = runInNewContext('(' + source + ')', {
     data: { pointsBase: 89, pointEvents: [
       { id: 'pe_baseline_adjust_0_to_89', delta: -89 },
