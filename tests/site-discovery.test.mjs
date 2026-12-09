@@ -24,6 +24,9 @@ test('public install page contains a usable install prompt and platform guidance
   assert.match(html, /Add to Home Screen|На экран/);
   assert.match(html, /Install Stardust|Установить Stardust/);
   assert.match(html, /href="\.\/"[^>]*>Открыть Stardust/);
+  assert.match(html, /if \(!installPrompt\)[\s\S]*?Быстрое окно установки сейчас недоступно/);
+  assert.match(html, /await promptEvent\.prompt\(\)/);
+  assert.match(html, /catch \(error\)[\s\S]*?не смог открыть окно автоматической установки/);
 });
 
 test('homepage allows indexing and exposes a public sitemap', async () => {

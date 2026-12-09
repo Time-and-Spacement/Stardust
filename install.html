@@ -137,16 +137,29 @@
         status.textContent = 'Браузер поддерживает быструю установку Stardust.';
       });
       button.addEventListener('click', async () => {
-        if (!installPrompt) return;
+        if (!installPrompt) {
+          button.hidden = true;
+          status.textContent = 'Быстрое окно установки сейчас недоступно. Чтобы установить Stardust, воспользуйся инструкцией для своего устройства ниже.';
+          return;
+        }
+
         button.disabled = true;
-        installPrompt.prompt();
-        const choice = await installPrompt.userChoice;
+        const promptEvent = installPrompt;
         installPrompt = null;
-        button.hidden = true;
-        button.disabled = false;
-        status.textContent = choice.outcome === 'accepted'
-          ? 'Установка подтверждена. Ищи Stardust среди приложений.'
-          : 'Установку можно выполнить позже через меню браузера.';
+
+        try {
+          await promptEvent.prompt();
+          const choice = await promptEvent.userChoice;
+          status.textContent = choice.outcome === 'accepted'
+            ? 'Установка подтверждена. Ищи Stardust среди приложений.'
+            : 'Установка не подтверждена. Её можно выполнить позже по инструкции ниже.';
+        } catch (error) {
+          console.warn('Stardust install prompt failed:', error);
+          status.textContent = 'Браузер не смог открыть окно автоматической установки. Воспользуйся инструкцией для своего устройства ниже.';
+        } finally {
+          button.hidden = true;
+          button.disabled = false;
+        }
       });
       window.addEventListener('appinstalled', () => {
         button.hidden = true;
