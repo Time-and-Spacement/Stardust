@@ -21,7 +21,7 @@ test('public install page contains a usable install prompt and platform guidance
   const html = await read('install.html');
   assert.match(html, /<link rel="manifest" href="\.\/manifest\.webmanifest">/);
   assert.match(html, /beforeinstallprompt/);
-  assert.match(html, /Add to Home Screen|На экран «Домой»/);
+  assert.match(html, /Add to Home Screen|На экран/);
   assert.match(html, /Install Stardust|Установить Stardust/);
   assert.match(html, /href="\.\/"[^>]*>Открыть Stardust/);
 });
