@@ -39,7 +39,7 @@ test('price conversion gives the same rate at different price points', () => {
 });
 
 test('lifetime total includes earned points but excludes purchase refunds', () => {
-  const source = html.match(/function totalEarnedPoints\(\)\{[^\n]*\}/)?.[0];
+  const source = html.match(/function totalEarnedPoints\(\)\{[^\r\n]*\}/)?.[0];
   const totalEarnedPoints = runInNewContext('(' + source + ')', {
     data: { pointsBase: 10, pointEvents: [
       { id: 'task-active:one', delta: 7 },
@@ -51,7 +51,7 @@ test('lifetime total includes earned points but excludes purchase refunds', () =
 });
 
 test('lifetime total falls back to the legacy balance before ledger migration', () => {
-  const source = html.match(/function totalEarnedPoints\(\)\{[^\n]*\}/)?.[0];
+  const source = html.match(/function totalEarnedPoints\(\)\{[^\r\n]*\}/)?.[0];
   const totalEarnedPoints = runInNewContext('(' + source + ')', { data: { points: 43 } });
   assert.equal(totalEarnedPoints(), 43);
 });
