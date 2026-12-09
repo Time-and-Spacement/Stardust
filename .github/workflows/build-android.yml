@@ -58,8 +58,8 @@ jobs:
       - name: Verify built APK package and target API
         run: |
           BADGING="$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging android/app/build/outputs/apk/debug/app-debug.apk)"
-          printf '%s\\n' "$BADGING" | grep -F "package: name='com.timeandspacement.stardust'"
-          printf '%s\\n' "$BADGING" | grep -F "targetSdkVersion:'36'"
+          echo "$BADGING" | grep -F "package: name='com.timeandspacement.stardust'"
+          echo "$BADGING" | grep -F "targetSdkVersion:'36'"
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
