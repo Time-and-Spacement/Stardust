@@ -72,7 +72,7 @@ test('wishlist uses a small image picker button instead of a pasted image URL', 
 
 test('wishlist image upload compresses the selected file and persists it with the wish', () => {
   assert.match(html, /function readWishImage\(/);
-  assert.match(html, /readAsDataURL\(f\)/);
+  assert.match(html, /readAsDataURL\(file\)/);
   assert.match(html, /toDataURL\('image\/jpeg'/);
   assert.match(html, /image:.*wishImageData/s);
   assert.match(html, /wishImageFile.*change/s);
