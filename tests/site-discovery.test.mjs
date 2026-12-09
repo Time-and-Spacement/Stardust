@@ -40,6 +40,16 @@ test('sitemap lists only canonical public pages', async () => {
   assert.doesNotMatch(sitemap, /localhost|127\.0\.0\.1/);
 });
 
+
+test('PWA manifest identity stays inside the GitHub Pages project path', async () => {
+  const manifest = JSON.parse(await read('manifest.webmanifest'));
+  assert.equal(manifest.id, './');
+  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.scope, './');
+  assert.ok(manifest.icons.some(icon => icon.sizes === '192x192'));
+  assert.ok(manifest.icons.some(icon => icon.sizes === '512x512'));
+});
+
 test('service worker cache includes the public install guide', async () => {
   const worker = await read('sw.js');
   assert.match(worker, /stardust-pwa-v115/);
