@@ -31,7 +31,7 @@ test('statistics renderer loads the tested aggregation module and refreshes char
   const html = await read('index.html');
   assert.match(html, /import\(['"]\.\/stats-analytics\.mjs\?v=123['"]\)/);
   assert.match(html, /window\.renderCategoryAnalytics/);
-  assert.match(html, /renderCategoryAnalytics\(\)/);
+  assert.match(html, /renderCategoryAnalytics\\?\\.\\(\\)/);
 });
 
 test('service worker precaches the analytics module under a new cache version', async () => {
