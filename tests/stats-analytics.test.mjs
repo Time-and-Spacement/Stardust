@@ -70,4 +70,5 @@ test('period labels are clear for all-time, weekly and monthly views', () => {
   assert.equal(formatPeriodLabel('all', 0, new Date(2026, 11, 9)), 'Всё время');
   assert.equal(formatPeriodLabel('week', 0, new Date(2026, 11, 9)), '7–13 декабря 2026');
   assert.equal(formatPeriodLabel('month', -1, new Date(2026, 11, 9)), 'Ноябрь 2026');
+  assert.equal(formatPeriodLabel('week', 0, new Date(2027, 0, 1)), '28 декабря 2026 – 3 января 2027');
 });
