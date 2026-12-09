@@ -75,6 +75,7 @@ export function formatPeriodLabel(mode, offset = 0, now = new Date()) {
     const month = new Intl.DateTimeFormat('ru-RU', { month: 'long' }).format(start);
     return `${month[0].toLocaleUpperCase('ru-RU')}${month.slice(1)} ${start.getFullYear()}`;
   }
+  if (start.getFullYear() !== end.getFullYear()) return `${dayMonth(start)} ${start.getFullYear()} – ${dayMonth(end)} ${end.getFullYear()}`;
   if (start.getMonth() === end.getMonth()) {
     const month = dayMonth(end).replace(/^\d+\s*/, '');
     return `${start.getDate()}–${end.getDate()} ${month} ${year}`;
