@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
@@ -26,4 +27,37 @@ test('purchased item cancellation restores points and returns the wish to the ac
   assert.match(html, /wish-refund:/);
   assert.match(html, /Отменить покупку/);
   assert.match(html, /Покупка отменена/);
+});
+
+test('price conversion gives the same rate at different price points', () => {
+  const source = html.match(/function pointsForPrice\\(p\\)\\{[^}]+\\}/)?.[0];
+  const pointsForPrice = runInNewContext('(' + source + ')');
+  assert.equal(pointsForPrice(700), 70);
+  assert.equal(pointsForPrice(2500), 250);
+  assert.equal(pointsForPrice(100), 10);
+  assert.equal(pointsForPrice(701), 71);
+});
+
+test('lifetime total includes earned points but excludes purchase refunds', () => {
+  const source = html.match(/function totalEarnedPoints\\(\\)\\{[^}]+\\}/)?.[0];
+  const totalEarnedPoints = runInNewContext('(' + source + ')', {
+    data: { pointsBase: 10, pointEvents: [
+      { id: 'task-active:one', delta: 7 },
+      { id: 'wish-purchase:one', delta: -5 },
+      { id: 'wish-refund:one', delta: 5 }
+    ] }
+  });
+  assert.equal(totalEarnedPoints(), 17);
+});
+
+test('lifetime total falls back to the legacy balance before ledger migration', () => {
+  const source = html.match(/function totalEarnedPoints\\(\\)\\{[^}]+\\}/)?.[0];
+  const totalEarnedPoints = runInNewContext('(' + source + ')', { data: { points: 43 } });
+  assert.equal(totalEarnedPoints(), 43);
+});
+
+test('purchased item history can switch to a compact icon view', () => {
+  assert.match(html, /id="togglePurchasedCompact"/);
+  assert.match(html, /function wirePurchasedCompactToggle\\(/);
+  assert.match(html, /purchasedWishList\\.compact/);
 });
