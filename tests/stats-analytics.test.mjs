@@ -84,6 +84,18 @@ test('lifetime earned total includes baseline reconciliation but excludes spendi
   ]), 71);
 });
 
+test('lifetime earned total excludes legacy manual test operations without changing the balance ledger', () => {
+  assert.equal(calculateLifetimeEarnedPoints(39, [
+    { id: 'pe_manual_adjustment_39_to_23_20261203', delta: -16 },
+    { id: 'pe_test_award', delta: 5 },
+    { id: 'task-active:completed-task', delta: 41 },
+    { id: 'daily-bonus-active:day', delta: 18 },
+    { id: 'daily-bonus:legacy', delta: 1 },
+    { id: 'wish-purchase:item', delta: -70 },
+    { id: 'wish-refund:cancelled', delta: 70 }
+  ]), 99);
+});
+
 test('lifetime earned total preserves a legacy starting balance when no ledger exists', () => {
   assert.equal(calculateLifetimeEarnedPoints(undefined, [], 12), 12);
 });
