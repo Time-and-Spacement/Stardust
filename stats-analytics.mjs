@@ -69,6 +69,8 @@ export function calculateLifetimeEarnedPoints(pointsBase, pointEvents = [], fall
   return Math.max(0, base + (Array.isArray(pointEvents) ? pointEvents : []).reduce((sum, event) => {
     const id = String(event?.id || '');
     const delta = Number(event?.delta) || 0;
+    // The legacy pe_ entries in the imported ledger were manual test operations, not earned points.
+    if (id.startsWith('pe_')) return sum;
     // Baseline reconciliation events adjust duplicated starting balances; they are not spending.
     if (id.startsWith('pe_baseline_adjust_')) return sum + delta;
     if (delta <= 0 || id.startsWith('wish-refund:')) return sum;
