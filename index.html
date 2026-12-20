@@ -1883,9 +1883,6 @@ function recalculatePastHabitWeek(h,start){
  if(start>=current)return null;
  const habitId=String(h.id||('habit_'+encodeURIComponent(String(h.name||'').trim().toLocaleLowerCase())));
  const hasNewRecord=Object.prototype.hasOwnProperty.call(h.rewardedWeekPoints||{},start);
- const legacyPrefix='habit-reward:'+habitId+':';
- const legacyEvent=(data.pointEvents||[]).some(e=>String(e?.id||'')===legacyPrefix+start);
- if(!hasNewRecord&&((h.rewardedWeeks||[]).includes(start)||legacyEvent))return {legacy:true};
  const result=window.StardustHabitRewards.calculateHabitWeekRewardFromDates(habitDates(h),start);
  h.rewardedWeekPoints=h.rewardedWeekPoints||{};
  h.rewardedWeekPoints[start]=result.points;
@@ -1899,13 +1896,6 @@ function editPastHabitDay(index,day){
  const start=weekStart(new Date(day+'T12:00:00'));
  if(start>=weekStart())return;
  const habitId=String(h.id||('habit_'+encodeURIComponent(String(h.name||'').trim().toLocaleLowerCase())));
- const legacyPrefix='habit-reward:'+habitId+':';
- const legacyEvent=(data.pointEvents||[]).some(e=>String(e?.id||'')===legacyPrefix+start);
- const hasNewRecord=Object.prototype.hasOwnProperty.call(h.rewardedWeekPoints||{},start);
- if(!hasNewRecord&&((h.rewardedWeeks||[]).includes(start)||legacyEvent)){
-  toast('Это старое начисление сохранено без пересчёта.');
-  return;
- }
  const dates=habitDates(h),wasDone=dates.includes(day);
  h.dateOverrides=h.dateOverrides||{};
  h.dateOverrides[day]={done:!wasDone,updatedAt:Date.now()};
@@ -1946,7 +1936,7 @@ function renderHabitHistory(){
    const idx=data.habits.indexOf(h);
    return '<div class="historyHabitRow"><strong>'+esc(h.name)+'</strong><div class="historyDots">'+keys.map(d=>{
     const checked=dates.includes(d),dayLabel=new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'});
-    return '<button type="button" class="historyDot '+(checked?'done':'')+'" data-history-day="'+idx+'|'+d+'" '+(legacy&&!hasNewRecord?'disabled ':'')+'title="'+esc(dayLabel+(legacy&&!hasNewRecord?' — старое начисление сохранено':' — нажми, чтобы изменить'))+'" aria-label="'+esc(h.name+': '+dayLabel+' — '+(checked?'выполнено':'не выполнено'))+'">'+(checked?'✓':'·')+'</button>';
+    return '<button type="button" class="historyDot '+(checked?'done':'')+'" data-history-day="'+idx+'|'+d+'" title="'+esc(dayLabel+' — нажми, чтобы изменить')+'" aria-label="'+esc(h.name+': '+dayLabel+' — '+(checked?'выполнено':'не выполнено'))+'">'+(checked?'✓':'·')+'</button>';
    }).join('')+'</div><span class="notice">'+count+'/7 дней '+(rewardPoints?'· +'+rewardPoints+' баллов':'· 0 баллов')+'</span></div>';
   }).join('');
   const from=new Date(start+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}),to=new Date(weekEnd+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
