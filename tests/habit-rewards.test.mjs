@@ -76,3 +76,22 @@ test('ledger reconstruction does not duplicate already recorded legacy rewards',
   assert.equal(events.filter(event => event.id.startsWith('habit-reward:h2:')).length, 1);
   assert.equal(events.reduce((sum, event) => sum + event.delta, 0), 5);
 });
+
+test('partial closed weeks award floor of half the completed days', () => {
+  const result = getClosedHabitWeekRewards({
+    dates: ['2026-12-07', '2026-12-08', '2026-12-10', '2026-12-11'],
+    createdAt: '2026-12-07',
+    currentWeekStart: '2026-12-14'
+  });
+  assert.deepEqual(result, [{ weekStart: '2026-12-07', completedDays: 4, points: 2 }]);
+});
+
+test('a week already stored with zero points is not processed again', () => {
+  const result = getClosedHabitWeekRewards({
+    dates: ['2026-12-07'],
+    createdAt: '2026-12-07',
+    rewardedWeekPoints: { '2026-12-07': 0 },
+    currentWeekStart: '2026-12-14'
+  });
+  assert.deepEqual(result, []);
+});
