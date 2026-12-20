@@ -45,10 +45,62 @@
     return rewards;
   }
 
-  const api = { calculateHabitWeekReward, getClosedHabitWeekRewards };
+  function rebuildHabitRewardEvents(habits, oldEvents) {
+    const habitEvents = (Array.isArray(oldEvents) ? oldEvents : []).filter(event => {
+      const id = String(event && event.id || '');
+      return id.startsWith('habit-reward:') || id.startsWith('habit-reward-legacy:') || id.startsWith('habit-week-reward:');
+    });
+    const ids = new Set(habitEvents.map(event => String(event.id)));
+
+    for (const habit of Array.isArray(habits) ? habits : []) {
+      if (!habit) continue;
+      const habitId = String(habit.id || ('habit_' + encodeURIComponent(String(habit.name || '').trim().toLocaleLowerCase())));
+      const weeks = [...new Set((Array.isArray(habit.rewardedWeeks) ? habit.rewardedWeeks : []).map(String))];
+      const weeklyPoints = habit.rewardedWeekPoints && typeof habit.rewardedWeekPoints === 'object'
+        ? habit.rewardedWeekPoints : {};
+      const weeklyTotal = Object.values(weeklyPoints).reduce((sum, value) => sum + Math.max(0, Number(value) || 0), 0);
+      const recordedTotal = weeks.length * 5 + weeklyTotal;
+      habit.earned = Math.max(Number(habit.earned) || 0, recordedTotal);
+
+      for (const week of weeks) {
+        const id = 'habit-reward:' + habitId + ':' + week;
+        if (!ids.has(id)) {
+          habitEvents.push({ id, delta: 5, createdAt: 0 });
+          ids.add(id);
+        }
+      }
+      for (const [week, value] of Object.entries(weeklyPoints)) {
+        const points = Math.max(0, Number(value) || 0);
+        const id = 'habit-week-reward:' + habitId + ':' + week;
+        if (points > 0 && !ids.has(id)) {
+          habitEvents.push({ id, delta: points, createdAt: 0 });
+          ids.add(id);
+        }
+      }
+
+      const existingHabitTotal = habitEvents
+        .filter(event => {
+          const id = String(event.id);
+          return id.startsWith('habit-reward:' + habitId + ':')
+            || id === 'habit-reward-legacy:' + habitId
+            || id.startsWith('habit-week-reward:' + habitId + ':');
+        })
+        .reduce((sum, event) => sum + (Number(event.delta) || 0), 0);
+      const legacyRemainder = Math.max(0, (Number(habit.earned) || 0) - Math.max(recordedTotal, existingHabitTotal));
+      const legacyId = 'habit-reward-legacy:' + habitId;
+      if (legacyRemainder > 0 && !ids.has(legacyId)) {
+        habitEvents.push({ id: legacyId, delta: legacyRemainder, createdAt: 0 });
+        ids.add(legacyId);
+      }
+    }
+    return habitEvents;
+  }
+
+  const api = { calculateHabitWeekReward, getClosedHabitWeekRewards, rebuildHabitRewardEvents };
   if (typeof module !== 'undefined' && module.exports) {
     exports.calculateHabitWeekReward = calculateHabitWeekReward;
     exports.getClosedHabitWeekRewards = getClosedHabitWeekRewards;
+    exports.rebuildHabitRewardEvents = rebuildHabitRewardEvents;
   }
   if (root) root.StardustHabitRewards = api;
 })(typeof window !== 'undefined' ? window : globalThis);
