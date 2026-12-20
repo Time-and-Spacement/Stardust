@@ -40,7 +40,7 @@ test('legacy rewarded weeks are never recalculated', () => {
 
 test('Stardust loads the weekly reward helper before the app and records idempotent weekly events', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /habit-rewards\.js\?v=125/);
+  assert.match(html, /habit-rewards\.js\?v=126/);
   assert.match(html, /window\.StardustHabitRewards\.getClosedHabitWeekRewards/);
   assert.match(html, /habit-week-reward:/);
   assert.match(html, /rewardedWeekPoints/);
@@ -160,6 +160,7 @@ test('history shows past reward weeks and makes their day marks editable', () =>
   assert.match(html, /data-history-day=/);
   assert.match(html, /dateOverrides/);
   assert.match(html, /recalculatePastHabitWeek/);
+  assert.doesNotMatch(html, /legacy&&!hasNewRecord\?'disabled/);
 });
 
 test('recalculating a corrected week changes its existing ledger event instead of creating a legacy remainder', () => {
