@@ -1629,28 +1629,7 @@ function rebuildPointLedger(snapshot){
   activeEvents.push({id:'idea-active:'+JSON.stringify([ideaId,completionId]),delta:amount,createdAt:Number(idea.updatedAt)||0});
  }
  // Habit rewards are historical: retain them even if a habit is later deleted.
- const habitEvents=oldEvents.filter(e=>String(e?.id||'').startsWith('habit-reward:')||String(e?.id||'').startsWith('habit-week-reward:'));
- const habitIds=new Set(habitEvents.map(e=>String(e.id)));
- for(const habit of Array.isArray(snapshot.habits)?snapshot.habits:[]){
-  if(!habit)continue;
-  const habitId=String(habit.id||('habit_'+encodeURIComponent(String(habit.name||'').trim().toLocaleLowerCase())));
-  const weeks=[...new Set((Array.isArray(habit.rewardedWeeks)?habit.rewardedWeeks:[]).map(String))];
-  const weeklyPoints=habit.rewardedWeekPoints&&typeof habit.rewardedWeekPoints==='object'?habit.rewardedWeekPoints:{};
-  const weeklyTotal=Object.values(weeklyPoints).reduce((sum,value)=>sum+Math.max(0,Number(value)||0),0);
-  const recordedTotal=weeks.length*5+weeklyTotal;
-  habit.earned=Math.max(Number(habit.earned)||0,recordedTotal);
-  for(const week of weeks){
-   const id='habit-reward:'+habitId+':'+week;
-   if(!habitIds.has(id)){habitEvents.push({id,delta:5,createdAt:0});habitIds.add(id);}
-  }
-  for(const [week,value] of Object.entries(weeklyPoints)){
-   const points=Math.max(0,Number(value)||0),id='habit-week-reward:'+habitId+':'+week;
-   if(points>0&&!habitIds.has(id)){habitEvents.push({id,delta:points,createdAt:0});habitIds.add(id);}
-  }
-  const legacyRemainder=Math.max(0,(Number(habit.earned)||0)-recordedTotal);
-  const legacyId='habit-reward-legacy:'+habitId;
-  if(legacyRemainder>0&&!habitIds.has(legacyId)){habitEvents.push({id:legacyId,delta:legacyRemainder,createdAt:0});habitIds.add(legacyId);}
- }
+ const habitEvents=window.StardustHabitRewards.rebuildHabitRewardEvents(Array.isArray(snapshot.habits)?snapshot.habits:[],oldEvents);
  const rebuiltId=id=>id.startsWith('task-award:')||id.startsWith('task-revoke:')||id.startsWith('daily-bonus-award:')||id.startsWith('daily-bonus-revoke:')||id.startsWith('daily-bonus-adjust:')||id.startsWith('task-active:')||id.startsWith('daily-bonus-active:')||id.startsWith('idea-completion:')||id.startsWith('idea-revoke:')||id.startsWith('idea-active:')||id.startsWith('pe_legacy_migration_');
  const preserved=oldEvents.filter(e=>e&&e.id!=null&&!rebuiltId(String(e.id))&&!String(e.id).startsWith('habit-reward:'));
  const combined=[...preserved,...habitEvents,...activeEvents],map=new Map();
