@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { calculateHabitWeekReward, getClosedHabitWeekRewards, rebuildHabitRewardEvents } from '../habit-rewards.js';
 
 test('weekly habit reward floors half the completed days', () => {
@@ -93,4 +94,11 @@ test('a week already stored with zero points is not processed again', () => {
     currentWeekStart: '2026-12-14'
   });
   assert.deepEqual(result, []);
+});
+
+test('browser script exposes the helper before the app starts', () => {
+  const source = readFileSync(new URL('../habit-rewards.js', import.meta.url), 'utf8');
+  const context = { window: {} };
+  runInNewContext(source, context);
+  assert.equal(context.window.StardustHabitRewards.calculateHabitWeekReward(7), 4);
 });
