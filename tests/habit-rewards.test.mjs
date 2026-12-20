@@ -44,6 +44,7 @@ test('Stardust loads the weekly reward helper before the app and records idempot
   assert.match(html, /window\.StardustHabitRewards\.getClosedHabitWeekRewards/);
   assert.match(html, /habit-week-reward:/);
   assert.match(html, /rewardedWeekPoints/);
+  assert.match(html, /legacyPrefix='habit-reward:'/);
 });
 
 test('legacy full-week rewards remain five points in ledger reconstruction', () => {
