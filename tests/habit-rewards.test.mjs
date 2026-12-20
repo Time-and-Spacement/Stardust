@@ -39,16 +39,15 @@ test('legacy rewarded weeks are never recalculated', () => {
 
 test('Stardust loads the weekly reward helper before the app and records idempotent weekly events', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /habit-rewards\\.js\\?v=124/);
-  assert.match(html, /window\\.StardustHabitRewards\\.getClosedHabitWeekRewards/);
+  assert.match(html, /habit-rewards\.js\?v=124/);
+  assert.match(html, /window\.StardustHabitRewards\.getClosedHabitWeekRewards/);
   assert.match(html, /habit-week-reward:/);
   assert.match(html, /rewardedWeekPoints/);
 });
 
 test('legacy full-week rewards remain five points in ledger reconstruction', () => {
-  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /rebuildHabitRewardEvents/);
-  assert.match(html, /weeks\.length\*5/);
+  const helper = readFileSync(new URL('../habit-rewards.js', import.meta.url), 'utf8');
+  assert.match(helper, /weeks\.length \* 5/);
 });
 
 test('ledger reconstruction preserves old five-point awards and records new weekly amounts', () => {
