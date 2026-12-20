@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { calculateHabitWeekReward, getClosedHabitWeekRewards } from '../habit-rewards.cjs';
+import { calculateHabitWeekReward, getClosedHabitWeekRewards, rebuildHabitRewardEvents } from '../habit-rewards.cjs';
 
 test('weekly habit reward floors half the completed days', () => {
   assert.equal(calculateHabitWeekReward(0), 0);
@@ -49,4 +49,30 @@ test('legacy full-week rewards remain five points in ledger reconstruction', () 
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /habit-reward:'\+habitId\+'\:'+week/);
   assert.match(html, /weeks\.length\*5/);
+});
+
+test('ledger reconstruction preserves old five-point awards and records new weekly amounts', () => {
+  const habits = [{
+    id: 'h1',
+    earned: 5,
+    rewardedWeeks: ['2026-11-30'],
+    rewardedWeekPoints: { '2026-12-07': 2, '2026-12-14': 4 }
+  }];
+  const events = rebuildHabitRewardEvents(habits, [
+    { id: 'habit-reward:deleted:2026-11-23', delta: 5 }
+  ]);
+  assert.equal(events.find(event => event.id === 'habit-reward:h1:2026-11-30').delta, 5);
+  assert.equal(events.find(event => event.id === 'habit-week-reward:h1:2026-12-07').delta, 2);
+  assert.equal(events.find(event => event.id === 'habit-week-reward:h1:2026-12-14').delta, 4);
+  assert.equal(events.find(event => event.id === 'habit-reward:deleted:2026-11-23').delta, 5);
+  assert.equal(habits[0].earned, 11);
+});
+
+test('ledger reconstruction does not duplicate already recorded legacy rewards', () => {
+  const habits = [{ id: 'h2', earned: 5, rewardedWeeks: [] }];
+  const events = rebuildHabitRewardEvents(habits, [
+    { id: 'habit-reward:h2:2026-11-30', delta: 5 }
+  ]);
+  assert.equal(events.filter(event => event.id.startsWith('habit-reward:h2:')).length, 1);
+  assert.equal(events.reduce((sum, event) => sum + event.delta, 0), 5);
 });
