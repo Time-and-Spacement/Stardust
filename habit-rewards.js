@@ -97,8 +97,11 @@
       for (const [week, value] of Object.entries(weeklyPoints)) {
         const points = Math.max(0, Number(value) || 0);
         const id = weeklyPrefix + week;
+        const legacyExisting = habitEvents.find(event => String(event.id) === legacyPrefix + week);
         const existing = habitEvents.find(event => String(event.id) === id);
-        if (!existing && points > 0) {
+        if (legacyExisting) {
+          legacyExisting.delta = points;
+        } else if (!existing && points > 0) {
           habitEvents.push({ id, delta: points, createdAt: 0 });
           ids.add(id);
         } else if (existing) {
