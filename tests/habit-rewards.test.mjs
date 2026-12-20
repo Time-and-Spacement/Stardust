@@ -176,3 +176,19 @@ test('recalculating a corrected week changes its existing ledger event instead o
   assert.equal(events.some(event => event.id === 'habit-reward-legacy:edit-me'), false);
   assert.equal(habits[0].earned, 1);
 });
+
+
+test('editing a legacy rewarded week updates its original five-point event instead of double-crediting', () => {
+  const habits = [{
+    id: 'legacy-edit',
+    earned: 5,
+    rewardedWeeks: ['2026-12-07'],
+    rewardedWeekPoints: { '2026-12-07': 2 }
+  }];
+  const events = rebuildHabitRewardEvents(habits, [
+    { id: 'habit-reward:legacy-edit:2026-12-07', delta: 5 }
+  ]);
+  assert.equal(events.filter(event => event.id.includes('legacy-edit:2026-12-07')).length, 1);
+  assert.equal(events.find(event => event.id === 'habit-reward:legacy-edit:2026-12-07').delta, 2);
+  assert.equal(habits[0].earned, 2);
+});
