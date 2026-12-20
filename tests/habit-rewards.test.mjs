@@ -123,3 +123,56 @@ test('habit page explains the new weekly reward formula', () => {
   assert.match(html, /остаток округляется вниз/);
   assert.doesNotMatch(html, /\+5 баллов за полностью выполненную привычку/);
 });
+
+
+import * as HabitRewardApi from '../habit-rewards.js';
+
+test('past-week reward can be recalculated from corrected completion dates', () => {
+  assert.equal(typeof HabitRewardApi.calculateHabitWeekRewardFromDates, 'function');
+  assert.deepEqual(
+    HabitRewardApi.calculateHabitWeekRewardFromDates(
+      ['2026-12-07', '2026-12-08', '2026-12-10', '2026-12-11', '2026-12-13'],
+      '2026-12-07'
+    ),
+    { completedDays: 5, points: 2 }
+  );
+});
+
+test('date overrides support marking and unmarking past habit days across devices', () => {
+  assert.equal(typeof HabitRewardApi.applyHabitDateOverrides, 'function');
+  assert.equal(typeof HabitRewardApi.mergeHabitDateOverrides, 'function');
+  const merged = HabitRewardApi.mergeHabitDateOverrides(
+    { '2026-12-08': { done: true, updatedAt: 10 } },
+    { '2026-12-08': { done: false, updatedAt: 20 }, '2026-12-09': { done: true, updatedAt: 20 } }
+  );
+  assert.deepEqual(merged, {
+    '2026-12-08': { done: false, updatedAt: 20 },
+    '2026-12-09': { done: true, updatedAt: 20 }
+  });
+  assert.deepEqual(
+    HabitRewardApi.applyHabitDateOverrides(['2026-12-08'], merged),
+    ['2026-12-09']
+  );
+});
+
+test('history shows past reward weeks and makes their day marks editable', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /data-history-day=/);
+  assert.match(html, /dateOverrides/);
+  assert.match(html, /recalculatePastHabitWeek/);
+});
+
+test('recalculating a corrected week changes its existing ledger event instead of creating a legacy remainder', () => {
+  const habits = [{
+    id: 'edit-me',
+    earned: 2,
+    rewardedWeeks: [],
+    rewardedWeekPoints: { '2026-12-07': 1 }
+  }];
+  const events = rebuildHabitRewardEvents(habits, [
+    { id: 'habit-week-reward:edit-me:2026-12-07', delta: 2 }
+  ]);
+  assert.equal(events.find(event => event.id === 'habit-week-reward:edit-me:2026-12-07').delta, 1);
+  assert.equal(events.some(event => event.id === 'habit-reward-legacy:edit-me'), false);
+  assert.equal(habits[0].earned, 1);
+});
