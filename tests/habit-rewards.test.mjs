@@ -102,3 +102,16 @@ test('browser script exposes the helper before the app starts', () => {
   runInNewContext(source, context);
   assert.equal(context.window.StardustHabitRewards.calculateHabitWeekReward(7), 4);
 });
+
+test('sync reconciliation keeps the latest weekly reward amount in the ledger', () => {
+  const habits = [{ id: 'h3', rewardedWeekPoints: { '2026-12-07': 2 } }];
+  const events = rebuildHabitRewardEvents(habits, [
+    { id: 'habit-week-reward:h3:2026-12-07', delta: 3 }
+  ]);
+  assert.equal(events.find(event => event.id === 'habit-week-reward:h3:2026-12-07').delta, 2);
+});
+
+test('habit sync merges weekly reward records from both devices', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /rewardedWeekPoints:\{\.\.\.\(other\.rewardedWeekPoints\|\|\{\}\),\.\.\.\(winner\.rewardedWeekPoints\|\|\{\}\)\}/);
+});
