@@ -20,16 +20,16 @@
 
   function getClosedHabitWeekRewards(options = {}) {
     const dates = new Set((Array.isArray(options.dates) ? options.dates : [])
-      .filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(String(value))));
+      .filter(value => /^\d{4}-\d{2}-\d{2}$/.test(String(value))));
     const currentWeekStart = String(options.currentWeekStart || '');
-    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(currentWeekStart)) return [];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(currentWeekStart)) return [];
 
     const rewardedWeekPoints = options.rewardedWeekPoints && typeof options.rewardedWeekPoints === 'object'
       ? options.rewardedWeekPoints : {};
     const rewardedWeeks = new Set(Array.isArray(options.rewardedWeeks) ? options.rewardedWeeks.map(String) : []);
     const candidates = [...dates];
     const createdAt = options.createdAt;
-    if (typeof createdAt === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(createdAt)) candidates.push(createdAt);
+    if (typeof createdAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(createdAt)) candidates.push(createdAt);
     if (!candidates.length) return [];
 
     const firstWeek = mondayOf(candidates.sort()[0]);
