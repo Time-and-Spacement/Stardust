@@ -160,6 +160,7 @@ test('history shows past reward weeks and makes their day marks editable', () =>
   assert.match(html, /data-history-day=/);
   assert.match(html, /dateOverrides/);
   assert.match(html, /recalculatePastHabitWeek/);
+  assert.doesNotMatch(html, /legacy&&!hasNewRecord\?'disabled/);
 });
 
 test('recalculating a corrected week changes its existing ledger event instead of creating a legacy remainder', () => {
