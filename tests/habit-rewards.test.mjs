@@ -116,3 +116,10 @@ test('habit sync merges weekly reward records from both devices', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /rewardedWeekPoints:\{\.\.\.\(other\.rewardedWeekPoints\|\|\{\}\),\.\.\.\(winner\.rewardedWeekPoints\|\|\{\}\)\}/);
 });
+
+test('habit page explains the new weekly reward formula', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /1 балл за каждые 2 выполнения; 7\/7 — 4 балла/);
+  assert.match(html, /остаток округляется вниз/);
+  assert.doesNotMatch(html, /\+5 баллов за полностью выполненную привычку/);
+});

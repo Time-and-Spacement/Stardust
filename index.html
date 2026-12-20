@@ -1498,8 +1498,8 @@ body.stardust-onboarding-open{overflow:hidden!important}#stardustOnboarding .onb
 <div class="grid2" style="margin-top:18px"><div class="panel"><h2>За день</h2><div class="flex"><input class="input" type="date" id="focusDate"><button class="btn subtle fit" id="todayFocus">Сегодня</button></div><div id="dailyFocus" style="margin-top:12px"></div></div><div class="panel"><h2>Сводка</h2><div class="flex"><select id="summaryMode"><option value="week">Неделя</option><option value="month">Месяц</option></select><input type="month" class="input" id="summaryMonth"></div><div id="focusSummary" style="margin-top:12px"></div></div></div>
 </section>
 <section id="habits" class="page">
-<div class="topline"><h1>Привычки</h1><span class="muted">Неделя · +5 баллов за полностью выполненную привычку</span></div>
-<div class="panel"><div class="flex"><input class="input" id="habitName" placeholder="Новая привычка (например, читать)"><button class="btn primary fit" id="addHabit">＋ Добавить</button></div><div class="notice">Отмечай каждый день в течение недели. За все 7 отметок по одной привычке начисляется +5 баллов.</div><div id="habitList" style="margin-top:14px"></div><div class="divider"></div><button class="btn subtle" id="toggleHabitHistory" aria-expanded="false">История прошлых недель</button><div id="habitHistory" class="hide" style="margin-top:12px"></div></div>
+<div class="topline"><h1>Привычки</h1><span class="muted">Неделя · 1 балл за каждые 2 выполнения; 7/7 — 4 балла</span></div>
+<div class="panel"><div class="flex"><input class="input" id="habitName" placeholder="Новая привычка (например, читать)"><button class="btn primary fit" id="addHabit">＋ Добавить</button></div><div class="notice">В конце недели: 1 балл за каждые 2 выполнения, остаток округляется вниз. За все 7 дней подряд — 4 балла.</div><div id="habitList" style="margin-top:14px"></div><div class="divider"></div><button class="btn subtle" id="toggleHabitHistory" aria-expanded="false">История прошлых недель</button><div id="habitHistory" class="hide" style="margin-top:12px"></div></div>
 </section>
 <section id="shop" class="page">
 <div class="topline"><h1>Покупки</h1><span class="muted">Награды за достижения</span></div>
@@ -3997,7 +3997,7 @@ function applyThemeCopy(theme){
  set('#focus .grid2 .panel:first-child h2','Сеансы за день','Сегодня на поляне');
  set('#focus .grid2 .panel:nth-child(2) h2','Журнал сеансов','Хронология');
  set('#habits .topline h1','Орбиты привычек','Ритмы природы');
- set('#habits .topline .muted','Неделя · +5 баллов за полностью выполненную привычку','Неделя · +5 баллов за полностью выполненную привычку');
+ set('#habits .topline .muted','Неделя · 1 балл за каждые 2 выполнения; 7/7 — 4 балла','Неделя · 1 балл за каждые 2 выполнения; 7/7 — 4 балла');
  set('#habits #toggleHabitHistory','История прошлых циклов','Прошлые сезоны');
  set('#shop .topline h1','Космический магазин','Лесная кладовая');
  set('#shop .topline .muted','Награды за достижения','Награды за достижения');
