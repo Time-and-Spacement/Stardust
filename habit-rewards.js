@@ -14,8 +14,7 @@
     return shiftIsoDate(dateKey, -((date.getUTCDay() + 6) % 7));
   }
   function getClosedHabitWeekRewards(options = {}) {
-    const dates = new Set((Array.isArray(options.dates) ? options.dates : [])
-      .filter(value => /^\d{4}-\d{2}-\d{2}$/.test(String(value))));
+    const dates = new Set((Array.isArray(options.dates) ? options.dates : []).filter(value => /^\d{4}-\d{2}-\d{2}$/.test(String(value))));
     const currentWeekStart = String(options.currentWeekStart || '');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(currentWeekStart)) return [];
     const rewardedWeekPoints = options.rewardedWeekPoints && typeof options.rewardedWeekPoints === 'object' ? options.rewardedWeekPoints : {};
@@ -54,7 +53,9 @@
       }
       for (const [week, value] of Object.entries(weeklyPoints)) {
         const points = Math.max(0, Number(value) || 0), id = 'habit-week-reward:' + habitId + ':' + week;
-        if (points > 0 && !ids.has(id)) { habitEvents.push({ id, delta: points, createdAt: 0 }); ids.add(id); }
+        const existing = habitEvents.find(event => String(event.id) === id);
+        if (!existing && points > 0) { habitEvents.push({ id, delta: points, createdAt: 0 }); ids.add(id); }
+        else if (existing && Number(existing.delta) !== points) existing.delta = points;
       }
       const existingHabitTotal = habitEvents.filter(event => {
         const id = String(event.id);
