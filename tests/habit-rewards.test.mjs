@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateHabitWeekReward, getClosedHabitWeekRewards } from '../habit-rewards.mjs';
+import { calculateHabitWeekReward, getClosedHabitWeekRewards } from '../habit-rewards.cjs';
 
 test('weekly habit reward floors half the completed days', () => {
   assert.equal(calculateHabitWeekReward(0), 0);
