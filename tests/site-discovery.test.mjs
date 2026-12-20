@@ -69,7 +69,7 @@ test('completed ideas rebuild one active point reward and revoke it when uncheck
   assert.match(html, /idea-active:/);
   assert.match(html, /Array\.isArray\(snapshot\.ideas\)/);
   assert.match(html, /idea-completion:.*idea-revoke:.*idea-active:/);
-  assert.match(html, /queryAll('\[data-ideadone\]'\)/);
+  assert.match(html, /queryAll\('\[data-ideadone\]'\)/);
   assert.match(html, /i\.pointsAwarded=1/);
   assert.doesNotMatch(html, /recordPointEvent\('idea-completion:/);
   assert.doesNotMatch(html, /recordPointEvent\('idea-revoke:/);
