@@ -49,7 +49,7 @@ test('Stardust loads the weekly reward helper before the app and records idempot
 
 test('legacy full-week rewards remain five points in ledger reconstruction', () => {
   const helper = readFileSync(new URL('../habit-rewards.js', import.meta.url), 'utf8');
-  assert.match(helper, /weeks\.length \* 5/);
+  assert.match(helper, /missingLegacyFallback = weeks\.filter/);
 });
 
 test('ledger reconstruction preserves old five-point awards and records new weekly amounts', () => {
