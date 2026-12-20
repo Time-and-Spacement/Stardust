@@ -127,7 +127,12 @@
     rebuildHabitRewardEvents
   };
   if (typeof module !== 'undefined' && module.exports) {
-    Object.assign(exports, api);
+    exports.calculateHabitWeekReward = calculateHabitWeekReward;
+    exports.calculateHabitWeekRewardFromDates = calculateHabitWeekRewardFromDates;
+    exports.applyHabitDateOverrides = applyHabitDateOverrides;
+    exports.mergeHabitDateOverrides = mergeHabitDateOverrides;
+    exports.getClosedHabitWeekRewards = getClosedHabitWeekRewards;
+    exports.rebuildHabitRewardEvents = rebuildHabitRewardEvents;
   }
   if (root) root.StardustHabitRewards = api;
 })(typeof window !== 'undefined' ? window : globalThis);
