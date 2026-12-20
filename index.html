@@ -1930,7 +1930,7 @@ function renderHabitHistory(){
    ...Object.keys(h.rewardedWeekPoints||{}),
    ...(h.rewardedWeeks||[]),
    ...eventWeeks
-  ].filter(value=>/^\\d{4}-\\d{2}-\\d{2}$/.test(String(value))&&value<current));
+  ].filter(value=>/^\d{4}-\d{2}-\d{2}$/.test(String(value))&&value<current));
   starts.forEach(start=>{if(!grouped.has(start))grouped.set(start,[]);grouped.get(start).push(h)});
  });
  const weeks=[...grouped.entries()].sort((a,b)=>b[0].localeCompare(a[0]));
