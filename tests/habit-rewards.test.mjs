@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { calculateHabitWeekReward, getClosedHabitWeekRewards } from '../habit-rewards.cjs';
 
 test('weekly habit reward floors half the completed days', () => {
@@ -34,4 +35,18 @@ test('legacy rewarded weeks are never recalculated', () => {
     currentWeekStart: '2026-12-14'
   });
   assert.deepEqual(result, []);
+});
+
+test('Stardust loads the weekly reward helper before the app and records idempotent weekly events', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /habit-rewards\\.cjs\\?v=124/);
+  assert.match(html, /window\\.StardustHabitRewards\\.getClosedHabitWeekRewards/);
+  assert.match(html, /habit-week-reward:/);
+  assert.match(html, /rewardedWeekPoints/);
+});
+
+test('legacy full-week rewards remain five points in ledger reconstruction', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /habit-reward:'\+habitId\+'\:'+week/);
+  assert.match(html, /weeks\.length\*5/);
 });
