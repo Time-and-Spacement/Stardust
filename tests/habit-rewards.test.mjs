@@ -39,7 +39,7 @@ test('legacy rewarded weeks are never recalculated', () => {
 
 test('Stardust loads the weekly reward helper before the app and records idempotent weekly events', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /habit-rewards\\.cjs\\?v=124/);
+  assert.match(html, /habit-rewards\\.js\\?v=124/);
   assert.match(html, /window\\.StardustHabitRewards\\.getClosedHabitWeekRewards/);
   assert.match(html, /habit-week-reward:/);
   assert.match(html, /rewardedWeekPoints/);
