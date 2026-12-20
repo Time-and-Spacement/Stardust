@@ -60,7 +60,7 @@ test('PWA manifest identity stays inside the GitHub Pages project path', async (
 
 test('service worker cache includes the public install guide', async () => {
   const worker = await read('sw.js');
-  assert.match(worker, /stardust-pwa-v123/);
+  assert.match(worker, /stardust-pwa-v124/);
   assert.match(worker, /\.\/install\.html/);
 });
 
