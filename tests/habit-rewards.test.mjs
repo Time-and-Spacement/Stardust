@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { calculateHabitWeekReward, getClosedHabitWeekRewards, rebuildHabitRewardEvents } from '../habit-rewards.cjs';
+import { calculateHabitWeekReward, getClosedHabitWeekRewards, rebuildHabitRewardEvents } from '../habit-rewards.js';
 
 test('weekly habit reward floors half the completed days', () => {
   assert.equal(calculateHabitWeekReward(0), 0);
